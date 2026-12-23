@@ -161,3 +161,6 @@ Existing lesson, map, photo, profile and device sheets isolate background contro
 
 ## V10.44 — Learning flow focus
 On explicit study actions that replace the active control, focus moves to the new prompt, reference answer, quiz feedback or result. Rowan retains focus on retry and moves to the next stop or quiz when ready. Based on [WCAG Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html). No additional learning functionality or data.
+
+## V10.45 — Static scene rendering and benchmark integrity
+Decorative snow/wind overlay ticks reuse unchanged WebGL geometry; motion, Rowan, scene/resize changes and explicit benchmark/capture always redraw geometry. Canvas fallback unchanged. Samples are canceled on quality, size, renderer, visibility or device-sheet changes to avoid mixed results. No reduction in geometry or in the selected resolution. See [MDN performance fundamentals](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Fundamentals).

@@ -1269,7 +1269,7 @@ let gpu=createGPU();
 function activateFallback(surface){
  surface.remove();if(gpu?.surface!==surface)return;
  gpu=null;dirty=true;renderSamples=[];slowFrames=0;
- if(frameProbe){const b=frameProbe;frameProbe=null;b.resolve(null);}
+ cancelBenchmark();
  window.dispatchEvent(new Event('earth-renderer-change'));
 }
 // Cache the visible district's candidate faces, with a margin for movement.
@@ -1282,7 +1282,10 @@ function cpuNearby(){
   cpuGround=groundFaces.filter(candidate);cpuAbove=aboveFaces.filter(candidate);cpuBucket=bucket;
  }
 }
-function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(gpu){try{gpu.render()}catch(e){console.warn('WebGL renderer fallback',e.message);activateFallback(gpu.surface)}}if(!gpu){let sky=ctx.createLinearGradient(0,0,0,H);const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));sky.addColorStop(0,festive?'#384c70':'#83aac1');sky.addColorStop(.66,festive?'#bcc4c7':'#e1e7df');sky.addColorStop(1,festive?'#c9c9c2':'#c7c6b7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+// The WebGL surface preserves its drawing buffer. Only reuse an unchanged
+// static scene for a decorative overlay tick; direct captures and benchmark
+// always call the full renderer, and Canvas fallback still renders all faces.
+function render(repaintGeometry=true){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(gpu&&repaintGeometry){try{gpu.render()}catch(e){console.warn('WebGL renderer fallback',e.message);activateFallback(gpu.surface)}}if(!gpu){let sky=ctx.createLinearGradient(0,0,0,H);const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));sky.addColorStop(0,festive?'#384c70':'#83aac1');sky.addColorStop(.66,festive?'#bcc4c7':'#e1e7df');sky.addColorStop(1,festive?'#c9c9c2':'#c7c6b7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 ctx.fillStyle='#fff9';for(let i=0;i<7;i++){let xx=((i*193+80-(cam.yaw*W*.24))%(W+280)+W+280)%(W+280)-140,yy=30+(i%3)*45;ctx.beginPath();ctx.ellipse(xx,yy,65,14,0,0,7);ctx.ellipse(xx+30,yy-8,42,19,0,0,7);ctx.fill()}
 cpuNearby();const near=f=>f.v.some(p=>Math.abs(p[0]-cam.x)<45);
 const floor=cpuGround.filter(near);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
@@ -1436,22 +1439,29 @@ if(!pictureFocus&&guidePose&&p.english==='Big Ben'&&currentScene==='landmarks'){
 function isPortrait(){return W<650&&H>W*1.25}
 function lens(){F=(isPortrait()?Math.min(H*.84,W*1.42):Math.min(H*.89,W*.90))*zoom;dirty=true}
 let qualityMode='auto',renderScale=1,renderSamples=[],frameProbe=null,slowFrames=0,frameCount=0;
-function resize(){let b=canvas.getBoundingClientRect();W=b.width;H=b.height;let target=qualityMode==='smooth'?.95:qualityMode==='quality'?1.70:(isPortrait()?1.25:1.65)*renderScale;dpr=Math.max(.70,Math.min(devicePixelRatio||1,target));const w=Math.round(W*dpr),h=Math.round(H*dpr);if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;lens()}
-function setQuality(mode){qualityMode=['auto','smooth','quality'].includes(mode)?mode:'auto';renderScale=1;slowFrames=0;resize()}
-function benchmark(){return new Promise(resolve=>{if(frameProbe){resolve(null);return}frameProbe={start:performance.now(),count:0,total:0,resolve};dirty=true})}
+function cancelBenchmark(){if(!frameProbe)return false;const b=frameProbe;frameProbe=null;b.resolve(null);return true;}
+function resize(){let b=canvas.getBoundingClientRect(),oldW=W,oldH=H,oldDpr=dpr;W=b.width;H=b.height;let target=qualityMode==='smooth'?.95:qualityMode==='quality'?1.70:(isPortrait()?1.25:1.65)*renderScale;dpr=Math.max(.70,Math.min(devicePixelRatio||1,target));const w=Math.round(W*dpr),h=Math.round(H*dpr),changed=oldW!==W||oldH!==H||oldDpr!==dpr||canvas.width!==w||canvas.height!==h;if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;lens();
+ if(changed){cancelBenchmark();renderSamples=[];window.dispatchEvent(new Event('earth-performance-change'));}
+}
+function setQuality(mode){cancelBenchmark();qualityMode=['auto','smooth','quality'].includes(mode)?mode:'auto';renderScale=1;slowFrames=0;renderSamples=[];resize();window.dispatchEvent(new Event('earth-performance-change'));}
+function benchmark(){return new Promise(resolve=>{if(frameProbe||document.hidden){resolve(null);return}frameProbe={start:performance.now(),count:0,total:0,resolve};dirty=true})}
 function performanceStats(){return {mode:qualityMode,renderer:gpu?'WebGL':'Canvas fallback',pixelRatio:Number(dpr.toFixed(2)),resolution:canvas.width+'×'+canvas.height,mesh:gpu?.stats??null,renderMs:renderSamples.length?Math.round(renderSamples.reduce((a,b)=>a+b,0)/renderSamples.length*10)/10:null}}
 new ResizeObserver(resize).observe(canvas);resize();
 function canWalk(x,z){const c=Math.round(cam.x/100)*100; if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||z>21)return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.sin(d.yaw-cam.yaw))<.03){cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-function animate(t){if(document.hidden){if(frameProbe){const b=frameProbe;frameProbe=null;b.resolve(null)}last=t;requestAnimationFrame(animate);return;}
+function animate(t){if(document.hidden){cancelBenchmark();last=t;requestAnimationFrame(animate);return;}
  const movement=!!dest||moving.size>0||keys.size>0||guideWalking||pointers.size>0;
  const seasonal=started&&[0,200,500,800,900,1000,1200,1400,1500,1700,1900,2000,2200].includes(Math.round(cam.x/100)*100);
  const interval=window.rowanSpeaking?42:guidePose?78:135;
- if(!reducedMotion.matches&&(seasonal||guidePose)&&t-lastFestive>interval){dirty=true;lastFestive=t}
+ const effectTick=!reducedMotion.matches&&(seasonal||guidePose)&&t-lastFestive>interval;
+ // Movement and external dirty flags (resize, scene switching, material
+ // or marker changes) still trigger a full redraw.
  let frameInterval=t-last,dt=Math.min(.085,frameInterval/1000||0);last=t;moveRowan(dt);move(dt);if(frameProbe)dirty=true;
- if(dirty){const startedAt=performance.now();render();const ms=performance.now()-startedAt;dirty=false;frameCount++;renderSamples.push(ms);if(renderSamples.length>40)renderSamples.shift();
+ const reuseGeometry=!!gpu&&!dirty&&!movement&&!guidePose&&effectTick;
+ if(effectTick){dirty=true;lastFestive=t}
+ if(dirty){const startedAt=performance.now();render(!reuseGeometry);const ms=performance.now()-startedAt;dirty=false;frameCount++;renderSamples.push(ms);if(renderSamples.length>40)renderSamples.shift();
   if(frameProbe){frameProbe.count++;frameProbe.total+=ms;let elapsed=performance.now()-frameProbe.start;if(elapsed>=2200){const b=frameProbe;frameProbe=null;b.resolve({...performanceStats(),fps:Math.round(b.count*1000/elapsed*10)/10,avgRenderMs:Math.round(b.total/b.count*10)/10,ms:Math.round(elapsed)})}}
   else if(qualityMode==='auto'&&isPortrait()&&movement){slowFrames=(ms>30||frameInterval>48)?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=10&&renderScale>.76){renderScale=Math.max(.74,renderScale-.10);slowFrames=0;resize();dirty=true}}
  }
@@ -1485,8 +1495,8 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 window.addEventListener('blur',clearManualInput);
-window.addEventListener('pagehide',clearManualInput);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearManualInput()});
+window.addEventListener('pagehide',()=>{clearManualInput();cancelBenchmark()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearManualInput();cancelBenchmark()}else dirty=true});
 // Opening any existing learning sheet releases held input without disturbing
 // the destination's intentional camera animation.
 document.addEventListener('DOMContentLoaded',()=>{
@@ -1586,4 +1596,4 @@ document.querySelector('#photoToLesson').onclick=()=>{document.querySelector('#p
 
 document.querySelector('#reset').onclick=()=>{clearManualInput();if(!started)begin();currentScene=null;window.closeRouteMap();window.syncSceneRail();document.querySelector('#places').scrollTo({left:0,behavior:'instant'});setZoom(1);sceneTools(null);if(Math.abs(cam.x)>50){cam.x=0;cam.z=18;cam.yaw=0;cam.pitch=.035;dest=null;}else dest={x:0,z:18,yaw:0};document.querySelector('#locName').textContent='Bloomsbury Square';dirty=true};
 document.querySelector('#map').onclick=()=>{let m=document.querySelector('#mapPanel');if(!m.hidden){window.closeRouteMap(true);return;}m.hidden=false;window.syncModalFocus();document.querySelector('#map').setAttribute('aria-expanded','true');document.querySelector('#closeMap').focus({preventScroll:true});};document.querySelector('#closeMap').onclick=()=>window.closeRouteMap(true);
-window.worldDebug={cam,faces,points,render,goTo:window.goTo,get rowan(){return guidePose?{...guidePose,walking:guideWalking}:null},get renderer(){return gpu?'WebGL (depth-buffered)':'Canvas perspective fallback'},stats:performanceStats,benchmark,setQuality};
+window.worldDebug={cam,faces,points,render,goTo:window.goTo,get rowan(){return guidePose?{...guidePose,walking:guideWalking}:null},get renderer(){return gpu?'WebGL (depth-buffered)':'Canvas perspective fallback'},stats:performanceStats,benchmark,cancelBenchmark,setQuality};
