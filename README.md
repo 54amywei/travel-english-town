@@ -103,3 +103,7 @@ Reframed the existing Shambles, wand shop, tavern and York Minster views with co
 ## V10.28 · Cambridge scene composition
 
 The compact opening River Cam and Trinity views now preserve the river, punt guide, Great Gate and Newton study area while separating the existing learning markers. A small original garden surround accompanies the existing tree, inspired by Trinity’s description of the apple tree outside Great Gate; the street and campus geometry remain illustrative. No new activity, image, audio or stamp.
+
+## V10.29 · Coastal and cultural composition
+
+The original Seven Sisters overlook, Notting Hill travel bookshop and Windsor courtyard opening views are reframed to separate learning markers from the landscapes, storefront and castle. Existing lessons, optional activities and passport requirements are unchanged.
