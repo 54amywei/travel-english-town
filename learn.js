@@ -193,17 +193,38 @@ let audioMode='ready',audioIndex=-1,lastUtterance=null,audioWatchdog=null;
 const audioCatalog=()=>window.recordedAudio||{clips:{},demos:{}};
 const packPromises={};let clipBlob=null;
 function loadAudioPack(id){if(!id)return Promise.resolve();if(packPromises[id])return packPromises[id];return packPromises[id]=new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src='assets/audio-packs/'+id+'.js';tag.onload=()=>resolve();tag.onerror=()=>{delete packPromises[id];tag.remove();reject(Error('audio pack unavailable'))};document.head.append(tag)})}
-function primeAudio(id){if(!audioCatalog().packs?.includes(id))return;audioState('正在准备内置英式音频…');loadAudioPack(id).then(()=>{if(current===id)audioState('内置英式音频已就绪 · 点击播放')}).catch(()=>{if(current===id)audioState('音频加载失败，请重新打开课程或重试')});}
+// Load a small number of existing word packs after the main dialogue pack, not at boot.
+const relatedWordPacks={cafe:['restaurant'],speedys:['christmas'],readingroom:['museum']};
+function primeAudio(id){
+ if(!audioCatalog().packs?.includes(id))return;
+ const token=audioToken;
+ audioState('正在准备内置英式音频…');
+ loadAudioPack(id).then(()=>{
+  if(current===id&&token===audioToken)audioState('内置英式音频已就绪 · 点击播放');
+  if(current===id)for(const pack of relatedWordPacks[id]||[])loadAudioPack(pack).catch(()=>{});
+ }).catch(()=>{if(current===id&&token===audioToken)audioState('音频加载失败，请重新打开课程或重试')});
+}
 
 function audioState(message){audioMode=message;const el=document.querySelector('#audioStatus');if(el)el.textContent=message;const receiptAudio=document.querySelector('#receiptAudio');if(receiptAudio)receiptAudio.textContent=message;const breakfastAudio=document.querySelector('#breakfastAudio');if(breakfastAudio)breakfastAudio.textContent=message;window.onDeviceAudioState?.(message);window.onGuideAudioState?.(message);}
-function stopClip(){if(audioWatchdog)clearTimeout(audioWatchdog);audioWatchdog=null;lessonAudio.onended=null;lessonAudio.onerror=null;lessonAudio.ontimeupdate=null;lessonAudio.pause();try{lessonAudio.currentTime=0}catch{}if(clipBlob){lessonAudio.removeAttribute('src');URL.revokeObjectURL(clipBlob);clipBlob=null;}}
+function stopClip(){if(audioWatchdog)clearTimeout(audioWatchdog);audioWatchdog=null;lessonAudio.onended=null;lessonAudio.onerror=null;lessonAudio.ontimeupdate=null;lessonAudio.pause();try{lessonAudio.currentTime=0}catch{}if(clipBlob){lessonAudio.removeAttribute('src');delete lessonAudio.dataset.asset;URL.revokeObjectURL(clipBlob);clipBlob=null;}}
 function clipPath(text){const clips=audioCatalog().clips;return clips[text]||clips[text.trim()]||clips[text.trim().replace(/[.!?]$/,'')]}
+// When a playback surface has its own live status, avoid a second, stale toast.
+function audioNotice(message){if(!document.querySelector('#audioStatus'))notify(message);}
 function playFile(file,rate,onend,onerror,times){
- stopClip();const encoded=window.earthAudioData?.[file];if(!encoded){audioState('音频正在加载 · 准备好后再点播放');const id=audioCatalog().packed?.[file];if(!id){notify('此句音频暂不可用');return}loadAudioPack(id).then(()=>{audioState('内置音频已就绪 · 请再点击播放');notify('音频已就绪，请再点播放')}).catch(()=>{audioState('音频加载失败 · 请检查网络并重试');notify('音频加载失败，请重试')});return;}const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));clipBlob=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));lessonAudio.src=clipBlob;lessonAudio.dataset.asset=file;lessonAudio.playbackRate=rate;lessonAudio.preservesPitch=true;lessonAudio.webkitPreservesPitch=true;
+ stopClip();const requestToken=audioToken,encoded=window.earthAudioData?.[file];if(!encoded){
+  audioState('音频正在加载 · 准备好后再点播放');
+  const id=audioCatalog().packed?.[file];if(!id){audioState('此句音频暂不可用');audioNotice('此句音频暂不可用');return}
+  loadAudioPack(id).then(()=>{
+   if(requestToken!==audioToken)return;
+   if(!window.earthAudioData?.[file]){delete packPromises[id];audioState('音频文件未就绪 · 请重试');audioNotice('音频文件未就绪，请重试');return;}
+   // Do not call play() after an asynchronous load: a fresh tap preserves the iOS gesture.
+   audioState('内置音频已就绪 · 请点击播放');audioNotice('音频已就绪，请点击播放');
+  }).catch(()=>{if(requestToken!==audioToken)return;audioState('音频加载失败 · 请检查网络并重试');audioNotice('音频加载失败，请重试')});return;
+ }const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));clipBlob=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));lessonAudio.src=clipBlob;lessonAudio.dataset.asset=file;lessonAudio.playbackRate=rate;lessonAudio.preservesPitch=true;lessonAudio.webkitPreservesPitch=true;
  if(times){audioIndex=-1;lessonAudio.ontimeupdate=()=>{let i=-1;for(let j=0;j<times.length;j++)if(lessonAudio.currentTime+.07>=times[j])i=j;if(i!==audioIndex){audioIndex=i;document.querySelectorAll('.dialogue-line').forEach((e,j)=>e.classList.toggle('playing',j===i));}}}
  let token=audioToken,settled=false;const fail=()=>{if(settled||token!==audioToken)return;settled=true;clearTimeout(audioWatchdog);audioState('音频未播放。请再次点击播放、检查媒体音量或使用 Safari。');onerror?.();};
- lessonAudio.onerror=fail;
- lessonAudio.onended=()=>{if(settled||token!==audioToken)return;settled=true;clearTimeout(audioWatchdog);audioState('播放完成 · 内置英式音频');onend?.();};
+ lessonAudio.onerror=()=>{if(lessonAudio.error)fail();};
+ lessonAudio.onended=()=>{if(settled||token!==audioToken||!lessonAudio.ended)return;settled=true;clearTimeout(audioWatchdog);audioState('播放完成 · 内置英式音频');onend?.();};
  const promise=lessonAudio.play();if(promise?.then)promise.then(()=>{if(token===audioToken&&!settled){audioState('正在播放 · 内置英式音频');clearTimeout(audioWatchdog);}}).catch(fail);
  audioWatchdog=setTimeout(()=>{if(lessonAudio.paused&&lessonAudio.currentTime===0)fail()},4500);
 }
@@ -229,7 +250,28 @@ function clearRecord(){if(recording?.state==='recording')recording.stop();recStr
 async function recordPractice(btn){if(btn.dataset.pending==='true')return;try{if(recording?.state==='recording'){recording.stop();btn.textContent='开始录音';return}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){notify('这台设备不支持录音，可以直接跟读。');return}btn.dataset.pending='true';recStream=await navigator.mediaDevices.getUserMedia({audio:true});btn.dataset.pending='false';if(!btn.isConnected){recStream.getTracks().forEach(t=>t.stop());recStream=null;return}const chunks=[];recording=new MediaRecorder(recStream);recording.ondataavailable=e=>chunks.push(e.data);let thisRecorder=recording, thisStream=recStream;recording.onstop=()=>{thisStream.getTracks().forEach(t=>t.stop());if(recStream===thisStream)recStream=null;if(!btn.isConnected)return;if(recURL)URL.revokeObjectURL(recURL);recURL=URL.createObjectURL(new Blob(chunks,{type:thisRecorder.mimeType||'audio/webm'}));let node=document.querySelector('#recorded');if(node){node.src=recURL;node.hidden=false}btn.textContent='重新录音'};recording.start();btn.textContent='停止并回听';}catch(e){btn.dataset.pending='false';notify('麦克风暂不可用（'+e.name+'），直接跟读也可以。')}}
 function openLesson(id){if(id==='studylibrary'){openStudyLibrary();return;}if(id==='pronunciation'){openPronunciation();return;}if(['camriver','camturing','camnewton'].includes(id)){openCamWalk(id);return;}if(['poetscorner','poetsausten','poetsshakespeare'].includes(id)){openPoetsWalk(id);return;}if(['artchair','artsun','artmonet'].includes(id)){openArtWalk(id);return;}if(id==='magicplatform'){openMagicPlatform();return;}if(id==='windsor'){openWindsor();return;}if(id==='nottingbook'){openNottingBook();return;}if(id==='nottinghill'){openNottingHill();return;}if(id==='airport')id='immigration';if(!lessons[id])return;rememberMission(id);stopAudio();clearRecord();current=id;phase='demo';stepIndex=0;correctCount=0;selected=null;readCount=0;lesson.hidden=false;document.querySelector('#lessonTag').textContent=category[id]+' · TRAVEL ENGLISH';document.querySelector('#lessonTitle').textContent=lessons[id].emoji+' '+lessons[id].en+' · '+lessons[id].zh;renderLesson();primeAudio(id);state();lesson.scrollTop=0}
 window.openLesson=openLesson;
-window.openWord=(p)=>{stopAudio();clearRecord();current=null;lesson.hidden=false;document.querySelector('#lessonTag').textContent='街区词汇 · STREET WORD';document.querySelector('#lessonTitle').textContent=p.english;body.innerHTML='<div class="bubble">'+p.zh+'</div><div class="speakrow"><button class="primary" id="wordAudio">🔊 听英式发音</button><button class="secondary" id="wordSlow">慢速听</button></div><p class="muted">跟读一次，再回到街上探索。</p><button class="primary" id="wordClose">继续漫游</button>';document.querySelector('#wordAudio').onclick=()=>listen(p.english);document.querySelector('#wordSlow').onclick=()=>listen(p.english,.67);document.querySelector('#wordClose').onclick=closeLesson;listen(p.english)}
+window.openWord=(p)=>{
+ stopAudio();clearRecord();current=null;lesson.hidden=false;
+ const file=clipPath(p.english),pack=audioCatalog().packed?.[file],hasRecorded=Boolean(file);
+ document.querySelector('#lessonTag').textContent='街区词汇 · STREET WORD';document.querySelector('#lessonTitle').textContent=p.english;
+ body.innerHTML='<div class="bubble">'+p.zh+'</div><div class="speakrow"><button class="primary" id="wordAudio">'+(hasRecorded?'🔊 听英式发音':'🔊 设备朗读')+'</button><button class="secondary" id="wordSlow">慢速听</button></div><p id="audioStatus" class="audio-status" role="status" aria-live="polite"></p><p class="muted">'+(hasRecorded?'内置英式词汇音频。跟读一次，再回到街上探索。':'此词暂无内置录音，设备朗读优先英式语音，实际发音取决于设备。也可直接阅读和跟读。')+'</p><button class="primary" id="wordClose">继续漫游</button>';
+ const normal=body.querySelector('#wordAudio'),slow=body.querySelector('#wordSlow'),status=body.querySelector('#audioStatus');
+ const active=()=>normal.isConnected&&!lesson.hidden&&body.contains(status);
+ function ready(){if(active()){normal.disabled=false;slow.disabled=false;normal.textContent='🔊 听英式发音';audioState('内置英式音频已就绪 · 点击播放');}}
+ function retry(){if(!active())return;normal.disabled=false;slow.disabled=true;normal.textContent='重试加载';audioState('音频暂未就绪 · 可重试或继续漫游');}
+ function prepare(){
+  if(!active())return;
+  if(window.earthAudioData?.[file]){ready();return;}
+  if(!pack){retry();return;}
+  normal.disabled=true;slow.disabled=true;normal.textContent='正在加载…';audioState('正在准备内置英式音频…');
+  loadAudioPack(pack).then(()=>{if(!active())return;if(window.earthAudioData?.[file])ready();else{delete packPromises[pack];retry();}}).catch(retry);
+ }
+ normal.onclick=()=>{if(hasRecorded&&!window.earthAudioData?.[file])prepare();else listen(p.english)};
+ slow.onclick=()=>listen(p.english,.67);
+ body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
+ if(hasRecorded&&!window.earthAudioData?.[file])prepare();
+ else{audioState(hasRecorded?'内置英式音频已就绪 · 点击播放':'设备朗读 · 此词暂无内置录音');listen(p.english);}
+}
 function closeLesson(){audioState('准备播放');stopAudio();clearRecord();lesson.hidden=true;current=null;state()}
 document.querySelector('#closeLesson').onclick=closeLesson;
 function phaseTabs(){return '<div class="phases">'+[['demo','1 示范'],['repeat','2 跟读'],['quiz','3 互动'],['done','4 通关']].map(([k,s])=>'<span class="'+(phase===k?'on':'')+'">'+s+'</span>').join('')+'</div>'}
