@@ -1135,7 +1135,7 @@ function animate(t){if(document.hidden){if(frameProbe){const b=frameProbe;frameP
  requestAnimationFrame(animate)
 }requestAnimationFrame(animate);
 function begin(){started=true;document.querySelector('#intro').hidden=true;document.querySelector('#sceneTools').hidden=false;document.querySelector('#gesture').hidden=false;dirty=true;setTimeout(()=>document.querySelector('#gesture').hidden=true,5000)}
-document.querySelector('#start').onclick=begin;
+// The learning controller owns the start action; boot enables it after all handlers are ready.
 function setZoom(value){zoom=clamp(value,.72,1.65);lens()}
 function separation(){const p=[...pointers.values()];return p.length>=2?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0}
 canvas.addEventListener('pointerdown',e=>{if(!started)begin();dest=null;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);pinchDistance=separation()});

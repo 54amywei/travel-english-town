@@ -47,3 +47,6 @@ All 26 formal lessons and 4 optional entries plus all 7 guided routes were teste
 
 ## V10.11 — Westminster literary walk
 Original Gothic learning room inspired by Poets' Corner: observe vaults/stained glass, find Jane Austen and Shakespeare educational plaques, examine original book models, complete three contextual English challenges and hear existing prerecorded British English phrases. The actual Austen tablet was unveiled in 1967; she is buried in Winchester Cathedral; Shakespeare is buried in Stratford-upon-Avon. Pride and Prejudice was published in 1813. Sources: https://www.westminster-abbey.org/history/explore-our-history/poets-corner , https://www.westminster-abbey.org/abbey-commemorations/commemorations/jane-austen , https://www.westminster-abbey.org/abbey-commemorations/commemorations/william-shakespeare , https://janeaustens.house/jane-austen/novels/pride-and-prejudice/ . No actual monument replicas, imported photography, or extra certificate stamps.
+
+### V10.12：慢加载首屏
+有明确的课程准备状态，入口在全部关键脚本及处理器安装好之前不可点击；资源或初始化失败可手动重试，不自动刷新、不删除学习进度。移除 3D 脚本的临时开始按钮处理器，避免学习初始化前的半进入状态。26 枚印章和全部既有素材不变。

@@ -303,3 +303,6 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 .poets-clue small{color:#6e674d;font-weight:700}
 #poetsExplain{background:#e8e5d2;border-radius:11px;padding:12px}
 #poetsResult{font-weight:700;color:#2b6246}
+
+/* V10.12: visible loading state, before the interactive UI is ready. */
+.boot-status{display:grid;gap:8px;margin:10px 0;padding:10px 12px;border-radius:10px;background:#203e42;color:#fff1c8;text-align:center;font-size:13px;line-height:1.5}.boot-status[hidden],#bootRetry[hidden]{display:none!important}#bootRetry{min-height:44px;background:#fff0c8;color:#193c36;border-radius:8px;font-weight:700;padding:8px 12px}html:not([data-boot=ready]) button[data-boot-button],html:not([data-boot=ready]) #homeGuide{opacity:.55;cursor:wait}html:not([data-boot=ready]) #homeGuide{pointer-events:none}html[data-boot=failed] button[data-boot-button]{cursor:not-allowed}
