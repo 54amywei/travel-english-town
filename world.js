@@ -157,7 +157,7 @@ for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-14,-2],[14,-2],[-14,13],[14,13]]
 for(let [x,z] of [[-11.6,-7.1],[2,-8.5],[10,11],[-3,10],[9,-8]])shadow(x,z,.38,.27);
 // phone box, café cup and museum object vocabulary
 function spot(id,x,y,z,emoji,english,zh,isWord=false){points.push({id,x,y,z,emoji,english,zh,isWord})}
-spot('museum',0,4.72,-10.8,'🏛️','Museum','博物馆');spot('cafe',-13,2.95,-7.1,'☕','Café','咖啡店');spot('hotel',13,3.15,-8.3,'🛎️','Hotel','酒店');spot('transport',14,4.9,8.5,'🚇','Tube','地铁问路');spot('airport',-19,4.7,5.8,'🛬','Heathrow (LHR)','希思罗机场入境');spot('shopping',-22,3,-8.5,'🛍️','Market','购物');spot('emergency',22,3,-8.5,'✚','Pharmacy','紧急求助');spot('fountain',0,2.85,0,'','fountain','喷泉',true);spot('phone',-6,3.45,9,'','phone box','电话亭',true);spot('bus',-12,3.86,16,'','double-decker bus','双层巴士',true);spot('bench',5,1.6,4,'','bench','长椅',true);spot('menu',-16,1.7,-8,'','menu','菜单',true);spot('street sign',5.2,3.2,-6.5,'','street sign','路牌',true);
+spot('museum',0,6.25,-10.8,'🏛️','Museum','博物馆');spot('cafe',-13,2.95,-7.1,'☕','Café','咖啡店');spot('hotel',13,3.15,-8.3,'🛎️','Hotel','酒店');spot('transport',14,4.9,8.5,'🚇','Tube','地铁问路');spot('airport',-19,4.7,5.8,'🛬','Heathrow (LHR)','希思罗机场入境');spot('shopping',-22,3,-8.5,'🛍️','Market','购物');spot('emergency',22,3,-8.5,'✚','Pharmacy','紧急求助');spot('fountain',0,2.85,0,'','fountain','喷泉',true);spot('phone',-6,3.45,9,'','phone box','电话亭',true);spot('bus',-12,3.86,16,'','double-decker bus','双层巴士',true);spot('bench',5,1.6,4,'','bench','长椅',true);spot('menu',-16,1.7,-8,'','menu','菜单',true);spot('street sign',5.2,3.2,-6.5,'','street sign','路牌',true);
 // Seven distinct miniature destinations. Stylised educational reconstructions, not exact floor plans.
 const district=(cx,ground='#d1c6ad')=>box(cx,-.14,0,48,.13,46,ground);
 function wallArt(x,y,z,w,h,colors){box(x,y,z,w+.23,h+.23,.14,'#b2884a');box(x,y+.115,z+.09,w,h,.09,'#e3d6b5');for(let i=0;i<colors.length;i++){let yy=y+.17+(h-.12)*i/colors.length;box(x,yy,z+.15,w-.13,(h-.12)/colors.length,.02,colors[i])}ball(x-.23,y+h*.58,z+.19,.22,'#e6c77a')}
@@ -505,7 +505,7 @@ plaque(1813,3.4,6.4,6,.7,'#2d513e','TRAINS  ·  UNDERGROUND',.22);
  // Educational rail wayfinding only: no actual terminal assignment / live timetable.
  for(const [i,label,col] of [[0,'HEATHROW EXPRESS','#6d4673'],[1,'ELIZABETH LINE','#7053a5'],[2,'PICCADILLY LINE','#304b79']])plaque(1813,2.8-i*.46,6.42,5.7,.40,col,label,.20,'#f9f4e2');
 plaque(1788,3.4,6.4,5.2,.7,'#224d54','CUSTOMS  ·  WAY OUT',.23);
-spot('immigration',1794,4.0,-6.6,'🛂','Heathrow LHR','希思罗机场入境');spot('baggage',1809,4.2,-3.2,'🧳','Baggage reclaim','行李提取');
+spot('immigration',1794,5.45,-6.6,'🛂','Heathrow LHR','希思罗机场入境');spot('baggage',1809,4.2,-3.2,'🧳','Baggage reclaim','行李提取');
 spot('airporttrain',1813,4.4,6.5,'🚆','Trains to London','机场铁路');spot('customs',1788,4.2,6.5,'','customs','海关',true);spot('carousel',1810,2.2,-2.1,'','baggage carousel','行李转盘',true);
 
 obstacles.push([1297.2,1302.8,-3.1,-.9],[1393.5,1406.5,-15.1,-6.65],[1399,1403,-6.5,-5.8],[1694.7,1705.3,-13,-5.1],[1197.3,1202.7,-12,-6.1],[1493,1498.05,-14,13],[1501.95,1507,-14,13],[1804.3,1813.7,-3.5,1.5]);

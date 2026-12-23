@@ -351,3 +351,16 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 .pron-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}.pron-legend span{display:flex;align-items:center;gap:5px}.pron-legend i{display:inline-block;width:17px;height:17px;border-radius:4px}.pron-legend i.strong{background:#315c50}.pron-legend i.weak{border:2px dashed #a87642}
 .pron-steps{padding-left:23px;line-height:1.6}.pron-panel details summary{padding:12px 0;cursor:pointer}.pron-panel .speakrow button{min-width:0;flex:1 1 auto;padding:8px 8px}
 #pronTranscript{background:#fffaf0;border-radius:10px;padding:8px 12px}
+
+/* Route status and lesson controls */
+#mapList .route-mark,.journal-timeline .route-mark{display:inline-block;margin-inline-start:6px;padding:3px 7px;border-radius:12px;background:#fff2cb;color:#704510;font-size:12px;line-height:1.35;white-space:nowrap;font-weight:700}
+#mapList .route-mark.earned,.journal-timeline .route-mark.earned{background:#c9ead9;color:#114934}
+#lesson .phases span{border-radius:0;background:transparent;color:#53665e;border-bottom:2px solid #dbe5de;padding:5px 0}
+#lesson .phases .on{color:#104b40;border-color:currentColor}
+#quickRepeat,#roleSwitch{min-height:44px}
+.intro small a{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;font-weight:700}
+.hotspot.npc{padding-top:17px}
+.hotspot.npc:before{top:2px;right:6px;line-height:11px;padding:1px 5px}
+@media(max-width:900px),(max-height:740px){
+ body:has(#lesson:not([hidden])) .topbar{visibility:hidden}
+}
