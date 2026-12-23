@@ -167,3 +167,6 @@ Decorative snow/wind overlay ticks reuse unchanged WebGL geometry; motion, Rowan
 
 ## V10.46 — Responsive scene hotspots
 Stationary 3D scene hotspots recompute when existing navigation, guide or sheet visibility/footprints change, including non-seasonal scenes. Marker-only updates do not redraw either canvas or count as benchmark frames; the V10.45 geometry optimization remains. See [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver).
+
+## V10.47 — Safe version refresh
+The existing update button revalidates the exact same-origin target before navigation; stale, malformed or unavailable responses keep the working page. A learner who starts interacting or leaves the page while confirmation is pending is not reloaded. Background checks never navigate and previously saved local progress remains compatible. See [MDN Request.cache](https://developer.mozilla.org/en-US/docs/Web/API/Request/cache).
