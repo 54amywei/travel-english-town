@@ -158,3 +158,6 @@ Explicit playback can continue after a short pack load (at most 3.5 seconds from
 
 ## V10.43 — Accessible sheet focus
 Existing lesson, map, photo, profile and device sheets isolate background controls using inert, preserve nested sheet focus and support keyboard Tab/Shift+Tab and Escape. Based on the [WAI-ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). No new learning feature or data collection.
+
+## V10.44 — Learning flow focus
+On explicit study actions that replace the active control, focus moves to the new prompt, reference answer, quiz feedback or result. Rowan retains focus on retry and moves to the next stop or quiz when ready. Based on [WCAG Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html). No additional learning functionality or data.
