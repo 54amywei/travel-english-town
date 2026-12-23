@@ -1,14 +1,38 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183a36"><title>Earth Online · 伦敦英语小镇</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="brand"><span class="round">L</span><div><b>Earth Online</b><small>英国旅行英语研学地图</small></div></div><button id="progress" class="progress" aria-label="学习进度">✦ <span>0/12</span> 护照</button></header>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183a36"><title>Earth Online · 英国英语研学圣诞版</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><span class="round">L</span><div><b>Earth Online</b><small>英国旅行英语研学地图</small></div></div><button id="progress" class="progress" aria-label="学习进度">✦ <span>0/26</span> 护照</button></header>
 <main id="world">
 <canvas id="scene" aria-label="可漫游的三维伦敦街区"></canvas><div id="labels"></div>
 <div class="topbar"><div class="location"><span class="dot"></span><span id="locName">Bloomsbury Square</span></div><button id="journal" title="英国研学路线">研学日志</button><button id="map" title="地图和视角">地图</button><button id="reset" title="回到广场">回广场</button></div>
-<div class="intro" id="intro"><div class="eyebrow">EARTH ONLINE · BRITAIN STUDY TOUR</div><h1>Let's explore.</h1><p>实拍参考建模 · 伦敦、约克、剑桥 · 12 枚旅行护照章。<br>听英式口语、跟读、互动，领取结业证书。</p><button id="start" class="primary">开始 12 关研学</button><button id="textbookStart" class="secondary full textbook">📖 从课本走进地球 Online</button><button id="christmasStart" class="secondary festive full">🎄 圣诞特别版 · 约克魔法寻宝</button><small>圣诞灯光 · 魔杖 · 礼物 · 热巧克力 · 学习进度保存在本机</small></div>
+<div class="intro holiday-intro" id="intro">
+ <div class="eyebrow">EARTH ONLINE · CHRISTMAS GIFT 2026</div>
+ <h1>从广西南宁出发，<br>打开英国研学圣诞礼物</h1>
+ <p class="intro-sub">This Christmas, give yourself the world.</p>
+ <div class="santa-flight">
+  <div class="flight-title"><b>Santa's Christmas journey</b><span>节日想象路线</span></div>
+  <svg id="flightMap" viewBox="0 0 320 126" role="img" aria-label="虚拟动画，芬兰罗瓦涅米飞向伦敦和约克">
+   <defs><linearGradient id="winterSea" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#193c50"/><stop offset="1" stop-color="#142e3d"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+   <rect width="320" height="126" rx="8" fill="url(#winterSea)"/>
+   <path d="M234 0h86v126h-45l-18-22-22-18-19-14-10-34zM192 0l-16 22-21 25-9 32 18 12 22-23 11-45zM100 34l-12 8 5 14-7 9 11 14-4 14 17 11 13-11-6-22 1-16-10-17zM71 66l-13 5 3 17 16 8 6-13z" fill="#56716c" stroke="#78918a" stroke-width=".5" opacity=".85"/>
+   <path d="M8 115Q60 79 124 21T270 10" stroke="#9eb3bd" stroke-dasharray="2 5" fill="none" opacity=".35"/>
+   <path d="M250 18 C205 8 158 34 131 67 S113 91 110 96 Q110 86 116 75" id="santaRoute" fill="none" stroke="#d5b976" stroke-width="1.8" stroke-dasharray="4 4"/>
+   <g fill="#fff0bd" stroke="#b08d48" stroke-width="1"><circle cx="250" cy="18" r="4"/><circle cx="110" cy="96" r="4"/><circle cx="116" cy="75" r="3.5"/></g>
+   <g fill="#f8ecd0" font-family="system-ui" font-size="9.5" font-weight="700"><text x="173" y="30">Rovaniemi · 芬兰</text><text x="62" y="110">London · 伦敦</text><text x="125" y="73">York</text></g>
+   <g id="santaMarker" transform="translate(250 18)"><circle r="17" fill="#ffe0a0" opacity=".32" filter="url(#glow)"/><circle r="10.5" fill="#923c42" stroke="#e6c98a"/><path d="M-6 1h12l-2 5h-8ZM-3-5h7v6h-7Z" fill="#ffe0a0"/><path d="M-1-5v-2m-2 2h4" stroke="#ffe0a0" stroke-width="1.5" fill="none"/><path d="M-8 6q3 4 16 0" fill="none" stroke="#fff0c1" stroke-width="1.1"/></g>
+   <g fill="#f7dfa7" opacity=".8"><circle cx="33" cy="25" r="1.5"/><circle cx="73" cy="17" r="1"/><circle cx="294" cy="44" r="1.2"/><circle cx="174" cy="102" r="1"/><circle cx="40" cy="91" r="1.4"/></g>
+  </svg>
+  <div class="flight-bottom"><span id="flightStatus" aria-live="polite">芬兰 → 伦敦 → 约克 · 虚拟路线</span><button id="replayFlight" aria-label="重播圣诞路线">↻ 重播</button></div>
+  <small>芬兰官方启程庆典：12/23 19:30（北京时间 12/24 01:30）。动画不是实时定位。 <a href="https://santaclausvillage.info/news/santas-grand-departure-celebration-23-december/" target="_blank" rel="noopener noreferrer">公告</a></small>
+ </div>
+ <button id="start" class="primary gift-start">打开圣诞研学礼物 · Welcome to London</button>
+ <div class="intro-actions"><button id="textbookStart" class="secondary textbook">📖 英文课本打卡</button><button id="christmasStart" class="secondary festive">🎄 约克魔法寻宝</button></div>
+ <small id="introProfileHint">26个场景全部盖章 · 英式音频 · 结业证书 · 不需注册</small>
+</div>
 <div id="mapPanel" hidden><h3>UK study tour map</h3><p>选择研学地点，探索独立 3D 场景</p><div id="mapList"></div><button class="secondary" id="closeMap">返回街区</button></div>
-<div class="controls"><div class="dpad" aria-label="方向控制"><button data-move="forward" aria-label="向前">▲</button><div><button data-move="left" aria-label="向左">◀</button><button data-move="back" aria-label="向后">▼</button><button data-move="right" aria-label="向右">▶</button></div></div><div class="controlhint">拖动屏幕看四周<br><span>W A S D / 方向键 移动</span></div><div class="compass" id="compass">N</div></div>
+<div class="controls"><div class="dpad" aria-label="方向控制"><button data-move="forward" aria-label="向前">▲</button><div><button data-move="left" aria-label="向左">◀</button><button data-move="back" aria-label="向后">▼</button><button data-move="right" aria-label="向右">▶</button></div></div><div class="controlhint">单指转动 · 双指缩放<br><span>W A S D / 方向键 移动</span></div><div class="compass" id="compass">N</div></div>
 <nav id="places" aria-label="学习地点"></nav>
-<div class="gesture" id="gesture">👆 点击街上的标签开始学习</div>
+<div id="sceneTools" hidden><button id="livePhoto" hidden aria-label="查看此地实拍">实拍对照</button><button id="zoomOut" aria-label="缩小视角">−</button><button id="zoomIn" aria-label="放大视角">＋</button><button id="recenter" aria-label="恢复当前场景视角">居中</button></div><div id="photoOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="photoHeading"><div class="photoSheet"><button id="closePhoto" class="close" aria-label="关闭实拍">×</button><h3 id="photoHeading">真实旅行参考</h3><img id="photoImage" alt=""><p id="photoCaption"></p><button id="photoToLesson" class="primary full">进入英语练习</button></div></div><div class="gesture" id="gesture">👆 点击街上的标签开始学习</div>
 </main>
 <aside id="lesson" hidden aria-live="polite"><div class="sheethead"><div><span class="eyebrow" id="lessonTag"></span><h2 id="lessonTitle"></h2></div><button class="close" id="closeLesson" aria-label="关闭">×</button></div><div id="lessonBody"></div></aside>
+<div id="profileOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="profileTitle"><section class="profileSheet"><div class="eyebrow">YOUR STUDY PASSPORT</div><h2 id="profileTitle">领取你的研学护照</h2><p>从广西南宁出发，开启英国英语旅程。</p><div class="profile-avatar"><img id="profileAvatar" alt="本地头像" hidden><span id="avatarBadge">✶</span></div><div class="avatar-presets" aria-label="内置头像"><button data-avatar="star" aria-label="使用星星头像">✶</button><button data-avatar="book" aria-label="使用课本头像">▤</button><button data-avatar="train" aria-label="使用列车头像">◆</button></div><label class="avatar-select" for="avatarFile">选择自己的头像（可选）</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"><label class="profile-name" for="profileName">昵称 / English name（可选）</label><input id="profileName" type="text" maxlength="35" placeholder="例如 Alex"><p class="profile-policy">头像和昵称只在本机保存，不上传服务器。不需实名，未成年建议使用昵称和非人脸图案。可随时删除。</p><button id="saveProfile" class="primary full">领取护照 · Let's go!</button><button id="skipProfile" class="secondary full">暂不填写，直接开始</button><button id="eraseProfile" class="secondary full">删除本机头像和昵称</button></section></div>
 <div id="toast" role="status"></div>
-<script src="world.js"></script><script src="learn.js"></script></body></html>
+<audio id="lessonAudio" preload="none" playsinline hidden></audio><script src="world.js"></script><script src="audio-manifest.js"></script><script src="learn.js"></script></body></html>
