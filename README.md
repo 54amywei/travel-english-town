@@ -164,3 +164,6 @@ On explicit study actions that replace the active control, focus moves to the ne
 
 ## V10.45 — Static scene rendering and benchmark integrity
 Decorative snow/wind overlay ticks reuse unchanged WebGL geometry; motion, Rowan, scene/resize changes and explicit benchmark/capture always redraw geometry. Canvas fallback unchanged. Samples are canceled on quality, size, renderer, visibility or device-sheet changes to avoid mixed results. No reduction in geometry or in the selected resolution. See [MDN performance fundamentals](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Fundamentals).
+
+## V10.46 — Responsive scene hotspots
+Stationary 3D scene hotspots recompute when existing navigation, guide or sheet visibility/footprints change, including non-seasonal scenes. Marker-only updates do not redraw either canvas or count as benchmark frames; the V10.45 geometry optimization remains. See [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver).

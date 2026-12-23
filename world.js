@@ -1,6 +1,6 @@
 "use strict";
 const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'), lab=document.querySelector('#labels');
-let W=0,H=0,F=0,dpr=1, last=0, dirty=true, zoom=1, currentScene=null; const pointers=new Map(); let pinchDistance=0;
+let W=0,H=0,F=0,dpr=1, last=0, dirty=true, markerDirty=true, zoom=1, currentScene=null; const pointers=new Map(); let pinchDistance=0;
 const cam={x:0,y:2.6,z:19,yaw:0,pitch:.035}; let dest=null,drag=null,started=false;
 const faces=[], signs=[], obstacles=[], points=[], moving=new Set(), keys=new Set();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
@@ -1148,7 +1148,7 @@ window.rowanCamera=(id,point,initial=false)=>{
  else dest=d;
  setZoom(point.zoom??.91);dirty=true;
 };
-window.rowanHide=()=>{guidePose=null;guideGoal=null;guideWalking=false;dirty=true};
+window.rowanHide=()=>{const visible=!!guidePose;guidePose=null;guideGoal=null;guideWalking=false;if(visible)dirty=true;else markerDirty=true};
 function moveRowan(dt){if(!guidePose||!guideGoal)return;
  const dx=guideGoal.x-guidePose.x,dz=guideGoal.z-guidePose.z,d=Math.hypot(dx,dz);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1294,8 +1294,13 @@ for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
 for(let s of signs){if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
 if(started){for(let i=0;i<festiveLights.length;i++){if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if([0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
 if(started&&currentScene==='hiking'&&!reducedMotion.matches){ctx.save();for(let i=0;i<12;i++){let xx=((i*131.7+last*.032*(i%3+1))%(W+80))-40,yy=H*(.22+(i%7)*.074);ctx.strokeStyle='rgba(229,247,245,'+(.12+(i%3)*.055)+')';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+17,yy+Math.sin(last*.002+i)*3,xx+35,yy-.8);ctx.stroke()}ctx.restore()}
+renderMarkers();}
+ // Recalculate hotspots independently of 3D geometry when a stationary
+ // scene's controls appear, disappear or change their footprint.
+function renderMarkers(){
+markerDirty=false;
 // Protect compact-layout controls from overlapping 3D markers. Rectangles are read once
-// per render before marker style updates; navigation remains available even if a marker is hidden.
+// per update before marker style writes; navigation remains available even if a marker is hidden.
 const compactLayout=W<651||(H<510&&W<951);
 const blocked=[];if(started&&compactLayout){const base=canvas.getBoundingClientRect();for(const el of document.querySelectorAll('.topbar,.dpad,.compass,#sceneTools,#guideLaunch,#guideCard,#places')){if(el.hidden||getComputedStyle(el).visibility==='hidden')continue;const r=el.getBoundingClientRect();if(r.width>0&&r.height>0)blocked.push([r.left-base.left,r.top-base.top,r.right-base.left,r.bottom-base.top]);}}
 const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<7,cultureFocus=['cafe','speedys','museum','readingroom'].includes(currentScene)&&Math.hypot(cam.x-targets[currentScene][0],cam.z-targets[currentScene][1])<4,yorkFocus=['yorkalley','shopping','yorkmarket','restaurant'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<5,camFocus=['punting','cambridgecollege'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,coastalFocus=['hiking','nottinghill','nottingbook','windsor'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,serviceFocus=['rental','emergency','christmas'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,stationFocus=['rail','theatre','magicplatform'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,airportFocus=['immigration','baggage','airporttrain'].includes(currentScene),townFocus=['hotel','transport','directions'].includes(currentScene),focused=airportFocus||townFocus||cultureFocus||pictureFocus||yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus; (focused?[...rankedHotspots].sort((a,b)=>Number(b[0].id===currentScene)-Number(a[0].id===currentScene)||(yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus?Number(a[0].npc===true)-Number(b[0].npc===true):0)):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);if(airportFocus&&!isPortrait()&&compactLayout&&p.id===currentScene&&p.emoji&&!p.npc){x+=138;y+=63;}if(townFocus&&compactLayout){
@@ -1464,7 +1469,7 @@ function animate(t){if(document.hidden){cancelBenchmark();last=t;requestAnimatio
  if(dirty){const startedAt=performance.now();render(!reuseGeometry);const ms=performance.now()-startedAt;dirty=false;frameCount++;renderSamples.push(ms);if(renderSamples.length>40)renderSamples.shift();
   if(frameProbe){frameProbe.count++;frameProbe.total+=ms;let elapsed=performance.now()-frameProbe.start;if(elapsed>=2200){const b=frameProbe;frameProbe=null;b.resolve({...performanceStats(),fps:Math.round(b.count*1000/elapsed*10)/10,avgRenderMs:Math.round(b.total/b.count*10)/10,ms:Math.round(elapsed)})}}
   else if(qualityMode==='auto'&&isPortrait()&&movement){slowFrames=(ms>30||frameInterval>48)?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=10&&renderScale>.76){renderScale=Math.max(.74,renderScale-.10);slowFrames=0;resize();dirty=true}}
- }
+ }else if(markerDirty){renderMarkers();}
  requestAnimationFrame(animate)
 }requestAnimationFrame(animate);
 function begin(){started=true;document.querySelector('#intro').hidden=true;document.querySelector('#sceneTools').hidden=false;document.querySelector('#gesture').hidden=false;dirty=true;setTimeout(()=>document.querySelector('#gesture').hidden=true,5000)}
@@ -1504,6 +1509,20 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(records.some(r=>!r.target.hidden))clearManualInput();
  });
  for(const panel of document.querySelectorAll(movementPanels))observer.observe(panel,{attributes:true,attributeFilter:['hidden']});
+},{once:true});
+// ResizeObserver picks up real footprint changes (including guide question
+// height); visibility-only switches are covered by a narrowly scoped observer.
+document.addEventListener('DOMContentLoaded',()=>{
+ const controls=[...document.querySelectorAll('.topbar,.dpad,.compass,#sceneTools,#guideLaunch,#guideCard,#places')];
+ const ro=new ResizeObserver(()=>{markerDirty=true;});
+ for(const el of controls)ro.observe(el);
+ const mo=new MutationObserver(records=>{
+  if(records.some(r=>r.oldValue!==r.target.getAttribute(r.attributeName)))markerDirty=true;
+ });
+ for(const el of [...new Set([...controls,document.body,document.querySelector('#world'),...document.querySelectorAll(movementPanels)])]){
+  mo.observe(el,{attributes:true,attributeOldValue:true,attributeFilter:['hidden','class']});
+ }
+ window.addEventListener('earth-renderer-change',()=>{markerDirty=true});
 },{once:true});
 function stopPad(e){
  const el=padPointers.get(e.pointerId);if(!el)return;padPointers.delete(e.pointerId);
