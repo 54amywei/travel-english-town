@@ -306,3 +306,30 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 
 /* V10.12: visible loading state, before the interactive UI is ready. */
 .boot-status{display:grid;gap:8px;margin:10px 0;padding:10px 12px;border-radius:10px;background:#203e42;color:#fff1c8;text-align:center;font-size:13px;line-height:1.5}.boot-status[hidden],#bootRetry[hidden]{display:none!important}#bootRetry{min-height:44px;background:#fff0c8;color:#193c36;border-radius:8px;font-weight:700;padding:8px 12px}html:not([data-boot=ready]) button[data-boot-button],html:not([data-boot=ready]) #homeGuide{opacity:.55;cursor:wait}html:not([data-boot=ready]) #homeGuide{pointer-events:none}html[data-boot=failed] button[data-boot-button]{cursor:not-allowed}
+
+/* V10.13 Cambridge optional field-study controls */
+#camReturn[hidden],#camMove[hidden]{display:none!important}
+.cam-card,.cam-lab{padding:14px;margin:0 0 13px;background:#f5efdd;color:#29493e;border:1px solid #cbbf9f;border-radius:14px;overflow-wrap:anywhere}
+.cam-lab{background:#e8efdd;border-color:#bdc9a8}
+.cam-card h3,.cam-lab h3{margin:8px 0;font:700 21px Georgia,serif;overflow-wrap:anywhere}
+.cam-card p,.cam-lab p{line-height:1.55;margin:8px 0}
+.cam-card button,.cam-lab button{min-height:44px;margin:5px 0;overflow-wrap:anywhere;white-space:normal}
+.cam-tabs,.cam-arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.cam-tabs button{min-width:0;font-size:12px;padding:8px 4px}
+.cam-tabs .active{background:#315c50;color:white}
+.cam-ticket{display:grid;grid-template-columns:1fr;gap:2px;padding:11px;background:#fffaf0;border:1px dashed #8b9270;border-radius:8px}
+.cam-ticket span{padding-bottom:7px;border-bottom:1px solid #d8d4be}
+.cam-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-width:260px;margin:10px auto}
+.cam-cell{height:52px;display:grid;place-items:center;background:#faf6e9;border:1px solid #c6c7ad;border-radius:6px;font-weight:700;font-size:12px;text-align:center}
+.cam-cell.wall{background:#43594d;color:#fff2c8}.cam-cell.goal{border:2px solid #b59246;background:#fae6a8}
+.cam-cell.here{background:#b96037;color:#fff3d9;font-size:25px}
+.cam-arrows{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cam-arrows button{background:#315c50;color:#fff;border-radius:9px;min-width:0;font-weight:700}
+#camAppleScene{height:160px;position:relative;background:linear-gradient(#dfe9e4 0 77%,#96ad70 77%);overflow:hidden;border:1px solid #afbf9b;border-radius:10px}
+.cam-branch{position:absolute;background:#755b41;left:0;top:26px;width:58%;height:12px;border-radius:0 11px 11px 0;transform:rotate(-7deg);transform-origin:left}
+.cam-apple{position:absolute;top:25px;left:49%;font-size:29px;transition:transform .75s cubic-bezier(.54,.04,.90,.55)}
+#camAppleScene.fallen .cam-apple{transform:translateY(96px)}
+.cam-ground{position:absolute;bottom:7px;right:9px;font-size:10px;font-weight:700;letter-spacing:.08em;color:#274d39}
+@media(prefers-reduced-motion:reduce){.cam-apple{transition:none}}
+
+@media(max-width:650px){#sceneTools:has(#camMove:not([hidden])){bottom:calc(var(--rail-height) + 112px);right:8px}}
