@@ -364,3 +364,22 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 @media(max-width:900px),(max-height:740px){
  body:has(#lesson:not([hidden])) .topbar{visibility:hidden}
 }
+
+/* V10.15: opt-in external references and independent breakfast practice */
+.video-details,.video-hub,.breakfast-card{padding:13px;margin:12px 0;background:#eef0e1;border:1px solid #c0c9ad;border-radius:13px;overflow-wrap:anywhere;color:#29483e}
+.video-details summary{font-weight:700;padding:10px 2px;min-height:44px;cursor:pointer}
+.video-card{padding:12px;background:#fbf5e5;border:1px solid #d3c5a7;border-radius:11px;margin:8px 0}
+.video-card h3,.video-hub h3,.breakfast-card h3{margin:7px 0;font:700 19px Georgia,serif;line-height:1.35}
+.video-card p,.video-hub p,.breakfast-card p{line-height:1.55;margin:7px 0;font-size:14px}
+.video-card .video-source{color:#51675b;font-size:12px;font-weight:600}
+.video-card .video-link{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;background:#315c50;color:#fff4d2;border-radius:9px;padding:8px;text-decoration:none;font-weight:700;margin:9px 0}
+.video-card small{line-height:1.4;color:#53675b;font-size:11px}
+.hotel-board{display:grid;gap:3px;text-align:center;padding:13px;margin:10px 0;background:#31564c;border:3px double #dbba7d;color:#fff3d1;border-radius:10px}
+.hotel-board b{font:700 24px Georgia,serif}.hotel-board span,.hotel-board small{font-weight:600;font-size:12px;letter-spacing:.08em}
+.breakfast-card button{min-height:44px;white-space:normal;overflow-wrap:anywhere;margin:5px 0}
+.breakfast-card button:disabled{opacity:.6}
+.breakfast-step{background:#fff8e9;border-radius:10px;padding:12px;margin-top:10px}
+.breakfast-done{background:#d4e7d2;padding:12px;border-radius:8px;line-height:1.5;font-weight:700}
+#breakfastStart[hidden],#breakfastResult[hidden],#breakfastRetry[hidden]{display:none!important}
+
+.library-home{width:100%;min-height:44px;margin:6px 0;background:#f0e6ca;color:#20483f;font-weight:700}.library-filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}.library-filter button{min-height:44px;min-width:0;padding:7px 3px;white-space:normal;font-size:12px;overflow-wrap:anywhere}.library-filter .active{background:#315c50;color:#fff3ce}.video-card button{min-height:44px;overflow-wrap:anywhere}
