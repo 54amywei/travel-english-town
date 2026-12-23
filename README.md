@@ -99,3 +99,7 @@ Refined the existing Turner sunset study with original low-sun, reflection and r
 ## V10.27 · York scene composition
 
 Reframed the existing Shambles, wand shop, tavern and York Minster views with compact-screen task and guide markers separated from the architecture, shopfronts and street details. The original narrow medieval street remains intact. No new lesson, image, audio, or stamp.
+
+## V10.28 · Cambridge scene composition
+
+The compact opening River Cam and Trinity views now preserve the river, punt guide, Great Gate and Newton study area while separating the existing learning markers. A small original garden surround accompanies the existing tree, inspired by Trinity’s description of the apple tree outside Great Gate; the street and campus geometry remain illustrative. No new activity, image, audio or stamp.
