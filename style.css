@@ -444,3 +444,54 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 /* Airport labels must never shrink into vertical letter stacks near viewport edges. */
 #world.airport-focus .hotspot{width:max-content;max-width:156px;min-height:44px}
 #world.airport-focus .hotspot.object{max-width:136px;min-height:44px}
+
+
+/* V10.22: a compact, real first screen. Secondary story and Santa route live in the existing disclosure. */
+#world #intro.journey-home{padding:12px;gap:6px}
+#world #intro.journey-home h1{order:0;font-size:clamp(21px,5.5vw,29px);line-height:1.16;letter-spacing:-.035em;margin:1px 0}
+#world #intro.journey-home .home-tagline{order:1;margin:0 0 3px;color:#655f4f;font-size:12px;line-height:1.4}
+#world #intro.journey-home .home-featured .featured-heading{margin:1px 0 5px}
+#world #intro.journey-home #homeExplore{padding:3px 9px}
+#world #intro.journey-home #homeExplore summary{min-height:44px;padding:6px 1px}
+#world #intro.journey-home #homeExplore .home-story{padding:11px 2px 3px;text-align:center}
+#world #intro.journey-home #homeExplore .intro-sub{margin:5px 0 9px}
+#world #intro.journey-home #homeExplore .santa-flight{margin:6px 0}
+#world #intro.journey-home #homeExplore>small{display:block;margin:5px 0 2px!important;font-size:10px;color:#6e715e}
+@media(max-width:650px) and (orientation:portrait){
+ #world #intro.journey-home{top:8px;bottom:auto;max-height:calc(100% - 16px);margin:0 auto;padding:10px 11px;gap:6px}
+ #world #intro.journey-home #start{min-height:50px;padding:7px 8px}
+ #world #intro.journey-home .home-resume{font-size:11px}
+ #world #intro.journey-home #homeHow{margin:0}
+ #world #intro.journey-home #homeGuide{min-height:44px}
+ .featured-grid{gap:7px}
+ .journey-tile{min-height:92px}
+ #world #intro.journey-home .home-utility{gap:7px}
+}
+@media(max-width:390px) and (orientation:portrait){
+ #world #intro.journey-home{gap:5px;padding:9px 10px}
+ #world #intro.journey-home h1{font-size:20px}
+ .journey-tile{min-height:88px}
+}
+@media(min-width:651px) and (min-height:511px){
+ #world #intro.journey-home{padding:18px;gap:8px}
+}
+@media(max-height:470px) and (orientation:landscape){
+ #world #intro.journey-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:720px;padding:9px;gap:5px 7px;align-items:center}
+ #world #intro.journey-home h1{grid-area:1/1;font-size:20px;margin:0}
+ #world #intro.journey-home .home-tagline{grid-area:1/2;margin:0;font-size:11px}
+ #world #intro.journey-home #bootStatus{grid-area:2/1/3/3}
+ #world #intro.journey-home #start{grid-area:3/1;min-height:48px;padding:5px 8px}
+ #world #intro.journey-home #homeGuide{grid-area:3/2;height:100%;min-height:44px}
+ #world #intro.journey-home .home-resume{grid-area:4/1}
+ #world #intro.journey-home #homeHow{grid-area:4/2;margin:0}
+ #world #intro.journey-home .home-featured{grid-area:5/1/6/3}
+ #world #intro.journey-home .featured-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #world #intro.journey-home .journey-tile{min-height:84px;padding:8px 6px}
+ #world #intro.journey-home .journey-tile .tile-copy small{font-size:9px}
+ #world #intro.journey-home .journey-tile .tile-copy b{font-size:13px}
+ #world #intro.journey-home .journey-tile .tile-copy>span{font-size:10px;max-width:92px}
+ #world #intro.journey-home .journey-tile .tile-art{width:61px;height:55px}
+ #world #intro.journey-home .home-utility{grid-area:6/1;gap:5px}
+ #world #intro.journey-home #homeExplore{grid-area:6/2;align-self:start}
+ #world #intro.journey-home #homeExplore[open]{grid-area:7/1/8/3}
+}

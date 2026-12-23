@@ -79,3 +79,6 @@ Original Gothic learning room inspired by Poets' Corner: observe vaults/stained 
 
 ## V10.21 · Heathrow scene polish
 Reframed arrivals, baggage reclaim and onward rail on compact screens. The arrivals board and dialogue hotspot no longer occupy the same area; the baggage carousel has clearer cases and a visible staff member. The rail directory is a supported, readable sign in a separate lane within the terminal model. The existing Heathrow Express, Elizabeth line and Piccadilly line labels represent normal travel options rather than a timetable ([Heathrow's travel information](https://www.heathrow.com/customer-support/faq/travelling-to-and-from-heathrow-faqs)). No new lesson, media, or stamp; existing audio and progress storage untouched.
+
+## V10.22 · One-screen journey home
+Compact title and tagline; the primary learning action, next-step progress, Rowan guide, four illustrated destination cards and two utility buttons are prioritised. The existing secondary disclosure contains the four other destinations, full study-tour explanation and Christmas route animation. No learning, storage, media or passport-rule changes.
