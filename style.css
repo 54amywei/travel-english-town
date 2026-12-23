@@ -279,3 +279,12 @@ header .version-check #versionStatus{color:#365b4c;font-weight:650;white-space:n
 header .version-check[data-state="new"] #versionStatus{color:#a14130;font-weight:800}
 header .version-check[data-state="error"] #versionStatus{color:#85572d}
 header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px;border-radius:6px}
+
+/* V10.10 purchase practice - exact written amount, reliable prerecorded model. */
+.receipt-language{background:#e9eddd;border:1px solid #c7d4bd;padding:12px;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
+.receipt-language>small{color:#5b765c;font-weight:bold}
+.receipt-language p{line-height:1.5;margin:6px 0}
+#receiptTarget{font-weight:700;color:#214a37}#receiptModel{font-size:13px;color:#3d5b49}
+.receipt-total-english{font-size:13px;font-weight:700;line-height:1.45;color:#345940;margin:7px 0}
+.receipt-task button{min-height:44px;min-width:0;overflow-wrap:anywhere}
+.receipt-task button:disabled{opacity:.48}

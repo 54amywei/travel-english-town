@@ -65,10 +65,20 @@ lessons.yorkmarket=L('Shambles Market & York Minster','约克集市与大教堂'
 mission.yorkmarket=['YORK / MARKET & MINSTER','读懂集市导向牌，从城市地图找到哥特大教堂。'];
 Object.assign(references,{yorkmarket:['Visit York · Shambles Market','https://visityork.org/business-directory/category/shopping/shambles-market'],hiking:['Seven Sisters 官方安全指南','https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/'],immigration:['Heathrow 入境与行李官网','https://www.heathrow.com/arrivals/baggage-reclaim'],airporttrain:['Heathrow 铁路官网','https://www.heathrow.com/transport-and-directions/by-rail-or-train'],cambridgecollege:['Trinity College 花园与苹果树','https://www.trin.cam.ac.uk/about/gardens/'],theatre:['Sondheim Theatre 官网','https://www.sondheimtheatre.co.uk/'],yorkalley:['Visit York 魔法城市','https://visityork.org/media/media-visits/magic-york'],shopping:['Visit York 魔法城市','https://visityork.org/media/media-visits/magic-york']});
 const followScenes={immigration:[['baggage','下一步 · 取行李与海关'],['airporttrain','机场火车进城']],baggage:[['airporttrain','下一站 · Heathrow 机场铁路']],transport:[['bakerplatform','🚇 到站 · 贝克街瓷砖站台']],bakerplatform:[['directions','🔎 去看福尔摩斯雕像'],['speedys','☕ 去 Speedy’s 点餐']],directions:[['bakerplatform','回到地铁站台'],['speedys','去 Speedy’s 咖啡店']],museum:[['readingroom','📚 进入金边圆形阅览室']],readingroom:[['museum','返回大中庭']],gallery:[['artchair','🎨 梵高、莫奈艺术观察室'],['theatre','🎭 晚上去西区看音乐剧']],landmarks:[['towerbridge','🌉 去课本里的伦敦塔桥']],towerbridge:[['landmarks','回大本钟打卡']],rail:[['magicplatform','🚂 9¾ 站台 · 魔法拍照任务'],['yorkalley','✨ 到达约克魔法小巷'],['punting','去剑桥坐船']],restaurant:[['shopping','🪄 去魔杖铺购物'],['yorkalley','寻找古巷']],shopping:[['restaurant','晚餐点单'],['christmas','冬夜圣诞魔法彩蛋']],yorkalley:[['yorkmarket','🏰 去集市与约克大教堂'],['christmas','🎄 圣诞灯光寻宝'],['shopping','魔杖铺'],['restaurant','去餐厅']],punting:[['cambridgecollege','🍎 去学院看牛顿苹果树'],['hiking','🌊 去南海岸白崖']],cambridgecollege:[['punting','回康河撑篙'],['hiking','下一站 · 七姐妹白崖']],christmas:[['yorkalley','探索约克小巷'],['yorkmarket','🏰 集市与约克大教堂'],['shopping','购买魔法纪念品']],yorkmarket:[['yorkalley','返回魔法古巷'],['restaurant','去集市点餐']]};
+function englishNumber(n){
+ const basic=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+ if(n<20)return basic[n];if(n<100)return tens[Math.floor(n/10)]+(n%10?'-'+basic[n%10]:'');
+ if(n<1000)return basic[Math.floor(n/100)]+' hundred'+(n%100?' and '+englishNumber(n%100):'');
+ return englishNumber(Math.floor(n/1000))+' thousand'+(n%1000?(n%1000<100?' and ':' ')+englishNumber(n%1000):'');
+}
+function priceEnglish(pence){
+ const pounds=Math.floor(pence/100),p=pence%100;
+ return (pounds?englishNumber(pounds)+(pounds===1?' pound':' pounds'):'')+(pounds&&p?' and ':'')+(p?englishNumber(p)+(p===1?' penny':' pence'):'')||'zero pounds';
+}
 function interactiveReceipt(id){
  const shop=id==='shopping';if(!shop&&id!=='restaurant')return '';
  const products=shop?[['Wooden wand','木魔杖',12],['Wizard scarf','魔法围巾',8],['Spell notebook','魔法笔记本',5]]:[['Fish & chips','炸鱼薯条',18.95],['Steak & ale pie','牛肉啤酒派',17.45],['Garden salad','蔬菜沙拉',2.50],['Sticky toffee pudding','太妃布丁',6.45]];
- return '<section class="receipt-task"><div class="memory-label">'+(shop?'WAND SHOP · PRACTICE':'YORK TAVERN · PRACTICE MENU')+'</div><h3>'+(shop?'选一个纪念品，练习询价':'阅读菜单并生成模拟小票')+'</h3><p>纯虚构小票及练习价格，无银行卡、真实交易或支付信息。</p><div class="menu-items">'+products.map(([en,zh,p])=>'<button data-product="'+en+'" data-cost="'+p+'"><b>'+en+'</b><small>'+zh+'</small><strong>£'+p.toFixed(2)+'</strong></button>').join('')+'</div><div id="mockReceipt" class="mockreceipt"><b>TRAINING RECEIPT · DEMO</b><p>请先选择一项。</p></div><div class="speakrow"><button id="readReceipt" class="secondary">🔊 听账单英语</button><button id="mockPay" class="primary">Can I pay by card?</button></div><small>不进行任何真实付款。</small></section>'
+ return '<section class="receipt-task"><div class="memory-label">'+(shop?'WAND SHOP · PRACTICE':'YORK TAVERN · PRACTICE MENU')+'</div><h3>'+(shop?'选一个纪念品，练习询价':'阅读菜单并生成模拟小票')+'</h3><p>纯虚构小票及练习价格，无银行卡、真实交易或支付信息。</p><div class="menu-items">'+products.map(([en,zh,p])=>'<button data-product="'+en+'" data-cost="'+p+'"><b>'+en+'</b><small>'+zh+'</small><strong>£'+p.toFixed(2)+'</strong></button>').join('')+'</div><div id="mockReceipt" class="mockreceipt"><b>TRAINING RECEIPT · DEMO</b><p>请先选择一项。</p></div><div class="receipt-language"><small>YOUR TURN · 点单与金额口语</small><p id="receiptTarget">选择商品后，这里显示准确英文句子。</p><p id="receiptModel">英式范句使用内置录音；金额和商品全名请按显示的单词自行朗读。</p><p id="receiptAudio" aria-hidden="true" class="audio-status">正在准备内置英式范读…</p><button id="receiptReplay" class="secondary full" disabled>🔊 重播内置范句</button></div><div class="speakrow"><button id="readReceipt" class="secondary">🔊 结账范读 + 英文金额</button><button id="mockPay" class="primary">Can I pay by card?</button></div><div class="speakrow"><button id="receiptUndo" class="secondary" disabled>撤回一项</button><button id="receiptClear" class="secondary" disabled>清空小票</button></div><small>不进行任何真实付款。动态金额请自己朗读；音频为固定英式范句。</small></section>'
 }
 const photoInfo={
  shopping:['assets/shop.jpg','约克魔法主题商店实拍','实拍店面供地点对照；购物课程为独立模拟。'],
@@ -95,11 +105,39 @@ function bindExtras(id){if(id==='hiking'){body.querySelector('#seaBreeze')?.addE
  if(id==='gallery'){body.querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>{const ok=b.dataset.art==='ship';body.querySelector('.art-result').textContent=ok?'Correct! A ship and a sunset.':'Look again. 找一艘船和日落。';if(ok)listen('A ship and a sunset.',.82)});body.querySelector('[data-art-speak]')?.addEventListener('click',()=>listen('The same painting is on the banknote!',.82));}
 
  body.querySelectorAll('[data-scene-jump]').forEach(b=>b.onclick=()=>{goTo(b.dataset.sceneJump);openLesson(b.dataset.sceneJump);});
- let receipt=document.querySelector('#mockReceipt');if(!receipt)return;let selected=[],total=0;
- const draw=()=>{receipt.innerHTML='<b>TRAINING RECEIPT · DEMO</b><div>'+selected.map(x=>'<span>'+x[0]+'</span><strong>£'+x[1].toFixed(2)+'</strong>').join('')+'</div><hr><b>TOTAL £'+total.toFixed(2)+'</b>';};
- body.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{selected.push([b.dataset.product,Number(b.dataset.cost)]);total=selected.reduce((t,x)=>t+x[1],0);draw();listen((id==='shopping'?'I’ll take this ':'Could I have the ')+b.dataset.product+', please.');});
- document.querySelector('#readReceipt').onclick=()=>{if(!selected.length){notify('请先选择商品');return}listen('Your total is '+Math.floor(total)+' pounds and '+Math.round((total%1)*100)+' pence.',.84)};
- document.querySelector('#mockPay').onclick=()=>{if(!selected.length){notify('请先选择商品');return}listen('Can I pay by card, please?',.84);receipt.innerHTML+='<p class="paid">✓ Practice complete · 模拟付款练习完成</p>';};
+ let receipt=document.querySelector('#mockReceipt');if(!receipt)return;
+ let selected=[],total=0,paid=false,lastPhrase=null;
+ const target=document.querySelector('#receiptTarget'),model=document.querySelector('#receiptModel'),replay=document.querySelector('#receiptReplay'),undo=document.querySelector('#receiptUndo'),clear=document.querySelector('#receiptClear');
+ // Only prerecorded material, never unverified system voices for dynamic purchase text.
+ const phrases=['I’ll take this one.','Could I have the fish and chips, please?','Could I have the bill, please?','How much is this one?','Can I pay by card, please?'];
+ const packs=[...new Set(phrases.map(t=>audioCatalog().packed?.[clipPath(t)]).filter(Boolean))];
+ Promise.all(packs.map(k=>loadAudioPack(k))).then(()=>{if(receipt.isConnected&&lessonAudio.paused)document.querySelector('#receiptAudio').textContent='内置英式范读已就绪'}).catch(()=>{if(receipt.isConnected)document.querySelector('#receiptAudio').textContent='音频准备失败，点击重播可重试'});
+ const speakReceipt=(phrase,rate=.86)=>{
+  lastPhrase=phrase;replay.disabled=false;model.textContent='🔊 内置英式范句：'+phrase;
+  listen(phrase,rate);
+ };
+ const englishTotal=()=> 'Your total is '+priceEnglish(total)+'.';
+ const draw=()=>{
+  const grouped=new Map();for(const [name,cents] of selected){const r=grouped.get(name)||{qty:0,cents};r.qty++;grouped.set(name,r)}
+  total=selected.reduce((acc,row)=>acc+row[1],0);
+  receipt.innerHTML='<b>TRAINING RECEIPT · DEMO</b>'+(selected.length?'<div>'+[...grouped].map(([name,r])=>'<span>'+name+' × '+r.qty+'</span><strong>£'+(r.qty*r.cents/100).toFixed(2)+'</strong>').join('')+'</div><hr><b>TOTAL £'+(total/100).toFixed(2)+'</b><p class="receipt-total-english">'+englishTotal()+'</p>':'<p>请先选择一项。</p>')+(paid?'<p class="paid">✓ Practice complete · 模拟付款练习完成</p>':'');
+  undo.disabled=clear.disabled=!selected.length;
+ };
+ const orderTarget=(name)=>{
+  const en=name.toLowerCase().replace(/ & /g,' and ');
+  return id==='shopping'?'I’ll take the '+en+', please.':'Could I have the '+en+', please?';
+ };
+ body.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{
+  if(selected.filter(x=>x[0]===b.dataset.product).length>=99){notify('单项练习最多99件');return;}
+  selected.push([b.dataset.product,Math.round(Number(b.dataset.cost)*100)]);paid=false;draw();target.textContent=orderTarget(b.dataset.product);
+  // Generic pointing-to-menu phrase avoids pretending the recorded voice spoke a different product.
+  speakReceipt(b.dataset.product==='Fish & chips'?'Could I have the fish and chips, please?':'I’ll take this one.');
+ });
+ replay.onclick=()=>{if(lastPhrase)speakReceipt(lastPhrase)};
+ document.querySelector('#readReceipt').onclick=()=>{if(!selected.length){notify('请先选择商品');return;}target.textContent=englishTotal()+'  · 请自己读出金额';speakReceipt(id==='shopping'?'How much is this one?':'Could I have the bill, please?');};
+ document.querySelector('#mockPay').onclick=()=>{if(!selected.length){notify('请先选择商品');return;}target.textContent=englishTotal()+' Can I pay by card, please?';paid=true;draw();speakReceipt('Can I pay by card, please?');};
+ undo.onclick=()=>{if(!selected.length)return;selected.pop();paid=false;draw();target.textContent=selected.length?englishTotal():'请先选择商品。';stopAudio();lastPhrase=null;replay.disabled=true;model.textContent='选择商品或结账后，听内置英式范句。';};
+ clear.onclick=()=>{selected=[];paid=false;draw();stopAudio();lastPhrase=null;replay.disabled=true;target.textContent='小票已清空；请重新选择商品。';model.textContent='选择商品或结账后，听内置英式范句。';};
 }
 
 window.lessons=lessons;
@@ -127,7 +165,7 @@ const packPromises={};let clipBlob=null;
 function loadAudioPack(id){if(!id)return Promise.resolve();if(packPromises[id])return packPromises[id];return packPromises[id]=new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src='assets/audio-packs/'+id+'.js';tag.onload=()=>resolve();tag.onerror=()=>{delete packPromises[id];tag.remove();reject(Error('audio pack unavailable'))};document.head.append(tag)})}
 function primeAudio(id){if(!audioCatalog().packs?.includes(id))return;audioState('正在准备内置英式音频…');loadAudioPack(id).then(()=>{if(current===id)audioState('内置英式音频已就绪 · 点击播放')}).catch(()=>{if(current===id)audioState('音频加载失败，请重新打开课程或重试')});}
 
-function audioState(message){audioMode=message;const el=document.querySelector('#audioStatus');if(el)el.textContent=message;window.onDeviceAudioState?.(message);window.onGuideAudioState?.(message);}
+function audioState(message){audioMode=message;const el=document.querySelector('#audioStatus');if(el)el.textContent=message;const receiptAudio=document.querySelector('#receiptAudio');if(receiptAudio)receiptAudio.textContent=message;window.onDeviceAudioState?.(message);window.onGuideAudioState?.(message);}
 function stopClip(){if(audioWatchdog)clearTimeout(audioWatchdog);audioWatchdog=null;lessonAudio.onended=null;lessonAudio.onerror=null;lessonAudio.ontimeupdate=null;lessonAudio.pause();try{lessonAudio.currentTime=0}catch{}if(clipBlob){lessonAudio.removeAttribute('src');URL.revokeObjectURL(clipBlob);clipBlob=null;}}
 function clipPath(text){const clips=audioCatalog().clips;return clips[text]||clips[text.trim()]||clips[text.trim().replace(/[.!?]$/,'')]}
 function playFile(file,rate,onend,onerror,times){

@@ -41,3 +41,6 @@ Original interpretive three-dimensional study room featuring chair, sunflowers a
 
 ## V10.9 — Mobile version visibility
 Current app version is displayed in the top-left brand control. A same-origin, cache-busted version check compares the HTML build identifier, on opening and returning to the visible tab (at most once per five minutes automatically). If a newer version is detected, the button offers a user-initiated fresh load. It never auto-reloads an in-progress exercise or deletes stored passport progress. GitHub Pages/CDN and local networks may still temporarily cache content; verify the commit-specific link. 
+
+## V10.10 — Mobile full regression and purchase audio
+All 26 formal lessons and 4 optional entries plus all 7 guided routes were tested through a 393×700 phone-size Chrome viewport, including 104 roleplay turns and 69 quiz questions from 0/26 to certificate. Fixed purchase interactions using existing embedded English model recordings instead of unsupported dynamic system speech; full item-specific expression and exact amount in written British English (integer pence) for learner speaking practice, explicitly distinct from the prerecorded model. Undo/reset, grouped quantities and no duplicate paid confirmation. No new media. Mobile Safari and microphone playback remain physical-device tests.
