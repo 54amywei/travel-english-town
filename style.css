@@ -256,3 +256,17 @@ header .progress{margin-left:auto}
 .magic-steps .here{background:#315c50;color:white}
 #magicPreview img{width:100%;height:auto;display:block;border-radius:6px;margin-top:8px}
 #magicResult{color:#2b5f45;font-weight:700}
+
+/* V10.8 Art & Colour */
+.home-destinations .art-entry{grid-column:1/-1;background:#ddce9d;color:#23473d}
+#artReturn[hidden]{display:none!important}
+.artwalk-card{padding:15px;margin:0 0 13px;background:#faf1db;color:#29493e;border:1px solid #d7c5a0;border-radius:14px;overflow-wrap:anywhere}
+.artwalk-card h3{margin:8px 0;font:700 23px Georgia,serif}
+.artwalk-card p{line-height:1.6;margin:9px 0}
+.artwalk-card button{min-height:44px;margin:5px 0}
+.artwalk-stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.artwalk-stops button{min-width:0;font-size:12px;padding:8px 4px;overflow-wrap:anywhere}
+.artwalk-stops .active{background:#315c50;color:white}
+.artwork-year{color:#836737;font:600 14px Georgia;margin-top:12px}
+#artSpeakBox{background:#e8e5d2;border-radius:11px;padding:12px}
+#artResult{font-weight:700;color:#2b6246}

@@ -35,3 +35,6 @@ Optional 3D Windsor heritage walk (round tower, chapel, decorated courtyard) wit
 Original brick concourse, travel trolley and unbranded scarf, inspired by the publicly documented photo opportunity. Optional interactive role-play: ask for the platform, walk towards the prop, ask for a photo, generate an original 3D PNG postcard locally. No pupil data, photos or additional stamp are needed. Not a real boarding platform; never run into a wall. Source: https://www.kingscross.co.uk/harry-potters-platform-9-34
 
 Mainland-friendly optional links: Bilibili licensed film and Sherlock series pages, JVR original music video and British Council China study portal. No additional external media requests during lessons; all core tasks work without opening videos. Availability and subscriptions depend on the external platform.
+
+## V10.8 — Art & Colour
+Original interpretive three-dimensional study room featuring chair, sunflowers and water-lily pond motifs (not reproductions or photographs of the art). Learners move between exhibits, observe each relief, answer English questions, practise describing each motif and listen to built-in British English. Linked National Gallery collection entries for factual context and the actual paintings. Three optional observations, not additional formal passport stamps.
