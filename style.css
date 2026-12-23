@@ -288,3 +288,18 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 .receipt-total-english{font-size:13px;font-weight:700;line-height:1.45;color:#345940;margin:7px 0}
 .receipt-task button{min-height:44px;min-width:0;overflow-wrap:anywhere}
 .receipt-task button:disabled{opacity:.48}
+
+/* V10.11 Literature walk */
+.home-destinations .poets-entry{grid-column:1/-1;background:#e3d9bf;color:#29483b}
+#poetsReturn[hidden]{display:none!important}
+.poets-card{padding:15px;margin:0 0 13px;background:#f7efdd;color:#29493e;border:1px solid #d6c6a7;border-radius:14px;overflow-wrap:anywhere}
+.poets-card h3{margin:8px 0;font:700 22px Georgia,serif}
+.poets-card p{line-height:1.6;margin:9px 0}
+.poets-card button{min-height:44px;margin:5px 0;overflow-wrap:anywhere}
+.poets-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.poets-tabs button{min-width:0;font-size:12px;padding:8px 4px;overflow-wrap:anywhere}
+.poets-tabs .active{background:#315c50;color:white}
+.poets-clue{padding:12px;background:#e6e5d0;border-radius:11px;margin:9px 0}
+.poets-clue small{color:#6e674d;font-weight:700}
+#poetsExplain{background:#e8e5d2;border-radius:11px;padding:12px}
+#poetsResult{font-weight:700;color:#2b6246}
