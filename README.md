@@ -91,3 +91,7 @@ Clears the Bloomsbury Café sightline, reframes Speedy's café and both museum s
 
 ## V10.25 · Reliable vocabulary audio feedback
 On-screen word panels now show loading, ready, playing, completed or retry states. The existing relevant packaged words can preload after the selected dialogue pack (not on initial load); cold loads wait for an explicit playback tap rather than attempting playback after a gesture has expired. Late pack callbacks cannot overwrite the status of a different lesson. Unrecorded words are labelled device speech, not a recorded British voice. The existing 41-file bundle, learning content, audio bytes and passport rules are preserved. ([WebKit media policy](https://webkit.org/blog/6784/), [MDN play promise](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play)).
+
+## V10.26 · Art and landmark framing
+
+Refined the existing Turner sunset study with original low-sun, reflection and rigging geometry; moved learning labels away from the painting and Elizabeth Tower clock in compact opening views. No new lessons, audio or images. Sources for the existing study: National Gallery collection and Westminster Abbey official public descriptions.
