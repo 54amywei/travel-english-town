@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN" data-boot="loading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183a36"><meta name="earth-build" content="V10.29-coastal-culture-framing"><title>Earth Online · 跟着 Rowan 英国研学</title><link rel="stylesheet" href="style.css?v=1023"><script>
+<!doctype html><html lang="zh-CN" data-boot="loading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183a36"><meta name="earth-build" content="V10.30-station-theatre-framing"><title>Earth Online · 跟着 Rowan 英国研学</title><link rel="stylesheet" href="style.css?v=1030"><script>
 (function(){
   const root=document.documentElement;
   let failed=false,finished=false;
@@ -28,7 +28,7 @@
   },{once:true});
 })();
 </script></head><body>
-<header inert data-boot-lock><button id="versionCheck" class="brand version-check" type="button" aria-label="检查网站最新版本" title="检查网站最新版本，已完成印章不会丢失"><span class="round">L</span><div><b>Earth Online</b><small id="versionStatus" role="status">V10.29 · 检查更新</small></div></button><button id="progress" class="progress" aria-label="学习进度">✦ <span>0/26</span> 护照</button></header>
+<header inert data-boot-lock><button id="versionCheck" class="brand version-check" type="button" aria-label="检查网站最新版本" title="检查网站最新版本，已完成印章不会丢失"><span class="round">L</span><div><b>Earth Online</b><small id="versionStatus" role="status">V10.30 · 检查更新</small></div></button><button id="progress" class="progress" aria-label="学习进度">✦ <span>0/26</span> 护照</button></header>
 <main id="world">
 <canvas id="scene" inert data-boot-lock aria-label="可漫游的三维伦敦街区"></canvas><div id="labels" inert data-boot-lock></div>
 <div class="topbar" inert data-boot-lock><div class="location"><span class="dot"></span><span id="locName">Bloomsbury Square</span></div><button id="journal" title="英国研学路线">研学日志</button><button id="map" title="地图和视角">地图</button><button id="reset" title="回到广场">回广场</button></div>
@@ -59,7 +59,7 @@
   </svg>
   <div class="flight-bottom"><span id="flightStatus" aria-live="polite">芬兰 → 伦敦 → 约克 · 节日想象路线</span><button id="replayFlight" disabled data-boot-button aria-label="重播圣诞路线">↻ 重播</button></div>
   <small>芬兰官方启程庆典：12/23 19:30（北京时间 12/24 01:30）。节日想象动画，非实时定位。 <a href="https://santaclausvillage.info/news/santas-grand-departure-celebration-23-december/" target="_blank" rel="noopener noreferrer">公告</a></small>
- </div><small id="introProfileHint">26章 · 英式音频 · 不需实名 · 进度保存在本机 </small><small class="build-tag">V10.29 · 白崖与文化场景视角打磨</small></details>
+ </div><small id="introProfileHint">26章 · 英式音频 · 不需实名 · 进度保存在本机 </small><small class="build-tag">V10.30 · 剧院与火车站视角打磨</small></details>
 </div>
 <div id="mapPanel" hidden><h3>研学路线清单 · UK study tour</h3><p>选择研学地点，探索独立 3D 场景</p><div id="mapList"></div><button class="secondary" id="closeMap">返回街区</button></div>
 <div class="controls" inert data-boot-lock><div class="dpad" aria-label="方向控制"><button data-move="forward" aria-label="向前">▲</button><div><button data-move="left" aria-label="向左">◀</button><button data-move="back" aria-label="向后">▼</button><button data-move="right" aria-label="向右">▶</button></div></div><div class="controlhint">单指转动 · 双指缩放<br><span>W A S D / 方向键 移动</span></div><div class="compass" id="compass">N</div></div>
@@ -69,4 +69,4 @@
 <aside id="lesson" hidden aria-live="polite"><div class="sheethead"><div><span class="eyebrow" id="lessonTag"></span><h2 id="lessonTitle"></h2></div><button class="close" id="closeLesson" aria-label="关闭">×</button></div><div id="lessonBody"></div></aside>
 <div id="profileOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="profileTitle"><section class="profileSheet"><div class="eyebrow">YOUR STUDY PASSPORT</div><h2 id="profileTitle">设置你的研学护照</h2><p>从自己的城市出发，开启英国英语旅程。</p><div class="profile-avatar"><img id="profileAvatar" alt="本地头像" hidden><span id="avatarBadge">✶</span></div><div class="avatar-presets" aria-label="内置头像"><button data-avatar="star" aria-label="使用星星头像">✶</button><button data-avatar="book" aria-label="使用课本头像">▤</button><button data-avatar="train" aria-label="使用列车头像">◆</button></div><label class="avatar-select" for="avatarFile">选择自己的头像（可选）</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"><label class="profile-name" for="profileName">昵称 / English name（可选）</label><input id="profileName" type="text" maxlength="35" placeholder="例如 Alex"><p class="profile-policy">本应用不上传头像、昵称、录音或学习进度，不需实名。未成年建议使用昵称和非人脸图案，可在护照中删除本机记录。GitHub Pages 托管方会为安全记录访问 IP；点击站外链接由第三方处理。 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">托管说明</a>。</p><button id="saveProfile" class="primary full">保存本机资料</button><button id="skipProfile" class="secondary full">暂不填写／返回</button><button id="eraseProfile" class="secondary full">删除本机头像和昵称</button></section></div>
 <div id="toast" role="status"></div>
-<audio id="lessonAudio" preload="none" playsinline hidden></audio><script defer src="world.js?v=1029"></script><script defer src="audio-manifest.js"></script><script defer src="learn.js?v=10281"></script><script defer src="guide.js?v=103c"></script><script defer src="device.js?v=1014"></script><script defer src="progress.js?v=1018"></script><script defer src="version.js?v=109"></script></body></html>
+<audio id="lessonAudio" preload="none" playsinline hidden></audio><script defer src="world.js?v=1030"></script><script defer src="audio-manifest.js"></script><script defer src="learn.js?v=10281"></script><script defer src="guide.js?v=103c"></script><script defer src="device.js?v=1014"></script><script defer src="progress.js?v=1018"></script><script defer src="version.js?v=109"></script></body></html>

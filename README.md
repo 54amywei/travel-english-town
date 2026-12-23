@@ -107,3 +107,7 @@ The compact opening River Cam and Trinity views now preserve the river, punt gui
 ## V10.29 · Coastal and cultural composition
 
 The original Seven Sisters overlook, Notting Hill travel bookshop and Windsor courtyard opening views are reframed to separate learning markers from the landscapes, storefront and castle. Existing lessons, optional activities and passport requirements are unchanged.
+
+## V10.30 · Theatre and station composition
+
+Reframed the existing Sondheim Theatre, King’s Cross departure concourse and Platform 9¾ photo stop on compact layouts. Existing learning markers avoid signs and the trolley, and the station staff and theatre usher are easier to find. No new activity, asset, audio or stamp.

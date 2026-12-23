@@ -500,3 +500,5 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 #world.town-focus .hotspot{width:max-content;max-width:150px;min-height:44px}
 #world.town-focus .hotspot.object{max-width:126px;min-height:44px}
 #world.town-focus .hotspot>span{overflow-wrap:normal;word-break:normal}
+
+@media(max-width:650px),(max-height:510px) and (max-width:950px){#world.station-focus .hotspot{width:max-content;max-width:145px;min-height:44px}#world.station-focus .hotspot.object{max-width:130px;min-height:44px}#world.station-focus .hotspot>span{overflow-wrap:normal;word-break:normal}}
