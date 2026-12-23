@@ -1,8 +1,8 @@
 'use strict';
 // Local comparison prototype only; guided shortcuts never award a passport stamp.
 const tours={
- immigration:{name:'伦敦抵达',tag:'01 · GATWICK',stops:[
-  {title:'Look up · 欢迎抵达',hint:'看看航站楼的 ARRIVALS 标识。Rowan 在等你。',phrase:'Welcome to London!',zh:'欢迎来到伦敦！',q:'ARRIVALS 是什么意思？',options:['抵达','出发'],a:0,x:1796,z:8,gx:1794.85,gz:4.0,yaw:0,pitch:.04},
+ immigration:{name:'伦敦抵达',tag:'01 · HEATHROW',stops:[
+  {title:'Look up · 欢迎抵达',hint:'欢迎来到伦敦希思罗机场。看看 ARRIVALS 标识，Rowan 在等你。',phrase:'Welcome to London!',zh:'欢迎来到伦敦！',q:'ARRIVALS 是什么意思？',options:['抵达','出发'],a:0,x:1796,z:8,gx:1794.85,gz:4.0,yaw:0,pitch:.04},
   {title:'Passport control · 入境',hint:'Officer: What is the purpose of your visit? · 来访目的是什么？',extra:'What is the purpose of your visit?',extraFirst:true,phrase:'I’m here on holiday.',zh:'我来度假。',q:'入境官问来访目的，你来度假该怎么说？',options:['I’m here on holiday.','Where is the exit?'],a:0,x:1795.8,z:3.9,gx:1793.7,gz:.1,pitch:.02}]},
  bakerplatform:{name:'贝克街探案',tag:'02 · BAKER STREET',stops:[
   {title:'Spot the station · 找站牌',hint:'看圆形站牌。Staff: Yes. This is Baker Street.',extra:'Yes. This is Baker Street.',phrase:'Is this Baker Street?',zh:'这是贝克街吗？',q:'你想确认自己到了哪个站，怎么问？',options:['Is this Baker Street?','Can I pay by card?'],a:0,x:1100.4,z:4.4,gx:1098.9,gz:0.3,yaw:0,pitch:.05},

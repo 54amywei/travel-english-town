@@ -483,12 +483,12 @@ box(1700,4.35,-5.21,9.6,.14,.58,'#bcb7a7');for(let x=1695.4;x<1704.8;x+=.31)cyl(
 person(1702,0,'#496856','#d0a06d','barista');npc('speedys',1702,0,'Café staff','英伦咖啡师');
 spot('speedys',1700,3.65,-3.0,'☕','Speedy’s Café','神探剧集咖啡店取景地');spot('menu',1697,1.75,-3.0,'','sandwich menu','三明治菜单',true);
 
-// Gatwick-inspired international arrivals hall: passport control, carousel, customs and rail onward.
+// Heathrow-inspired international arrivals hall (terminal-neutral study model): passport control, carousel, customs and rail onward.
 district(1800,'#c0c9c6');box(1800,0,-13,36,7.6,.45,'#b7cbd0');
 for(let x=1783;x<=1817;x+=2.6){box(x,0,-12.70,2.45,5.5,.09,'#7195a2');box(x+.05,0,-12.57,.13,7.25,.18,'#d2dedc')}
 for(let x of [1786,1793,1800,1807,1814]){cyl(x,0,-4,.28,7.5,'#a4adb0',16);box(x,7.4,-4,.64,.23,.7,'#d7dedb')}
 for(let z=-13;z<=10;z+=3.4){box(1800,7.7,z,36,.22,.22,'#a5b9c0');box(1800,7.47,z,29,.11,.16,'#ecede3')}
-plaque(1800,5.25,-11.8,14.7,1.25,'#293f58','LONDON GATWICK  ·  ARRIVALS',.53,'#f8e7b9');
+plaque(1800,5.25,-11.8,14.7,1.25,'#293f58','LONDON HEATHROW  ·  ARRIVALS',.53,'#f8e7b9');
 for(let x of [1790,1794,1798]){
  box(x,0,-8,2.6,1.1,1.5,'#63717a');box(x,1.10,-8,2.75,.12,1.6,'#a3b7ba');
  box(x+.65,1.22,-7.65,.67,.57,.12,'#263e4e');
@@ -501,7 +501,9 @@ for(let i=0;i<5;i++){let x=1805.6+i*1.68;box(x,.72,-2.65,.67,.69,.38,['#3c6973',
 plaque(1809,3.3,-3.6,7,.55,'#30475b','BAGGAGE RECLAIM  ·  5',.28);
 person(1804,1,'#406271','#cfa878','station');npc('baggage',1804,1,'Baggage staff','行李服务');
 person(1794,2.1,'#415571','#cfa878','security');npc('immigration',1794,2.1,'Border officer','入境官');
-plaque(1813,3.4,6.4,6,.7,'#2d513e','TRAINS  ·  SOUTH TERMINAL',.22);
+plaque(1813,3.4,6.4,6,.7,'#2d513e','TRAINS  ·  UNDERGROUND',.22);
+ // Educational rail wayfinding only: no actual terminal assignment / live timetable.
+ for(const [i,label,col] of [[0,'HEATHROW EXPRESS','#6d4673'],[1,'ELIZABETH LINE','#7053a5'],[2,'PICCADILLY LINE','#304b79']])plaque(1813,2.8-i*.46,6.42,5.7,.40,col,label,.20,'#f9f4e2');
 plaque(1788,3.4,6.4,5.2,.7,'#224d54','CUSTOMS  ·  WAY OUT',.23);
 spot('immigration',1794,4.3,-6.6,'🛂','Passport control','入境检查');spot('baggage',1809,4.2,-3.2,'🧳','Baggage reclaim','行李提取');
 spot('airporttrain',1813,4.4,6.5,'🚆','Trains to London','机场铁路');spot('customs',1788,4.2,6.5,'','customs','海关',true);spot('carousel',1810,2.2,-2.1,'','baggage carousel','行李转盘',true);
