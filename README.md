@@ -38,3 +38,6 @@ Mainland-friendly optional links: Bilibili licensed film and Sherlock series pag
 
 ## V10.8 — Art & Colour
 Original interpretive three-dimensional study room featuring chair, sunflowers and water-lily pond motifs (not reproductions or photographs of the art). Learners move between exhibits, observe each relief, answer English questions, practise describing each motif and listen to built-in British English. Linked National Gallery collection entries for factual context and the actual paintings. Three optional observations, not additional formal passport stamps.
+
+## V10.9 — Mobile version visibility
+Current app version is displayed in the top-left brand control. A same-origin, cache-busted version check compares the HTML build identifier, on opening and returning to the visible tab (at most once per five minutes automatically). If a newer version is detected, the button offers a user-initiated fresh load. It never auto-reloads an in-progress exercise or deletes stored passport progress. GitHub Pages/CDN and local networks may still temporarily cache content; verify the commit-specific link. 

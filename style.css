@@ -270,3 +270,12 @@ header .progress{margin-left:auto}
 .artwork-year{color:#836737;font:600 14px Georgia;margin-top:12px}
 #artSpeakBox{background:#e8e5d2;border-radius:11px;padding:12px}
 #artResult{font-weight:700;color:#2b6246}
+
+/* V10.9: always-visible version and non-disruptive refresh. */
+header .version-check{border:0;background:transparent;color:#234c3e;text-align:left;padding:0;min-width:0;max-width:100%;min-height:44px;cursor:pointer}
+header .version-check .round{flex-shrink:0}
+header .version-check>div{min-width:0;overflow:hidden}
+header .version-check #versionStatus{color:#365b4c;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .version-check[data-state="new"] #versionStatus{color:#a14130;font-weight:800}
+header .version-check[data-state="error"] #versionStatus{color:#85572d}
+header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px;border-radius:6px}
