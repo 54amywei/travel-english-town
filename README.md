@@ -69,3 +69,7 @@ Original Gothic learning room inspired by Poets' Corner: observe vaults/stained 
 ## V10.18 · First visit and return journey
 - D01 shared review summary informed the first-run simplification: start anonymously without profile modal, optional avatar/nickname present on home and passport, four-step guide, grouped optional destination exploration. Returning learners start at their last unfinished formal destination (from the demo), else first unfinished scene; all completed opens certificate. Recent destination is local-only and deleted with local learning data; existing backup schema and 26-stamp certificate gate unchanged.
 - British lexical clarification hire car / car hire, existing audio rental car remains exact. Clarify flat white translation.
+
+## V10.19 · Postcard studio
+- Landmark check-ins (Big Ben and Tower Bridge) now offer an original blue-hour vector illustration or the existing 3D scene capture, white-margin front, writable English verso, original decorative non-postal stamp and separate front/back PNG saves. Optional local avatar/name default off, no real address field, message remains in current page only. Check-in state unchanged, no additional passport stamp. The real souvenir is layout inspiration only; no brand/photo or postage image copied.
+- Fixed a mobile notification layout: top and bottom constraints previously stretched the toast across the page; now it hugs message content.

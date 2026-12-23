@@ -100,7 +100,7 @@ window.addEventListener('pagehide',stopSea);
 function bindExtras(id){if(id==='hotel')bindBreakfast();if(id==='hiking'){body.querySelector('#seaBreeze')?.addEventListener('click',playSea);body.querySelector('#coastWeather')?.addEventListener('click',()=>{stopSea();listen('Is it windy today? Should we check the tide times?',.87)});}
 
  body.querySelector('[data-holiday-listen]')?.addEventListener('click',()=>listen(seasonalPhrases[id][0],.83));body.querySelector('[data-holiday-try]')?.addEventListener('click',()=>{body.querySelector('.holiday-result').textContent='Merry Christmas! 已完成这次节日口语练习。';});
- body.querySelector('[data-checkin]')?.addEventListener('click',()=>makeCheckin(id).catch(()=>notify('打卡图片读取失败，请重试')));
+ body.querySelector('[data-checkin]')?.addEventListener('click',()=>makeCheckin(id).catch(()=>notify('打卡图片制作失败，请重试')));if(['landmarks','towerbridge'].includes(id))bindPostcard(id);
  body.querySelector('[data-welcome]')?.addEventListener('click',()=>listen('Welcome to London!',.82));
  if(id==='gallery'){body.querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>{const ok=b.dataset.art==='ship';body.querySelector('.art-result').textContent=ok?'Correct! A ship and a sunset.':'Look again. 找一艘船和日落。';if(ok)listen('A ship and a sunset.',.82)});body.querySelector('[data-art-speak]')?.addEventListener('click',()=>listen('The same painting is on the banknote!',.82));}
 
@@ -590,17 +590,116 @@ function launch(id){if(!localProfile.registered){localProfile.registered=true;pe
 function photoImage(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
 function drawCircle(g,i,x,y,r){let s=Math.min(i.naturalWidth,i.naturalHeight);g.save();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.clip();g.drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2,s,s,x-r,y-r,2*r,2*r);g.restore();g.strokeStyle='#b48a46';g.lineWidth=4;g.beginPath();g.arc(x,y,r+2,0,Math.PI*2);g.stroke()}
 function localProfileCard(){return '<div class="local-pass-profile"><div class="profile-avatar-small">'+(localProfile.avatar?'<img alt="学员本机头像" src="'+localProfile.avatar+'">':'✶')+'</div><div><b id="passProfileName">旅行学员</b><small>本机研学护照 · '+localProfile.checkins.length+' 枚地标打卡</small></div><button class="secondary" id="editProfile">编辑头像</button></div>'}
-function checkinPanel(id){return '<section class="checkin-card"><small class="memory-label">TEXTBOOK TO EARTH ONLINE</small><h3>把英语课本带到现实世界</h3><p>将地标3D学习场景和你的本机头像组合成专属打卡明信片（教学模型，非实拍）。无需人脸，可使用昵称或图案。</p><button class="primary full" data-checkin="'+id+'">'+(localProfile.checkins.includes(id)?'重新生成打卡明信片':'领取我的地标打卡明信片')+'</button><div id="checkinPreview"></div></section>'}
-async function makeCheckin(id){const dest=document.querySelector('#checkinPreview');if(!dest)return;
- let img;if(photoInfo[id])img=await photoImage(photoInfo[id][0]);else{
-  window.worldDebug.render();const sc=document.querySelector('#scene'),gpu=document.querySelector('.gpu-scene'),cap=document.createElement('canvas');cap.width=sc.width;cap.height=sc.height;const cg=cap.getContext('2d');let sky=cg.createLinearGradient(0,0,0,cap.height);sky.addColorStop(0,'#80b4d2');sky.addColorStop(1,'#e7e4d3');cg.fillStyle=sky;cg.fillRect(0,0,cap.width,cap.height);if(gpu)cg.drawImage(gpu,0,0,cap.width,cap.height);cg.drawImage(sc,0,0,cap.width,cap.height);img=cap;
- }const c=document.createElement('canvas');c.width=1100;c.height=760;const g=c.getContext('2d');g.fillStyle='#f7efdb';g.fillRect(0,0,1100,760);g.strokeStyle='#b59858';g.lineWidth=5;g.strokeRect(15,15,1070,730);
- g.save();g.beginPath();g.rect(40,105,1020,420);g.clip();const scale=Math.max(1020/(img.naturalWidth||img.width),420/(img.naturalHeight||img.height));g.drawImage(img,550-(img.naturalWidth||img.width)*scale/2,315-(img.naturalHeight||img.height)*scale/2,(img.naturalWidth||img.width)*scale,(img.naturalHeight||img.height)*scale);g.restore();
- g.fillStyle='#20463e';g.font='bold 30px Georgia';g.fillText('EARTH ONLINE · TEXTBOOK TO THE WORLD',40,68);g.fillStyle='#ae8849';g.fillRect(40,545,1020,3);
- g.fillStyle='#203e35';g.font='bold 46px Georgia';g.fillText(id==='landmarks'?'Hello, Big Ben!':'Hello, Tower Bridge!',42,610,860);g.font='25px sans-serif';g.fillText('From textbook to London · '+(localProfile.name||'Travel learner'),44,655,855);g.font='17px sans-serif';g.fillText('3D learning check-in · '+new Intl.DateTimeFormat('en-GB',{dateStyle:'medium'}).format(new Date()),44,704,900);
- if(localProfile.avatar){try{drawCircle(g,await photoImage(localProfile.avatar),980,644,59)}catch{}}
- if(!localProfile.checkins.includes(id)){localProfile.checkins.push(id);persistProfile()}
- const preview=document.createElement('img');preview.src=c.toDataURL('image/png');preview.alt='个人地标打卡明信片';const a=document.createElement('a');a.href=preview.src;a.download='Earth-Online-landmark-checkin.png';a.className='certificate-download';a.textContent='下载我的地标明信片';dest.replaceChildren(preview,a);notify('地标打卡完成，已保存到本机护照记录') }
+// Original two-sided postcard: inspired by the layout of a real souvenir, not its artwork or brand.
+const cardPlaces={
+ landmarks:{title:'Big Ben',line:'Westminster · London',caption:'Hello from London!',sample:`Dear friend,
+I am in London. I have just seen Big Ben. The view is beautiful. Wish you were here!
+Best wishes,
+A traveller`},
+ towerbridge:{title:'Tower Bridge',line:'River Thames · London',caption:'Greetings from the Thames!',sample:`Dear friend,
+I am by the River Thames. Tower Bridge looks wonderful. I hope we can visit together one day!
+Best wishes,
+A traveller`}
+};
+function checkinPanel(id){
+ const place=cardPlaces[id];if(!place)return '';
+ return `<section class="checkin-card postcard-studio"><small class="memory-label">TEXTBOOK TO EARTH ONLINE · POSTCARD STUDIO</small><h3>寄一张来自伦敦的研学明信片</h3><p>从课本走进真实世界！挑选正面风景，写一段简短英语，生成可保存的正反两面纪念卡。明信片不实际邮寄。</p>
+ <fieldset class="postcard-choices"><legend>正面风格 · Choose a view</legend><label><input type="radio" name="pcStyle" value="bluehour" checked><span>🌆 蓝调时刻<br><small>原创地标插画</small></span></label><label><input type="radio" name="pcStyle" value="scene"><span>📷 3D街景<br><small>本站模型抓拍 · 自动取向</small></span></label></fieldset>
+ <div class="postcard-writing"><label for="postcardMessage">背面英文寄语 · Write a postcard</label><p>问候 → 在哪里 → 看见什么 → 祝愿。可以修改范例，写出自己的旅行记忆。</p><textarea id="postcardMessage" maxlength="240" rows="5" spellcheck="true">${place.sample}</textarea><button class="secondary full" id="postcardExample" type="button">使用英文范例</button><small id="postcardCount" role="status"></small><small>不需要填写真实姓名或地址；内容只在当前页面制作，不上传。建议不写联系方式。</small></div>
+ <label class="postcard-identity"><input type="checkbox" id="postcardIdentity"> 可选：把本机昵称／头像放在正面（默认不加入）</label>
+ <button type="button" class="primary full" data-checkin="${id}">${localProfile.checkins.includes(id)?'重新制作双面明信片':'生成双面研学明信片'}</button><div id="checkinPreview" aria-live="polite"></div></section>`;
+}
+function bindPostcard(id){
+ const ta=body.querySelector('#postcardMessage'),count=body.querySelector('#postcardCount'),example=body.querySelector('#postcardExample');
+ if(!ta||!count||!example)return;
+ const show=()=>count.textContent=ta.value.length+'/240 characters · 英文寄语';
+ ta.addEventListener('input',show);example.onclick=()=>{ta.value=cardPlaces[id].sample;show();ta.focus()};show();
+}
+function artLine(g,x1,y1,x2,y2,colour,width=2){g.strokeStyle=colour;g.lineWidth=width;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function artPoly(g,points,colour){g.fillStyle=colour;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
+// Original, parametric landmark illustration: no externally sourced photo, logo or stamp art.
+function drawBlueHour(g,w,h,id){
+ g.save();g.beginPath();g.rect(0,0,w,h);g.clip();
+ const sky=g.createLinearGradient(0,0,0,h*.78);sky.addColorStop(0,'#10264b');sky.addColorStop(.55,'#385b80');sky.addColorStop(.84,'#a0949b');sky.addColorStop(1,'#e3b28b');g.fillStyle=sky;g.fillRect(0,0,w,h*.72);
+ let river=g.createLinearGradient(0,h*.65,0,h);river.addColorStop(0,'#293e57');river.addColorStop(1,'#142a48');g.fillStyle=river;g.fillRect(0,h*.66,w,h*.34);
+ const ground=h*.66,scale=h/640;
+ g.translate(0,ground);g.scale(w/1200,scale);
+ const stone='#b79169',shadow='#71566c',window='#f2cd86',dark='#302c45';
+ function rect(x,y,W,H,c){g.fillStyle=c;g.fillRect(x,y,W,H)}
+ function pinnacle(x,y,width,colour){artPoly(g,[[x-width/2,y],[x,y-width*1.7],[x+width/2,y]],colour);artLine(g,x,y-width*1.7,x,y-width*2.1,stone,1.3)}
+ function lancet(x,y,W,H,c){rect(x,y,W,H,c);artPoly(g,[[x,y],[x+W/2,y-W*.65],[x+W,y]],c)}
+ function palacePiece(x,y,W,H){
+   rect(x,y,W,H,stone);rect(x,y,W,5,'#e5b98a');rect(x,y+H*.44,W,4,'#9c785f');
+   for(let v=x+13;v<x+W-8;v+=15){lancet(v,y+14,5,H*.24,shadow);lancet(v,y+H*.61,5,H*.22,Math.round(v)%3===0?window:dark);rect(v-3,y,1,H,'#e0b58a')}
+   artPoly(g,[[x-5,y],[x+W/2,y-17],[x+W+5,y]],shadow);
+   for(let v=x;v<=x+W;v+=18){rect(v-2,y-6,4,8,'#bfa083');pinnacle(v,y-6,5,'#bfa083')}
+ }
+ // distant embankment and roofs, original silhouette.
+ for(let i=0;i<24;i++){let x=i*53,h0=18+((i*73)%55);rect(x,-h0,48,h0,'#60637a');artPoly(g,[[x,-h0],[x+24,-h0-10],[x+48,-h0]],'#4b526b');}
+ if(id==='landmarks'){
+  palacePiece(84,-91,152,91);palacePiece(236,-115,152,115);palacePiece(388,-99,153,99);palacePiece(541,-130,146,130);
+  for(let x of [235,390,540,685]){rect(x-11,-148,22,148,stone);rect(x-13,-151,26,8,'#d9b082');for(let dx of [-7,7])pinnacle(x+dx,-151,8,shadow)}
+  // Elizabeth Tower: clock face, tracery and roof.
+  const x=724;rect(x,-258,59,258,stone);rect(x-7,-254,73,9,'#d6b98d');rect(x-4,-184,67,7,'#d7b68c');rect(x+8,-245,43,52,'#52465a');
+  for(let dx of [7,22,38,52])rect(x+dx,-179,2,178,'#d7b18a');
+  g.fillStyle='#f7e3a8';g.beginPath();g.arc(x+29.5,-220,17,0,Math.PI*2);g.fill();g.strokeStyle='#a7794c';g.lineWidth=3;g.stroke();for(let k=0;k<12;k++){let a=k*Math.PI/6;artLine(g,x+29.5+13*Math.sin(a),-220+13*Math.cos(a),x+29.5+15*Math.sin(a),-220+15*Math.cos(a),dark,1)}
+  artLine(g,x+29.5,-220,x+32,-231,dark,2);artLine(g,x+29.5,-220,x+21,-217,dark,2);
+  rect(x-3,-258,65,7,'#d0a981');artPoly(g,[[x-5,-258],[x+29,-315],[x+64,-258]],'#45415c');pinnacle(x+29,-315,9,'#c7a174');for(let dx of [0,58])pinnacle(x+dx,-258,8,stone);
+  // Westminster Bridge and its arch silhouettes.
+  rect(784,-42,416,12,'#c2a085');for(let i=0;i<5;i++){let xx=786+83*i;g.strokeStyle='#a78e86';g.lineWidth=11;g.beginPath();g.arc(xx+40,-4,39,Math.PI,2*Math.PI);g.stroke();rect(xx,-29,7,29,'#856f78')}
+  for(let i=0;i<7;i++){let xx=806+58*i;artLine(g,xx,-42,xx,-61,shadow,2);rect(xx-2,-64,4,5,window)}
+ }else{
+  // Tower Bridge: two Gothic towers, upper walkway and bascule span.
+  function tower(x){rect(x,-210,91,210,stone);rect(x-8,-207,107,9,'#dfc19a');rect(x-7,-145,105,6,'#d4b28e');rect(x-7,-78,105,6,'#d4b28e');for(let j=0;j<4;j++)for(let i=0;i<3;i++)lancet(x+18+i*22,-50-j*45,9,17,j%2===0?shadow:window);for(let dx of [5,86]){rect(x+dx-7,-229,14,27,shadow);pinnacle(x+dx,-229,11,stone)}artPoly(g,[[x-5,-210],[x+45,-269],[x+96,-210]],'#444363');pinnacle(x+45,-269,12,'#d0a77a')}
+  tower(310);tower(805);rect(400,-158,406,13,'#d6b08b');rect(400,-141,406,6,'#55798e');for(let i=0;i<24;i++)rect(407+i*16,-154,5,9,'#3d526c');
+  rect(65,-39,1080,10,'#b8a28d');rect(65,-29,1080,7,'#547c96');for(let x=72;x<1145;x+=26)rect(x,-43,3,11,'#8ca2ad');
+  g.strokeStyle='#84a3b3';g.lineWidth=5;for(let [a,b] of [[65,310],[401,805],[896,1145]]){g.beginPath();g.moveTo(a,-38);g.quadraticCurveTo((a+b)/2,-26,b,-165);g.stroke();}
+  for(let xx=92;xx<310;xx+=30)artLine(g,xx,-40,xx,-40-(xx-65)*.45,'#7c97ab',1.4);
+  for(let xx=420;xx<805;xx+=25)artLine(g,xx,-39,xx,-61-Math.abs(xx-602)*.36,'#8da2ad',1.2);
+ }
+ rect(0,-2,1200,5,'#242b42');
+ // warm lights reflected through the Thames: hand-drawn dashes taper into the blue water.
+ for(let i=0;i<35;i++){let x=86+i*31,clr=i%3===0?'#e1b16d':'#556d94';for(let k=0;k<8;k++){const yy=11+k*12+((i*13)%7),ww=6+k*2+((i*17)%8);g.globalAlpha=(.50-k*.052)*(i%3===0?1:.55);rect(x-ww/2+Math.sin(i+k)*6,yy,ww,1.5+k*.38,clr)}}
+ g.globalAlpha=1;g.restore();
+}
+function wrapPostcard(g,text,width){
+ const lines=[];for(const para of text.split(/\r?\n/)){let line='';const words=para.split(/\s+/);for(const word of words){if(!word)continue;let next=line?(line+' '+word):word;if(g.measureText(next).width>width&&line){lines.push(line);line=word}else line=next;if(g.measureText(line).width>width){let cut='';for(const ch of line){if(g.measureText(cut+ch).width>width){lines.push(cut);cut=ch}else cut+=ch}line=cut;}}lines.push(line);}
+ return lines;
+}
+async function makeCheckin(id){
+ const dest=document.querySelector('#checkinPreview'),place=cardPlaces[id],field=document.querySelector('#postcardMessage');if(!dest||!place||!field)return;
+ const button=body.querySelector('[data-checkin]'),style=body.querySelector('[name=pcStyle]:checked')?.value||'bluehour',withIdentity=body.querySelector('#postcardIdentity')?.checked;
+ const text=field.value.trim().slice(0,240);if(!text){notify('请写一句英文寄语，或使用范例。');field.focus();return;}
+ if(!button||button.disabled)return;button.disabled=true;
+ try{
+  const c=document.createElement('canvas'),sc0=document.querySelector('#scene'),portrait=style==='scene'&&sc0.width<sc0.height;c.width=portrait?1000:1500;c.height=portrait?1500:1000;const g=c.getContext('2d');
+  g.fillStyle='#fffaf1';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#d7ccb3';g.lineWidth=2;g.strokeRect(20,20,c.width-40,c.height-40);
+  g.save();g.translate(55,52);const iw=c.width-110,ih=c.height-250;
+  if(style==='bluehour')drawBlueHour(g,iw,ih,id);
+  else{
+   window.worldDebug.render();const sc=document.querySelector('#scene'),gpu=document.querySelector('.gpu-scene'),cap=document.createElement('canvas');cap.width=sc.width;cap.height=sc.height;const cg=cap.getContext('2d');let sky=cg.createLinearGradient(0,0,0,cap.height);sky.addColorStop(0,'#80b4d2');sky.addColorStop(1,'#e7e4d3');cg.fillStyle=sky;cg.fillRect(0,0,cap.width,cap.height);if(gpu)cg.drawImage(gpu,0,0,cap.width,cap.height);cg.drawImage(sc,0,0,cap.width,cap.height);g.beginPath();g.rect(0,0,iw,ih);g.clip();g.fillStyle="#223950";g.fillRect(0,0,iw,ih);const scale=Math.min(iw/cap.width,ih/cap.height);g.drawImage(cap,(iw-cap.width*scale)/2,(ih-cap.height*scale)/2,cap.width*scale,cap.height*scale);
+  }g.restore();
+  g.fillStyle='#224942';g.font='bold 46px Georgia';g.fillText(place.caption,60,c.height-133,c.width-150);g.fillStyle='#8b7753';g.font='25px Georgia';g.fillText(place.line+' · EARTH ONLINE',62,c.height-89,c.width-180);g.font='19px system-ui';g.fillStyle='#5e6f67';g.fillText(style==='bluehour'?'Original blue-hour study illustration':'Original 3D study scene',62,c.height-55,c.width-180);
+  if(withIdentity){g.font='22px sans-serif';g.fillText((localProfile.name||'Travel learner').slice(0,35),c.width-540,c.height-55,Math.min(350,c.width*.3));if(localProfile.avatar)try{drawCircle(g,await photoImage(localProfile.avatar),c.width-130,c.height-113,65)}catch{}}
+  const back=document.createElement('canvas');back.width=1500;back.height=1000;const b=back.getContext('2d');b.fillStyle='#fffaf1';b.fillRect(0,0,1500,1000);b.strokeStyle='#d7ccb3';b.lineWidth=3;b.strokeRect(24,24,1452,952);
+  b.fillStyle='#204941';b.font='bold 46px Georgia';b.fillText('POSTCARD',70,100);b.font='24px Georgia';b.fillStyle='#927b53';b.fillText('EARTH ONLINE · UK STUDY TOUR',73,143);artLine(b,760,190,760,902,'#a8aa97',2);
+  b.font='32px Georgia';b.fillStyle='#253d48';const lines=wrapPostcard(b,text,640);if(lines.length>18){notify('背面寄语行数太多，请减少换行再生成。');field.focus();return;}let y=222;for(const line of lines){b.fillText(line,74,y,640);y+=38}
+  b.font='20px system-ui';b.fillStyle='#707969';b.fillText('Written on this learning journey · '+new Intl.DateTimeFormat('en-GB',{dateStyle:'medium'}).format(new Date()),74,920,650);
+  // Original decorative stamp + circular commemorative cancellation, no real postal value (+ no address collection).
+  b.fillStyle='#e2dcc5';b.fillRect(1207,68,218,218);b.strokeStyle='#7f9a8e';b.lineWidth=3;b.setLineDash([4,5]);b.strokeRect(1218,79,196,196);b.setLineDash([]);b.fillStyle='#2b5a50';b.font='bold 19px Georgia';b.fillText('EARTH ONLINE',1233,109);b.fillStyle='#b97a50';artPoly(b,[[1235,184],[1264,145],[1277,168],[1320,168],[1333,145],[1361,184],[1340,219],[1298,245],[1256,219]],'#b97a50');artPoly(b,[[1259,200],[1298,225],[1337,200],[1319,234],[1298,247],[1277,234]],'#f7e2c3');b.fillStyle='#263e3a';b.beginPath();b.arc(1280,188,4,0,Math.PI*2);b.arc(1316,188,4,0,Math.PI*2);b.fill();b.font='bold 15px sans-serif';b.fillText('STUDY STAMP',1247,266);
+  b.strokeStyle='#487c8b';b.lineWidth=4;b.beginPath();b.arc(1105,197,77,0,Math.PI*2);b.stroke();b.beginPath();b.arc(1105,197,65,0,Math.PI*2);b.stroke();b.fillStyle='#487c8b';b.textAlign='center';b.font='bold 17px Georgia';b.fillText('LONDON',1105,181);b.font='16px sans-serif';b.fillText('STUDY TOUR',1105,208);b.textAlign='left';for(let i=0;i<3;i++){b.beginPath();b.moveTo(1178,178+i*20);b.quadraticCurveTo(1215,194+i*20,1250,178+i*20);b.stroke()}
+  b.font='bold 25px Georgia';b.fillStyle='#30524a';b.fillText('TO:',822,368);b.font='24px Georgia';b.fillText('A friend',880,368);for(let yy of [430,527,624,721])artLine(b,821,yy,1414,yy,'#adad99',2);b.font='19px system-ui';b.fillStyle='#6b776d';b.fillText('Address lines intentionally blank',821,785);b.fillText('Digital study souvenir · not valid for postage',821,918,600);
+  if(!dest.isConnected)return;
+  if(!localProfile.checkins.includes(id)){localProfile.checkins.push(id);persistProfile();}
+  const out=document.createElement('div');out.className='postcard-output';
+  const ctl=document.createElement('div');ctl.className='postcard-tabs';const img=document.createElement('img');img.alt='地标明信片正面';
+  const fronts=[c.toDataURL('image/png'),back.toDataURL('image/png')],buttons=[];
+  for(let i=0;i<2;i++){const t=document.createElement('button');t.type='button';t.className='secondary';t.textContent=i?'背面 · 英文寄语':'正面 · 风景';t.setAttribute('aria-pressed',String(i===0));t.onclick=()=>{img.src=fronts[i];img.alt=i?'地标明信片背面':'地标明信片正面';buttons.forEach((v,j)=>v.setAttribute('aria-pressed',String(j===i)))};buttons.push(t);ctl.append(t)}
+  img.src=fronts[0];out.append(ctl,img);
+  for(let i=0;i<2;i++){const a=document.createElement('a');a.href=fronts[i];a.download='Earth-Online-'+id+(i?'-back.png':'-front.png');a.className='certificate-download';a.textContent=i?'保存背面 PNG':'保存正面 PNG';out.append(a)}
+  const note=document.createElement('p');note.textContent='地标打卡已保存到本机护照。正反面可分别保存；不实际寄送。';out.append(note);dest.replaceChildren(out);notify('双面明信片制作完成');
+ }finally{if(button?.isConnected)button.disabled=false;}
+}
 function animateFlight(){cancelAnimationFrame(flightFrame);const route=document.querySelector('#santaRoute'),marker=document.querySelector('#santaMarker'),status=document.querySelector('#flightStatus'),length=route.getTotalLength();
  const start=performance.now(),duration=4600,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function frame(now){const t=reduced?1:Math.min(1,(now-start)/duration);const p=route.getPointAtLength(length*t);marker.setAttribute('transform','translate('+p.x+' '+p.y+')');status.textContent=t<.25?'罗瓦涅米 · 准备启程':t<.78?'飞越欧洲 · 节日想象路线':t<.92?'Hello, London! · 抵达伦敦':'Merry Christmas, York! · 节日路线';if(t<1)flightFrame=requestAnimationFrame(frame)}
