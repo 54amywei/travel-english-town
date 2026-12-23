@@ -1,0 +1,73 @@
+'use strict';
+// Local comparison prototype only; guided shortcuts never award a passport stamp.
+const tours={
+ immigration:{name:'伦敦抵达',tag:'01 · GATWICK',stops:[
+  {title:'Look up · 欢迎抵达',hint:'看看航站楼的 ARRIVALS 标识。Rowan 在等你。',phrase:'Welcome to London!',zh:'欢迎来到伦敦！',q:'ARRIVALS 是什么意思？',options:['抵达','出发'],a:0,x:1796,z:8,gx:1794.85,gz:4.0,yaw:0,pitch:.04},
+  {title:'Passport control · 入境',hint:'Officer: What is the purpose of your visit? · 来访目的是什么？',extra:'What is the purpose of your visit?',extraFirst:true,phrase:'I’m here on holiday.',zh:'我来度假。',q:'入境官问来访目的，你来度假该怎么说？',options:['I’m here on holiday.','Where is the exit?'],a:0,x:1795.8,z:3.9,gx:1793.7,gz:.1,pitch:.02}]},
+ bakerplatform:{name:'贝克街探案',tag:'02 · BAKER STREET',stops:[
+  {title:'Spot the station · 找站牌',hint:'看圆形站牌。Staff: Yes. This is Baker Street.',extra:'Yes. This is Baker Street.',phrase:'Is this Baker Street?',zh:'这是贝克街吗？',q:'你想确认自己到了哪个站，怎么问？',options:['Is this Baker Street?','Can I pay by card?'],a:0,x:1100.4,z:4.4,gx:1098.9,gz:0.3,yaw:0,pitch:.05},
+  {title:'Find the way out · 寻找出口',hint:'Staff: Follow the yellow signs for the way out. · 跟着黄牌。',extra:'Follow the yellow signs for the way out.',phrase:'Which way is the exit?',zh:'出口怎么走？',q:'Way out 指向哪里？',options:['行李处','出口'],a:1,x:1107.1,z:3.4,gx:1105.6,gz:-.5,yaw:0,pitch:.05}]},
+ christmas:{name:'约克圣诞寻宝',tag:'03 · CHRISTMAS IN YORK',stops:[
+  {title:'A Christmas present · 找礼物',hint:'先从圣诞树出发，左边是礼物摊。邀请 Rowan 一起选礼物。',phrase:'Where is the wand shop?',zh:'魔杖店在哪里？',q:'你想找到魔杖店，应该问？',options:['Where is the wand shop?','Where is the train?'],a:0,x:796.5,z:10.7,gx:795.3,gz:6.5,yaw:0,pitch:.075},
+  {title:'Wrap it up · 包装礼物',hint:'I’m looking for a Christmas present. · 我在找圣诞礼物。',extra:'I’m looking for a Christmas present.',extraFirst:true,phrase:'Could you gift-wrap this?',zh:'可以帮我包装一下吗？',q:'请店主包装礼物：',options:['Could you check my passport?','Could you gift-wrap this?'],a:1,x:792.6,z:8,gx:791.6,gz:4.3,yaw:0,pitch:.04},
+  {title:'Hot chocolate · 冬日热饮',hint:'Stallholder: Would you like marshmallows? · 要棉花糖吗？',extra:'Would you like marshmallows?',phrase:'Could I have a hot chocolate, please?',zh:'请给我一杯热巧克力。',q:'请点一杯热巧克力：',options:['A return ticket, please.','Could I have a hot chocolate, please?'],a:1,x:807.5,z:9.9,side:-.75,gx:806.3,gz:5.6,yaw:0,pitch:.04}]}
+};
+Object.assign(tours,{
+ landmarks:{name:'从课本到大本钟',tag:'02 · BIG BEN',stops:[
+  {title:'Textbook to the world · 课本地标',hint:'看看泰晤士河对岸的大本钟和议会大厦。',phrase:'Look! That’s Big Ben, just like in my English textbook.',extra:'We’re standing by the River Thames.',zh:'看！那是大本钟，跟我的英语课本一样。',q:'威斯敏斯特旁这条河是？',options:['The River Thames.','The River Cam.'],a:0,x:903,z:20.5,side:.64,viewPitch:.24,eye:1.10,zoom:.68},
+  {title:'A real landmark · 合照请求',hint:'沿南岸步道换个角度，用英语邀请同行者帮你拍照。',phrase:'Could you take a photo of me with Big Ben in the background?',zh:'能帮我拍张以大本钟为背景的照片吗？',q:'想与地标合影时怎么说？',options:['Could I have the bill, please?','Could you take a photo of me with Big Ben in the background?'],a:1,x:897.8,z:18.8,side:-.8,viewPitch:.24,eye:1.10,zoom:.68}]},
+ gallery:{name:'20英镑里的名画',tag:'04 · NATIONAL GALLERY',stops:[
+  {title:'Meet Turner · 寻找画家',hint:'观察红墙和金色画框。这是透纳画作的教学模型。',phrase:'Who painted this?',extra:'J. M. W. Turner, in 1839. It is called The Fighting Temeraire.',zh:'这幅画是谁画的？',q:'这幅画是谁创作的？',options:['J. M. W. Turner.','Isaac Newton.'],a:0,x:399,z:3,side:-.7,viewPitch:.32},
+  {title:'The £20 clue · 纸币里的画',hint:'找画上的船与日落，再想想它与20英镑纸币的联系。',phrase:'I can see a ship and a sunset.',extra:'Look for this painting on the twenty-pound note.',zh:'我能看到一艘船和日落。',q:'哪张英镑纸币有这幅画的图案？',options:['Five pounds.','Twenty pounds.'],a:1,x:402,z:0,side:.8,viewPitch:.28}]},
+ cambridgecollege:{name:'剑桥学院与苹果树',tag:'05 · CAMBRIDGE',stops:[
+  {title:'Which college? · 学院识别',hint:'Look at the Great Gate. · 看剑桥三一学院大门。',phrase:'Which college is this?',extra:'This is Trinity College.',zh:'这是哪所学院？',q:'这是哪所学院？',options:['Trinity College.','Baker Street.'],a:0,x:1200,z:14,side:.6,viewPitch:.28},
+  {title:'Newton’s apple tree · 寻访苹果树',hint:'跟 Rowan 走向树旁，认识牛顿与重力。',phrase:'Where is Newton’s apple tree?',extra:'It’s near the Great Gate.',zh:'牛顿苹果树在哪里？',q:'gravity 是什么意思？',options:['光线','重力'],a:1,x:1207,z:9.6,side:-.85,viewPitch:.30}]}
+});
+const itinerary=['immigration','landmarks','bakerplatform','gallery','cambridgecollege','christmas'];
+tours.bakerplatform.tag='03 · BAKER STREET';tours.christmas.tag='06 · CHRISTMAS IN YORK';
+const guideButton=document.createElement('button');guideButton.id='guideLaunch';guideButton.textContent='🧭 Rowan 向导';guideButton.hidden=true;
+const card=document.createElement('section');card.id='guideCard';card.hidden=true;card.setAttribute('aria-label','Rowan 原创研学向导');
+document.querySelector('#world').append(guideButton,card);
+const entry=document.createElement('button');entry.id='guideInLesson';entry.className='secondary';entry.textContent='🧭 跟 Rowan 探索';entry.hidden=true;
+document.querySelector('#lesson .sheethead').after(entry);
+let route=null,step=0,solved=false,wrong=false,heard=false,sceneForGuide=null,lastGuided=null,guideStartPending=false;
+function prefetchLine(t){const f=clipPath(t),p=audioCatalog().packed?.[f];if(p)loadAudioPack(p).catch(()=>{});}
+function updateGuideEntry(){entry.hidden=!(current&&tours[current]);guideButton.hidden=!document.querySelector('#intro').hidden||!document.querySelector('#lesson').hidden||!card.hidden;}
+function leaveGuide(){stopAudio();route=null;card.hidden=true;document.body.classList.remove('guided');window.rowanHide();updateGuideEntry()}
+function chooseTour(id){if(!tours[id])return;leaveGuide();closeLesson();sceneForGuide=id;route=id;step=0;solved=false;wrong=false;heard=false;card.hidden=false;document.body.classList.add('guided');window.rowanCamera(id,tours[id].stops[0],true);renderGuide();updateGuideEntry();}
+function showTourPicker(){if(current&&tours[current]){chooseTour(current);return;}card.hidden=false;document.body.classList.add('guided');card.innerHTML='<div class="guide-header"><div class="guide-identity"><small>CHOOSE A MINI TOUR</small><b>Rowan · 罗文</b></div><button data-guide-close aria-label="关闭向导菜单">×</button></div><p>选择六段精彩导览；全部26个章仍需逐场完成。</p>'+itinerary.map(id=>[id,tours[id]]).map(([id,t])=>'<button class="guide-pick" data-guide-route="'+id+'">'+t.tag+' · '+t.name+' <span>→</span></button>').join('');card.querySelector('[data-guide-close]').onclick=leaveGuide;card.querySelectorAll('[data-guide-route]').forEach(b=>b.onclick=()=>chooseTour(b.dataset.guideRoute));updateGuideEntry();}
+const faceIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 29 9 4 30 20 34 20 55 4 49 29" fill="#bd7445" stroke="#71442e" stroke-width="1.5"/><path d="M15 23 13 9 25 21M49 23 51 9 39 21" fill="#e8bba3"/><path d="M8 32Q8 18 32 19Q56 18 56 32Q54 47 32 55Q10 47 8 32Z" fill="#bd7445"/><path d="M10 38Q18 30 32 42Q46 30 54 38Q48 50 32 55Q16 50 10 38Z" fill="#f5e5c8"/><circle cx="22" cy="31" r="3" fill="#39322a"/><circle cx="42" cy="31" r="3" fill="#39322a"/><path d="M26 43Q32 40 38 43L32 48Z" fill="#493730"/><path d="M19 56Q32 62 45 56L47 62H17Z" fill="#355a4c"/></svg>';
+function renderGuide(){
+ const t=tours[route],p=t.stops[step],end=step===t.stops.length-1;
+ prefetchLine(p.phrase);if(p.extra)prefetchLine(p.extra);
+ card.innerHTML='<div class="guide-header"><div class="rowan-avatar">'+faceIcon+'</div><div class="guide-identity"><small>'+t.tag+' · 原创向导</small><b>Rowan · 罗文</b></div><span class="guide-count">'+(step+1)+'/'+t.stops.length+'</span><button data-guide-close aria-label="退出向导">×</button></div><div class="guide-content"><h3>'+p.title+'</h3><p class="guide-hint">'+p.hint+'</p><div class="guide-phrase"><div><b>'+p.phrase+'</b><small>'+p.zh+'</small></div><button data-guide-say aria-label="听句子">'+(p.extra?'🔊 对话':'🔊 听')+'</button><button data-guide-slow aria-label="慢速跟读">慢读</button></div><p class="guide-question">'+p.q+'</p><div class="guide-choices">'+p.options.map((o,i)=>'<button data-guide-answer="'+i+'" '+(solved?'disabled':'')+' class="'+(solved&&i===p.a?'good':'')+'">'+o+'</button>').join('')+'</div><div class="guide-footer"><span role="status">'+(solved?'✓ 说得好！'+(end?'正式挑战集章。':'走向下一站。'):wrong?'再观察一下，继续试。':heard?'跟读一次后选择。':'先听一句，再回答。')+'</span>'+(solved?'<button class="guide-next" data-guide-next>'+ (end?'正式挑战 · 盖章':'跟 Rowan 走 →')+'</button>':'')+'</div></div>';
+ card.querySelector('[data-guide-close]').onclick=leaveGuide;
+ for(let [sel,rate] of [['[data-guide-say]',.92],['[data-guide-slow]',.67]])card.querySelector(sel).onclick=()=>{heard=true;if(p.extra&&rate===.92){stopAudio();let [a,b]=p.extraFirst?[p.extra,p.phrase]:[p.phrase,p.extra];speak(a,rate,()=>speak(b,rate));}else listen(p.phrase,rate);card.querySelector('.guide-footer span').textContent='跟读一次，再选择。';};
+ card.querySelectorAll('[data-guide-answer]').forEach(b=>b.onclick=()=>{solved=+b.dataset.guideAnswer===p.a;wrong=!solved;renderGuide();});
+ card.querySelector('[data-guide-next]')?.addEventListener('click',()=>{
+  if(end){let id=route;lastGuided=id;leaveGuide();openLesson(id);phase='quiz';stepIndex=0;correctCount=0;selected=null;renderLesson();lesson.scrollTop=0;updateGuideEntry();}
+  else {stopAudio();step++;solved=false;wrong=false;heard=false;window.rowanCamera(route,t.stops[step]);renderGuide();}
+ });
+}
+entry.onclick=()=>chooseTour(current);guideButton.onclick=showTourPicker;
+const homeGuide=document.createElement('button');homeGuide.id='homeGuide';homeGuide.className='secondary guide-home';homeGuide.textContent='🧭 和 Rowan 一起出发 · Guided Tour';
+document.querySelector('#start').after(homeGuide);
+homeGuide.onclick=()=>{guideStartPending=true;launch('immigration');if(localProfile.registered&&current==='immigration'&&!lesson.hidden){guideStartPending=false;chooseTour('immigration')}};
+function handleGuideStart(){if(guideStartPending&&!lesson.hidden&&current==='immigration'){guideStartPending=false;chooseTour('immigration')}}
+function showGuideContinue(){
+ if(!lastGuided||current!==lastGuided||phase!=='done'||correctCount!==lessons[current].quiz.length)return;
+ if(document.querySelector('#guideContinue'))return;
+ const idx=itinerary.indexOf(current),next=itinerary[idx+1];const block=document.createElement('section');block.id='guideContinue';block.className='guide-continue';
+ block.innerHTML='<b>Rowan · 下一站</b><p>'+(next?'继续我们的六段精彩旅程：'+tours[next].name:'六段精彩导览已结束；完成其余研学场景才能领取证书。')+'</p><button class="primary full" id="guideContinueNext">'+(next?'跟 Rowan 继续 →':'查看完整研学护照')+'</button>'+(current==='landmarks'?'<button class="secondary full" id="guideMakeCheckin">📖 制作课本地标打卡卡片</button>':'');
+ const anchor=document.querySelector('.stamp-result');if(anchor)anchor.after(block);else body.append(block);
+ block.querySelector('#guideContinueNext').onclick=()=>{if(next)chooseTour(next);else showPassport()};
+ block.querySelector('#guideMakeCheckin')?.addEventListener('click',()=>{openLesson('landmarks');const e=document.querySelector('[data-checkin]');e?.scrollIntoView({block:'center'});});
+}
+new MutationObserver(()=>{handleGuideStart();showGuideContinue()}).observe(document.querySelector('#lessonBody'),{childList:true,subtree:false});
+const oldGo=window.goTo;window.goTo=(id)=>{if(route&&id!==route)leaveGuide();sceneForGuide=id;oldGo(id);updateGuideEntry()};
+const oldOpen=window.openLesson;window.openLesson=(id)=>{if(route)leaveGuide();oldOpen(id);updateGuideEntry()};
+new MutationObserver(()=>{if(!lesson.hidden&&route)leaveGuide();updateGuideEntry()}).observe(document.querySelector('#lesson'),{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(updateGuideEntry).observe(document.querySelector('#lessonTitle'),{childList:true,subtree:true});
+new MutationObserver(updateGuideEntry).observe(document.querySelector('#intro'),{attributes:true,attributeFilter:['hidden']});
+document.querySelector('#map').addEventListener('click',()=>{if(!card.hidden)leaveGuide()});document.querySelector('#reset').addEventListener('click',()=>{leaveGuide();sceneForGuide=null});document.querySelector('#progress').addEventListener('click',()=>{if(route)leaveGuide()});
+updateGuideEntry();
