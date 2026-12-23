@@ -155,3 +155,6 @@ The normal northbound route from Oxford Circus to Baker Street travels via Regen
 
 ## V10.42 · first-tap audio continuity
 Explicit playback can continue after a short pack load (at most 3.5 seconds from that click) only if browser user activation remains, the request is still the latest, and the document is visible and not recording. No autoplay-policy override: a long wait or rejected play requests a new tap. Stop, change lesson, open map, background or recording cancels stale playback; the Stop button updates feedback and removes old highlight. Existing MP3s and 26 stamps unchanged. Cross-pack vocabulary for Baker Street is prepared with existing audio. Actual platform handling still needs Safari device testing.
+
+## V10.43 — Accessible sheet focus
+Existing lesson, map, photo, profile and device sheets isolate background controls using inert, preserve nested sheet focus and support keyboard Tab/Shift+Tab and Escape. Based on the [WAI-ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). No new learning feature or data collection.

@@ -37,7 +37,7 @@ let diagState={mode:'diagnostics',phrase:'Welcome to London!',zh:'欢迎来到�
 const escText=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
 function diagStatus(id,text){const e=diag.querySelector('#'+id);if(e)e.textContent=text;}
 function cleanupDevice(){diagEpoch++;if(diagTimer)clearTimeout(diagTimer);diagTimer=null;try{if(diagRec?.state==='recording')diagRec.stop()}catch{}diagStream?.getTracks().forEach(t=>t.stop());diagStream=null;diagRec=null;if(diagURL)URL.revokeObjectURL(diagURL);diagURL=null;diag.querySelector('#devicePlayback')?.pause();stopAudio();}
-function dismissDevice(){cleanupDevice();diag.hidden=true;deviceBtn.setAttribute('aria-expanded','false');if(diagReturnFocus?.isConnected)diagReturnFocus.focus();else if(diagState.mode==='diagnostics')deviceBtn.focus();diagReturnFocus=null;}
+function dismissDevice(){cleanupDevice();diag.hidden=true;window.syncModalFocus();deviceBtn.setAttribute('aria-expanded','false');if(diagReturnFocus?.isConnected)diagReturnFocus.focus();else if(diagState.mode==='diagnostics')deviceBtn.focus();diagReturnFocus=null;}
 function fmtStats(s){return s.renderer+' · '+s.resolution+' · '+s.pixelRatio+'×'+(s.mesh?' · '+s.mesh.resident+'/'+s.mesh.districts+'区已载入':'')}
 window.addEventListener('earth-renderer-change',()=>{
  diagResult.performance='渲染方式已切换，需重新测试';
@@ -89,12 +89,11 @@ function stopDeviceRecord(){
  stopBtn.disabled=true;
  try{if(diagRec.state==='recording')diagRec.stop()}catch(e){diagEpoch++;diagStream?.getTracks().forEach(t=>t.stop());diagStream=null;diagRec=null;diag.querySelector('#deviceRecord').disabled=false;lockDeviceModel(false);diagStatus('deviceRecordState','停止录音失败：'+e.name)}
 }
-function openDevice(mode='diagnostics',phrase='Welcome to London!',zh='欢迎来到伦敦！'){diagReturnFocus=document.activeElement;if(recButton)clearRecord();cleanupDevice();diagState={mode,phrase,zh};diag.hidden=false;deviceBtn.setAttribute('aria-expanded','true');renderDevice();diag.querySelector('#closeDevice').focus()}
+function openDevice(mode='diagnostics',phrase='Welcome to London!',zh='欢迎来到伦敦！'){diagReturnFocus=document.activeElement;if(recButton)clearRecord();cleanupDevice();diagState={mode,phrase,zh};diag.hidden=false;window.syncModalFocus();deviceBtn.setAttribute('aria-expanded','true');renderDevice();diag.querySelector('#closeDevice').focus()}
 window.openVoicePractice=(phrase,zh,mode='guide')=>openDevice(mode==='pronunciation'?'pronunciation':'guide',phrase,zh);
 deviceBtn.onclick=()=>openDevice();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!diag.hidden&&diag.querySelector('#deviceRecord')?.disabled)stopDeviceRecord()});
 window.addEventListener('pagehide',cleanupDevice);
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!diag.hidden)dismissDevice()});
 window.onDeviceAudioState=msg=>{if(!diag.hidden)diagStatus('deviceAudioState',msg)};
 
 queueMobileLayout();

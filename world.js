@@ -1524,9 +1524,53 @@ window.syncSceneRail=(reveal=false)=>{
  }
  return selected;
 };
+// Existing sheets are modal: keep background controls visible but inert, including
+// when a smaller device/profile sheet temporarily covers an open lesson.
+const modalOrder=['deviceOverlay','profileOverlay','lesson','photoOverlay','mapPanel'];
+const modalStart={deviceOverlay:'#closeDevice',profileOverlay:'#profileName',lesson:'#closeLesson',photoOverlay:'#closePhoto',mapPanel:'#closeMap'};
+const modalEnd={deviceOverlay:'#closeDevice',profileOverlay:'#skipProfile',lesson:'#closeLesson',photoOverlay:'#closePhoto',mapPanel:'#closeMap'};
+const modalInert=new Set();
+function currentModal(){return modalOrder.map(id=>document.getElementById(id)).find(el=>el&&!el.hidden)||null;}
+window.syncModalFocus=()=>{
+ if(document.documentElement.dataset.boot!=='ready')return;
+ const modal=currentModal(),keep=new Set();
+ if(modal){
+  for(let node=modal;node&&node!==document.body;node=node.parentElement){
+   for(const sibling of node.parentElement.children){
+    if(sibling!==node&&!['SCRIPT','STYLE','LINK','AUDIO'].includes(sibling.tagName)&&sibling.id!=='toast')keep.add(sibling);
+   }
+  }
+ }
+ for(const el of modalInert)if(!keep.has(el)){el.inert=false;modalInert.delete(el);}
+ for(const el of keep)if(!el.inert){el.inert=true;modalInert.add(el);}
+};
+function modalTabStops(modal){
+ return [...modal.querySelectorAll('button,input,textarea,select,a[href],summary,[tabindex],audio[controls],video[controls]')]
+ .filter(el=>!el.disabled&&el.tabIndex>=0&&!el.closest('[hidden],[inert]')&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible');
+}
+document.addEventListener('keydown',e=>{
+ const modal=currentModal();if(!modal||document.documentElement.dataset.boot!=='ready'||e.defaultPrevented)return;
+ if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();modal.querySelector(modalEnd[modal.id])?.click();return;}
+ if(e.key!=='Tab')return;
+ const stops=modalTabStops(modal),first=stops[0],last=stops.at(-1),active=document.activeElement;
+ if(!first){e.preventDefault();return;}
+ if(!modal.contains(active)||(!e.shiftKey&&active===last)||(e.shiftKey&&active===first)){
+  e.preventDefault();(e.shiftKey?last:first).focus();
+ }
+},true);
+document.addEventListener('focusin',e=>{
+ const modal=currentModal();if(modal&&document.documentElement.dataset.boot==='ready'&&!modal.contains(e.target)){
+  modal.querySelector(modalStart[modal.id])?.focus({preventScroll:true});
+ }
+});
+document.addEventListener('DOMContentLoaded',()=>{
+ const obs=new MutationObserver(()=>window.syncModalFocus());
+ for(const id of modalOrder){const el=document.getElementById(id);if(el)obs.observe(el,{attributes:true,attributeFilter:['hidden']});}
+ window.syncModalFocus();
+});
 window.closeRouteMap=(restoreFocus=false)=>{
  const map=document.querySelector('#mapPanel'),button=document.querySelector('#map');if(!map||map.hidden)return;
- map.hidden=true;button.setAttribute('aria-expanded','false');if(restoreFocus)button.focus({preventScroll:true});
+ map.hidden=true;window.syncModalFocus();button.setAttribute('aria-expanded','false');if(restoreFocus)button.focus({preventScroll:true});
 };
 window.goTo=(id)=>{clearManualInput();if(!started)begin();currentScene=id;const p=framing(id);setZoom(id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.78:id==='museum'&&!isPortrait()?1.24:!isPortrait()&&W<951&&H<510&&['landmarks','towerbridge'].includes(id)?.83:1);if(Math.abs(cam.x-p[0])>50||isPortrait()||['immigration','baggage','airporttrain'].includes(id)){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottingbook'?'Notting Hill · Travel Books':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':id==='magicplatform'?'King’s Cross · 9¾ 站台':id==='camriver'?'River Cam · Bridge of Sighs':id==='camturing'?'King’s College · Alan Turing':id==='camnewton'?'Trinity College · Newton':id==='poetscorner'?'Westminster Abbey · 诗人角':id==='poetsausten'?'Poets’ Corner · 简·奥斯汀':id==='poetsshakespeare'?'Poets’ Corner · 莎士比亚与文学':id==='artchair'?'National Gallery · 梵高椅子':id==='artsun'?'National Gallery · 向日葵':id==='artmonet'?'National Gallery · 莫奈睡莲池':window.lessons?.[id]?.en)||'Bloomsbury Square';window.closeRouteMap();sceneTools(id);window.syncSceneRail(true);dirty=true};
 window.magicApproach=()=>{if(currentScene!=='magicplatform')window.goTo('magicplatform');setZoom(1);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=2300;cam.z=4.8;cam.y=1.83;cam.yaw=0;cam.pitch=.035;dest=null;dirty=true;}else{dest={x:2300,z:4.8,yaw:0,pitch:.035,eye:1.83};dirty=true;}};
@@ -1536,10 +1580,10 @@ document.querySelector('#camMove').onclick=()=>{if(currentScene!=='camriver')ret
 document.querySelector('#poetsReturn').onclick=()=>window.openLesson(currentScene);document.querySelector('#artReturn').onclick=()=>window.openLesson(currentScene);document.querySelector('#magicReturn').onclick=()=>window.openLesson('magicplatform');
 document.querySelector('#zoomIn').onclick=()=>setZoom(zoom*1.16);document.querySelector('#zoomOut').onclick=()=>setZoom(zoom/1.16);
 document.querySelector('#recenter').onclick=()=>currentScene?window.goTo(currentScene):document.querySelector('#reset').click();
-document.querySelector('#livePhoto').onclick=()=>{let info=window.photoInfo?.[currentScene];if(!info)return;document.querySelector('#photoHeading').textContent=info[1];const img=document.querySelector('#photoImage');img.src=info[0];img.alt=info[1];document.querySelector('#photoCaption').textContent=info[2];document.querySelector('#photoOverlay').hidden=false;document.querySelector('#closePhoto').focus()};
-document.querySelector('#closePhoto').onclick=()=>{document.querySelector('#photoOverlay').hidden=true;document.querySelector('#livePhoto').focus()};
-document.querySelector('#photoToLesson').onclick=()=>{document.querySelector('#photoOverlay').hidden=true;if(currentScene)window.openLesson(currentScene)};
+document.querySelector('#livePhoto').onclick=()=>{let info=window.photoInfo?.[currentScene];if(!info)return;document.querySelector('#photoHeading').textContent=info[1];const img=document.querySelector('#photoImage');img.src=info[0];img.alt=info[1];document.querySelector('#photoCaption').textContent=info[2];document.querySelector('#photoOverlay').hidden=false;window.syncModalFocus();document.querySelector('#closePhoto').focus()};
+document.querySelector('#closePhoto').onclick=()=>{document.querySelector('#photoOverlay').hidden=true;window.syncModalFocus();document.querySelector('#livePhoto').focus()};
+document.querySelector('#photoToLesson').onclick=()=>{document.querySelector('#photoOverlay').hidden=true;window.syncModalFocus();if(currentScene)window.openLesson(currentScene)};
 
 document.querySelector('#reset').onclick=()=>{clearManualInput();if(!started)begin();currentScene=null;window.closeRouteMap();window.syncSceneRail();document.querySelector('#places').scrollTo({left:0,behavior:'instant'});setZoom(1);sceneTools(null);if(Math.abs(cam.x)>50){cam.x=0;cam.z=18;cam.yaw=0;cam.pitch=.035;dest=null;}else dest={x:0,z:18,yaw:0};document.querySelector('#locName').textContent='Bloomsbury Square';dirty=true};
-document.querySelector('#map').onclick=()=>{let m=document.querySelector('#mapPanel');if(!m.hidden){window.closeRouteMap(true);return;}m.hidden=false;document.querySelector('#map').setAttribute('aria-expanded','true');document.querySelector('#closeMap').focus({preventScroll:true});};document.querySelector('#closeMap').onclick=()=>window.closeRouteMap(true);
+document.querySelector('#map').onclick=()=>{let m=document.querySelector('#mapPanel');if(!m.hidden){window.closeRouteMap(true);return;}m.hidden=false;window.syncModalFocus();document.querySelector('#map').setAttribute('aria-expanded','true');document.querySelector('#closeMap').focus({preventScroll:true});};document.querySelector('#closeMap').onclick=()=>window.closeRouteMap(true);
 window.worldDebug={cam,faces,points,render,goTo:window.goTo,get rowan(){return guidePose?{...guidePose,walking:guideWalking}:null},get renderer(){return gpu?'WebGL (depth-buffered)':'Canvas perspective fallback'},stats:performanceStats,benchmark,setQuality};

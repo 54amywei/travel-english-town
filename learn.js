@@ -193,7 +193,7 @@ let sheetInvoker=null;
 function showLessonSheet(){
  if(lesson.hidden){const active=document.activeElement;sheetInvoker=active?.closest('#mapPanel')?document.querySelector('#map'):active;}
  window.closeRouteMap?.();
- lesson.hidden=false;
+ lesson.hidden=false;window.syncModalFocus();
  // On touch and keyboard both, keep the sheet's starting focus on the close control, without scrolling.
  document.querySelector('#closeLesson').focus({preventScroll:true});
 }
@@ -347,7 +347,7 @@ window.openWord=(p)=>{
  else{audioState(hasRecorded?'内置英式音频已就绪 · 点击播放':'设备朗读 · 此词暂无内置录音');listen(p.english);}
 }
 function closeLesson(){
- audioState('准备播放');stopAudio();clearRecord();lesson.hidden=true;current=null;state();
+ audioState('准备播放');stopAudio();clearRecord();lesson.hidden=true;window.syncModalFocus();current=null;state();
  const selected=window.syncSceneRail?.(true),invoker=sheetInvoker;sheetInvoker=null;
  // Header/home controls retain focus; scene journeys use the visible current destination.
  const returnTo=invoker?.isConnected&&invoker.getClientRects().length&&getComputedStyle(invoker).visibility!=='hidden'&&!invoker.closest('#mapPanel,#lesson,#places,#labels')&&invoker.matches('button,summary,a')?invoker:selected;
@@ -714,8 +714,9 @@ function persistProfile(changes={}){
 }
 function syncProfileUI(){const hint=document.querySelector('#introProfileHint');hint.textContent=localProfile.registered?'护照已领取 · '+(localProfile.name||'旅行学员')+' · 数据只在本机':'26章 · 英式音频 · 不需实名 · 进度保存在本机'}
 function previewAvatar(url){profileAvatar.hidden=!url;avatarBadge.hidden=!!url;if(url)profileAvatar.src=url;else profileAvatar.removeAttribute('src')}
-function showProfile(next=null){stopAudio();clearRecord();refreshProfileStorage();profileNext=next;avatarEpoch++;pendingAvatar=localProfile.avatar;document.querySelector('#profileName').value=localProfile.name;document.querySelector('#avatarFile').value='';previewAvatar(pendingAvatar);profileOverlay.hidden=false;document.querySelector('#profileName').focus()}
-function finishProfile(save){avatarEpoch++;if(save){persistProfile({name:document.querySelector('#profileName').value.trim().slice(0,35),avatar:pendingAvatar,registered:true});}else if(!localProfile.registered){persistProfile({registered:true})}profileOverlay.hidden=true;syncProfileUI();const next=profileNext;profileNext=null;if(next){goTo(next);openLesson(next)}else if(!lesson.hidden)showPassport()}
+let profileInvoker=null;
+function showProfile(next=null){profileInvoker=document.activeElement;stopAudio();clearRecord();refreshProfileStorage();profileNext=next;avatarEpoch++;pendingAvatar=localProfile.avatar;document.querySelector('#profileName').value=localProfile.name;document.querySelector('#avatarFile').value='';previewAvatar(pendingAvatar);profileOverlay.hidden=false;window.syncModalFocus();document.querySelector('#profileName').focus()}
+function finishProfile(save){avatarEpoch++;if(save){persistProfile({name:document.querySelector('#profileName').value.trim().slice(0,35),avatar:pendingAvatar,registered:true});}else if(!localProfile.registered){persistProfile({registered:true})}profileOverlay.hidden=true;window.syncModalFocus();syncProfileUI();const next=profileNext,invoker=profileInvoker;profileNext=null;profileInvoker=null;if(next){goTo(next);openLesson(next)}else if(!lesson.hidden){showPassport();document.querySelector('#editProfile')?.focus({preventScroll:true})}else if(invoker?.isConnected)invoker.focus({preventScroll:true})}
 document.querySelector('#avatarFile').addEventListener('change',async e=>{let file=e.target.files?.[0];if(!file)return;if(file.size>8*1024*1024){notify('请选择小于8MB的头像图片');return}if(file.type==='image/svg+xml'||!file.type.startsWith('image/')){notify('请选择 JPG、PNG 或 WebP 图片');return}
  const epoch=++avatarEpoch,url=URL.createObjectURL(file),img=new Image();try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});if(epoch!==avatarEpoch||profileOverlay.hidden)return;let c=document.createElement('canvas');c.width=c.height=256;let g=c.getContext('2d');g.fillStyle='#f3e8cb';g.fillRect(0,0,256,256);let edge=Math.min(img.naturalWidth,img.naturalHeight);g.drawImage(img,(img.naturalWidth-edge)/2,(img.naturalHeight-edge)/2,edge,edge,0,0,256,256);pendingAvatar=c.toDataURL('image/jpeg',.84);previewAvatar(pendingAvatar);notify('头像已裁剪，原图及定位信息不会保存')}catch{notify('这类图片暂不能读取，请选择 JPG 或 PNG')}finally{URL.revokeObjectURL(url)}});
 document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{avatarEpoch++;let c=document.createElement('canvas');c.width=c.height=256;let g=c.getContext('2d');g.fillStyle='#264e45';g.fillRect(0,0,256,256);g.strokeStyle='#ceaf73';g.lineWidth=13;g.beginPath();g.arc(128,128,108,0,Math.PI*2);g.stroke();g.fillStyle='#f1d49a';g.font='bold 128px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillText(b.textContent,128,134);pendingAvatar=c.toDataURL('image/jpeg',.84);previewAvatar(pendingAvatar);});
@@ -742,7 +743,7 @@ function syncSharedStudy({clearedPassport=false,clearedProfile=false,force=false
  const previousName=localProfile.name,oldPassport=passportRaw,oldProfile=profileRaw,p=refreshPassportStorage(clearedPassport),u=refreshProfileStorage(clearedProfile);
  clearedPassport=clearedPassport||oldPassport!=null&&passportRaw===null;clearedProfile=clearedProfile||oldProfile!=null&&profileRaw===null;
  try{const id=localStorage.getItem(lastMissionKey);lastMission=allMissions.includes(id)?id:null}catch{}
- if(clearedProfile){avatarEpoch++;pendingAvatar='';profileNext=null;profileOverlay.hidden=true;document.querySelector('#profileName').value='';document.querySelector('#avatarFile').value='';previewAvatar('');}
+ if(clearedProfile){avatarEpoch++;pendingAvatar='';profileNext=null;profileOverlay.hidden=true;window.syncModalFocus();document.querySelector('#profileName').value='';document.querySelector('#avatarFile').value='';previewAvatar('');}
  if(p||u||clearedPassport||clearedProfile){syncProfileUI();state();
   if(!lesson.hidden&&body.querySelector('.passport-cover')){
    if(clearedPassport||clearedProfile){showPassport();notify('其他学习页面已清除本机记录，当前页面已同步。')}
