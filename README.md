@@ -82,3 +82,6 @@ Reframed arrivals, baggage reclaim and onward rail on compact screens. The arriv
 
 ## V10.22 · One-screen journey home
 Compact title and tagline; the primary learning action, next-step progress, Rowan guide, four illustrated destination cards and two utility buttons are prioritised. The existing secondary disclosure contains the four other destinations, full study-tour explanation and Christmas route animation. No learning, storage, media or passport-rule changes.
+
+## V10.23 · Hotel and Baker Street scene polish
+Clears the hotel entrance sightline and details the threshold and luggage, encloses the Tube model with a ceiling and supports, separates the northbound Baker Street direction board from the learning marker, and improves the compact-screen detective and dialogue labels. The existing northbound Oxford Circus–Baker Street route is consistent with [TfL’s Bakerloo route](https://tfl.gov.uk/tube/route/bakerloo). No new scene, exercise, media or passport rule.

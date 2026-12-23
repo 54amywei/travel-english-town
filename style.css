@@ -495,3 +495,8 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
  #world #intro.journey-home #homeExplore{grid-area:6/2;align-self:start}
  #world #intro.journey-home #homeExplore[open]{grid-area:7/1/8/3}
 }
+
+/* V10.23: keep active street dialogue labels readable, with a complete touch target. */
+#world.town-focus .hotspot{width:max-content;max-width:150px;min-height:44px}
+#world.town-focus .hotspot.object{max-width:126px;min-height:44px}
+#world.town-focus .hotspot>span{overflow-wrap:normal;word-break:normal}
