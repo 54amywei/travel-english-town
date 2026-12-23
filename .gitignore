@@ -1,0 +1,34 @@
+# Keep local collaboration notes and QA material out of the public site.
+/Travel-Team/
+/.private/
+AGENTS.md
+HANDOFF.md
+PLAN.md
+DESIGN.md
+PROGRESS.md
+REVIEW.md
+RESULTS.md
+ROADMAP.md
+/docs/internal/
+/reports/
+/reviews/
+/tests/
+*.spec.[cm]js
+*.spec.js
+*.spec.ts
+playwright.config.*
+/summary.cjs
+/Run.command
+/playwright-report/
+/test-results/
+/results/
+/blob-report/
+/Travel-Team.zip
+/Travel-QA.zip
+
+# Local environment
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
