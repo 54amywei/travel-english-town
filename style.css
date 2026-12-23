@@ -91,3 +91,28 @@
 .guide-continue{padding:13px 14px;background:#e8ede1;border:1px solid #b4c8b1;border-radius:14px;margin:13px 0}
 .guide-continue b{font:700 18px Georgia,serif;color:#2b5544}.guide-continue p{font-size:13px;line-height:1.5;margin:6px 0}
 .guide-continue button{margin:5px 0}
+/* V10 on-device diagnostics and guided speaking, accessible touch targets. */
+header .device-check{flex:0 0 auto;margin-left:4px;border:1px solid #c8beaa;background:#f0eee2;color:#315649;font-weight:700;border-radius:34px;min-height:40px;padding:7px 10px;font-size:12px}
+header .progress{margin-left:auto}
+#deviceOverlay{position:fixed;inset:0;z-index:80;background:#142f2ac7;display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(3px)}
+#deviceOverlay[hidden]{display:none!important}
+.deviceSheet{background:#fcf9ee;color:#243e35;width:min(100%,510px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border-radius:22px;padding:15px 16px 18px;box-shadow:0 20px 65px #09271b80}
+.deviceTop{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e0dac8;padding-bottom:8px}
+.deviceTop small{font-size:10px;letter-spacing:1.25px;color:#537469;font-weight:800}.deviceTop h2{margin:3px 0;font:700 24px Georgia,serif}
+#closeDevice{width:42px;height:42px;border:1px solid #d4ccb8;background:#f3eddb;border-radius:50%;font-size:25px}
+.deviceIntro{font-size:13px;color:#425e50;line-height:1.45;margin:10px 0}
+.deviceBlock{border:1px solid #d9d8c7;border-radius:13px;padding:11px;margin:8px 0;background:#fffdf6}
+.deviceBlock>b{font-size:14px;display:block;margin-bottom:7px}
+.devicePhrase{padding:9px;background:#e9eee3;border-radius:9px;display:flex;flex-direction:column;gap:4px}.devicePhrase strong{font-size:16px;line-height:1.25}.devicePhrase small{font-size:12px;color:#547264}
+.deviceActions{display:flex;gap:7px;margin:7px 0}.deviceActions button{flex:1;min-height:44px;padding:9px 8px;font-size:13px}
+.deviceStatus{font-size:12px;color:#496355;margin:6px 0;line-height:1.45;overflow-wrap:anywhere}.deviceBlock audio{width:100%;margin:7px 0}.deviceBlock [hidden]{display:none!important}
+.deviceBlock select{width:100%;border:1px solid #c8c8b5;min-height:44px;border-radius:9px;background:#f6f4e9;font-size:16px;margin:5px 0;padding:7px}
+#deviceReport{font:12px system-ui;width:100%;height:95px;background:#f4f2e7;border:1px solid #d7d2c0;border-radius:8px;padding:8px;resize:none}
+#deviceCopy,#deviceReplay{min-height:44px;width:100%;font-size:13px}
+.guide-phrase [data-guide-record]{min-width:44px;padding:4px;font-size:19px}
+@media(max-width:425px){header{padding:0 8px;gap:4px}.brand small{font-size:9px}.brand b{font-size:16px}header .device-check{font-size:11px;padding:6px 8px;min-height:44px;white-space:nowrap}.progress{font-size:11px;padding:7px 6px;white-space:nowrap}.guide-phrase{gap:4px}.guide-phrase button{font-size:11px;min-width:42px}.guide-phrase [data-guide-record]{min-width:40px;font-size:18px}}
+.local-backup{margin:13px 0;padding:12px 13px;background:#edf0e7;border:1px solid #c3d2bc;border-radius:14px;color:#284c3f}
+.local-backup h3{margin:4px 0;font-size:17px}.local-backup>small{font-size:11px;color:#60756a}.local-backup p{font-size:13px;line-height:1.5;margin:7px 0}
+.backupActions{display:flex;gap:7px;margin:8px 0;position:relative}.backupActions button,.backupFile{flex:1;display:grid;place-items:center;min-height:44px;padding:8px;background:#fffdf5;border:1px solid #bdcdb8;border-radius:9px;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+.local-backup details{font-size:12px;margin-top:7px}.local-backup summary{font-weight:700;cursor:pointer}
+.backupPaste textarea,.backupText{display:block;width:100%;min-height:80px;resize:vertical;border:1px solid #a9b9a8;border-radius:8px;padding:8px;margin:6px 0;background:#fffdf7;font:12px monospace}.backupText[hidden]{display:none!important}.backupPaste label{display:block;font-size:12px;margin:7px 0 3px}.backupPaste button{min-height:44px}

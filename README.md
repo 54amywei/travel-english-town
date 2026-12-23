@@ -9,3 +9,9 @@ Official Santa celebration: https://santaclausvillage.info/news/santas-grand-dep
 
 ## V9 · Rowan guided fieldwork
 Optional original 3D fox companion, six mini-tours with thirteen stops: Gatwick arrivals, Big Ben textbook landmark, Baker Street, National Gallery Turner/£20, Cambridge Trinity and York Christmas. Learn one short exchange at each stop, then take the original mission quiz to earn that stamp. Guided route completion never grants additional stamps. All 26 scenes still need a stamp before the individual PNG certificate unlocks. Uses the same local progress keys as V7. No new photographs or film/TV stills. All guide visuals are original procedural geometry.
+
+## V10 · mobile beta / local-only records
+- Original Rowan smooth surface normals, eye blink, tail/breathing movement and speech gesture; detailed programmatic Elizabeth Tower clock and Gothic detail, Cambridge gate masonry, winter market counters/decor.
+- Only visible district GPU mesh is initially compiled. A bounded district cache retains up to five districts on portrait screens (including Rowan), and automatic resolution responds to sustained slow frames. Flow/detail modes in the in-page Device Check. Frame submission measurements are not standardized FPS or a physical iPhone certification.
+- Device Check can test normal and slow pre-recorded audio, request mic only on explicit tap, record up to 8 seconds and replay locally. No voice assessment or uploads. Guide exercises also have a record-and-compare button.
+- Learners may export minimal local JSON backup (completed scene IDs, stamp dates and textbook check-in IDs only), copy/paste or import it with a preview/explicit merge. No nickname, avatar, raw voice, device ID or exact location in backups. Local deletion requires confirmation. Backup records and certificates are self-study memorabilia, not verified school credentials. No central learner backend or analytics is enabled. The V7/V9 storage keys are retained.
