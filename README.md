@@ -73,3 +73,6 @@ Original Gothic learning room inspired by Poets' Corner: observe vaults/stained 
 ## V10.19 · Postcard studio
 - Landmark check-ins (Big Ben and Tower Bridge) now offer an original blue-hour vector illustration or the existing 3D scene capture, white-margin front, writable English verso, original decorative non-postal stamp and separate front/back PNG saves. Optional local avatar/name default off, no real address field, message remains in current page only. Check-in state unchanged, no additional passport stamp. The real souvenir is layout inspiration only; no brand/photo or postage image copied.
 - Fixed a mobile notification layout: top and bottom constraints previously stretched the toast across the page; now it hugs message content.
+
+## V10.20 · Featured journey homepage
+- Based on real iPhone feedback, restore a lively editorial travel poster: four big color-coded original vector destination cards (textbook postcards, York magic, coastal hiking and Notting Hill), strong dynamic journey CTA, compact guide and profile/library tools, four secondary destinations folded. All original app behavior and 26-stamp/resume logic preserved. No new image or personal materials.

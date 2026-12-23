@@ -393,3 +393,50 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 
 /* V10.19 original two-sided postcard studio */
 .postcard-studio{background:#f9f3e7}.postcard-choices{border:1px solid #d8c8a7;padding:10px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0;margin:10px 0}.postcard-choices legend{font-size:13px;font-weight:700}.postcard-choices label{display:flex;gap:7px;align-items:center;padding:8px 5px;min-height:60px;border:1px solid #cebea1;border-radius:9px;background:#fffaf0;font-size:13px;overflow-wrap:anywhere;min-width:0}.postcard-choices label:has(input:checked){border:2px solid #2d6856;background:#deeadb}.postcard-choices small{font-size:10px;color:#62766b}.postcard-writing label{font-size:15px;font-weight:700;color:#32594c;display:block}.postcard-writing textarea{display:block;width:100%;max-width:100%;min-height:132px;resize:vertical;border-radius:10px;border:1px solid #b4b7a4;background:white;color:#213e38;padding:11px;font:16px/1.5 Georgia,system-ui;box-sizing:border-box}.postcard-writing small{display:block;margin:5px 0;color:#66756d}.postcard-identity{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.45;margin:12px 0;min-height:44px}.postcard-identity input{flex-shrink:0}.postcard-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.postcard-tabs button{min-height:44px}.postcard-tabs [aria-pressed=true]{background:#214d45;color:#fff7e7}.postcard-output img{border:1px solid #d5c8a8;border-radius:8px;width:100%;height:auto;box-shadow:0 4px 10px #28362d1b}.postcard-output .certificate-download{display:inline-flex;min-height:44px;align-items:center;justify-content:center;margin:4px 5px 4px 0;padding:0 12px;max-width:100%;overflow-wrap:anywhere}.postcard-studio button{min-height:44px}.postcard-choices input{accent-color:#275747;width:18px;height:18px;flex-shrink:0}
+
+/* V10.20 editorial travel poster: featured scenes visible without unfolding the utility menu. */
+#world #intro.journey-home{padding:14px;gap:7px;background:linear-gradient(160deg,#fff9e8 0%,#f5edda 65%,#f9f0df);border-color:#cbb68b;max-width:560px}
+#world #intro.journey-home .eyebrow{order:0;font-size:10px;letter-spacing:.15em;display:flex;justify-content:center;gap:8px}
+#world #intro.journey-home .eyebrow span{color:#bc8f38}
+#world #intro.journey-home h1{order:1;font-size:clamp(24px,6vw,32px);line-height:1.15;letter-spacing:-.045em;margin:2px 0}
+#world #intro.journey-home .intro-sub{order:2;font-style:normal;font-size:12px;line-height:1.52;color:#625f4a;margin:1px 0 3px}
+#world #intro.journey-home .intro-sub em{font-family:Georgia,serif;font-size:13px;color:#876b47}
+#world #intro.journey-home #bootStatus{order:3}
+#world #intro.journey-home #start{order:4;min-height:54px;border-radius:15px;padding:9px 10px;background:linear-gradient(130deg,#153f39,#256257);box-shadow:0 3px 0 #1538302c;color:#fffaf0;font-size:15px;line-height:1.27}
+#world #intro.journey-home #start span{display:inline-block;margin-top:2px;font-size:11px;color:#f6dba9;line-height:1.2}
+#world #intro.journey-home .home-resume{order:5;margin:0;text-align:center;font-size:11px;line-height:1.25;color:#537264}
+#world #intro.journey-home #homeHow{order:6;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:5px;font-size:10.5px;line-height:1.2;margin:1px 0;letter-spacing:.01em}
+#world #intro.journey-home #homeHow span{background:none;padding:0;color:#586c5f}
+#world #intro.journey-home #homeHow i{color:#b18b4d;font-style:normal;font-weight:800;font-size:13px}
+#world #intro.journey-home #homeGuide{order:7;min-height:44px;margin:0;padding:7px 10px;border:1px solid #d6bd89;border-radius:12px;background:#edddba;font-size:13px;color:#254d41}
+#world #intro.journey-home .home-featured{order:8;text-align:left;min-width:0}
+.featured-heading{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:2px 0 6px}
+.featured-heading h2{font-size:15px;color:#244e43;margin:0;font-weight:800;letter-spacing:.01em}
+.featured-heading>span{font:700 8px Georgia,serif;letter-spacing:.12em;color:#917244;white-space:nowrap}
+.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.journey-tile{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:flex-start;min-height:97px;text-align:left;border-radius:14px;padding:10px 7px 10px 10px;box-shadow:0 2px 1px #3c49331b;border:1px solid #00000014}
+.journey-tile .tile-copy{position:relative;z-index:2;display:grid;gap:4px;min-width:0;max-width:100%;line-height:1.2}
+.journey-tile .tile-copy small{font:700 9px/1 Georgia,serif;letter-spacing:.1em;color:inherit;opacity:.93;margin-bottom:2px}
+.journey-tile .tile-copy b{font-size:14px;font-weight:800;line-height:1.23;overflow-wrap:anywhere;text-shadow:0 1px 0 #ffffff10}
+.journey-tile .tile-copy>span{font-size:10px;max-width:97px;line-height:1.22;color:inherit;opacity:.88;overflow-wrap:anywhere}
+.journey-tile .tile-art{position:absolute;right:-4px;bottom:-3px;width:70px;height:65px;z-index:1;pointer-events:none}
+.journey-tile .tile-arrow{position:absolute;right:7px;top:6px;color:inherit;font:700 13px/1 system-ui;opacity:.8}
+.journey-tile.tile-london{background:linear-gradient(145deg,#e9c87a,#f5e2ab);color:#403b25}
+.journey-tile.tile-york{background:linear-gradient(145deg,#943e46,#702938);color:#fff1d4}
+.journey-tile.tile-coast{background:linear-gradient(145deg,#b8d8e0,#dcece5);color:#204f5c}
+.journey-tile.tile-notting{background:linear-gradient(145deg,#e1e6cc,#b9d0ba);color:#315b48}
+.journey-tile:focus-visible{outline:3px solid #b77024;outline-offset:2px}
+.journey-tile:active{transform:translateY(1px)}
+#world #intro.journey-home .home-utility{order:9;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#world #intro.journey-home .home-utility button{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;min-height:44px;border:1px solid #d3c7ac;border-radius:11px;background:#fff9ea;padding:7px 4px;font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+#world #intro.journey-home .home-utility b{font-weight:650;color:#315747}
+#world #intro.journey-home #homeExplore{order:10;background:#f4ead4;padding:5px 10px;border:1px solid #d5c5a5;border-radius:11px}
+#world #intro.journey-home #homeExplore summary{text-align:left;min-height:44px;padding:7px 2px;font-size:12px;line-height:1.3}
+#world #intro.journey-home #homeExplore summary span{font-size:10px;margin:3px 0 0 13px;color:#74684f}
+#world #intro.journey-home .santa-flight{order:11;margin:0}
+#world #intro.journey-home>small{order:12;margin:0!important}
+@media(max-width:390px){.journey-tile .tile-copy b{font-size:13px}.journey-tile .tile-art{width:62px;height:60px}.journey-tile{min-height:95px;padding-left:8px}.journey-tile .tile-copy>span{font-size:9.5px}}
+@media(min-width:651px){#world #intro.journey-home{max-width:660px;padding:20px}.journey-tile{min-height:114px;padding:14px}.journey-tile .tile-art{width:104px;height:94px;right:1px}.journey-tile .tile-copy b{font-size:17px}.journey-tile .tile-copy>span{font-size:12px;max-width:150px}.featured-heading h2{font-size:18px}}
+@media(max-height:470px) and (orientation:landscape){#world #intro.journey-home{max-width:640px;padding:12px}.journey-tile{min-height:84px}.journey-tile .tile-art{width:74px;height:66px}.journey-tile .tile-copy b{font-size:14px}}
+
+#world #intro.journey-home .home-utility #libraryStart{order:0}#world #intro.journey-home .home-utility #setupProfile{order:1}
