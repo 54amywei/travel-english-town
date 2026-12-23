@@ -61,3 +61,7 @@ Original Gothic learning room inspired by Poets' Corner: observe vaults/stained 
 ### V10.15 · 研学进度与重试
 地图路线清单和研学日志显示对应课程的印章。跟读入口前移，未通过时可从互动首题重做，也可回看示范。调整小屏幕导航、公告链接和场景标签。沿用原有本地护照记录及 26 章完成条件。
 
+
+## V10.17 · Notting Hill travel bookshop
+- Original 3D independent bookshop interior, simulated selection/price/card payment, three optional stages, two preloaded embedded English phrases, no extra stamp and return to existing street and 26 mandatory lessons. Source: [Visit London Notting Hill area guide](https://www.visitlondon.com/things-to-do/london-areas/notting-hill). No private address or film assets, no new audio/photo.
+- Hotel optional next/finish buttons guard repeated taps and advance at most once.
