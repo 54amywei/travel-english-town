@@ -111,3 +111,7 @@ The original Seven Sisters overlook, Notting Hill travel bookshop and Windsor co
 ## V10.30 · Theatre and station composition
 
 Reframed the existing Sondheim Theatre, King’s Cross departure concourse and Platform 9¾ photo stop on compact layouts. Existing learning markers avoid signs and the trolley, and the station staff and theatre usher are easier to find. No new activity, asset, audio or stamp.
+
+## V10.31 · Service and festive composition
+
+Corrected the existing car-hire lesson view that opened behind a bus; an original hire counter and parked car now provide the visual context. Reframed the pharmacy and existing Christmas market. No new lesson, asset, or stamp.
