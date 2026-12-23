@@ -233,3 +233,13 @@ header .progress{margin-left:auto}
 @media(max-width:950px) and (max-height:510px){
  #sceneTools{bottom:auto;top:calc(var(--bar-height) + 8px)}
 }
+
+/* Windsor Christmas cultural archive: original scene and brief attributed historical excerpts. */
+.home-destinations .windsor-entry{grid-column:1/-1;background:#e7d9b8;color:#284b3c;min-height:44px}
+.windsor-hero{display:grid;gap:9px;border-radius:15px;padding:16px;margin:12px 0;background:linear-gradient(150deg,#263d49,#315a48);color:#fcf0d6}
+.windsor-hero .memory-label{color:#e8cc87}.windsor-emblem{font-size:46px;text-align:center;color:#e3c37f}.windsor-hero h3{margin:0;font:700 23px Georgia,serif}.windsor-hero p{margin:0;line-height:1.5}.windsor-hero .ref{color:#f8df9d}
+.windsor-card{display:grid;gap:10px;border:1px solid #d8c9af;background:#faf3e5;padding:13px;border-radius:13px;margin:12px 0}.windsor-card h3,.windsor-card p{margin:0;line-height:1.5}
+.windsor-card article{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid #d7c9ab}
+.windsor-year{align-self:start;font:700 20px Georgia,serif;color:#fff4dc;background:#315449;border-radius:7px;padding:8px 3px;text-align:center}
+.windsor-card article strong{font-weight:800;line-height:1.3}.windsor-card article p{font-size:13px;margin:5px 0}.windsor-card blockquote{margin:8px 0;padding:8px 10px;border-left:3px solid #bc9d5d;background:#eee4cd;font:italic 16px/1.45 Georgia,serif}
+.windsor-speech{background:#e5eddf;border-radius:9px;padding:10px;display:grid;gap:6px}.windsor-speech p:first-of-type{font-size:20px;line-height:1.3}.windsor-speech b{color:#925743}.windsor-speech small{font-size:11px;color:#5f7563}.windsor-challenge{display:grid;gap:8px}.windsor-challenge .option{min-height:44px}

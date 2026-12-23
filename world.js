@@ -696,6 +696,48 @@ plaque(1794,4.23,-7.12,6.8,.82,'#253b54','WELCOME TO LONDON',.40,'#f5e0a5');
 spot('immigration',1794,4.70,-6.92,'','Welcome to London','入境欢迎语');
 for(let x=1498.06;x<=1501.95;x+=3.84){for(let z of [-9,-3,3,9]){box(x,2.67,z,.11,.15,1.36,'#ac986f');box(x,3.05,z,.18,.20,1.62,'#645244');}}
 
+
+// Windsor Castle: interpretive limestone Round Tower, fortified walls and chapel,
+// with tasteful seasonal courtyard decorations inspired by the royal Christmas tradition.
+district(2200,'#b4af9b');cobbles(2200,-2,22,43,['#b9b1a4','#c3baa9','#a59f93','#d0c4af']);
+const wStone='#9f9d8f',wTrim='#c7bdaa',wDark='#59666c';
+function windsorBattlement(x,y,z,w){box(x,y,z,w,.26,.65,wTrim);for(let off=-w/2+.42;off<w/2;off+=1.30)box(x+off,y+.26,z,.69,.72,.66,wStone);}
+function windsorWall(x,z,w,h){box(x,0,z,w,h,1.8,wStone);box(x,h-.3,z,w+.16,.28,2.0,wTrim);windsorBattlement(x,h,z+.65,w);for(let y=.45;y<h-.4;y+=.55){box(x,y,z+.91,w,.036,.045,'#827f74');for(let xx=x-w/2+.55+(Math.round(y*100)%2)*.44;xx<x+w/2;xx+=1.12)box(xx,y,z+.93,.044,.51,.024,'#88857a');}}
+windsorWall(2187,-8.6,15,5.8);windsorWall(2211,-8.6,17,5.8);
+for(let xx of [2180,2220]){cyl(xx,0,-8.5,1.6,7.6,wStone,20);cyl(xx,7.3,-8.5,1.76,.32,wTrim,20);for(let k=0;k<10;k++){let a=k*Math.PI/5;box(xx+1.43*Math.cos(a),7.62,-8.5+1.43*Math.sin(a),.59,.72,.48,wStone,-a+Math.PI/2);}}
+// Central gateway and wall returns at the foot of the Round Tower.
+for(let x of [2197.25,2202.75]){box(x,0,-7.4,1.66,4.85,1.65,wStone);box(x,4.75,-7.4,1.84,.28,1.83,wTrim);box(x,5.03,-6.8,1.15,.63,.65,wStone)}
+box(2200,3.78,-7.4,6.4,.86,1.66,wStone);box(2200,4.62,-7.4,6.55,.24,1.82,wTrim);
+for(let k=0;k<14;k++){const a=Math.PI*k/14,b=Math.PI*(k+1)/14,r=1.38,R=1.70,y=2.18;face([[2200+r*Math.cos(a),y+r*Math.sin(a),-6.51],[2200+R*Math.cos(a),y+R*Math.sin(a),-6.51],[2200+R*Math.cos(b),y+R*Math.sin(b),-6.51],[2200+r*Math.cos(b),y+r*Math.sin(b),-6.51]],wTrim)}
+const tx=2200,tz=-12.5;
+cyl(tx,0,tz,7.2,1.4,'#707c53',36,5.65);cyl(tx,1.4,tz,5.6,.58,'#7e846d',36,5.15);
+cyl(tx,1.98,tz,5.0,9.1,wStone,48,4.72);
+// Continuous stone courses, with a very subtle alternating limestone shade rather than checkerboard blocks.
+for(let row=0;row<16;row++){const y=2.04+row*.55,top=y+.51,rr=5.015-(y-2)*.028,rt=rr-.015;for(let k=0;k<40;k++){const a=(k+(row%2)*.5)*Math.PI*2/40+.002,b=(k+1+(row%2)*.5)*Math.PI*2/40-.002;const c=['#a8a596','#aaa798','#ada99a','#a4a294'][(row*7+k*11)%4];face([[tx+rr*Math.cos(a),y,tz+rr*Math.sin(a)],[tx+rr*Math.cos(b),y,tz+rr*Math.sin(b)],[tx+rt*Math.cos(b),top,tz+rt*Math.sin(b)],[tx+rt*Math.cos(a),top,tz+rt*Math.sin(a)]],c);}}
+for(let k=0;k<12;k++){const a=2*Math.PI*k/12,rr=4.93;let xx=tx+rr*Math.cos(a),zz=tz+rr*Math.sin(a);box(xx,5.6,zz,.30,1.05,.12,wDark,-a+Math.PI/2);box(xx,5.48,zz,.44,.10,.15,wTrim,-a+Math.PI/2)}
+cyl(tx,10.9,tz,5.16,.4,wTrim,48);cyl(tx,11.30,tz,4.75,.28,'#929589',48);
+for(let k=0;k<24;k++){let a=k*Math.PI/12;box(tx+4.84*Math.cos(a),11.58,tz+4.84*Math.sin(a),.78,.87,.56,wStone,-a+Math.PI/2);}
+cyl(tx,11.5,tz,.085,2.8,'#b1a58d',12);
+// Neutral burgundy pennant (not a replica royal standard or claim about the sovereign's presence).
+face([[tx,14.1,tz],[tx+2.25,14.1,tz],[tx+1.84,13.45,tz],[tx+2.25,12.94,tz],[tx,12.94,tz]],'#7a3940');
+// Gothic chapel interpretation with stone buttresses, tall pointed windows, slate roof and parapet.
+box(2212,0,-3.8,12.8,6.7,6.8,'#acaa99');roof(2212,6.65,-3.8,13,7.15,2.05,'#535f65');
+for(let x of [2207.7,2210.5,2213.4,2216.3]){gothicWindow(x,1.4,-.33,1.36,4.23,'#d4c9b6','#435969');box(x,3.32,-.285,.66,.058,.055,'#9fa992');box(x,.9,-.18,1.6,.15,.4,wTrim)}
+for(let x of [2206,2209.2,2212,2215.1,2218]){box(x,0,-.10,.42,4.8,.9,wStone);box(x,4.8,-.27,.31,1.0,.54,wTrim);cyl(x,5.82,-.27,.23,.72,wStone,8,.025)}
+for(let x of [2206.2,2217.8]){box(x,0,-.75,1.45,7.65,1.4,wStone);box(x,7.6,-.75,1.65,.27,1.65,wTrim);for(let off of [-.53,.53]){box(x+off,7.86,-.08,.35,.61,.35,wStone);cyl(x+off,8.47,-.08,.16,.62,wTrim,7,.025)}}
+box(2212,0,-.03,1.5,2.70,.12,'#5d5245');gothicWindow(2212,1.3,.02,.96,1.35,wTrim,'#4e5f67');
+plaque(2212,.75,.20,5.1,.60,'#324c42','ST GEORGE’S CHAPEL',.24); 
+// Visitor-facing decorative courtyard, not a recreation of the White Drawing Room.
+for(let x of [2188.9,2191.0]){box(x,0,3.2,.6,1.72,.6,'#a59b84');cyl(x,1.72,3.2,.06,1.55,'#425747',12);box(x,3.05,3.2,.36,.4,.36,'#e6c78b');box(x,3.47,3.2,.45,.11,.45,'#404c45')}
+winterTree(2193.5,2.6,4.3);giftPair(2192,3.6);giftPair(2194.4,3.7);holidayString(2212,.39,5.6,8.7);wreath(2212,2.28,.21,.40);
+plaque(2198,1.42,5.10,5.7,.67,'#2b4944','WINDSOR CASTLE',.30,'#f2ddab');
+plaque(2202,1.4,3.33,4.7,.62,'#674745','CHRISTMAS BROADCAST',.21,'#f4ddae');
+person(2204,5.0,'#5a625b','#d0ad83','local');
+spot('windsor',2200,4.4,-5.8,'🏰','Windsor Castle','温莎城堡');
+spot('windsor',2203,2.2,3.34,'🎄','Christmas Broadcast','女王圣诞致辞');
+spot('windsor',2212,3.1,.20,'✦','St George’s Chapel','圣乔治礼拜堂');
+obstacles.push([2194.6,2205.4,-18.5,-6.5],[2205.5,2218.6,-7.3,.5],[2180,2195,-9.5,-7.6],[2205,2220,-9.5,-7.6]);
+
 const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);el.onclick=()=>{if(!started)begin();if(p.isWord)window.openWord(p);else {if(!p.npc)window.goTo(p.id);window.openLesson(p.id);if(p.npc)window.enterNPC?.(p)}};lab.append(el);return el});
 
 // ROWAN: original field-guide fox, reusable independent 3D mesh.
@@ -871,7 +913,7 @@ function createGPU(){
  function draw(m){if(!m?.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);for(let [n,size,off] of [['pos',3,0],['colour',4,12],['normal',3,28],['material',1,40]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,44,off)}gl.drawArrays(gl.TRIANGLES,0,m.count)}
  surface.addEventListener('webglcontextlost',e=>{e.preventDefault();surface.remove();gpu=null;dirty=true});
  return {get stats(){return {resident:mesh.size,districts:grouped.size,groupBuildMs:groupLatency.slice()}},render(){if(surface.width!==canvas.width||surface.height!==canvas.height){surface.width=canvas.width;surface.height=canvas.height}gl.viewport(0,0,surface.width,surface.height);
- const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025));const dusk=(cam.x>1275&&cam.x<1450)||cam.x>1475&&cam.x<1550||cam.x>1975&&cam.x<2025;surface.style.background=dusk?'linear-gradient(#33485c,#a1afb4 70%,#b3aca1)':festive?'linear-gradient(#384963, #c4cdce 75%, #d3d0bf)':'linear-gradient(#80b4d2,#e8ece2 73%,#dad4bd)';
+ const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));const dusk=(cam.x>1275&&cam.x<1450)||cam.x>1475&&cam.x<1550||cam.x>1975&&cam.x<2025;surface.style.background=dusk?'linear-gradient(#33485c,#a1afb4 70%,#b3aca1)':festive?'linear-gradient(#384963, #c4cdce 75%, #d3d0bf)':'linear-gradient(#80b4d2,#e8ece2 73%,#dad4bd)';
  gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  gl.uniform3f(uni.eye,cam.x,cam.y,cam.z);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0);gl.uniform4f(uni.rowanAnim,0,1,0,0);gl.uniform4f(uni.direction,Math.cos(cam.yaw),Math.sin(cam.yaw),Math.cos(cam.pitch),Math.sin(cam.pitch));
  gl.uniform2f(uni.focal,2*F/W,2*F/H);gl.uniform3f(uni.mist,festive?.66:.79,festive?.71:.85,festive?.77:.86);
@@ -881,14 +923,14 @@ function createGPU(){
 }
 let gpu=createGPU();
 
-function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(gpu){gpu.render();}else{let sky=ctx.createLinearGradient(0,0,0,H);const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025));sky.addColorStop(0,festive?'#384c70':'#83aac1');sky.addColorStop(.66,festive?'#bcc4c7':'#e1e7df');sky.addColorStop(1,festive?'#c9c9c2':'#c7c6b7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(gpu){gpu.render();}else{let sky=ctx.createLinearGradient(0,0,0,H);const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));sky.addColorStop(0,festive?'#384c70':'#83aac1');sky.addColorStop(.66,festive?'#bcc4c7':'#e1e7df');sky.addColorStop(1,festive?'#c9c9c2':'#c7c6b7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 ctx.fillStyle='#fff9';for(let i=0;i<7;i++){let xx=((i*193+80-(cam.yaw*W*.24))%(W+280)+W+280)%(W+280)-140,yy=30+(i%3)*45;ctx.beginPath();ctx.ellipse(xx,yy,65,14,0,0,7);ctx.ellipse(xx+30,yy-8,42,19,0,0,7);ctx.fill()}
 const near=f=>f.v.some(p=>Math.abs(p[0]-cam.x)<45);
 const floor=groundFaces.filter(near);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
 const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...aboveFaces.filter(near),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
 for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
 for(let s of signs){if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
-if(started){for(let i=0;i<festiveLights.length;i++){if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if([0,200,500,800,900,1000,1200,1400,1500,1700,2000].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
+if(started){for(let i=0;i<festiveLights.length;i++){if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if([0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
 if(started&&currentScene==='hiking'&&!reducedMotion.matches){ctx.save();for(let i=0;i<12;i++){let xx=((i*131.7+last*.032*(i%3+1))%(W+80))-40,yy=H*(.22+(i%7)*.074);ctx.strokeStyle='rgba(229,247,245,'+(.12+(i%3)*.055)+')';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+17,yy+Math.sin(last*.002+i)*3,xx+35,yy-.8);ctx.stroke()}ctx.restore()}
 // Protect compact-layout controls from overlapping 3D markers. Rectangles are read once
 // per render before marker style updates; navigation remains available even if a marker is hidden.
@@ -909,7 +951,7 @@ let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.ha
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function animate(t){if(document.hidden){if(frameProbe){const b=frameProbe;frameProbe=null;b.resolve(null)}last=t;requestAnimationFrame(animate);return;}
  const movement=!!dest||moving.size>0||keys.size>0||guideWalking||pointers.size>0;
- const seasonal=started&&[0,200,500,800,900,1000,1200,1400,1500,1700,1900,2000].includes(Math.round(cam.x/100)*100);
+ const seasonal=started&&[0,200,500,800,900,1000,1200,1400,1500,1700,1900,2000,2200].includes(Math.round(cam.x/100)*100);
  const interval=window.rowanSpeaking?42:guidePose?78:135;
  if(!reducedMotion.matches&&(seasonal||guidePose)&&t-lastFestive>interval){dirty=true;lastFestive=t}
  let frameInterval=t-last,dt=Math.min(.085,frameInterval/1000||0);last=t;moveRowan(dt);move(dt);if(frameProbe)dirty=true;
@@ -930,11 +972,11 @@ canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointer
 canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.001))},{passive:false});
 window.addEventListener('keydown',e=>{if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(e.key.toLowerCase())&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){if(!started)return;e.preventDefault();dest=null;keys.add(e.key.toLowerCase())}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();moving.clear();pointers.clear();pinchDistance=0})
 document.querySelectorAll('[data-move]').forEach(el=>{let k=el.dataset.move;el.addEventListener('pointerdown',e=>{e.preventDefault();if(!started)begin();dest=null;moving.add(k);el.classList.add('pressed');el.setPointerCapture(e.pointerId)});let stop=()=>{moving.delete(k);el.classList.remove('pressed')};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('lostpointercapture',stop)})
-const targets={nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1811,15,0],yorkalley:[1500,12,0],readingroom:[1600,6,0],speedys:[1700,13,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1200,13,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,14,0],gallery:[400,10,0],rail:[700,10,0],punting:[608,16,0],museum:[300,13,0],cafe:[-13,0,0],hotel:[13,0,0],transport:[100,15,0],airport:[1794,12.5,0],emergency:[20,0,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-13,20,0],hiking:[1900,18.5,0],directions:[200,12,0],help:[20,0,0]};
-const mobileViews={nottinghill:[2100,14,0,-.14,2.3],yorkmarket:[2000,20,0,-.09,2.35],hiking:[1900,19.6,0,.22,3.65],shopping:[1300,6,0,.11,2.05],christmas:[800,10.5,0,.045,2.05],yorkalley:[1500,10,0,.065,2.05],gallery:[400,3.5,0,.04,2.05],bakerplatform:[1100,4.4,0,.03,2.05],speedys:[1700,9,0,-.015,2.05],immigration:[1794,8,0,.035,2.05],baggage:[1808,9,0,.11,2.05],airporttrain:[1811,10,0,.04,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1200,14,0,-.10,2.20],theatre:[1400,13,0,-.09,2.05],readingroom:[1600,5,0,-.20,2.10]};
+const targets={windsor:[2200,20,0],nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1811,15,0],yorkalley:[1500,12,0],readingroom:[1600,6,0],speedys:[1700,13,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1200,13,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,14,0],gallery:[400,10,0],rail:[700,10,0],punting:[608,16,0],museum:[300,13,0],cafe:[-13,0,0],hotel:[13,0,0],transport:[100,15,0],airport:[1794,12.5,0],emergency:[20,0,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-13,20,0],hiking:[1900,18.5,0],directions:[200,12,0],help:[20,0,0]};
+const mobileViews={windsor:[2200,19,0,-.09,3.25],nottinghill:[2100,14,0,-.14,2.3],yorkmarket:[2000,20,0,-.09,2.35],hiking:[1900,19.6,0,.22,3.65],shopping:[1300,6,0,.11,2.05],christmas:[800,10.5,0,.045,2.05],yorkalley:[1500,10,0,.065,2.05],gallery:[400,3.5,0,.04,2.05],bakerplatform:[1100,4.4,0,.03,2.05],speedys:[1700,9,0,-.015,2.05],immigration:[1794,8,0,.035,2.05],baggage:[1808,9,0,.11,2.05],airporttrain:[1811,10,0,.04,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1200,14,0,-.10,2.20],theatre:[1400,13,0,-.09,2.05],readingroom:[1600,5,0,-.20,2.10]};
 function framing(id){let p=targets[id]||[0,18,0];return isPortrait()&&mobileViews[id]?mobileViews[id]:[...p,.02,2.35]}
 function sceneTools(id){const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#sceneTools').hidden=!started;}
-window.goTo=(id)=>{if(!started)begin();currentScene=id;const p=framing(id);setZoom(id==='hiking'&&isPortrait()?.84:1);if(Math.abs(cam.x-p[0])>50||isPortrait()){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottinghill'?'Notting Hill · 诺丁山':window.lessons?.[id]?.en)||'Bloomsbury Square';document.querySelector('#mapPanel').hidden=true;sceneTools(id);dirty=true};
+window.goTo=(id)=>{if(!started)begin();currentScene=id;const p=framing(id);setZoom(id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.84:1);if(Math.abs(cam.x-p[0])>50||isPortrait()){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':window.lessons?.[id]?.en)||'Bloomsbury Square';document.querySelector('#mapPanel').hidden=true;sceneTools(id);dirty=true};
 document.querySelector('#zoomIn').onclick=()=>setZoom(zoom*1.16);document.querySelector('#zoomOut').onclick=()=>setZoom(zoom/1.16);
 document.querySelector('#recenter').onclick=()=>currentScene?window.goTo(currentScene):document.querySelector('#reset').click();
 document.querySelector('#livePhoto').onclick=()=>{let info=window.photoInfo?.[currentScene];if(!info)return;document.querySelector('#photoHeading').textContent=info[1];const img=document.querySelector('#photoImage');img.src=info[0];img.alt=info[1];document.querySelector('#photoCaption').textContent=info[2];document.querySelector('#photoOverlay').hidden=false;document.querySelector('#closePhoto').focus()};
