@@ -119,3 +119,7 @@ Corrected the existing car-hire lesson view that opened behind a bus; an origina
 ## V10.32 · Route navigation consistency
 
 Keep the selected destination visible in the scrolling rail when returning to the street after a lesson, map or journal jump. Dismiss the existing route list before opening a sheet and restore focus on return. No new activity, asset or stamp.
+
+## V10.33 · Rowan guide continuity
+
+A glance at the existing route map pauses the guide and restores the same question upon closing. Switching to another lesson still ends the guide. Existing authored Rowan positions are respected within the mobile view, including the relocated Christmas stalls. No new lesson, exercise, asset, or stamp.

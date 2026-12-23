@@ -9,8 +9,8 @@ const tours={
   {title:'Find the way out · 寻找出口',hint:'Staff: Follow the yellow signs for the way out. · 跟着黄牌。',extra:'Follow the yellow signs for the way out.',phrase:'Which way is the exit?',zh:'出口怎么走？',q:'Way out 指向哪里？',options:['行李处','出口'],a:1,x:1107.1,z:3.4,gx:1105.6,gz:-.5,yaw:0,pitch:.05}]},
  christmas:{name:'约克圣诞寻宝',tag:'03 · CHRISTMAS IN YORK',stops:[
   {title:'A Christmas present · 找礼物',hint:'先从圣诞树出发，左边是礼物摊。邀请 Rowan 一起选礼物。',phrase:'Where is the wand shop?',zh:'魔杖店在哪里？',q:'你想找到魔杖店，应该问？',options:['Where is the wand shop?','Where is the train?'],a:0,x:796.5,z:10.7,gx:795.3,gz:6.5,yaw:0,pitch:.075},
-  {title:'Wrap it up · 包装礼物',hint:'I’m looking for a Christmas present. · 我在找圣诞礼物。',extra:'I’m looking for a Christmas present.',extraFirst:true,phrase:'Could you gift-wrap this?',zh:'可以帮我包装一下吗？',q:'请店主包装礼物：',options:['Could you check my passport?','Could you gift-wrap this?'],a:1,x:792.6,z:8,gx:791.6,gz:4.3,yaw:0,pitch:.04},
-  {title:'Hot chocolate · 冬日热饮',hint:'Stallholder: Would you like marshmallows? · 要棉花糖吗？',extra:'Would you like marshmallows?',phrase:'Could I have a hot chocolate, please?',zh:'请给我一杯热巧克力。',q:'请点一杯热巧克力：',options:['A return ticket, please.','Could I have a hot chocolate, please?'],a:1,x:807.5,z:9.9,side:-.75,gx:806.3,gz:5.6,yaw:0,pitch:.04}]}
+  {title:'Wrap it up · 包装礼物',hint:'I’m looking for a Christmas present. · 我在找圣诞礼物。',extra:'I’m looking for a Christmas present.',extraFirst:true,phrase:'Could you gift-wrap this?',zh:'可以帮我包装一下吗？',q:'请店主包装礼物：',options:['Could you check my passport?','Could you gift-wrap this?'],a:1,x:794.0,z:8.7,gx:793.0,gz:4.3,yaw:0,pitch:.04},
+  {title:'Hot chocolate · 冬日热饮',hint:'Stallholder: Would you like marshmallows? · 要棉花糖吗？',extra:'Would you like marshmallows?',phrase:'Could I have a hot chocolate, please?',zh:'请给我一杯热巧克力。',q:'请点一杯热巧克力：',options:['A return ticket, please.','Could I have a hot chocolate, please?'],a:1,x:805.6,z:9.9,side:-.75,gx:804.4,gz:5.6,yaw:0,pitch:.04}]}
 };
 Object.assign(tours,{
  landmarks:{name:'从课本到大本钟',tag:'02 · BIG BEN',stops:[
@@ -33,10 +33,11 @@ const card=document.createElement('section');card.id='guideCard';card.hidden=tru
 document.querySelector('#world').append(guideButton,card);
 const entry=document.createElement('button');entry.id='guideInLesson';entry.className='secondary';entry.textContent='🧭 跟 Rowan 探索';entry.hidden=true;
 document.querySelector('#lesson .sheethead').after(entry);
-let route=null,step=0,solved=false,wrong=false,heard=false,sceneForGuide=null,lastGuided=null,guideStartPending=false;
+let route=null,step=0,solved=false,wrong=false,heard=false,sceneForGuide=null,lastGuided=null,guideStartPending=false,guidePausedForMap=false;
 function prefetchLine(t){const f=clipPath(t),p=audioCatalog().packed?.[f];if(p)loadAudioPack(p).catch(()=>{});}
-function updateGuideEntry(){entry.hidden=!(current&&tours[current]);guideButton.hidden=!document.querySelector('#intro').hidden||!document.querySelector('#lesson').hidden||!card.hidden;}
-function leaveGuide(){stopAudio();route=null;card.hidden=true;document.body.classList.remove('guided');window.rowanHide();updateGuideEntry()}
+const guideMap=document.querySelector('#mapPanel');
+function updateGuideEntry(){entry.hidden=!(current&&tours[current]);guideButton.hidden=!document.querySelector('#intro').hidden||!document.querySelector('#lesson').hidden||!card.hidden||!guideMap.hidden;}
+function leaveGuide(){stopAudio();guidePausedForMap=false;route=null;card.hidden=true;document.body.classList.remove('guided');window.rowanHide();updateGuideEntry()}
 function chooseTour(id){if(!tours[id])return;leaveGuide();closeLesson();sceneForGuide=id;route=id;step=0;solved=false;wrong=false;heard=false;card.hidden=false;document.body.classList.add('guided');window.rowanCamera(id,tours[id].stops[0],true);renderGuide();updateGuideEntry();}
 function showTourPicker(){if(current&&tours[current]){chooseTour(current);return;}card.hidden=false;document.body.classList.add('guided');card.innerHTML='<div class="guide-header"><div class="guide-identity"><small>CHOOSE A MINI TOUR</small><b>Rowan · 罗文</b></div><button data-guide-close aria-label="关闭向导菜单">×</button></div><p>选择七段精彩导览；全部26个章仍需逐场完成。</p>'+itinerary.map(id=>[id,tours[id]]).map(([id,t])=>'<button class="guide-pick" data-guide-route="'+id+'">'+t.tag+' · '+t.name+' <span>→</span></button>').join('');card.querySelector('[data-guide-close]').onclick=leaveGuide;card.querySelectorAll('[data-guide-route]').forEach(b=>b.onclick=()=>chooseTour(b.dataset.guideRoute));updateGuideEntry();}
 const faceIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 29 9 4 30 20 34 20 55 4 49 29" fill="#bd7445" stroke="#71442e" stroke-width="1.5"/><path d="M15 23 13 9 25 21M49 23 51 9 39 21" fill="#e8bba3"/><path d="M8 32Q8 18 32 19Q56 18 56 32Q54 47 32 55Q10 47 8 32Z" fill="#bd7445"/><path d="M10 38Q18 30 32 42Q46 30 54 38Q48 50 32 55Q16 50 10 38Z" fill="#f5e5c8"/><circle cx="22" cy="31" r="3" fill="#39322a"/><circle cx="42" cy="31" r="3" fill="#39322a"/><path d="M26 43Q32 40 38 43L32 48Z" fill="#493730"/><path d="M19 56Q32 62 45 56L47 62H17Z" fill="#355a4c"/></svg>';
@@ -73,7 +74,18 @@ const oldOpen=window.openLesson;window.openLesson=(id)=>{if(route)leaveGuide();o
 new MutationObserver(()=>{if(!lesson.hidden&&route)leaveGuide();updateGuideEntry()}).observe(document.querySelector('#lesson'),{attributes:true,attributeFilter:['hidden']});
 new MutationObserver(updateGuideEntry).observe(document.querySelector('#lessonTitle'),{childList:true,subtree:true});
 new MutationObserver(updateGuideEntry).observe(document.querySelector('#intro'),{attributes:true,attributeFilter:['hidden']});
-document.querySelector('#map').addEventListener('click',()=>{if(!card.hidden)leaveGuide()});document.querySelector('#reset').addEventListener('click',()=>{leaveGuide();sceneForGuide=null});document.querySelector('#progress').addEventListener('click',()=>{if(route)leaveGuide()});
+// Glancing at the route map should pause, not discard, the active guide question.
+new MutationObserver(()=>{
+ if(!guideMap.hidden){
+  if(route&&!card.hidden){guidePausedForMap=true;stopAudio();card.hidden=true;document.body.classList.remove('guided');}
+  else if(!card.hidden)leaveGuide();
+ }else if(guidePausedForMap){
+  guidePausedForMap=false;
+  if(route&&lesson.hidden){card.hidden=false;document.body.classList.add('guided');renderGuide();}
+ }
+ updateGuideEntry();
+}).observe(guideMap,{attributes:true,attributeFilter:['hidden']});
+document.querySelector('#reset').addEventListener('click',()=>{leaveGuide();sceneForGuide=null});document.querySelector('#progress').addEventListener('click',()=>{if(route)leaveGuide()});
 updateGuideEntry();
 
 window.onGuideAudioState=msg=>{if(!card.hidden&&route&&/音频正在加载|音频加载失败|音频未播放/.test(msg))card.querySelector('.guide-footer span').textContent=msg};

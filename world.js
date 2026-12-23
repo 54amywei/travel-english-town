@@ -1139,7 +1139,9 @@ makeRowan();
 function rowanIdle(){let t=last/1000;const speaking=!!window.rowanSpeaking,blink=(t%4.8);return [Math.sin(t*1.9)*.095+guideSwing*Math.sin(guideGait)*.08,blink<.15?Math.max(.10,Math.abs(blink-.075)/.075):1,speaking?Math.sin(t*4)*.9:0,Math.sin(t*2.2)]}
 function guideTranslation(pose){return [pose.x,guideSwing*.026*Math.abs(Math.sin(guideGait)),pose.z]}
 window.rowanCamera=(id,point,initial=false)=>{
- const px=point.x+(point.side??.64),pz=point.z-4.45;if(initial||currentScene!==id){window.goTo(id);guidePose={x:px,z:pz};}
+ // Preserve the authored guide positions but keep Rowan inside the narrow opening view.
+ const side=(point.gx??(point.x+(point.side??.64)))-point.x;
+ const px=point.x+(isPortrait()?clamp(side,-.95,.95):side),pz=point.gz??(point.z-4.45);if(initial||currentScene!==id){window.goTo(id);guidePose={x:px,z:pz};}
  const d={x:point.x,z:point.z,yaw:point.yaw||0,pitch:point.viewPitch??.33,eye:point.eye??1.28};
  guideGoal={x:px,z:pz};
  if(initial||matchMedia('(prefers-reduced-motion: reduce)').matches){Object.assign(cam,{x:d.x,z:d.z,yaw:d.yaw,pitch:d.pitch,y:d.eye});guidePose={...guideGoal};guideHeading=0;guideSwing=0;dest=null}
