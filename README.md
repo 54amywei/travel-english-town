@@ -131,3 +131,7 @@ Cancel a pending microphone request, discard late grants when leaving the exerci
 ## V10.35 · Local data integrity
 
 Reject impossible dates in existing portable progress backups. Ensure an unconfirmed or edited preview cannot restore a different backup, and report local storage write or deletion failures accurately, retaining records if removal was denied. No data leaves the device; existing file format and 26-stamp rule are unchanged.
+
+## V10.36 · Shared local progress
+
+Read the current stored record before earning or merging stamps, patch only intended profile fields, and refresh other same-origin pages when browser storage changes. External clearing invalidates stale previews and local records. Existing local format and 26-stamp gate remain unchanged; this is not cross-device sync or a transactional database.

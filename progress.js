@@ -2,7 +2,7 @@
 // Portable local-only progress. Self-reported study data, not a server-verified record.
 const backupVersion='earth-online-progress-1';
 function safeDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?s:null}
-function backupPayload(){return {format:backupVersion,course:'uk-travel-english',stamps:allMissions.filter(id=>saved[id]===true).map(id=>({id,date:safeDate(stampDates[id])||new Date().toISOString().slice(0,10)})),checkins:['landmarks','towerbridge'].filter(id=>localProfile.checkins.includes(id))}}
+function backupPayload(){refreshPassportStorage();refreshProfileStorage();return {format:backupVersion,course:'uk-travel-english',stamps:allMissions.filter(id=>saved[id]===true).map(id=>({id,date:safeDate(stampDates[id])||new Date().toISOString().slice(0,10)})),checkins:['landmarks','towerbridge'].filter(id=>localProfile.checkins.includes(id))}}
 function validateProgress(raw){
  if(!raw||raw.format!==backupVersion||raw.course!=='uk-travel-english'||!Array.isArray(raw.stamps)||raw.stamps.length>26||!Array.isArray(raw.checkins)||raw.checkins.length>2)throw Error('不是此课程支持的进度备份');
  const topKeys=Object.keys(raw);if(topKeys.some(k=>!['format','course','stamps','checkins'].includes(k)))throw Error('备份包含未知字段，已拒绝导入');
@@ -19,7 +19,7 @@ function insertPrivacyBox(){if(!document.querySelector('.passport-cover')||docum
  function invalidate(){request++;pendingBackup=null;out.replaceChildren()}
  box.querySelector('#deleteLocalStudy').onclick=()=>{const e=box.querySelector('#deleteConfirm');e.innerHTML='<p>清除会删除当前浏览器的印章、昵称、头像及打卡状态。建议先备份进度。</p><button id="cancelLocalClear" class="secondary full">取消</button><button id="confirmLocalClear" class="secondary full">确认清除（不可撤销）</button>';e.querySelector('#cancelLocalClear').onclick=()=>e.replaceChildren();e.querySelector('#confirmLocalClear').onclick=()=>{
   invalidate();const failed=[];
-  for(const [key,label,onClear] of [[passportKey,'印章',()=>{saved={};stampDates={}}],[profileKey,'昵称、头像及打卡',()=>{localProfile={name:'',avatar:'',registered:false,checkins:[]}}],[lastMissionKey,'最近学习站点',()=>{lastMission=null}]]){
+  for(const [key,label,onClear] of [[passportKey,'印章',()=>{saved={};stampDates={};passportRaw=null;unsavedStamps={}}],[profileKey,'昵称、头像及打卡',()=>{localProfile={name:'',avatar:'',registered:false,checkins:[]};profileRaw=null;unsavedCheckins=[]}],[lastMissionKey,'最近学习站点',()=>{lastMission=null}]]){
    try{localStorage.removeItem(key);onClear()}catch{failed.push(label)}
   }
   syncProfileUI();state();showPassport();
@@ -27,15 +27,13 @@ function insertPrivacyBox(){if(!document.querySelector('.passport-cover')||docum
   notify(msg);if(failed.length)queueMicrotask(()=>{const target=document.querySelector('#backupResult');if(target){const p=document.createElement('p');p.textContent=msg;target.append(p)}});
  };};
  function preview(raw){
-  if(!active())return;pendingBackup=validateProgress(raw);const data=pendingBackup,token=request;out.replaceChildren();
-  const n=data.stamps.filter(x=>!saved[x.id]).length;const msg=document.createElement('p');msg.textContent='已识别 '+data.stamps.length+' 枚印章；合并将增加 '+n+' 枚，不删除当前进度。';
+  if(!active())return;refreshPassportStorage();refreshProfileStorage();pendingBackup=validateProgress(raw);const data=pendingBackup,token=request;out.replaceChildren();
+  const msg=document.createElement('p');msg.dataset.backupCount='';const previewText=()=>{const n=data.stamps.filter(x=>!saved[x.id]).length;msg.textContent='已识别 '+data.stamps.length+' 枚印章；合并将增加 '+n+' 枚，不删除当前进度。'};previewText();
   const confirm=document.createElement('button');confirm.className='primary full';confirm.textContent='确认合并恢复';
   confirm.onclick=()=>{
-   if(!active()||token!==request||pendingBackup!==data)return;confirm.disabled=true;pendingBackup=null;
-   for(const x of data.stamps){if(!saved[x.id]){saved[x.id]=true;stampDates[x.id]=x.date}}
-   localProfile.checkins=[...new Set([...localProfile.checkins,...data.checkins])];
-   let stampsStored=true;try{localStorage.setItem(passportKey,JSON.stringify({saved,dates:stampDates}))}catch{stampsStored=false}
-   const profileStored=persistProfile();const status=stampsStored&&profileStored?'学习进度已合并恢复':'本次合并已显示，但'+(!stampsStored&&!profileStored?'印章及打卡':!stampsStored?'印章':'打卡资料')+'未能持久保存。请先生成进度备份，避免刷新丢失。';
+   syncSharedStudy();if(!active()||token!==request||pendingBackup!==data)return;confirm.disabled=true;pendingBackup=null;
+   const stampsStored=addPassportStamps(data.stamps);
+   const profileStored=persistProfile({checkins:data.checkins});const status=stampsStored&&profileStored?'学习进度已合并恢复':'本次合并已显示，但'+(!stampsStored&&!profileStored?'印章及打卡':!stampsStored?'印章':'打卡资料')+'未能持久保存。请先生成进度备份，避免刷新丢失。';
    showPassport();notify(status);
    if(!stampsStored||!profileStored)queueMicrotask(()=>{const target=document.querySelector('#backupResult');if(target){const p=document.createElement('p');p.textContent=status;target.append(p)}});
   };out.append(msg,confirm)
@@ -43,6 +41,10 @@ function insertPrivacyBox(){if(!document.querySelector('.passport-cover')||docum
  function error(msg){pendingBackup=null;out.replaceChildren();const m=document.createElement('p');m.textContent='无法导入：'+msg;out.append(m)}
  box.querySelector('#createBackup').onclick=()=>{invalidate();const data=backupPayload();const json=JSON.stringify(data,null,2);out.replaceChildren();const p=document.createElement('p');p.textContent='已生成 '+data.stamps.length+'/26 进度备份。不包含个人身份或录音。';const a=document.createElement('a');a.className='certificate-download';a.href='data:application/json;charset=utf-8,'+encodeURIComponent(json);a.download='Earth-Online-Progress.json';a.textContent='下载备份 JSON';const copy=document.createElement('button');copy.className='secondary full';copy.textContent='复制备份文本';const textarea=document.createElement('textarea');textarea.className='backupText';textarea.readOnly=true;textarea.value=json;textarea.setAttribute('aria-label','进度备份JSON');textarea.hidden=true;copy.onclick=async()=>{try{await navigator.clipboard.writeText(json);notify('备份已复制，可粘贴到自己的备忘录或另一台设备')}catch{textarea.hidden=false;textarea.select();notify('复制接口不可用，请长按文本复制')}};out.append(p,a,copy,textarea);};
  box.querySelector('#importBackup').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;e.target.value='';invalidate();const token=request;try{if(file.size>64*1024)throw Error('文件超过64KB');const raw=JSON.parse(await file.text());if(active()&&token===request)preview(raw)}catch(e){if(active()&&token===request)error(e.message)}};
+ box.addEventListener('study-storage-update',e=>{if(!box.isConnected)return;if(e.detail?.cleared){invalidate();return}
+  if(pendingBackup){const m=out.querySelector('[data-backup-count]');if(m)m.textContent='已识别 '+pendingBackup.stamps.length+' 枚印章；合并将增加 '+pendingBackup.stamps.filter(x=>!saved[x.id]).length+' 枚，不删除当前进度。';}
+  else if(out.querySelector('.backupText')){invalidate();const p=document.createElement('p');p.textContent='本机进度已在另一页面更新，请重新生成备份。';out.append(p)}
+ });
  const paste=box.querySelector('#backupPasteText');paste.addEventListener('input',invalidate);
  box.querySelector('#backupPasteCheck').onclick=()=>{invalidate();try{let t=paste.value;if(t.length>65536)throw Error('文本过长');preview(JSON.parse(t))}catch(e){error(e.message)}};
 
