@@ -1,7 +1,7 @@
 'use strict';
 // Portable local-only progress. Self-reported study data, not a server-verified record.
-const backupVersion='earth-online-progress-1';let pendingBackup=null;
-function safeDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))?s:null}
+const backupVersion='earth-online-progress-1';
+function safeDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?s:null}
 function backupPayload(){return {format:backupVersion,course:'uk-travel-english',stamps:allMissions.filter(id=>saved[id]===true).map(id=>({id,date:safeDate(stampDates[id])||new Date().toISOString().slice(0,10)})),checkins:['landmarks','towerbridge'].filter(id=>localProfile.checkins.includes(id))}}
 function validateProgress(raw){
  if(!raw||raw.format!==backupVersion||raw.course!=='uk-travel-english'||!Array.isArray(raw.stamps)||raw.stamps.length>26||!Array.isArray(raw.checkins)||raw.checkins.length>2)throw Error('不是此课程支持的进度备份');
@@ -15,14 +15,37 @@ function insertPrivacyBox(){if(!document.querySelector('.passport-cover')||docum
  const box=document.createElement('section');box.id='localBackupBox';box.className='local-backup';
  box.innerHTML='<small>PRIVATE STUDY RECORD · 本机数据</small><h3>换手机也能带走研学进度</h3><p>昵称、头像、印章与最近学习站点仅保存在当前浏览器；录音不上传。备份<strong>只含已盖章场景、日期和地标打卡状态</strong>，无姓名、头像、录音或设备标识。</p><div class="backupActions"><button class="secondary" id="createBackup">生成进度备份</button><label for="importBackup" class="backupFile">导入进度备份</label><input id="importBackup" aria-label="导入进度备份文件" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></div><details class="backupPaste"><summary>从其他设备粘贴备份文本</summary><label for="backupPasteText">JSON 备份文本（不含个人身份）</label><textarea id="backupPasteText" rows="4" maxlength="65536" placeholder="粘贴进度备份 JSON"></textarea><button id="backupPasteCheck" class="secondary full">预览恢复内容</button></details><div id="backupResult" aria-live="polite"></div><small>自学记录可自行备份和恢复，不构成学校认证、官方语言等级或后台核验记录。</small><details><summary>本机数据说明</summary><p>清除浏览器缓存可能删除进度。内测暂不上传学员资料，如未来启用班级同步须另行说明、征得同意。</p><button id="deleteLocalStudy" class="secondary full">清除本机学习数据</button><div id="deleteConfirm"></div></details>';
  (document.querySelector('.local-pass-profile')||document.querySelector('.passport-cover')).after(box);
- const out=box.querySelector('#backupResult');
- box.querySelector('#deleteLocalStudy').onclick=()=>{const e=box.querySelector('#deleteConfirm');e.innerHTML='<p>清除会删除当前浏览器的印章、昵称、头像及打卡状态。建议先备份进度。</p><button id="cancelLocalClear" class="secondary full">取消</button><button id="confirmLocalClear" class="secondary full">确认清除（不可撤销）</button>';e.querySelector('#cancelLocalClear').onclick=()=>e.replaceChildren();e.querySelector('#confirmLocalClear').onclick=()=>{saved={};stampDates={};localProfile={name:'',avatar:'',registered:false,checkins:[]};try{localStorage.removeItem(passportKey);localStorage.removeItem(profileKey);localStorage.removeItem(lastMissionKey);lastMission=null}catch{}syncProfileUI();state();showPassport();notify('本机学习数据已清除。备份文件如存在，请自行管理。')};};
-
- function preview(raw){pendingBackup=validateProgress(raw);out.replaceChildren();const n=pendingBackup.stamps.filter(x=>!saved[x.id]).length;const msg=document.createElement('p');msg.textContent='已识别 '+pendingBackup.stamps.length+' 枚印章；合并将增加 '+n+' 枚，不删除当前进度。';const confirm=document.createElement('button');confirm.className='primary full';confirm.textContent='确认合并恢复';confirm.onclick=()=>{if(!pendingBackup)return;for(const x of pendingBackup.stamps){if(!saved[x.id]){saved[x.id]=true;stampDates[x.id]=x.date}}localProfile.checkins=[...new Set([...localProfile.checkins,...pendingBackup.checkins])];try{localStorage.setItem(passportKey,JSON.stringify({saved,dates:stampDates}));persistProfile();notify('学习进度已合并恢复');}catch{notify('当前浏览器无法持久保存，进度仅在本页有效')}pendingBackup=null;showPassport();};out.append(msg,confirm)}
+ const out=box.querySelector('#backupResult');let pendingBackup=null,request=0;const active=()=>box.isConnected&&!lesson.hidden;
+ function invalidate(){request++;pendingBackup=null;out.replaceChildren()}
+ box.querySelector('#deleteLocalStudy').onclick=()=>{const e=box.querySelector('#deleteConfirm');e.innerHTML='<p>清除会删除当前浏览器的印章、昵称、头像及打卡状态。建议先备份进度。</p><button id="cancelLocalClear" class="secondary full">取消</button><button id="confirmLocalClear" class="secondary full">确认清除（不可撤销）</button>';e.querySelector('#cancelLocalClear').onclick=()=>e.replaceChildren();e.querySelector('#confirmLocalClear').onclick=()=>{
+  invalidate();const failed=[];
+  for(const [key,label,onClear] of [[passportKey,'印章',()=>{saved={};stampDates={}}],[profileKey,'昵称、头像及打卡',()=>{localProfile={name:'',avatar:'',registered:false,checkins:[]}}],[lastMissionKey,'最近学习站点',()=>{lastMission=null}]]){
+   try{localStorage.removeItem(key);onClear()}catch{failed.push(label)}
+  }
+  syncProfileUI();state();showPassport();
+  const msg=failed.length?'未能清除：'+failed.join('、')+'。浏览器拒绝访问本机存储，请重试或通过浏览器的网站数据设置清除。':'本机学习数据已清除。备份文件如存在，请自行管理。';
+  notify(msg);if(failed.length)queueMicrotask(()=>{const target=document.querySelector('#backupResult');if(target){const p=document.createElement('p');p.textContent=msg;target.append(p)}});
+ };};
+ function preview(raw){
+  if(!active())return;pendingBackup=validateProgress(raw);const data=pendingBackup,token=request;out.replaceChildren();
+  const n=data.stamps.filter(x=>!saved[x.id]).length;const msg=document.createElement('p');msg.textContent='已识别 '+data.stamps.length+' 枚印章；合并将增加 '+n+' 枚，不删除当前进度。';
+  const confirm=document.createElement('button');confirm.className='primary full';confirm.textContent='确认合并恢复';
+  confirm.onclick=()=>{
+   if(!active()||token!==request||pendingBackup!==data)return;confirm.disabled=true;pendingBackup=null;
+   for(const x of data.stamps){if(!saved[x.id]){saved[x.id]=true;stampDates[x.id]=x.date}}
+   localProfile.checkins=[...new Set([...localProfile.checkins,...data.checkins])];
+   let stampsStored=true;try{localStorage.setItem(passportKey,JSON.stringify({saved,dates:stampDates}))}catch{stampsStored=false}
+   const profileStored=persistProfile();const status=stampsStored&&profileStored?'学习进度已合并恢复':'本次合并已显示，但'+(!stampsStored&&!profileStored?'印章及打卡':!stampsStored?'印章':'打卡资料')+'未能持久保存。请先生成进度备份，避免刷新丢失。';
+   showPassport();notify(status);
+   if(!stampsStored||!profileStored)queueMicrotask(()=>{const target=document.querySelector('#backupResult');if(target){const p=document.createElement('p');p.textContent=status;target.append(p)}});
+  };out.append(msg,confirm)
+ }
  function error(msg){pendingBackup=null;out.replaceChildren();const m=document.createElement('p');m.textContent='无法导入：'+msg;out.append(m)}
- box.querySelector('#createBackup').onclick=()=>{const data=backupPayload();const json=JSON.stringify(data,null,2);out.replaceChildren();const p=document.createElement('p');p.textContent='已生成 '+data.stamps.length+'/26 进度备份。不包含个人身份或录音。';const a=document.createElement('a');a.className='certificate-download';a.href='data:application/json;charset=utf-8,'+encodeURIComponent(json);a.download='Earth-Online-Progress.json';a.textContent='下载备份 JSON';const copy=document.createElement('button');copy.className='secondary full';copy.textContent='复制备份文本';const textarea=document.createElement('textarea');textarea.className='backupText';textarea.readOnly=true;textarea.value=json;textarea.setAttribute('aria-label','进度备份JSON');textarea.hidden=true;copy.onclick=async()=>{try{await navigator.clipboard.writeText(json);notify('备份已复制，可粘贴到自己的备忘录或另一台设备')}catch{textarea.hidden=false;textarea.select();notify('复制接口不可用，请长按文本复制')}};out.append(p,a,copy,textarea);};
- box.querySelector('#importBackup').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>64*1024)throw Error('文件超过64KB');preview(JSON.parse(await file.text()))}catch(e){error(e.message)}finally{e.target.value=''}};
- box.querySelector('#backupPasteCheck').onclick=()=>{try{let t=box.querySelector('#backupPasteText').value;if(t.length>65536)throw Error('文本过长');preview(JSON.parse(t))}catch(e){error(e.message)}};
+ box.querySelector('#createBackup').onclick=()=>{invalidate();const data=backupPayload();const json=JSON.stringify(data,null,2);out.replaceChildren();const p=document.createElement('p');p.textContent='已生成 '+data.stamps.length+'/26 进度备份。不包含个人身份或录音。';const a=document.createElement('a');a.className='certificate-download';a.href='data:application/json;charset=utf-8,'+encodeURIComponent(json);a.download='Earth-Online-Progress.json';a.textContent='下载备份 JSON';const copy=document.createElement('button');copy.className='secondary full';copy.textContent='复制备份文本';const textarea=document.createElement('textarea');textarea.className='backupText';textarea.readOnly=true;textarea.value=json;textarea.setAttribute('aria-label','进度备份JSON');textarea.hidden=true;copy.onclick=async()=>{try{await navigator.clipboard.writeText(json);notify('备份已复制，可粘贴到自己的备忘录或另一台设备')}catch{textarea.hidden=false;textarea.select();notify('复制接口不可用，请长按文本复制')}};out.append(p,a,copy,textarea);};
+ box.querySelector('#importBackup').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;e.target.value='';invalidate();const token=request;try{if(file.size>64*1024)throw Error('文件超过64KB');const raw=JSON.parse(await file.text());if(active()&&token===request)preview(raw)}catch(e){if(active()&&token===request)error(e.message)}};
+ const paste=box.querySelector('#backupPasteText');paste.addEventListener('input',invalidate);
+ box.querySelector('#backupPasteCheck').onclick=()=>{invalidate();try{let t=paste.value;if(t.length>65536)throw Error('文本过长');preview(JSON.parse(t))}catch(e){error(e.message)}};
+
 
 }
 new MutationObserver(insertPrivacyBox).observe(document.querySelector('#lessonBody'),{childList:true,subtree:false});

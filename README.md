@@ -127,3 +127,7 @@ A glance at the existing route map pauses the guide and restores the same questi
 ## V10.34 · Recording lifecycle
 
 Cancel a pending microphone request, discard late grants when leaving the exercise, and stop active practice when the page is hidden. Keep model audio and recording separate, recover a denied or empty recording, and apply the same cancellation in device self-check. Nothing is uploaded; no new activity or stamp.
+
+## V10.35 · Local data integrity
+
+Reject impossible dates in existing portable progress backups. Ensure an unconfirmed or edited preview cannot restore a different backup, and report local storage write or deletion failures accurately, retaining records if removal was denied. No data leaves the device; existing file format and 26-stamp rule are unchanged.
