@@ -139,3 +139,7 @@ Read the current stored record before earning or merging stamps, patch only inte
 ## V10.37 · Compact editing
 
 Keep focused nickname, postcard and certificate inputs in view when the visible mobile area shrinks. Short screens use a compact existing profile form, smaller sheet heading and appropriately sized text fields; original actions and normal-height home remain unchanged.
+
+## V10.38 — renderer compatibility
+- An exception when requesting WebGL now leaves the original Canvas perspective renderer and lessons available instead of failing boot. Actual WebGL context loss switches to Canvas for the remainder of the page, refreshes Device Check and discards mixed-renderer benchmark results. Canvas caches nearby district candidates while preserving its existing exact per-face visibility and order.
+- Source: https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context/loseContext and https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event . Fault-injected Chrome tests are not physical iPhone tests. No changes to progression, scenes, photos or audio.

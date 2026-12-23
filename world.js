@@ -1172,9 +1172,9 @@ function polygon(v,c,stroke){if(v.length<3)return;let q=v.map(project);let xmin=
 // GPU depth-buffered geometry renderer; retain CPU perspective fallback.
 function createGPU(){
  const surface=document.createElement('canvas');surface.className='gpu-scene';surface.setAttribute('aria-hidden','true');canvas.before(surface);
+ try{
  const gl=surface.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
  if(!gl){surface.remove();return null}
- try{
  const shaders=[
  [gl.VERTEX_SHADER,`attribute vec3 pos; attribute vec4 colour; attribute vec3 normal; attribute float material;
  uniform vec3 eye; uniform vec3 offset; uniform vec4 rowan; uniform vec4 rowanAnim; uniform vec4 direction; uniform vec2 focal;
@@ -1253,8 +1253,8 @@ function createGPU(){
   return pack
  }
  function draw(m){if(!m?.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);for(let [n,size,off] of [['pos',3,0],['colour',4,12],['normal',3,28],['material',1,40]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,44,off)}gl.drawArrays(gl.TRIANGLES,0,m.count)}
- surface.addEventListener('webglcontextlost',e=>{e.preventDefault();surface.remove();gpu=null;dirty=true});
- return {get stats(){return {resident:mesh.size,districts:grouped.size,groupBuildMs:groupLatency.slice()}},render(){if(surface.width!==canvas.width||surface.height!==canvas.height){surface.width=canvas.width;surface.height=canvas.height}gl.viewport(0,0,surface.width,surface.height);
+ surface.addEventListener('webglcontextlost',()=>activateFallback(surface));
+ return {surface,get stats(){return {resident:mesh.size,districts:grouped.size,groupBuildMs:groupLatency.slice()}},render(){if(surface.width!==canvas.width||surface.height!==canvas.height){surface.width=canvas.width;surface.height=canvas.height}gl.viewport(0,0,surface.width,surface.height);
  const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));const dusk=(cam.x>1275&&cam.x<1450)||cam.x>1475&&cam.x<1550||cam.x>1975&&cam.x<2025;surface.style.background=dusk?'linear-gradient(#33485c,#a1afb4 70%,#b3aca1)':festive?'linear-gradient(#384963, #c4cdce 75%, #d3d0bf)':'linear-gradient(#80b4d2,#e8ece2 73%,#dad4bd)';
  gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  gl.uniform3f(uni.eye,cam.x,cam.y,cam.z);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0);gl.uniform4f(uni.rowanAnim,0,1,0,0);gl.uniform4f(uni.direction,Math.cos(cam.yaw),Math.sin(cam.yaw),Math.cos(cam.pitch),Math.sin(cam.pitch));
@@ -1264,12 +1264,29 @@ function createGPU(){
  }catch(e){surface.remove();console.warn('WebGL fallback',e.message);return null}
 }
 let gpu=createGPU();
-
-function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(gpu){gpu.render();}else{let sky=ctx.createLinearGradient(0,0,0,H);const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));sky.addColorStop(0,festive?'#384c70':'#83aac1');sky.addColorStop(.66,festive?'#bcc4c7':'#e1e7df');sky.addColorStop(1,festive?'#c9c9c2':'#c7c6b7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+// A single renderer for the remainder of this page avoids repeatedly allocating a
+// lost context. A mixed-renderer benchmark is discarded rather than mislabelled.
+function activateFallback(surface){
+ surface.remove();if(gpu?.surface!==surface)return;
+ gpu=null;dirty=true;renderSamples=[];slowFrames=0;
+ if(frameProbe){const b=frameProbe;frameProbe=null;b.resolve(null);}
+ window.dispatchEvent(new Event('earth-renderer-change'));
+}
+// Cache the visible district's candidate faces, with a margin for movement.
+// The original exact distance predicate and drawing order remain unchanged.
+let cpuBucket=null,cpuGround=[],cpuAbove=[];
+function cpuNearby(){
+ const bucket=Math.round(cam.x/50)*50;
+ if(cpuBucket!==bucket){
+  const candidate=f=>f.v.some(p=>Math.abs(p[0]-bucket)<71);
+  cpuGround=groundFaces.filter(candidate);cpuAbove=aboveFaces.filter(candidate);cpuBucket=bucket;
+ }
+}
+function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(gpu){try{gpu.render()}catch(e){console.warn('WebGL renderer fallback',e.message);activateFallback(gpu.surface)}}if(!gpu){let sky=ctx.createLinearGradient(0,0,0,H);const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));sky.addColorStop(0,festive?'#384c70':'#83aac1');sky.addColorStop(.66,festive?'#bcc4c7':'#e1e7df');sky.addColorStop(1,festive?'#c9c9c2':'#c7c6b7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 ctx.fillStyle='#fff9';for(let i=0;i<7;i++){let xx=((i*193+80-(cam.yaw*W*.24))%(W+280)+W+280)%(W+280)-140,yy=30+(i%3)*45;ctx.beginPath();ctx.ellipse(xx,yy,65,14,0,0,7);ctx.ellipse(xx+30,yy-8,42,19,0,0,7);ctx.fill()}
-const near=f=>f.v.some(p=>Math.abs(p[0]-cam.x)<45);
-const floor=groundFaces.filter(near);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
-const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...aboveFaces.filter(near),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
+cpuNearby();const near=f=>f.v.some(p=>Math.abs(p[0]-cam.x)<45);
+const floor=cpuGround.filter(near);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
+const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...cpuAbove.filter(near),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
 for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
 for(let s of signs){if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
 if(started){for(let i=0;i<festiveLights.length;i++){if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if([0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
