@@ -95,3 +95,7 @@ On-screen word panels now show loading, ready, playing, completed or retry state
 ## V10.26 · Art and landmark framing
 
 Refined the existing Turner sunset study with original low-sun, reflection and rigging geometry; moved learning labels away from the painting and Elizabeth Tower clock in compact opening views. No new lessons, audio or images. Sources for the existing study: National Gallery collection and Westminster Abbey official public descriptions.
+
+## V10.27 · York scene composition
+
+Reframed the existing Shambles, wand shop, tavern and York Minster views with compact-screen task and guide markers separated from the architecture, shopfronts and street details. The original narrow medieval street remains intact. No new lesson, image, audio, or stamp.
