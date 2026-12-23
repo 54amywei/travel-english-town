@@ -115,3 +115,7 @@ Reframed the existing Sondheim Theatre, King’s Cross departure concourse and P
 ## V10.31 · Service and festive composition
 
 Corrected the existing car-hire lesson view that opened behind a bus; an original hire counter and parked car now provide the visual context. Reframed the pharmacy and existing Christmas market. No new lesson, asset, or stamp.
+
+## V10.32 · Route navigation consistency
+
+Keep the selected destination visible in the scrolling rail when returning to the street after a lesson, map or journal jump. Dismiss the existing route list before opening a sheet and restore focus on return. No new activity, asset or stamp.
