@@ -577,7 +577,7 @@ function openNottingBook(){
  body.querySelector('#nhStreet').onclick=street;body.querySelector('#nhLook').onclick=()=>{closeLesson();goTo('nottingbook')};body.querySelector('#nhFormal').onclick=()=>{goTo('shopping');openLesson('shopping')};
  if(done){body.querySelector('#nhAgain').onclick=()=>{nhBookDone=false;nhBookStep=0;nhBookChosen='';nhBookPassed.clear();openNottingBook()};lesson.scrollTop=0;state();return}
  let passed=nhBookPassed.has(nhBookStep);const next=body.querySelector('#nhNext'),feedback=body.querySelector('#nhFeedback');
- if(passed){next.disabled=false;feedback.textContent='✓ 已答对 · 继续下一步。';const selected=nhBookStep===0?body.querySelector('[data-nh-book=london]'):body.querySelector('[data-nh-step='+step.right+']');selected?.classList.add('chosen');}
+ if(passed){next.disabled=false;feedback.textContent='✓ 已答对 · 继续下一步。';const selected=nhBookStep===0?body.querySelector('[data-nh-book=london]'):body.querySelector('[data-nh-step="'+step.right+'"]');selected?.classList.add('chosen');}
  function pass(text){if(passed)return;passed=true;nhBookPassed.add(nhBookStep);feedback.textContent=text;next.disabled=false;}
  body.querySelectorAll('[data-nh-book]').forEach(b=>b.onclick=()=>{
    if(passed)return;
