@@ -440,3 +440,7 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 @media(max-height:470px) and (orientation:landscape){#world #intro.journey-home{max-width:640px;padding:12px}.journey-tile{min-height:84px}.journey-tile .tile-art{width:74px;height:66px}.journey-tile .tile-copy b{font-size:14px}}
 
 #world #intro.journey-home .home-utility #libraryStart{order:0}#world #intro.journey-home .home-utility #setupProfile{order:1}
+
+/* Airport labels must never shrink into vertical letter stacks near viewport edges. */
+#world.airport-focus .hotspot{width:max-content;max-width:156px;min-height:44px}
+#world.airport-focus .hotspot.object{max-width:136px;min-height:44px}

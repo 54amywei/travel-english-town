@@ -76,3 +76,6 @@ Original Gothic learning room inspired by Poets' Corner: observe vaults/stained 
 
 ## V10.20 · Featured journey homepage
 - Based on real iPhone feedback, restore a lively editorial travel poster: four big color-coded original vector destination cards (textbook postcards, York magic, coastal hiking and Notting Hill), strong dynamic journey CTA, compact guide and profile/library tools, four secondary destinations folded. All original app behavior and 26-stamp/resume logic preserved. No new image or personal materials.
+
+## V10.21 · Heathrow scene polish
+Reframed arrivals, baggage reclaim and onward rail on compact screens. The arrivals board and dialogue hotspot no longer occupy the same area; the baggage carousel has clearer cases and a visible staff member. The rail directory is a supported, readable sign in a separate lane within the terminal model. The existing Heathrow Express, Elizabeth line and Piccadilly line labels represent normal travel options rather than a timetable ([Heathrow's travel information](https://www.heathrow.com/customer-support/faq/travelling-to-and-from-heathrow-faqs)). No new lesson, media, or stamp; existing audio and progress storage untouched.
