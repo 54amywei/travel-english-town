@@ -23,3 +23,7 @@ Heathrow (LHR) appears on the homepage, map, scene label and passport. Notting H
 
 ## V10.4 — Speak before revealing
 All 26 assessed lessons support a contextual speaking challenge with learner turns, interlocutor prompts, hidden model replies, existing British English audio, and optional local recording. It leads to the original assessed quiz; completing the speaking challenge alone never awards a passport stamp. No new asset or personal data storage. Design inspiration: [British Council on role-play](https://www.teachingenglish.org.uk/professional-development/teachers/planning-lessons-and-courses/role-play), [web.dev accessible touch targets](https://web.dev/articles/accessible-tap-targets/). Original lesson English remains unchanged.
+
+## V10.5 — iPhone-oriented responsive layout
+Mobile shell follows visible viewport height (without disabling pinch zoom), uses WebKit safe-area insets, separates the landing card from world controls, wraps and clips long navigation labels inside fixed-size touch cards, keeps map footer and lesson close button accessible, and confines dialogs to the available height. Tests approximate iPhone 16 CSS viewports; not a physical iPhone/Safari test. Diagnostics now expose visual/layout viewport and safe-area sizes locally for user feedback.
+References: https://webkit.org/blog/7929/designing-websites-for-iphone-x/ ; https://webkit.org/blog/12445/new-webkit-features-in-safari-15-4/

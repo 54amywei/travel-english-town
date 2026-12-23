@@ -1,4 +1,11 @@
 'use strict';
+// Mobile Safari's visible area can shrink when the address bar or keyboard opens.
+// Respect pinch zoom: only snap the app to the visual viewport at scale ~1.
+let layoutRaf=0;
+function refreshMobileLayout(){layoutRaf=0;const v=window.visualViewport;const isCompact=matchMedia('(max-width:650px), (max-width:950px) and (max-height:510px)').matches;const height=v&&Math.abs(v.scale-1)<.03?Math.min(window.innerHeight,v.height):window.innerHeight;if(isCompact&&height>100)document.documentElement.style.setProperty('--available-h',Math.floor(height)+'px');else document.documentElement.style.removeProperty('--available-h');if(!diag?.hidden)updateDeviceReport();}
+function queueMobileLayout(){if(!layoutRaf)layoutRaf=requestAnimationFrame(refreshMobileLayout);}
+window.addEventListener('resize',queueMobileLayout,{passive:true});window.addEventListener('orientationchange',queueMobileLayout,{passive:true});window.visualViewport?.addEventListener('resize',queueMobileLayout,{passive:true});
+
 // On-device checks: nothing is uploaded; no speech score is generated.
 const diag=document.createElement('div');diag.id='deviceOverlay';diag.hidden=true;diag.setAttribute('role','dialog');diag.setAttribute('aria-modal','true');diag.setAttribute('aria-labelledby','deviceTitle');
 document.body.append(diag);
@@ -28,7 +35,7 @@ function renderDevice(){let isGuide=diagState.mode==='guide';const secure=window
  const b=diag.querySelector('#deviceBench');b.onclick=async()=>{b.disabled=true;diagStatus('deviceBenchState','正在采样，请保持页面前台…');try{const r=await window.worldDebug.benchmark();if(!r){diagStatus('deviceBenchState','测试中断，请保持页面前台并重试。');return}diagResult.performance=r.fps+' 帧/秒（当前浏览器提交速率），CPU提交平均 '+r.avgRenderMs+'ms/帧；'+fmtStats(r);diagStatus('deviceBenchState',diagResult.performance);updateDeviceReport()}catch(e){diagStatus('deviceBenchState','性能采样未完成：'+e.message)}finally{if(b.isConnected)b.disabled=false}};
  diag.querySelector('#deviceCopy').onclick=async()=>{let t=diag.querySelector('#deviceReport');try{await navigator.clipboard.writeText(t.value);diagStatus('deviceBenchState','已复制检测结果。')}catch{t.select();diagStatus('deviceBenchState','请长按选中文本后复制。')}};updateDeviceReport();}
 }
-function updateDeviceReport(){const e=diag.querySelector('#deviceReport');if(e){e.value=['Earth Online V10 本机检测','播放：'+diagResult.audio,'录音：'+diagResult.recording,'性能：'+diagResult.performance,'画质：'+diagResult.quality,'视口：'+innerWidth+'×'+innerHeight,'说明：没有上传音频、照片、姓名或定位。'].join('\n')}}
+function updateDeviceReport(){const e=diag.querySelector('#deviceReport');if(e){e.value=['Earth Online V10.5 本机检测','播放：'+diagResult.audio,'录音：'+diagResult.recording,'性能：'+diagResult.performance,'画质：'+diagResult.quality,'视口：'+innerWidth+'×'+innerHeight,'可见区域：'+(window.visualViewport?Math.round(visualViewport.width)+'×'+Math.round(visualViewport.height):'未提供'),'安全区（上／右／下／左）：'+[getComputedStyle(document.body).paddingTop,getComputedStyle(document.body).paddingRight,getComputedStyle(document.body).paddingBottom,getComputedStyle(document.body).paddingLeft].join(' / '),'说明：没有上传音频、照片、姓名或定位。'].join('\n')}}
 async function startDeviceRecord(){const epoch=++diagEpoch,btn=diag.querySelector('#deviceRecord');btn.disabled=true;stopAudio();let stream=null;
  try{diagStatus('deviceRecordState','等待系统麦克风授权…');stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
   if(epoch!==diagEpoch||diag.hidden){stream.getTracks().forEach(t=>t.stop());return}diagStream=stream;
@@ -51,3 +58,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!diag.hidd
 window.addEventListener('pagehide',cleanupDevice);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!diag.hidden)dismissDevice()});
 window.onDeviceAudioState=msg=>{if(!diag.hidden)diagStatus('deviceAudioState',msg)};
+
+queueMobileLayout();
