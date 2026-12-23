@@ -123,3 +123,7 @@ Keep the selected destination visible in the scrolling rail when returning to th
 ## V10.33 · Rowan guide continuity
 
 A glance at the existing route map pauses the guide and restores the same question upon closing. Switching to another lesson still ends the guide. Existing authored Rowan positions are respected within the mobile view, including the relocated Christmas stalls. No new lesson, exercise, asset, or stamp.
+
+## V10.34 · Recording lifecycle
+
+Cancel a pending microphone request, discard late grants when leaving the exercise, and stop active practice when the page is hidden. Keep model audio and recording separate, recover a denied or empty recording, and apply the same cancellation in device self-check. Nothing is uploaded; no new activity or stamp.

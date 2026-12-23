@@ -30,33 +30,43 @@ function renderDevice(){let isPractice=diagState.mode==='pronunciation',isGuide=
  diag.querySelector('#deviceSlow').onclick=()=>{diagResult.audio='慢速播放请求';updateDeviceReport();diag.querySelector('#devicePlayback')?.pause();listen(phrase,.67);};
  diag.querySelector('#deviceHeard').onclick=()=>{diagResult.audio='用户确认听到';diagStatus('deviceAudioState','✓ 你确认已经听到声音。');updateDeviceReport()};
  diag.querySelector('#deviceSilent').onclick=()=>{diagResult.audio='用户反馈无声音';diagStatus('deviceAudioState','未听到：请调高媒体音量、切换 Safari 并确认蓝牙输出后重试。');updateDeviceReport()};
- diag.querySelector('#deviceRecord').onclick=startDeviceRecord;diag.querySelector('#deviceStop').onclick=stopDeviceRecord;
+ diag.querySelector('#deviceRecord').onclick=startDeviceRecord;diag.querySelector('#deviceStop').onclick=stopDeviceRecord;diag.querySelector('#devicePlayback').onplay=()=>stopAudio();
  const replay=diag.querySelector('#deviceReplay');replay.onclick=()=>{const a=diag.querySelector('#devicePlayback');stopAudio();a.play().then(()=>{diagResult.recording='已开始回放（是否听到需本人确认）';diagStatus('deviceRecordState','正在回听本机录音。');updateDeviceReport()}).catch(e=>diagStatus('deviceRecordState','回放未启动：'+e.name+'，请点击音频控件重试。'))};
  if(!isGuide){let q=diag.querySelector('#deviceQuality');q.value=s.mode;q.onchange=()=>{window.worldDebug.setQuality(q.value);diagResult.quality=q.options[q.selectedIndex].text;diagStatus('deviceRenderInfo',fmtStats(window.worldDebug.stats()));updateDeviceReport();};
- const b=diag.querySelector('#deviceBench');b.onclick=async()=>{b.disabled=true;diagStatus('deviceBenchState','正在采样，请保持页面前台…');try{const r=await window.worldDebug.benchmark();if(!r){diagStatus('deviceBenchState','测试中断，请保持页面前台并重试。');return}diagResult.performance=r.fps+' 帧/秒（当前浏览器提交速率），CPU提交平均 '+r.avgRenderMs+'ms/帧；'+fmtStats(r);diagStatus('deviceBenchState',diagResult.performance);updateDeviceReport()}catch(e){diagStatus('deviceBenchState','性能采样未完成：'+e.message)}finally{if(b.isConnected)b.disabled=false}};
+ const b=diag.querySelector('#deviceBench');b.onclick=async()=>{b.disabled=true;diagStatus('deviceBenchState','正在采样，请保持页面前台…');try{const r=await window.worldDebug.benchmark();if(!b.isConnected||diag.hidden)return;if(!r){diagStatus('deviceBenchState','测试中断，请保持页面前台并重试。');return}diagResult.performance=r.fps+' 帧/秒（当前浏览器提交速率），CPU提交平均 '+r.avgRenderMs+'ms/帧；'+fmtStats(r);diagStatus('deviceBenchState',diagResult.performance);updateDeviceReport()}catch(e){if(b.isConnected&&!diag.hidden)diagStatus('deviceBenchState','性能采样未完成：'+e.message)}finally{if(b.isConnected)b.disabled=false}};
  diag.querySelector('#deviceCopy').onclick=async()=>{let t=diag.querySelector('#deviceReport');try{await navigator.clipboard.writeText(t.value);diagStatus('deviceBenchState','已复制检测结果。')}catch{t.select();diagStatus('deviceBenchState','请长按选中文本后复制。')}};updateDeviceReport();}
 }
 function updateDeviceReport(){const e=diag.querySelector('#deviceReport');if(e){e.value=['Earth Online '+(document.querySelector('meta[name=earth-build]')?.content?.match(/^V\d+\.\d+/)?.[0]||'')+' 本机检测','播放：'+diagResult.audio,'录音：'+diagResult.recording,'性能：'+diagResult.performance,'画质：'+diagResult.quality,'视口：'+innerWidth+'×'+innerHeight,'可见区域：'+(window.visualViewport?Math.round(visualViewport.width)+'×'+Math.round(visualViewport.height):'未提供'),'安全区（上／右／下／左）：'+[getComputedStyle(document.body).paddingTop,getComputedStyle(document.body).paddingRight,getComputedStyle(document.body).paddingBottom,getComputedStyle(document.body).paddingLeft].join(' / '),'说明：没有上传音频、照片、姓名或定位。'].join('\n')}}
 function lockDeviceModel(locked){for(const id of ['devicePlay','deviceSlow','deviceReplay']){const b=diag.querySelector('#'+id);if(b)b.disabled=locked}}
-async function startDeviceRecord(){const epoch=++diagEpoch,btn=diag.querySelector('#deviceRecord');btn.disabled=true;lockDeviceModel(true);stopAudio();diag.querySelector('#devicePlayback')?.pause();let stream=null;
+async function startDeviceRecord(){const epoch=++diagEpoch,btn=diag.querySelector('#deviceRecord'),stopBtn=diag.querySelector('#deviceStop');btn.disabled=true;stopBtn.disabled=false;stopBtn.textContent='取消授权等待';lockDeviceModel(true);stopAudio();const playback=diag.querySelector('#devicePlayback');playback.pause();playback.hidden=true;diag.querySelector('#deviceReplay').hidden=true;if(diagURL)URL.revokeObjectURL(diagURL);diagURL=null;playback.removeAttribute('src');let stream=null;
  try{diagStatus('deviceRecordState','等待系统麦克风授权…');stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
-  if(epoch!==diagEpoch||diag.hidden){stream.getTracks().forEach(t=>t.stop());return}diagStream=stream;
+  if(epoch!==diagEpoch||diag.hidden||document.hidden){stream.getTracks().forEach(t=>t.stop());return}diagStream=stream;stopBtn.textContent='停止';
   diag.querySelector('#devicePlayback').pause();if(diagURL)URL.revokeObjectURL(diagURL);diagURL=null;
   const mime=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>typeof MediaRecorder.isTypeSupported==='function'&&MediaRecorder.isTypeSupported(t));
   diagRec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);const chunks=[],rec=diagRec;
   rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  rec.onerror=e=>{diagStatus('deviceRecordState','录音错误：'+(e.error?.name||'未知错误'));stopDeviceRecord()};
-  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(epoch!==diagEpoch||diag.hidden)return;if(diagTimer)clearTimeout(diagTimer);diagTimer=null;diagStream=null;diagRec=null;btn.disabled=false;lockDeviceModel(false);diag.querySelector('#deviceStop').disabled=true;
+  rec.onerror=e=>{if(epoch!==diagEpoch||diag.hidden)return;diagStatus('deviceRecordState','录音错误：'+(e.error?.name||'未知错误'));stopDeviceRecord()};
+  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(epoch!==diagEpoch||diag.hidden)return;if(diagTimer)clearTimeout(diagTimer);diagTimer=null;diagStream=null;diagRec=null;btn.disabled=false;lockDeviceModel(false);stopBtn.disabled=true;stopBtn.textContent='停止';
    const blob=new Blob(chunks,{type:rec.mimeType||chunks[0]?.type||mime||'audio/mp4'});if(!blob.size){diagResult.recording='未收到录音数据';diagStatus('deviceRecordState','没有录到音频，请检查麦克风权限并重试。');updateDeviceReport();return}
    diagURL=URL.createObjectURL(blob);let a=diag.querySelector('#devicePlayback');a.src=diagURL;a.hidden=false;diag.querySelector('#deviceReplay').hidden=false;diagResult.recording='录音数据已生成 '+Math.round(blob.size/1024)+'KB · '+(rec.mimeType||blob.type);diagStatus('deviceRecordState','✓ '+diagResult.recording+'。点击回听确认声音。');updateDeviceReport();
   };rec.start();diag.querySelector('#deviceStop').disabled=false;diagResult.recording='录音中';diagStatus('deviceRecordState','● 录音中… 请大声说出英文；8秒后自动停止。');updateDeviceReport();diagTimer=setTimeout(stopDeviceRecord,8000)
- }catch(e){stream?.getTracks().forEach(t=>t.stop());if(epoch!==diagEpoch||diag.hidden)return;diagRec=null;diagStream=null;btn.disabled=false;lockDeviceModel(false);diagResult.recording='录音未启动：'+e.name;diagStatus('deviceRecordState',diagResult.recording+'。如果在iPhone上，请在Safari网站设置允许麦克风后重试。');updateDeviceReport()}
+ }catch(e){stream?.getTracks().forEach(t=>t.stop());if(epoch!==diagEpoch||diag.hidden)return;diagRec=null;diagStream=null;btn.disabled=false;stopBtn.disabled=true;stopBtn.textContent='停止';lockDeviceModel(false);diagResult.recording='录音未启动：'+e.name;diagStatus('deviceRecordState',diagResult.recording+'。如果在iPhone上，请在Safari网站设置允许麦克风后重试。');updateDeviceReport()}
 }
-function stopDeviceRecord(){if(diagTimer)clearTimeout(diagTimer);diagTimer=null;try{if(diagRec?.state==='recording')diagRec.stop();else diagStream?.getTracks().forEach(t=>t.stop())}catch(e){diagStatus('deviceRecordState','停止录音失败：'+e.name);diagStream?.getTracks().forEach(t=>t.stop())}}
-function openDevice(mode='diagnostics',phrase='Welcome to London!',zh='欢迎来到伦敦！'){diagReturnFocus=document.activeElement;cleanupDevice();diagState={mode,phrase,zh};diag.hidden=false;deviceBtn.setAttribute('aria-expanded','true');renderDevice();diag.querySelector('#closeDevice').focus()}
+function stopDeviceRecord(){
+ if(diagTimer)clearTimeout(diagTimer);diagTimer=null;
+ const stopBtn=diag.querySelector('#deviceStop');
+ if(!diagRec){
+  diagEpoch++;diagStream?.getTracks().forEach(t=>t.stop());diagStream=null;
+  diag.querySelector('#deviceRecord').disabled=false;stopBtn.disabled=true;stopBtn.textContent='停止';lockDeviceModel(false);
+  diagResult.recording='已取消本次录音';diagStatus('deviceRecordState','已取消本次录音，可重新开始。');updateDeviceReport();return;
+ }
+ stopBtn.disabled=true;
+ try{if(diagRec.state==='recording')diagRec.stop()}catch(e){diagEpoch++;diagStream?.getTracks().forEach(t=>t.stop());diagStream=null;diagRec=null;diag.querySelector('#deviceRecord').disabled=false;lockDeviceModel(false);diagStatus('deviceRecordState','停止录音失败：'+e.name)}
+}
+function openDevice(mode='diagnostics',phrase='Welcome to London!',zh='欢迎来到伦敦！'){diagReturnFocus=document.activeElement;if(recButton)clearRecord();cleanupDevice();diagState={mode,phrase,zh};diag.hidden=false;deviceBtn.setAttribute('aria-expanded','true');renderDevice();diag.querySelector('#closeDevice').focus()}
 window.openVoicePractice=(phrase,zh,mode='guide')=>openDevice(mode==='pronunciation'?'pronunciation':'guide',phrase,zh);
 deviceBtn.onclick=()=>openDevice();
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!diag.hidden&&diagRec?.state==='recording')stopDeviceRecord()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!diag.hidden&&diag.querySelector('#deviceRecord')?.disabled)stopDeviceRecord()});
 window.addEventListener('pagehide',cleanupDevice);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!diag.hidden)dismissDevice()});
 window.onDeviceAudioState=msg=>{if(!diag.hidden)diagStatus('deviceAudioState',msg)};

@@ -250,12 +250,54 @@ function speak(text,rate=.92,onend){
  u.onerror=fail;speechSynthesis.resume();speechSynthesis.speak(u);audioWatchdog=setTimeout(()=>{if(!started)fail()},3500)
 }
 function stopAudio(){audioToken++;stopClip();if('speechSynthesis'in window)speechSynthesis.cancel();lastUtterance=null;}
-function listen(text,rate=.92){stopSea();stopAudio();speak(text,rate)}
+function listen(text,rate=.92){if(recButton){notify('请先结束或取消录音，再听范读。');return}document.querySelector('#recorded')?.pause();stopSea();stopAudio();speak(text,rate)}
 function playDemo(rate){stopSea();stopAudio();const demo=audioCatalog().demos[current];if(demo){playFile(demo.file,rate,()=>document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing')),()=>notify('整段音频未播放，请重新点播放。'),demo.times);return}
  let token=audioToken,lines=lessons[current].demo,i=0;function next(){if(token!==audioToken||i>=lines.length)return;let el=document.querySelector('#line'+i);document.querySelectorAll('.dialogue-line').forEach(x=>x.classList.remove('playing'));el?.classList.add('playing');let line=lines[i++];speak(line[1],rate,()=>{setTimeout(next,300)})}next()
 }
-function clearRecord(){if(recording?.state==='recording')recording.stop();recStream?.getTracks().forEach(t=>t.stop());recStream=null;recording=null;if(recURL)URL.revokeObjectURL(recURL);recURL=null}
-async function recordPractice(btn){if(btn.dataset.pending==='true')return;try{if(recording?.state==='recording'){recording.stop();btn.textContent='开始录音';return}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){notify('这台设备不支持录音，可以直接跟读。');return}btn.dataset.pending='true';recStream=await navigator.mediaDevices.getUserMedia({audio:true});btn.dataset.pending='false';if(!btn.isConnected){recStream.getTracks().forEach(t=>t.stop());recStream=null;return}const chunks=[];recording=new MediaRecorder(recStream);recording.ondataavailable=e=>chunks.push(e.data);let thisRecorder=recording, thisStream=recStream;recording.onstop=()=>{thisStream.getTracks().forEach(t=>t.stop());if(recStream===thisStream)recStream=null;if(!btn.isConnected)return;if(recURL)URL.revokeObjectURL(recURL);recURL=URL.createObjectURL(new Blob(chunks,{type:thisRecorder.mimeType||'audio/webm'}));let node=document.querySelector('#recorded');if(node){node.src=recURL;node.hidden=false}btn.textContent='重新录音'};recording.start();btn.textContent='停止并回听';}catch(e){btn.dataset.pending='false';notify('麦克风暂不可用（'+e.name+'），直接跟读也可以。')}}
+let recEpoch=0,recButton=null;
+function clearRecord(){
+ recEpoch++;const btn=recButton;recButton=null;
+ if(btn){btn.dataset.pending='false';btn.disabled=false;btn.textContent=btn.dataset.recordLabel||'开始录音'}
+ const r=recording;recording=null;try{if(r?.state==='recording')r.stop()}catch{}
+ recStream?.getTracks().forEach(t=>t.stop());recStream=null;
+ const node=body.querySelector('#recorded');if(node){node.pause();node.removeAttribute('src');node.hidden=true}
+ if(recURL)URL.revokeObjectURL(recURL);recURL=null;
+}
+function recordFeedback(msg){audioState(msg);notify(msg)}
+async function recordPractice(btn){
+ if(btn!==recButton&&recButton)return;
+ if(btn.dataset.pending==='true'){clearRecord();recordFeedback('已取消本次录音，可重新开始。');return}
+ if(recording?.state==='recording'){btn.disabled=true;btn.textContent='正在完成录音…';try{recording.stop()}catch(e){clearRecord();recordFeedback('未能结束录音，请重试。')}return}
+ if(recButton)return;
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recordFeedback('这台设备不支持录音，可以直接跟读。');return}
+ clearRecord();stopSea();stopAudio();btn.dataset.recordLabel=btn.textContent;
+ const epoch=++recEpoch;recButton=btn;btn.dataset.pending='true';btn.textContent='等待授权 · 点击取消';recordFeedback('等待系统麦克风授权…');
+ const active=()=>epoch===recEpoch&&recButton===btn&&btn.isConnected&&!lesson.hidden&&!document.hidden;
+ let stream=null;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
+  if(!active()){stream.getTracks().forEach(t=>t.stop());if(epoch===recEpoch)clearRecord();return}
+  recStream=stream;btn.dataset.pending='false';
+  const mime=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>typeof MediaRecorder.isTypeSupported==='function'&&MediaRecorder.isTypeSupported(t));
+  const r=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[];recording=r;
+  r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  r.onerror=e=>{if(active()){clearRecord();recordFeedback('录音中断（'+(e.error?.name||'未知错误')+'），可重试。')}};
+  r.onstop=()=>{
+   stream.getTracks().forEach(t=>t.stop());if(!active())return;
+   recStream=null;recording=null;recButton=null;btn.disabled=false;
+   const blob=new Blob(chunks,{type:r.mimeType||chunks[0]?.type||mime||'audio/mp4'});
+   if(!blob.size){btn.textContent=btn.dataset.recordLabel;recordFeedback('未收到录音数据，可检查权限后重试。');return}
+   recURL=URL.createObjectURL(blob);const node=body.querySelector('#recorded');
+   if(node){node.src=recURL;node.hidden=false;node.onplay=()=>stopAudio()}
+   btn.textContent='重新录音';recordFeedback('录音已完成 · 点击播放器回听。');
+  };
+  r.start();btn.textContent='停止并回听';recordFeedback('录音中… 请大声说出英文。');
+ }catch(e){
+  stream?.getTracks().forEach(t=>t.stop());if(!active())return;
+  clearRecord();recordFeedback('麦克风暂不可用（'+e.name+'），可以重试或直接跟读。');
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&recButton){clearRecord();recordFeedback('录音已中断，返回后可重新开始。')}});
 function openLesson(id){if(id==='studylibrary'){openStudyLibrary();return;}if(id==='pronunciation'){openPronunciation();return;}if(['camriver','camturing','camnewton'].includes(id)){openCamWalk(id);return;}if(['poetscorner','poetsausten','poetsshakespeare'].includes(id)){openPoetsWalk(id);return;}if(['artchair','artsun','artmonet'].includes(id)){openArtWalk(id);return;}if(id==='magicplatform'){openMagicPlatform();return;}if(id==='windsor'){openWindsor();return;}if(id==='nottingbook'){openNottingBook();return;}if(id==='nottinghill'){openNottingHill();return;}if(id==='airport')id='immigration';if(!lessons[id])return;rememberMission(id);stopAudio();clearRecord();current=id;phase='demo';stepIndex=0;correctCount=0;selected=null;readCount=0;showLessonSheet();document.querySelector('#lessonTag').textContent=category[id]+' · TRAVEL ENGLISH';document.querySelector('#lessonTitle').textContent=lessons[id].emoji+' '+lessons[id].en+' · '+lessons[id].zh;renderLesson();primeAudio(id);state();lesson.scrollTop=0}
 window.openLesson=openLesson;
 window.openWord=(p)=>{
@@ -302,7 +344,7 @@ if(p){h+='<section class="roleplay-card partner"><small>THE OTHER PERSON · '+p[
 h+='<section class="roleplay-card learner"><small>YOU · 先试着自己说</small><div class="role-cue"><p>表达提示</p><strong>'+zh+'</strong></div><div class="speakrow"><button class="secondary" id="roleRecord">🎙️ 录音对照（可选）</button></div><audio id="recorded" controls hidden></audio><p class="muted">录音仅在本页面回听，不上传；不自动给发音评分。</p>';
 if(roleRevealed){h+='<div class="role-model"><small>EXAMPLE · 英式参考回答</small><h3>'+en+'</h3><p>'+zh+'</p><div class="speakrow"><button class="primary" id="roleModel">🔊 听参考回答</button><button class="secondary" id="roleModelSlow">🐢 慢速跟读</button></div></div><button class="primary full role-next" id="roleNext">'+(roleTurn===turns.length-1?'完成口语挑战 · 开始情境互动':'我练完了 · 下一轮')+'</button>';}else{h+='<button class="primary full role-next" id="roleReveal">我试着说过了 · 查看参考答案</button>';}
 h+='</section><p class="audio-status" id="audioStatus" role="status">内置英式示范 · 点击播放</p><button class="secondary full" id="roleBack">返回示范与词汇</button>';
-body.innerHTML=h;if(recURL){const recorded=body.querySelector('#recorded');recorded.src=recURL;recorded.hidden=false;body.querySelector('#roleRecord').textContent='重新录音'}body.querySelector('#rolePartner')?.addEventListener('click',()=>listen(p[1],.92));body.querySelector('#rolePartnerSlow')?.addEventListener('click',()=>listen(p[1],.67));body.querySelector('#roleRecord').onclick=e=>recordPractice(e.currentTarget);body.querySelector('#roleModel')?.addEventListener('click',()=>listen(en,.92));body.querySelector('#roleModelSlow')?.addEventListener('click',()=>listen(en,.67));body.querySelector('#roleReveal')?.addEventListener('click',()=>{if(recording?.state==='recording'||body.querySelector('#roleRecord')?.dataset.pending==='true'||(recording&&!recURL&&body.querySelector('#roleRecord')?.textContent==='开始录音')){notify('请先结束录音，再查看范句');return;}stopAudio();roleRevealed=true;renderRolePlay();body.querySelector('.role-model')?.scrollIntoView({block:'nearest'});});body.querySelector('#roleNext')?.addEventListener('click',()=>{stopAudio();clearRecord();roleRevealed=false;roleTurn++;renderRolePlay();lesson.scrollTop=0});body.querySelector('#roleBack').onclick=()=>{stopAudio();clearRecord();phase='demo';renderLesson();lesson.scrollTop=0;};}
+body.innerHTML=h;if(recURL){const recorded=body.querySelector('#recorded');recorded.src=recURL;recorded.hidden=false;recorded.onplay=()=>stopAudio();body.querySelector('#roleRecord').textContent='重新录音'}body.querySelector('#rolePartner')?.addEventListener('click',()=>listen(p[1],.92));body.querySelector('#rolePartnerSlow')?.addEventListener('click',()=>listen(p[1],.67));body.querySelector('#roleRecord').onclick=e=>recordPractice(e.currentTarget);body.querySelector('#roleModel')?.addEventListener('click',()=>listen(en,.92));body.querySelector('#roleModelSlow')?.addEventListener('click',()=>listen(en,.67));body.querySelector('#roleReveal')?.addEventListener('click',()=>{if(recButton){notify('请先结束录音，再查看范句');return;}stopAudio();roleRevealed=true;renderRolePlay();body.querySelector('.role-model')?.scrollIntoView({block:'nearest'});});body.querySelector('#roleNext')?.addEventListener('click',()=>{stopAudio();clearRecord();roleRevealed=false;roleTurn++;renderRolePlay();lesson.scrollTop=0});body.querySelector('#roleBack').onclick=()=>{stopAudio();clearRecord();phase='demo';renderLesson();lesson.scrollTop=0;};}
 function renderLesson(){const l=lessons[current];if(!l)return;let h=phaseTabs();
 if(phase==='demo'){
 h+=(mission[current]?'<div class="mission"><small>'+mission[current][0]+'</small><b>'+mission[current][1]+'</b></div>':'')+officialMemory(current)+holidayPhrase(current)+contextVideos(current)+hotelBreakfastCard(current)+ (current==='rental'?'<section class="memory-card"><small>BRITISH ENGLISH · 英式用词</small><p>英国常用 <b>hire car</b>（租来的车）与 <b>car hire</b>（租车服务）。rental car 同样能被理解；本课已有范读使用 rental car。试着自读英式表达：I’ve booked a hire car.（文字拓展，暂未配音）</p></section>':'')+pronunciationEntry(current)+(['landmarks','towerbridge'].includes(current)?checkinPanel(current):'')+interactiveReceipt(current)+(followScenes[current]?'<div class="scene-links"><small>继续进入关联微场景</small>'+followScenes[current].map(([id,txt])=>'<button class="secondary" data-scene-jump="'+id+'">'+txt+'</button>').join('')+'</div>':'')+'<p class="goal">'+l.goal+'</p><div class="sectionlabel">核心词汇 · tap to listen</div>'+l.words.map((w,i)=>'<div class="vocab"><button class="speak" data-v="'+i+'">🔊</button><div><b>'+w[0]+'</b><span class="muted">'+w[1]+'</span></div></div>').join('')+'<div class="sectionlabel">完整对话示范 · British English</div><p id="audioStatus" role="status" class="audio-status">内置英式 MP3 · 无需依赖手机朗读</p><div class="speakrow"><button id="demoPlay" class="primary">▶ 播放整段对话</button><button id="demoSlow" class="secondary">慢速播放</button><button id="stop" class="secondary">停止</button></div>'+l.demo.map((line,i)=>'<div class="dialogue-line '+(line[0]==='You'?'you':'')+'" id="line'+i+'"><div class="role">'+line[0]+'</div><div><strong>'+line[1]+'</strong><small>'+line[2]+'</small></div><button class="speak" data-d="'+i+'">🔊</button></div>').join('')+'<button class="primary bottom" id="next">开始跟读</button>';
