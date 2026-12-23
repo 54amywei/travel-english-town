@@ -333,3 +333,21 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 @media(prefers-reduced-motion:reduce){.cam-apple{transition:none}}
 
 @media(max-width:650px){#sceneTools:has(#camMove:not([hidden])){bottom:calc(var(--rail-height) + 112px);right:8px}}
+
+/* V10.14 speaking lab: compact teaching rhythm, not automatic pronunciation scoring */
+.pron-panel,.pron-entry{padding:14px;margin:0 0 13px;background:#f7efdd;color:#29493e;border:1px solid #cbbf9f;border-radius:14px;overflow-wrap:anywhere}
+.pron-entry{display:grid;gap:6px;background:#e4eee5;border-color:#b5c7b3}.pron-entry p{margin:0;line-height:1.5}
+.pron-panel h3{font:700 20px Georgia,serif;margin:9px 0;line-height:1.35}
+.pron-panel p{line-height:1.55;margin:8px 0}.pron-panel button,.pron-entry button{min-height:44px;margin:5px 0;overflow-wrap:anywhere;white-space:normal}
+.pron-panel button:disabled{opacity:.57;cursor:wait}
+.pron-panel[hidden],#pronTranscript[hidden],#pronRetry[hidden]{display:none!important}
+.pron-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.pron-tabs button{font-size:12px;min-width:0;padding:8px 3px}.pron-tabs .active{background:#315c50;color:#fff6da}
+.pron-header{display:flex;gap:9px;align-items:flex-start}.pron-header div:first-child{flex:1;min-width:0}
+.pron-count{flex-shrink:0;border-radius:16px;background:#315c50;color:white;font-weight:bold;padding:9px 12px}
+.pron-phrase{display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:#fffaf0;border:1px solid #cbbf9f;border-radius:12px;padding:12px;margin:9px 0}
+.pron-token{display:inline-block;font-size:17px;line-height:1.4;border-radius:6px;padding:4px 5px}
+.pron-token.stress{font-weight:800;background:#315c50;color:#fff3cd}
+.pron-token.weak{border:2px dashed #a87642;color:#805126;font-weight:600}
+.pron-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}.pron-legend span{display:flex;align-items:center;gap:5px}.pron-legend i{display:inline-block;width:17px;height:17px;border-radius:4px}.pron-legend i.strong{background:#315c50}.pron-legend i.weak{border:2px dashed #a87642}
+.pron-steps{padding-left:23px;line-height:1.6}.pron-panel details summary{padding:12px 0;cursor:pointer}.pron-panel .speakrow button{min-width:0;flex:1 1 auto;padding:8px 8px}
+#pronTranscript{background:#fffaf0;border-radius:10px;padding:8px 12px}
