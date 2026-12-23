@@ -20,3 +20,6 @@ V10.2 corrects the arrival airport to London Heathrow, without assigning a parti
 
 ## V10.3 — Heathrow entry and London culture walk
 Heathrow (LHR) appears on the homepage, map, scene label and passport. Notting Hill is an original 3D cultural walk (no private-address replication) with recorded English photo/market interaction. A cultural link to the official Big Ben MV and a distinction between Dover and Seven Sisters were added; no media from the MVs, new photos, or personal information are included. The original 26 mandatory passport missions and local-storage keys remain unchanged.
+
+## V10.4 — Speak before revealing
+All 26 assessed lessons support a contextual speaking challenge with learner turns, interlocutor prompts, hidden model replies, existing British English audio, and optional local recording. It leads to the original assessed quiz; completing the speaking challenge alone never awards a passport stamp. No new asset or personal data storage. Design inspiration: [British Council on role-play](https://www.teachingenglish.org.uk/professional-development/teachers/planning-lessons-and-courses/role-play), [web.dev accessible touch targets](https://web.dev/articles/accessible-tap-targets/). Original lesson English remains unchanged.
