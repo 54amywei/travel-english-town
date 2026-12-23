@@ -85,3 +85,6 @@ Compact title and tagline; the primary learning action, next-step progress, Rowa
 
 ## V10.23 · Hotel and Baker Street scene polish
 Clears the hotel entrance sightline and details the threshold and luggage, encloses the Tube model with a ceiling and supports, separates the northbound Baker Street direction board from the learning marker, and improves the compact-screen detective and dialogue labels. The existing northbound Oxford Circus–Baker Street route is consistent with [TfL’s Bakerloo route](https://tfl.gov.uk/tube/route/bakerloo). No new scene, exercise, media or passport rule.
+
+## V10.24 · Café and British Museum composition
+Clears the Bloomsbury Café sightline, reframes Speedy's café and both museum spaces, makes the existing guide and task markers readable, and refines the Great Court's alternating triangular glass and steel geometry, display frames and the Reading Room window trim. These are original interpretive models, not exact gallery placements. The British Museum's [Great Court learning sheet](https://www.britishmuseum.org/sites/default/files/2020-07/18%20gallery%20activity%20GC%20%28east%29%20shapes.pdf) confirms the triangulated roof. No new lesson, photo, audio or passport rule.
