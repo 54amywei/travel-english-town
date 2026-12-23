@@ -738,6 +738,50 @@ spot('windsor',2203,2.2,3.34,'🎄','Christmas Broadcast','女王圣诞致辞');
 spot('windsor',2212,3.1,.20,'✦','St George’s Chapel','圣乔治礼拜堂');
 obstacles.push([2194.6,2205.4,-18.5,-6.5],[2205.5,2218.6,-7.3,.5],[2180,2195,-9.5,-7.6],[2205,2220,-9.5,-7.6]);
 
+// King's Cross fictional platform photo opportunity: original model, no film artwork.
+district(2300,'#b4b1a8');cobbles(2300,-4,21,31,['#c0bdb3','#b7b4a8','#cac6ba','#bdb9ae']);
+const kpX=2300,kpZ=-4.0;
+box(kpX,0,kpZ-.3,28,7.6,.62,'#845e46');
+for(let row=0;row<24;row++){
+ let y=.13+row*.31;
+ for(let i=-18;i<18;i++){
+  let x=kpX+i*.78+(row%2)*.39;
+  if(Math.abs(x-kpX)>13.8)continue;
+  box(x,y,kpZ+.052,.747,.282,.057,['#9c6a4d','#906249','#a47556','#a17a5b','#986f55'][(row*13+i+72)%5]);
+ }
+}
+box(kpX,0,kpZ+.10,28,.19,.25,'#726653');box(kpX,6.4,kpZ+.13,28,.25,.27,'#b8a082');
+for(const x of [2290,2310]){
+ box(x,0,kpZ+.2,.62,6.6,.55,'#b8a384');
+ box(x,5.9,kpZ+.25,1.0,.38,.76,'#c8b394');
+ // Warm platform-style lamp with brass trim.
+ box(x,4.75,kpZ+.66,.41,.48,.42,'#e7c58b');box(x,4.67,kpZ+.66,.51,.10,.51,'#58504a');roof(x,5.23,kpZ+.66,.57,.57,.23,'#66534a');
+}
+plaque(kpX,3.29,kpZ+.22,5.8,.86,'#25364d','PLATFORM 9¾',.42,'#f4e7ca');
+plaque(kpX,2.76,kpZ+.25,3.9,.35,'#58493d','KING’S CROSS',.15,'#f7e7c8');
+// The actual attraction is a stationary photo prop, not a train platform.
+// Frame, tilted handle, wheels, travel cases and striped scarf.
+shadow(kpX,-2.60,1.2,1.40);
+for(const x of [kpX-.60,kpX+.60]){
+ jointTube([x,.35,-3.87],[x,.35,-2.03],.046,.046,'#aeb1aa',9);
+ jointTube([x,.35,-2.03],[x,1.17,-1.88],.047,.047,'#b7bbb3',9);
+ jointTube([x,1.17,-1.88],[x,1.29,-1.58],.047,.047,'#b7bbb3',9);
+ jointTube([x-.10,.26,-2.28],[x+.10,.26,-2.28],.22,.22,'#39423e',20);
+ jointTube([x-.11,.26,-2.28],[x+.11,.26,-2.28],.105,.105,'#8d9b92',15);
+}
+jointTube([kpX-.65,1.29,-1.58],[kpX+.65,1.29,-1.58],.070,.070,'#506858',12);
+for(let z=-3.64;z<-2.08;z+=.25)jointTube([kpX-.59,.39,z],[kpX+.59,.39,z],.038,.038,'#a6aaa1',8);
+box(kpX,.40,-3.09,1.25,.46,1.12,'#674938');box(kpX,.86,-3.09,1.1,.37,.94,'#9c724d');box(kpX,.42,-2.49,1.09,.065,.10,'#d5b57d');
+for(const x of [kpX-.38,kpX+.38]){box(x,.40,-2.50,.085,.43,.04,'#d9b078');box(x,.82,-2.50,.13,.095,.05,'#c1a06c');box(x,.87,-2.595,.075,.33,.036,'#6e4933');}
+box(kpX,.98,-2.57,.37,.08,.05,'#b89659');
+// Original unbranded seasonal scarf, no house crest or actor likeness.
+box(kpX+.43,1.28,-1.63,.32,.08,.30,'#315c50');
+for(let k=0;k<8;k++)box(kpX+.43,.66+k*.075,-1.61,.32,.079,.045,k%2?'#cfb575':'#315c50');
+for(let i=0;i<5;i++)box(kpX+.29+i*.069,.56,-1.61,.035,.11,.035,'#315c50');
+person(2303.5,-1.45,'#42594e','#d4aa85','traveller');
+spot('magicplatform',2300,3.0,-3.78,'🚂','Platform 9¾','魔法站台拍照点');
+obstacles.push([2286,2314,-4.75,-3.78],[2299.1,2300.9,-3.8,-1.4]);
+
 const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);el.onclick=()=>{if(!started)begin();if(p.isWord)window.openWord(p);else {if(!p.npc)window.goTo(p.id);window.openLesson(p.id);if(p.npc)window.enterNPC?.(p)}};lab.append(el);return el});
 
 // ROWAN: original field-guide fox, reusable independent 3D mesh.
@@ -972,11 +1016,13 @@ canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointer
 canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.001))},{passive:false});
 window.addEventListener('keydown',e=>{if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(e.key.toLowerCase())&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){if(!started)return;e.preventDefault();dest=null;keys.add(e.key.toLowerCase())}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();moving.clear();pointers.clear();pinchDistance=0})
 document.querySelectorAll('[data-move]').forEach(el=>{let k=el.dataset.move;el.addEventListener('pointerdown',e=>{e.preventDefault();if(!started)begin();dest=null;moving.add(k);el.classList.add('pressed');el.setPointerCapture(e.pointerId)});let stop=()=>{moving.delete(k);el.classList.remove('pressed')};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('lostpointercapture',stop)})
-const targets={windsor:[2200,20,0],nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1811,15,0],yorkalley:[1500,12,0],readingroom:[1600,6,0],speedys:[1700,13,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1200,13,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,14,0],gallery:[400,10,0],rail:[700,10,0],punting:[608,16,0],museum:[300,13,0],cafe:[-13,0,0],hotel:[13,0,0],transport:[100,15,0],airport:[1794,12.5,0],emergency:[20,0,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-13,20,0],hiking:[1900,18.5,0],directions:[200,12,0],help:[20,0,0]};
-const mobileViews={windsor:[2200,19,0,-.09,3.25],nottinghill:[2100,14,0,-.14,2.3],yorkmarket:[2000,20,0,-.09,2.35],hiking:[1900,19.6,0,.22,3.65],shopping:[1300,6,0,.11,2.05],christmas:[800,10.5,0,.045,2.05],yorkalley:[1500,10,0,.065,2.05],gallery:[400,3.5,0,.04,2.05],bakerplatform:[1100,4.4,0,.03,2.05],speedys:[1700,9,0,-.015,2.05],immigration:[1794,8,0,.035,2.05],baggage:[1808,9,0,.11,2.05],airporttrain:[1811,10,0,.04,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1200,14,0,-.10,2.20],theatre:[1400,13,0,-.09,2.05],readingroom:[1600,5,0,-.20,2.10]};
+const targets={magicplatform:[2300,8.4,0],windsor:[2200,20,0],nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1811,15,0],yorkalley:[1500,12,0],readingroom:[1600,6,0],speedys:[1700,13,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1200,13,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,14,0],gallery:[400,10,0],rail:[700,10,0],punting:[608,16,0],museum:[300,13,0],cafe:[-13,0,0],hotel:[13,0,0],transport:[100,15,0],airport:[1794,12.5,0],emergency:[20,0,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-13,20,0],hiking:[1900,18.5,0],directions:[200,12,0],help:[20,0,0]};
+const mobileViews={magicplatform:[2300,8.4,0,.02,2.05],windsor:[2200,19,0,-.09,3.25],nottinghill:[2100,14,0,-.14,2.3],yorkmarket:[2000,20,0,-.09,2.35],hiking:[1900,19.6,0,.22,3.65],shopping:[1300,6,0,.11,2.05],christmas:[800,10.5,0,.045,2.05],yorkalley:[1500,10,0,.065,2.05],gallery:[400,3.5,0,.04,2.05],bakerplatform:[1100,4.4,0,.03,2.05],speedys:[1700,9,0,-.015,2.05],immigration:[1794,8,0,.035,2.05],baggage:[1808,9,0,.11,2.05],airporttrain:[1811,10,0,.04,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1200,14,0,-.10,2.20],theatre:[1400,13,0,-.09,2.05],readingroom:[1600,5,0,-.20,2.10]};
 function framing(id){let p=targets[id]||[0,18,0];return isPortrait()&&mobileViews[id]?mobileViews[id]:[...p,.02,2.35]}
-function sceneTools(id){const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#sceneTools').hidden=!started;}
-window.goTo=(id)=>{if(!started)begin();currentScene=id;const p=framing(id);setZoom(id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.84:1);if(Math.abs(cam.x-p[0])>50||isPortrait()){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':window.lessons?.[id]?.en)||'Bloomsbury Square';document.querySelector('#mapPanel').hidden=true;sceneTools(id);dirty=true};
+function sceneTools(id){const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#magicReturn').hidden=id!=='magicplatform';document.querySelector('#sceneTools').hidden=!started;}
+window.goTo=(id)=>{if(!started)begin();currentScene=id;const p=framing(id);setZoom(id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.84:1);if(Math.abs(cam.x-p[0])>50||isPortrait()){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':id==='magicplatform'?'King’s Cross · 9¾ 站台':window.lessons?.[id]?.en)||'Bloomsbury Square';document.querySelector('#mapPanel').hidden=true;sceneTools(id);dirty=true};
+window.magicApproach=()=>{if(currentScene!=='magicplatform')window.goTo('magicplatform');setZoom(1);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=2300;cam.z=4.8;cam.y=1.83;cam.yaw=0;cam.pitch=.035;dest=null;dirty=true;}else{dest={x:2300,z:4.8,yaw:0,pitch:.035,eye:1.83};dirty=true;}};
+document.querySelector('#magicReturn').onclick=()=>window.openLesson('magicplatform');
 document.querySelector('#zoomIn').onclick=()=>setZoom(zoom*1.16);document.querySelector('#zoomOut').onclick=()=>setZoom(zoom/1.16);
 document.querySelector('#recenter').onclick=()=>currentScene?window.goTo(currentScene):document.querySelector('#reset').click();
 document.querySelector('#livePhoto').onclick=()=>{let info=window.photoInfo?.[currentScene];if(!info)return;document.querySelector('#photoHeading').textContent=info[1];const img=document.querySelector('#photoImage');img.src=info[0];img.alt=info[1];document.querySelector('#photoCaption').textContent=info[2];document.querySelector('#photoOverlay').hidden=false;document.querySelector('#closePhoto').focus()};

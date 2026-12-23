@@ -30,3 +30,8 @@ References: https://webkit.org/blog/7929/designing-websites-for-iphone-x/ ; http
 
 ## V10.6 — Windsor Christmas
 Optional 3D Windsor heritage walk (round tower, chapel, decorated courtyard) with historical 1957, 1982 and 2021 Christmas broadcast timeline, short attributed excerpts and official source links, original comprehension and local speaking exercises. The 1957 broadcast was at Sandringham, 1982 first filmed in Windsor's Library, 2021 final broadcast in Windsor's White Drawing Room; King continued the tradition in 2022. No copyrighted audio/video or real person models, no additional photos or stamps. Sources: https://www.royal.uk/christmas-broadcast-1957 https://www.royal.uk/christmas-broadcast-1982 https://www.royal.uk/christmas-broadcast-2021 https://www.royal.uk/the-christmas-broadcast https://www.rct.uk/visit/windsor-castle/highlights-of-windsor-castle
+
+## V10.7 — King's Cross Platform 9¾
+Original brick concourse, travel trolley and unbranded scarf, inspired by the publicly documented photo opportunity. Optional interactive role-play: ask for the platform, walk towards the prop, ask for a photo, generate an original 3D PNG postcard locally. No pupil data, photos or additional stamp are needed. Not a real boarding platform; never run into a wall. Source: https://www.kingscross.co.uk/harry-potters-platform-9-34
+
+Mainland-friendly optional links: Bilibili licensed film and Sherlock series pages, JVR original music video and British Council China study portal. No additional external media requests during lessons; all core tasks work without opening videos. Availability and subscriptions depend on the external platform.
