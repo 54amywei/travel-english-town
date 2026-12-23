@@ -1,10 +1,32 @@
 'use strict';
 // Mobile Safari's visible area can shrink when the address bar or keyboard opens.
 // Respect pinch zoom: only snap the app to the visual viewport at scale ~1.
-let layoutRaf=0;
-function refreshMobileLayout(){layoutRaf=0;const v=window.visualViewport;const isCompact=matchMedia('(max-width:650px), (max-width:950px) and (max-height:510px)').matches;const height=v&&Math.abs(v.scale-1)<.03?Math.min(window.innerHeight,v.height):window.innerHeight;if(isCompact&&height>100)document.documentElement.style.setProperty('--available-h',Math.floor(height)+'px');else document.documentElement.style.removeProperty('--available-h');if(!diag?.hidden)updateDeviceReport();}
+let layoutRaf=0,previousViewHeight=0,previousViewTop=0,previousEditor=null;
+function currentEditor(){const e=document.activeElement;return e?.matches('textarea:not([readonly]),input:not([type=file]):not([type=checkbox]):not([type=radio]):not([readonly])')&&!e.disabled?e:null}
+function keepEditorVisible(editor,height,viewTop){
+ const scroller=editor.closest('.profileSheet,#lesson,.deviceSheet');if(!scroller||scroller.closest('[hidden]'))return;
+ const field=editor.getBoundingClientRect(),panel=scroller.getBoundingClientRect(),sticky=scroller.matches('#lesson')?scroller.querySelector('.sheethead'):scroller.matches('.deviceSheet')?scroller.querySelector('.deviceTop'):null;
+ const top=Math.max(panel.top+12,viewTop+12,sticky?sticky.getBoundingClientRect().bottom+8:0),bottom=Math.min(panel.bottom-12,viewTop+height-12);
+ if(bottom<=top)return;
+ const action=editor.id==='profileName'?scroller.querySelector('.profile-actions'):editor.id==='learner'?scroller.querySelector('#cert'):null;
+ const end=action?.getBoundingClientRect().bottom||field.bottom;
+ if(action&&end-field.top<=bottom-top&&field.top>=top&&end>bottom)scroller.scrollTop+=end-bottom;
+ else if(field.height>bottom-top||field.top<top)scroller.scrollTop+=field.top-top;
+ else if(field.bottom>bottom)scroller.scrollTop+=field.bottom-bottom;
+}
+function refreshMobileLayout(){
+ layoutRaf=0;const v=window.visualViewport,root=document.documentElement,compact=matchMedia('(max-width:650px), (max-width:950px) and (max-height:510px)').matches,unzoomed=v&&Math.abs(v.scale-1)<.03;
+ const height=unzoomed?Math.min(window.innerHeight,v.height):window.innerHeight,editor=currentEditor(),short=compact&&height<=520,keyboard=compact&&unzoomed&&window.innerHeight-height>70;
+ const viewTop=keyboard?Math.max(0,Number(v.offsetTop)||0):0;
+ if(compact&&height>100){root.style.setProperty('--available-h',Math.floor(height)+'px');root.style.setProperty('--visible-top',Math.round(viewTop)+'px')}else{root.style.removeProperty('--available-h');root.style.removeProperty('--visible-top')}
+ root.toggleAttribute('data-short-view',short);
+ if(short&&editor&&(height<previousViewHeight||viewTop!==previousViewTop||editor!==previousEditor))keepEditorVisible(editor,height,viewTop);
+ previousViewHeight=height;previousViewTop=viewTop;previousEditor=editor;
+ if(!diag?.hidden)updateDeviceReport();
+}
 function queueMobileLayout(){if(!layoutRaf)layoutRaf=requestAnimationFrame(refreshMobileLayout);}
-window.addEventListener('resize',queueMobileLayout,{passive:true});window.addEventListener('orientationchange',queueMobileLayout,{passive:true});window.visualViewport?.addEventListener('resize',queueMobileLayout,{passive:true});
+window.addEventListener('resize',queueMobileLayout,{passive:true});window.addEventListener('orientationchange',queueMobileLayout,{passive:true});window.visualViewport?.addEventListener('resize',queueMobileLayout,{passive:true});window.visualViewport?.addEventListener('scroll',queueMobileLayout,{passive:true});
+document.addEventListener('focusin',queueMobileLayout);document.addEventListener('focusout',queueMobileLayout);
 
 // On-device checks: nothing is uploaded; no speech score is generated.
 const diag=document.createElement('div');diag.id='deviceOverlay';diag.hidden=true;diag.setAttribute('role','dialog');diag.setAttribute('aria-modal','true');diag.setAttribute('aria-labelledby','deviceTitle');

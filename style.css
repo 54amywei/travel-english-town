@@ -502,3 +502,27 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 #world.town-focus .hotspot>span{overflow-wrap:normal;word-break:normal}
 
 @media(max-width:650px),(max-height:510px) and (max-width:950px){#world.station-focus .hotspot{width:max-content;max-width:145px;min-height:44px}#world.station-focus .hotspot.object{max-width:130px;min-height:44px}#world.station-focus .hotspot>span{overflow-wrap:normal;word-break:normal}}
+
+
+/* V10.37: keep existing editors usable within a small visual viewport. */
+.profile-actions{display:contents}
+@media(max-width:650px),(max-width:950px) and (max-height:510px){
+ body{top:var(--visible-top,0px)}
+ html[data-short-view] #profileOverlay .profileSheet{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;align-content:start;gap:6px 10px;padding:12px 14px;text-align:left}
+ html[data-short-view] .profileSheet>.eyebrow,html[data-short-view] .profileSheet>h2,html[data-short-view] .profileSheet>p,html[data-short-view] .profileSheet>.profile-name,html[data-short-view] .profileSheet>#profileName,html[data-short-view] .profileSheet>#eraseProfile{grid-column:1/-1}
+ html[data-short-view] .profileSheet h2{font-size:20px;line-height:1.15;margin:0}html[data-short-view] .profileSheet p{font-size:12px;margin:0}
+ html[data-short-view] .profileSheet .profile-avatar{grid-column:1;grid-row:4/6;width:62px;height:62px;margin:0;font-size:30px}
+ html[data-short-view] .profileSheet .avatar-presets{grid-column:2;justify-content:flex-start;margin:0;gap:7px}
+ html[data-short-view] .profileSheet .avatar-presets button{min-height:44px;min-width:44px}
+ html[data-short-view] .profileSheet .avatar-select{grid-column:2;text-align:center;min-height:44px;padding:9px 8px}
+ html[data-short-view] .profileSheet .profile-name{margin:4px 0 0}
+ html[data-short-view] .profileSheet #profileName{padding:9px 11px;min-height:44px}
+ html[data-short-view] .profileSheet .profile-policy{font-size:11px!important;padding:7px;margin:2px 0}
+ html[data-short-view] .profileSheet .profile-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ html[data-short-view] .profileSheet #saveProfile,html[data-short-view] .profileSheet #skipProfile{grid-column:auto;margin:0;min-height:44px;padding:9px 7px;font-size:14px}
+ html[data-short-view] .profileSheet #eraseProfile{margin:0;min-height:44px}
+ html[data-short-view] #lesson .sheethead h2,html[data-short-view] #lesson:has(.roleplay-head) .sheethead h2{font-size:17px;line-height:1.17}
+ html[data-short-view] #lesson .sheethead{gap:6px;padding-top:6px;padding-bottom:6px}
+ html[data-short-view] #lesson .postcard-writing textarea{height:clamp(84px,calc(var(--available-h)*.27),132px);min-height:84px}
+ html[data-short-view] #lesson #backupPasteText{min-height:80px;height:clamp(80px,calc(var(--available-h)*.25),125px)}
+}

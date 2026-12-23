@@ -135,3 +135,7 @@ Reject impossible dates in existing portable progress backups. Ensure an unconfi
 ## V10.36 · Shared local progress
 
 Read the current stored record before earning or merging stamps, patch only intended profile fields, and refresh other same-origin pages when browser storage changes. External clearing invalidates stale previews and local records. Existing local format and 26-stamp gate remain unchanged; this is not cross-device sync or a transactional database.
+
+## V10.37 · Compact editing
+
+Keep focused nickname, postcard and certificate inputs in view when the visible mobile area shrinks. Short screens use a compact existing profile form, smaller sheet heading and appropriately sized text fields; original actions and normal-height home remain unchanged.
