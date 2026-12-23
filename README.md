@@ -65,3 +65,7 @@ Original Gothic learning room inspired by Poets' Corner: observe vaults/stained 
 ## V10.17 · Notting Hill travel bookshop
 - Original 3D independent bookshop interior, simulated selection/price/card payment, three optional stages, two preloaded embedded English phrases, no extra stamp and return to existing street and 26 mandatory lessons. Source: [Visit London Notting Hill area guide](https://www.visitlondon.com/things-to-do/london-areas/notting-hill). No private address or film assets, no new audio/photo.
 - Hotel optional next/finish buttons guard repeated taps and advance at most once.
+
+## V10.18 · First visit and return journey
+- D01 shared review summary informed the first-run simplification: start anonymously without profile modal, optional avatar/nickname present on home and passport, four-step guide, grouped optional destination exploration. Returning learners start at their last unfinished formal destination (from the demo), else first unfinished scene; all completed opens certificate. Recent destination is local-only and deleted with local learning data; existing backup schema and 26-stamp certificate gate unchanged.
+- British lexical clarification hire car / car hire, existing audio rental car remains exact. Clarify flat white translation.
