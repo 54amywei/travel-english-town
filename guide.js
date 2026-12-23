@@ -1,7 +1,7 @@
 'use strict';
 // Local comparison prototype only; guided shortcuts never award a passport stamp.
 const tours={
- immigration:{name:'伦敦抵达',tag:'01 · HEATHROW',stops:[
+ immigration:{name:'希思罗机场入境',tag:'01 · HEATHROW',stops:[
   {title:'Look up · 欢迎抵达',hint:'欢迎来到伦敦希思罗机场。看看 ARRIVALS 标识，Rowan 在等你。',phrase:'Welcome to London!',zh:'欢迎来到伦敦！',q:'ARRIVALS 是什么意思？',options:['抵达','出发'],a:0,x:1796,z:8,gx:1794.85,gz:4.0,yaw:0,pitch:.04},
   {title:'Passport control · 入境',hint:'Officer: What is the purpose of your visit? · 来访目的是什么？',extra:'What is the purpose of your visit?',extraFirst:true,phrase:'I’m here on holiday.',zh:'我来度假。',q:'入境官问来访目的，你来度假该怎么说？',options:['I’m here on holiday.','Where is the exit?'],a:0,x:1795.8,z:3.9,gx:1793.7,gz:.1,pitch:.02}]},
  bakerplatform:{name:'贝克街探案',tag:'02 · BAKER STREET',stops:[
@@ -23,8 +23,11 @@ Object.assign(tours,{
   {title:'Which college? · 学院识别',hint:'Look at the Great Gate. · 看剑桥三一学院大门。',phrase:'Which college is this?',extra:'This is Trinity College.',zh:'这是哪所学院？',q:'这是哪所学院？',options:['Trinity College.','Baker Street.'],a:0,x:1200,z:14,side:.6,viewPitch:.28},
   {title:'Newton’s apple tree · 寻访苹果树',hint:'跟 Rowan 走向树旁，认识牛顿与重力。',phrase:'Where is Newton’s apple tree?',extra:'It’s near the Great Gate.',zh:'牛顿苹果树在哪里？',q:'gravity 是什么意思？',options:['光线','重力'],a:1,x:1207,z:9.6,side:-.85,viewPitch:.30}]}
 });
-const itinerary=['immigration','landmarks','bakerplatform','gallery','cambridgecollege','christmas'];
-tours.bakerplatform.tag='03 · BAKER STREET';tours.christmas.tag='06 · CHRISTMAS IN YORK';
+tours.hiking={name:'英吉利海风与七姐妹白崖',tag:'06 · SEVEN SISTERS',stops:[
+ {title:'The English Channel · 认识海峡',hint:'从安全的步道看白崖和海面。海峡位于英格兰与法国之间。',phrase:'Is that the English Channel?',extra:'Yes. It lies between England and France.',zh:'那就是英吉利海峡吗？',q:'海峡位于哪两国之间？',options:['England and France.','England and Canada.'],a:0,x:1898,z:19.2,gx:1896.8,gz:15.4,eye:3.3,viewPitch:.17,zoom:.83},
+ {title:'Feel the wind · 英吉利的海风',hint:'海岸天气会变化。留在正式步道，远离崖边与崖脚，出行前查天气和潮汐。',phrase:'Is it windy today? Should we check the tide times?',extra:'Yes. Check the weather and tide times before you go.',zh:'今天风大吗？要检查潮汐时间吗？',q:'徒步前应该做什么？',options:['Check the weather and tide times.','Walk right to the edge.'],a:0,x:1904,z:19.1,gx:1902.8,gz:15.1,eye:3.3,viewPitch:.17,zoom:.83}]};
+const itinerary=['immigration','landmarks','bakerplatform','gallery','cambridgecollege','hiking','christmas'];
+tours.bakerplatform.tag='03 · BAKER STREET';tours.christmas.tag='07 · CHRISTMAS IN YORK';
 const guideButton=document.createElement('button');guideButton.id='guideLaunch';guideButton.textContent='🧭 Rowan 向导';guideButton.hidden=true;
 const card=document.createElement('section');card.id='guideCard';card.hidden=true;card.setAttribute('aria-label','Rowan 原创研学向导');
 document.querySelector('#world').append(guideButton,card);
@@ -35,7 +38,7 @@ function prefetchLine(t){const f=clipPath(t),p=audioCatalog().packed?.[f];if(p)l
 function updateGuideEntry(){entry.hidden=!(current&&tours[current]);guideButton.hidden=!document.querySelector('#intro').hidden||!document.querySelector('#lesson').hidden||!card.hidden;}
 function leaveGuide(){stopAudio();route=null;card.hidden=true;document.body.classList.remove('guided');window.rowanHide();updateGuideEntry()}
 function chooseTour(id){if(!tours[id])return;leaveGuide();closeLesson();sceneForGuide=id;route=id;step=0;solved=false;wrong=false;heard=false;card.hidden=false;document.body.classList.add('guided');window.rowanCamera(id,tours[id].stops[0],true);renderGuide();updateGuideEntry();}
-function showTourPicker(){if(current&&tours[current]){chooseTour(current);return;}card.hidden=false;document.body.classList.add('guided');card.innerHTML='<div class="guide-header"><div class="guide-identity"><small>CHOOSE A MINI TOUR</small><b>Rowan · 罗文</b></div><button data-guide-close aria-label="关闭向导菜单">×</button></div><p>选择六段精彩导览；全部26个章仍需逐场完成。</p>'+itinerary.map(id=>[id,tours[id]]).map(([id,t])=>'<button class="guide-pick" data-guide-route="'+id+'">'+t.tag+' · '+t.name+' <span>→</span></button>').join('');card.querySelector('[data-guide-close]').onclick=leaveGuide;card.querySelectorAll('[data-guide-route]').forEach(b=>b.onclick=()=>chooseTour(b.dataset.guideRoute));updateGuideEntry();}
+function showTourPicker(){if(current&&tours[current]){chooseTour(current);return;}card.hidden=false;document.body.classList.add('guided');card.innerHTML='<div class="guide-header"><div class="guide-identity"><small>CHOOSE A MINI TOUR</small><b>Rowan · 罗文</b></div><button data-guide-close aria-label="关闭向导菜单">×</button></div><p>选择七段精彩导览；全部26个章仍需逐场完成。</p>'+itinerary.map(id=>[id,tours[id]]).map(([id,t])=>'<button class="guide-pick" data-guide-route="'+id+'">'+t.tag+' · '+t.name+' <span>→</span></button>').join('');card.querySelector('[data-guide-close]').onclick=leaveGuide;card.querySelectorAll('[data-guide-route]').forEach(b=>b.onclick=()=>chooseTour(b.dataset.guideRoute));updateGuideEntry();}
 const faceIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 29 9 4 30 20 34 20 55 4 49 29" fill="#bd7445" stroke="#71442e" stroke-width="1.5"/><path d="M15 23 13 9 25 21M49 23 51 9 39 21" fill="#e8bba3"/><path d="M8 32Q8 18 32 19Q56 18 56 32Q54 47 32 55Q10 47 8 32Z" fill="#bd7445"/><path d="M10 38Q18 30 32 42Q46 30 54 38Q48 50 32 55Q16 50 10 38Z" fill="#f5e5c8"/><circle cx="22" cy="31" r="3" fill="#39322a"/><circle cx="42" cy="31" r="3" fill="#39322a"/><path d="M26 43Q32 40 38 43L32 48Z" fill="#493730"/><path d="M19 56Q32 62 45 56L47 62H17Z" fill="#355a4c"/></svg>';
 function renderGuide(){
  const t=tours[route],p=t.stops[step],end=step===t.stops.length-1;
@@ -51,7 +54,7 @@ function renderGuide(){
  });
 }
 entry.onclick=()=>chooseTour(current);guideButton.onclick=showTourPicker;
-const homeGuide=document.createElement('button');homeGuide.id='homeGuide';homeGuide.className='secondary guide-home';homeGuide.textContent='🧭 和 Rowan 一起出发 · Guided Tour';
+const homeGuide=document.createElement('button');homeGuide.id='homeGuide';homeGuide.className='secondary guide-home';homeGuide.textContent='🛬 Rowan 导览 · 从希思罗入境';
 document.querySelector('#start').after(homeGuide);
 homeGuide.onclick=()=>{guideStartPending=true;launch('immigration');if(localProfile.registered&&current==='immigration'&&!lesson.hidden){guideStartPending=false;chooseTour('immigration')}};
 function handleGuideStart(){if(guideStartPending&&!lesson.hidden&&current==='immigration'){guideStartPending=false;chooseTour('immigration')}}
@@ -59,7 +62,7 @@ function showGuideContinue(){
  if(!lastGuided||current!==lastGuided||phase!=='done'||correctCount!==lessons[current].quiz.length)return;
  if(document.querySelector('#guideContinue'))return;
  const idx=itinerary.indexOf(current),next=itinerary[idx+1];const block=document.createElement('section');block.id='guideContinue';block.className='guide-continue';
- block.innerHTML='<b>Rowan · 下一站</b><p>'+(next?'继续我们的六段精彩旅程：'+tours[next].name:'六段精彩导览已结束；完成其余研学场景才能领取证书。')+'</p><button class="primary full" id="guideContinueNext">'+(next?'跟 Rowan 继续 →':'查看完整研学护照')+'</button>'+(current==='landmarks'?'<button class="secondary full" id="guideMakeCheckin">📖 制作课本地标打卡卡片</button>':'');
+ block.innerHTML='<b>Rowan · 下一站</b><p>'+(next?'继续我们的七段精彩旅程：'+tours[next].name:'七段精彩导览已结束；完成其余研学场景才能领取证书。')+'</p><button class="primary full" id="guideContinueNext">'+(next?'跟 Rowan 继续 →':'查看完整研学护照')+'</button>'+(current==='landmarks'?'<button class="secondary full" id="guideMakeCheckin">📖 制作课本地标打卡卡片</button>':'');
  const anchor=document.querySelector('.stamp-result');if(anchor)anchor.after(block);else body.append(block);
  block.querySelector('#guideContinueNext').onclick=()=>{if(next)chooseTour(next);else showPassport()};
  block.querySelector('#guideMakeCheckin')?.addEventListener('click',()=>{openLesson('landmarks');const e=document.querySelector('[data-checkin]');e?.scrollIntoView({block:'center'});});

@@ -157,7 +157,7 @@ for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-14,-2],[14,-2],[-14,13],[14,13]]
 for(let [x,z] of [[-11.6,-7.1],[2,-8.5],[10,11],[-3,10],[9,-8]])shadow(x,z,.38,.27);
 // phone box, café cup and museum object vocabulary
 function spot(id,x,y,z,emoji,english,zh,isWord=false){points.push({id,x,y,z,emoji,english,zh,isWord})}
-spot('museum',0,4.72,-10.8,'🏛️','Museum','博物馆');spot('cafe',-13,2.95,-7.1,'☕','Café','咖啡店');spot('hotel',13,3.15,-8.3,'🛎️','Hotel','酒店');spot('transport',14,4.9,8.5,'🚇','Tube','地铁问路');spot('airport',-19,4.7,5.8,'🛬','Airport','机场 & 入境');spot('shopping',-22,3,-8.5,'🛍️','Market','购物');spot('emergency',22,3,-8.5,'✚','Pharmacy','紧急求助');spot('fountain',0,2.85,0,'','fountain','喷泉',true);spot('phone',-6,3.45,9,'','phone box','电话亭',true);spot('bus',-12,3.86,16,'','double-decker bus','双层巴士',true);spot('bench',5,1.6,4,'','bench','长椅',true);spot('menu',-16,1.7,-8,'','menu','菜单',true);spot('street sign',5.2,3.2,-6.5,'','street sign','路牌',true);
+spot('museum',0,4.72,-10.8,'🏛️','Museum','博物馆');spot('cafe',-13,2.95,-7.1,'☕','Café','咖啡店');spot('hotel',13,3.15,-8.3,'🛎️','Hotel','酒店');spot('transport',14,4.9,8.5,'🚇','Tube','地铁问路');spot('airport',-19,4.7,5.8,'🛬','Heathrow (LHR)','希思罗机场入境');spot('shopping',-22,3,-8.5,'🛍️','Market','购物');spot('emergency',22,3,-8.5,'✚','Pharmacy','紧急求助');spot('fountain',0,2.85,0,'','fountain','喷泉',true);spot('phone',-6,3.45,9,'','phone box','电话亭',true);spot('bus',-12,3.86,16,'','double-decker bus','双层巴士',true);spot('bench',5,1.6,4,'','bench','长椅',true);spot('menu',-16,1.7,-8,'','menu','菜单',true);spot('street sign',5.2,3.2,-6.5,'','street sign','路牌',true);
 // Seven distinct miniature destinations. Stylised educational reconstructions, not exact floor plans.
 const district=(cx,ground='#d1c6ad')=>box(cx,-.14,0,48,.13,46,ground);
 function wallArt(x,y,z,w,h,colors){box(x,y,z,w+.23,h+.23,.14,'#b2884a');box(x,y+.115,z+.09,w,h,.09,'#e3d6b5');for(let i=0;i<colors.length;i++){let yy=y+.17+(h-.12)*i/colors.length;box(x,yy,z+.15,w-.13,(h-.12)/colors.length,.02,colors[i])}ball(x-.23,y+h*.58,z+.19,.22,'#e6c77a')}
@@ -488,7 +488,7 @@ district(1800,'#c0c9c6');box(1800,0,-13,36,7.6,.45,'#b7cbd0');
 for(let x=1783;x<=1817;x+=2.6){box(x,0,-12.70,2.45,5.5,.09,'#7195a2');box(x+.05,0,-12.57,.13,7.25,.18,'#d2dedc')}
 for(let x of [1786,1793,1800,1807,1814]){cyl(x,0,-4,.28,7.5,'#a4adb0',16);box(x,7.4,-4,.64,.23,.7,'#d7dedb')}
 for(let z=-13;z<=10;z+=3.4){box(1800,7.7,z,36,.22,.22,'#a5b9c0');box(1800,7.47,z,29,.11,.16,'#ecede3')}
-plaque(1800,5.25,-11.8,14.7,1.25,'#293f58','LONDON HEATHROW  ·  ARRIVALS',.53,'#f8e7b9');
+plaque(1794,4.85,-6.85,12.7,1.25,'#293f58','LONDON HEATHROW (LHR) · ARRIVALS',.53,'#f8e7b9');
 for(let x of [1790,1794,1798]){
  box(x,0,-8,2.6,1.1,1.5,'#63717a');box(x,1.10,-8,2.75,.12,1.6,'#a3b7ba');
  box(x+.65,1.22,-7.65,.67,.57,.12,'#263e4e');
@@ -505,7 +505,7 @@ plaque(1813,3.4,6.4,6,.7,'#2d513e','TRAINS  ·  UNDERGROUND',.22);
  // Educational rail wayfinding only: no actual terminal assignment / live timetable.
  for(const [i,label,col] of [[0,'HEATHROW EXPRESS','#6d4673'],[1,'ELIZABETH LINE','#7053a5'],[2,'PICCADILLY LINE','#304b79']])plaque(1813,2.8-i*.46,6.42,5.7,.40,col,label,.20,'#f9f4e2');
 plaque(1788,3.4,6.4,5.2,.7,'#224d54','CUSTOMS  ·  WAY OUT',.23);
-spot('immigration',1794,4.3,-6.6,'🛂','Passport control','入境检查');spot('baggage',1809,4.2,-3.2,'🧳','Baggage reclaim','行李提取');
+spot('immigration',1794,4.0,-6.6,'🛂','Heathrow LHR','希思罗机场入境');spot('baggage',1809,4.2,-3.2,'🧳','Baggage reclaim','行李提取');
 spot('airporttrain',1813,4.4,6.5,'🚆','Trains to London','机场铁路');spot('customs',1788,4.2,6.5,'','customs','海关',true);spot('carousel',1810,2.2,-2.1,'','baggage carousel','行李转盘',true);
 
 obstacles.push([1297.2,1302.8,-3.1,-.9],[1393.5,1406.5,-15.1,-6.65],[1399,1403,-6.5,-5.8],[1694.7,1705.3,-13,-5.1],[1197.3,1202.7,-12,-6.1],[1493,1498.05,-14,13],[1501.95,1507,-14,13],[1804.3,1813.7,-3.5,1.5]);
@@ -514,8 +514,8 @@ district(1900,'#708764');
 // Broad water surface, subtle wave ribbons, beach and soft blue headlands.
 box(1900,-.035,-12,48,.075,33,'#608e99');
 for(let j=0;j<35;j++){let x=1878+(j*7.819)%43,z=-20+(j*2.35)%25;box(x,.050,z,1.2+(j%5)*.4,.014,.045,j%3===0?'#b8d3d0':'#8db7bb')}
-const coastEdge=x=>-5-(x-1884)*.44+.75*Math.sin((x-1886)*.44)+.12*Math.sin(x*1.8);
-const ridge=x=>5.9+2.0*Math.sin((x-1884)*Math.PI*2/4.7)+.35*Math.cos(x*.9);
+const coastEdge=x=>-5-(x-1884)*.40+1.65*Math.sin((x-1886)*Math.PI*2/5.3)+.16*Math.sin(x*1.8);
+const ridge=x=>6.05+1.15*Math.tanh(1.6*Math.sin((x-1884)*Math.PI*2/5.3))+.36*Math.cos(x*.55);
 for(let x=1884;x<1917;x+=.42){
  let xx=x+.42,z=coastEdge(x),zz=coastEdge(xx),h=ridge(x),hh=ridge(xx);
  // Irregular layered chalk face and exposed flint bands.
@@ -525,6 +525,8 @@ for(let x=1884;x<1917;x+=.42){
  face([[x,h*.78,-20],[xx,hh*.78,-20],[xx,2.4,-23],[x,2.4,-23]],'#81976c');
  face([[x,h-.17,z+.045],[xx,hh-.17,zz+.045],[xx,hh+.08,zz+.045],[x,h+.08,z+.045]],'#6b8655');
 }
+for(let x=1884;x<1916.8;x+=.48){const z=coastEdge(x)+.39,zz=coastEdge(x+.48)+.39;face([[x,.071,z],[x+.48,.071,zz],[x+.48,.071,zz+.16],[x,.071,z+.16]],'#c5ddda');}
+for(let j=0;j<75;j++){let x=1884.2+(j*2.813)%32,z=coastEdge(x)+.08,h=ridge(x),y=.25+(j*.631)%(h-.4);face([[x,y,z],[x+.09,y+.06,z+.04],[x+.16,y+.17,z+.04],[x+.03,y+.11,z+.02]],j%3===0?'#bfc2b9':'#fff8e9');}
 for(let j=0;j<22;j++){let x=1885+(j*4.13)%31,z=coastEdge(x)+.62;box(x,.05,z,.58,.18,.38,j%2?'#ccc4ad':'#dfd9bd',j*.23);}
 face([[1877,.02,6],[1923,.02,6],[1923,.02,22],[1877,.02,22]],'#9aa56e');
 for(let x=1877;x<1923;x+=1.15){for(let z=6.5;z<21;z+=1.1){if(z>10&&z<13)continue;const k=Math.round((x+z)*7)%4;face([[x,.031,z],[x+1.12,.034,z],[x+1.06,.032,z+1.07],[x,.031,z+1.09]],['#8ca16a','#95a770','#81975f','#a1ab72'][k]);}}
@@ -576,6 +578,46 @@ frontSign(1996,3.02,11.20,'SHAMBLES MARKET',.22,'#2b4439');frontSign(1996,2.68,1
 for(let x of [1988,2012])lamp(x,11.4);
 for(let j=0;j<24;j++){let x=1993+j*.6,y=4.8-.5*Math.sin(j/23*Math.PI);ball(x,y,5.2,.068,j%4===0?'#be5e4d':'#f4d493');festiveLights.push([x,y,5.2]);}
 person(2002,8.0,'#435f51','#c6a483','local');npc('yorkmarket',2002,8.0,'Market guide','问路和地标');
+
+// Notting Hill: original, illustrative London streetscape, no reproduction of private residential address.
+district(2100,'#bbb4a5');
+box(2100,-.035,8,43,.055,10,'#666f74');box(2100,.025,1.5,43,.13,4.2,'#c2b9ab');
+for(let x=2080;x<2121;x+=1.3){box(x,.16,1.5,1.26,.035,4.16,'#b7ab9a');box(x,.16,3.62,1.3,.09,.24,'#e5daca')}
+for(let x=2080;x<2120;x+=3.7)box(x,.03,8.25,1.9,.015,.11,'#f0e7cf');
+const nhColours=['#d6acaa','#8cb7bd','#e3c686','#bfa5c5','#8eb7a5','#e1b49e','#a9bdd4'];
+for(let i=0;i<7;i++){
+ const x=2083.5+i*5.5,c=nhColours[i],f=-.85,h=8.9+(i%2)*.42;
+ box(x,0,-5,5.42,h,8.3,c);box(x,h-.22,-5,5.56,.3,8.45,'#f0dfcd');roof(x,h,-5,5.58,8.5,1.2,'#555d63');
+ for(let yy of [2.9,5.15,7.2]){box(x,yy-.22,f,5.52,.105,.2,'#e5d8c9');for(let xx of [x-1.28,x+1.28]){
+  box(xx,yy,f+.07,1.38,1.62,.18,'#f7ead5');box(xx,yy+.14,f+.19,1.08,1.31,.075,'#526e80');
+  box(xx,yy+.13,f+.25,.064,1.36,.037,'#f3e5d1');box(xx,yy+.77,f+.25,1.12,.058,.037,'#f3e5d1');box(xx,yy-.12,f+.27,1.64,.13,.35,'#f1dfc6');
+  if(yy===2.9){box(xx,yy-.17,f+.48,1.48,.2,.50,'#3d624e');for(let j=0;j<3;j++)ball(xx+(j-1)*.44,yy+.08,f+.52,.21,j%2===0?'#d2b57c':'#618355');}
+ }}
+ for(let xx of [x-2.55,x+2.55])for(let yy=.3;yy<h-.5;yy+=.49)box(xx,yy,f+.14,.26,.23,.18,'#ede1d1');
+ box(x,0,f+.20,1.3,2.65,.24,'#eee1cb');box(x,.12,f+.36,1.03,2.38,.18,i===3?'#254d83':'#42504c');
+ for(let yy of [.42,1.26,2.05])box(x,yy,f+.47,.79,.45,.035,i===3?'#315e94':'#57625b');
+ box(x+.4,1.22,f+.5,.08,.09,.09,'#c8a36b');box(x,2.58,f+.36,1.6,.21,.36,'#eee3ce');
+ for(let j=0;j<3;j++)box(x,.04+j*.1,f+.78-j*.17,1.8,.10,.62,'#b8b4a8');
+ for(let xx=x-2.35;xx<=x+2.35;xx+=.4){if(Math.abs(xx-x)<.9)continue;cyl(xx,.16,1.05,.026,1.02,'#303d3e',8);cyl(xx,1.14,1.05,.058,.13,'#394948',7,.008);}
+ box(x-1.65,1.05,1.05,1.33,.055,.07,'#35433e');box(x+1.65,1.05,1.05,1.33,.055,.07,'#35433e');
+ box(x+.95,h+.45,-6,.54,1.52,.58,'#917262');box(x+.95,h+1.91,-6,.7,.14,.7,'#e5d7b9');
+ obstacles.push([x-2.75,x+2.75,-9.3,.6]);
+}
+// Bookshop composite and market cart on a fictional teaching block.
+box(2100,.04,-.47,4.95,2.65,.40,'#284958');box(2100,2.28,-.13,5.08,.47,.26,'#223c45');
+frontSign(2100,2.52,.03,'TRAVEL BOOKS',.28,'#f1d3a1');
+for(let xx of [2098.45,2101.55]){box(xx,.50,-.09,1.70,1.52,.10,'#d5bf8f');for(let j=0;j<7;j++){box(xx-.69+j*.21,.60,-.005,.14,.72+(j%3)*.18,.13,['#345d60','#b18163','#7b6e90','#d1ac71'][j%4]);}box(xx,1.48,.005,1.65,.07,.10,'#264349');}
+box(2100,.2,.06,.93,1.9,.14,'#30566a');box(2100,.7,.15,.64,.91,.035,'#7e9496');
+plaque(2094,3.02,.26,4.0,.48,'#35545b','PORTOBELLO ROAD',.23,'#f4e9ce');
+for(let k=0;k<2;k++){let x=2093+k*14;box(x,.08,5.3,2.7,.12,1.8,'#7e6250');box(x,.2,5.3,2.75,.84,1.32,'#8a7456');
+ for(let dx of [-1.22,1.22])for(let z of [4.55,6.05])cyl(x+dx,.12,z,.055,2.2,'#645642',8);
+ for(let j=0;j<8;j++){let xx=x-1.4+.36*j;face([[xx,2.4,4.38],[xx+.36,2.4,4.38],[xx+.36,2.14,6.18],[xx,2.14,6.18]],j%2?'#a65a57':'#e4d4a6');}
+ for(let j=0;j<6;j++)box(x-1.04+j*.38,1.08,5.2,.23,.12+(j%3)*.15,.52,['#a98360','#435b58','#d0b082'][j%3]);
+ obstacles.push([x-1.5,x+1.5,4.37,6.2])}
+for(let x of [2086,2109,2118]){cyl(x,.12,3.5,.09,3.8,'#364448',10,.065);box(x,3.6,3.5,.32,.51,.32,'#e3d29b');box(x,4.1,3.5,.53,.12,.53,'#38434a')}
+person(2096,2.5,'#526a78','#d2ab82','local');
+spot('nottinghill',2100,3.0,.1,'🎶','Notting Hill','诺丁山 Citywalk');
+spot('photo',2104,2.0,.8,'','photo','照片',true);
 spot('yorkmarket',2000,5.9,-11,'','York Minster','约克大教堂');spot('yorkmarket',1996,3.70,11.25,'','Shambles Market','集市导向牌');spot('yorkalley',1992,3.02,6.2,'','The Shambles','返回魔法古巷');spot('restaurant',2007,2.65,5.8,'','Tea and food','约克点餐');
 
 // Festive learning interpretation across the whole UK itinerary, not a real-time event report.
@@ -847,6 +889,7 @@ const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.
 for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
 for(let s of signs){if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
 if(started){for(let i=0;i<festiveLights.length;i++){if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if([0,200,500,800,900,1000,1200,1400,1500,1700,2000].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
+if(started&&currentScene==='hiking'&&!reducedMotion.matches){ctx.save();for(let i=0;i<12;i++){let xx=((i*131.7+last*.032*(i%3+1))%(W+80))-40,yy=H*(.22+(i%7)*.074);ctx.strokeStyle='rgba(229,247,245,'+(.12+(i%3)*.055)+')';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+17,yy+Math.sin(last*.002+i)*3,xx+35,yy-.8);ctx.stroke()}ctx.restore()}
 const placed=[]; rankedHotspots.forEach(([p,i])=>{let el=hotspotEls[i];if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);if(guidePose&&p.english==='Big Ben'&&currentScene==='landmarks'){x=clamp(x+73,68,W-72);y-=22}if(x<30||x>W-30||y<85||y>H-155||(!started)){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(isPortrait()){if(placed.some(q=>Math.abs(q[0]-x)<(p.isWord?95:110)&&Math.abs(q[1]-y)<45)){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
 function isPortrait(){return W<650&&H>W*1.25}
 function lens(){F=(isPortrait()?Math.min(H*.84,W*1.42):Math.min(H*.89,W*.90))*zoom;dirty=true}
@@ -862,7 +905,7 @@ let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.ha
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function animate(t){if(document.hidden){if(frameProbe){const b=frameProbe;frameProbe=null;b.resolve(null)}last=t;requestAnimationFrame(animate);return;}
  const movement=!!dest||moving.size>0||keys.size>0||guideWalking||pointers.size>0;
- const seasonal=started&&[0,200,500,800,900,1000,1200,1400,1500,1700,2000].includes(Math.round(cam.x/100)*100);
+ const seasonal=started&&[0,200,500,800,900,1000,1200,1400,1500,1700,1900,2000].includes(Math.round(cam.x/100)*100);
  const interval=window.rowanSpeaking?42:guidePose?78:135;
  if(!reducedMotion.matches&&(seasonal||guidePose)&&t-lastFestive>interval){dirty=true;lastFestive=t}
  let frameInterval=t-last,dt=Math.min(.085,frameInterval/1000||0);last=t;moveRowan(dt);move(dt);if(frameProbe)dirty=true;
@@ -883,11 +926,11 @@ canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointer
 canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.001))},{passive:false});
 window.addEventListener('keydown',e=>{if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(e.key.toLowerCase())&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){if(!started)return;e.preventDefault();dest=null;keys.add(e.key.toLowerCase())}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();moving.clear();pointers.clear();pinchDistance=0})
 document.querySelectorAll('[data-move]').forEach(el=>{let k=el.dataset.move;el.addEventListener('pointerdown',e=>{e.preventDefault();if(!started)begin();dest=null;moving.add(k);el.classList.add('pressed');el.setPointerCapture(e.pointerId)});let stop=()=>{moving.delete(k);el.classList.remove('pressed')};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('lostpointercapture',stop)})
-const targets={yorkmarket:[2000,19,0],airporttrain:[1811,15,0],yorkalley:[1500,12,0],readingroom:[1600,6,0],speedys:[1700,13,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1200,13,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,14,0],gallery:[400,10,0],rail:[700,10,0],punting:[608,16,0],museum:[300,13,0],cafe:[-13,0,0],hotel:[13,0,0],transport:[100,15,0],airport:[1794,12.5,0],emergency:[20,0,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-13,20,0],hiking:[1900,18.5,0],directions:[200,12,0],help:[20,0,0]};
-const mobileViews={yorkmarket:[2000,20,0,-.09,2.35],hiking:[1900,19.6,0,.22,3.65],shopping:[1300,6,0,.11,2.05],christmas:[800,10.5,0,.045,2.05],yorkalley:[1500,10,0,.065,2.05],gallery:[400,3.5,0,.04,2.05],bakerplatform:[1100,4.4,0,.03,2.05],speedys:[1700,9,0,-.015,2.05],immigration:[1794,8,0,.035,2.05],baggage:[1808,9,0,.11,2.05],airporttrain:[1811,10,0,.04,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1200,14,0,-.10,2.20],theatre:[1400,13,0,-.09,2.05],readingroom:[1600,5,0,-.20,2.10]};
+const targets={nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1811,15,0],yorkalley:[1500,12,0],readingroom:[1600,6,0],speedys:[1700,13,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1200,13,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,14,0],gallery:[400,10,0],rail:[700,10,0],punting:[608,16,0],museum:[300,13,0],cafe:[-13,0,0],hotel:[13,0,0],transport:[100,15,0],airport:[1794,12.5,0],emergency:[20,0,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-13,20,0],hiking:[1900,18.5,0],directions:[200,12,0],help:[20,0,0]};
+const mobileViews={nottinghill:[2100,14,0,-.14,2.3],yorkmarket:[2000,20,0,-.09,2.35],hiking:[1900,19.6,0,.22,3.65],shopping:[1300,6,0,.11,2.05],christmas:[800,10.5,0,.045,2.05],yorkalley:[1500,10,0,.065,2.05],gallery:[400,3.5,0,.04,2.05],bakerplatform:[1100,4.4,0,.03,2.05],speedys:[1700,9,0,-.015,2.05],immigration:[1794,8,0,.035,2.05],baggage:[1808,9,0,.11,2.05],airporttrain:[1811,10,0,.04,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1200,14,0,-.10,2.20],theatre:[1400,13,0,-.09,2.05],readingroom:[1600,5,0,-.20,2.10]};
 function framing(id){let p=targets[id]||[0,18,0];return isPortrait()&&mobileViews[id]?mobileViews[id]:[...p,.02,2.35]}
 function sceneTools(id){const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#sceneTools').hidden=!started;}
-window.goTo=(id)=>{if(!started)begin();currentScene=id;const p=framing(id);setZoom(id==='hiking'&&isPortrait()?.84:1);if(Math.abs(cam.x-p[0])>50||isPortrait()){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=window.lessons?.[id]?.en||'Bloomsbury Square';document.querySelector('#mapPanel').hidden=true;sceneTools(id);dirty=true};
+window.goTo=(id)=>{if(!started)begin();currentScene=id;const p=framing(id);setZoom(id==='hiking'&&isPortrait()?.84:1);if(Math.abs(cam.x-p[0])>50||isPortrait()){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottinghill'?'Notting Hill · 诺丁山':window.lessons?.[id]?.en)||'Bloomsbury Square';document.querySelector('#mapPanel').hidden=true;sceneTools(id);dirty=true};
 document.querySelector('#zoomIn').onclick=()=>setZoom(zoom*1.16);document.querySelector('#zoomOut').onclick=()=>setZoom(zoom/1.16);
 document.querySelector('#recenter').onclick=()=>currentScene?window.goTo(currentScene):document.querySelector('#reset').click();
 document.querySelector('#livePhoto').onclick=()=>{let info=window.photoInfo?.[currentScene];if(!info)return;document.querySelector('#photoHeading').textContent=info[1];const img=document.querySelector('#photoImage');img.src=info[0];img.alt=info[1];document.querySelector('#photoCaption').textContent=info[2];document.querySelector('#photoOverlay').hidden=false;document.querySelector('#closePhoto').focus()};
