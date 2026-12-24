@@ -1564,7 +1564,10 @@ function resize(){let b=canvas.getBoundingClientRect(),oldW=W,oldH=H,oldDpr=dpr;
  if(started&&currentScene&&oldW>0&&Math.abs(W-oldW)>100)clearManualInput();
  if(atGuide&&activeGuideFrame.mode!==guideFrameMode()){
   const {id,point}=activeGuideFrame,v=guideView(point);activeGuideFrame={...v,id,point};applyGuideView(v,true);
- }else if(atOpening&&openingPose.mode!==frameMode()&&(isPortrait()||W>=650)){
+ }else if(atOpening&&openingPose.mode!==frameMode()&&(isPortrait()||W>=650||(W>=510&&H>=510&&W!==oldW))){
+  // A real width change into a medium, tall viewport is a wide opening,
+  // not a narrow keyboard/toolbar collapse. Keep the direct-entry camera
+  // consistent without resetting a user's manual walk, turn or zoom.
   const p=framing(currentScene);cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;rememberOpeningPose(currentScene,p);zoom=openingPose.zoom;
  }
  let target=qualityMode==='smooth'?.95:qualityMode==='quality'?1.70:(isPortrait()?1.25:1.65)*renderScale;dpr=Math.max(.70,Math.min(devicePixelRatio||1,target));const w=Math.round(W*dpr),h=Math.round(H*dpr),changed=oldW!==W||oldH!==H||oldDpr!==dpr||canvas.width!==w||canvas.height!==h;if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;lens();

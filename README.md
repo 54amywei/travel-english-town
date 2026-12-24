@@ -238,3 +238,7 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 ## V10.66 · Café marker clearance
 
 Fix overlap between Speedy’s existing café entrance and its café staff / awning letter sign, plus the hot chocolate vocabulary marker on compact views. Existing scene, language, progress, assets and public bug-report flow remain unchanged.
+
+## V10.67 · Consistent opening camera in medium-width views
+
+Fix the same-page resize path when changing from a narrow portrait to a medium tall viewport such as 649×715: an untouched opening view now matches direct entry, without changing manual movement, zoom or short keyboard/toolbar layouts. This removes the observed Speedy’s vocabulary marker overlap caused by a stale portrait camera.
