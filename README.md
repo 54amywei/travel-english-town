@@ -306,3 +306,7 @@ One original Heathrow foreground officer gains smoother facial shading, ears, a 
 ## V10.84 · Friendly hotel host
 
 Reuse the lightweight friendly staff construction for the original hotel welcome host only. Preserve the host’s original skin tone and position, with a distinct short-hair silhouette, blazer, warm ivory shirt, burgundy tie and small name badge. The first Heathrow sample, all other characters, Rowan, camera and lesson interactions remain unchanged.
+
+## V10.85 · Family summer study information desk
+
+Optional 2027 study resource in the existing library: fictional age examples for campus visits, official youth/college-run summer programmes and adult pathways. Primary source links, date and fee snapshot, provider distinction, parent checks and no personal-data collection. Age is not eligibility; no admissions, payment, or visa action. No new home entry, stamps or changes to the eight-step rehearsal.
