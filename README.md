@@ -197,3 +197,6 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 
 ## V10.56 · travel hotspot accessibility
 - The existing Tube platform and tap-in words, baggage staff and carousel, and Christmas stall words use separated compact-view anchors in their actual opening scene. The recorded gift wrapping and hot chocolate labels take precedence over competing labels at the same booth when space is limited; no recording, new place, or lesson is added. See [Apple game interface guidance](https://developer.apple.com/design/human-interface-guidelines/designing-for-games/).
+
+## V10.57 · roaming anchors
+- The hotel, Tube and Baker Street compact-view label offsets only apply near the intended camera and facing the opening direction; turning or walking away uses actual projected marker positions again. Recentring restores the exact existing opening position and orientation after camera easing, including turns near a half-circle. The original customs sign has simple posts and a higher word marker so the direction board is not hidden by its learning label. No new scene, task, audio, or asset. See [Apple's game-interface guidance](https://developer.apple.com/design/human-interface-guidelines/designing-for-games/).
