@@ -273,3 +273,6 @@ Submit from the learning page without a GitHub account. No profile, voice, photo
 
 ## V10.75 · 研学旅行手册
 将学习盖章本统一更名为研学旅行手册（Study Travel Journal），保留26枚纪念章及原有结业条件、备份和本机数据键。真实护照、签证及入境英语原样保留；证书为本站学习完成纪念。
+
+## V10.76 · 航程检查员
+八步研学预演第4步：原创教学航程卡，三项操作先读目的地、示例登机截止，再确认官方行李规则。全部正确方可推进；回退和重开保留本轮进度，不改变26章、研学旅行手册或本机资料。真实航班由家长查航空公司信息。参考 [Heathrow 行前检查](https://www.heathrow.com/departures/checking-in)。
