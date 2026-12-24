@@ -1332,14 +1332,34 @@ if(compactLayout&&activeGuideFrame&&guidePose&&currentScene===activeGuideFrame.i
  if(currentScene==='immigration')protect([[1788.8,4.92,-6.73],[1799.2,4.92,-6.73],[1788.8,5.95,-6.73],[1799.2,5.95,-6.73]]);
 }
 const openingFrame=framing(currentScene),openingTurn=Math.abs(Math.atan2(Math.sin(cam.yaw),Math.cos(cam.yaw))),openingDistance=Math.hypot(cam.x-openingFrame[0],cam.z-openingFrame[1]);
+// In the ordinary Heathrow opening, keep the real desk officers and arrivals
+// board visible. Only relocate existing nearby markers; manual walking and
+// Rowan's separately framed guide retain their original marker behavior.
+const ordinaryAirport=compactLayout&&currentScene==='immigration'&&!activeGuideFrame&&isAtOpeningPose();
+const airportProtected=[];
+if(ordinaryAirport){
+ const protect=vertices=>{
+  const v=vertices.map(view);if(!v.every(p=>p[2]>.22))return;
+  const xy=v.map(project);airportProtected.push([Math.min(...xy.map(p=>p[0])),Math.min(...xy.map(p=>p[1])),Math.max(...xy.map(p=>p[0])),Math.max(...xy.map(p=>p[1]))]);
+ };
+ for(const [cx,cz] of [[1790,-9],[1794,-9],[1798,-9],[1794,2.1]]){
+  protect([[cx-.26,2.02,cz+.2],[cx+.26,2.76,cz+.2],[cx-.26,2.76,cz+.2],[cx+.26,2.02,cz+.2]]);
+ }
+ protect([[1788.8,4.92,-6.73],[1799.2,4.92,-6.73],[1788.8,5.95,-6.73],[1799.2,5.95,-6.73]]);
+}
+
 const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<7,cultureFocus=['cafe','speedys','museum','readingroom'].includes(currentScene)&&Math.hypot(cam.x-targets[currentScene][0],cam.z-targets[currentScene][1])<4,yorkFocus=['yorkalley','shopping','yorkmarket','restaurant'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<5,camFocus=['punting','cambridgecollege'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,coastalFocus=['hiking','nottinghill','nottingbook','windsor'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,serviceFocus=['rental','emergency','christmas'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,stationFocus=['rail','theatre','magicplatform','bakerplatform'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,airportFocus=['immigration','baggage','airporttrain'].includes(currentScene),townFocus=['hotel','transport','directions'].includes(currentScene)&&openingTurn<.33&&openingDistance<5,focused=airportFocus||townFocus||cultureFocus||pictureFocus||yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus; (focused?[...rankedHotspots].sort((a,b)=>{
+ if(ordinaryAirport){
+  const order=p=>p.english==='Heathrow LHR'?0:p.id==='fc1'?1:p.english==='Welcome to London'?2:3;
+  const delta=order(a[0])-order(b[0]);if(delta)return delta;
+ }
  // In a compact Christmas opening view, give the existing recorded stall words first use of the limited hit regions.
  if(serviceFocus&&compactLayout&&currentScene==='christmas'){
   const priority=p=>p.isWord?(['gift','chocolate'].includes(p.id)?2:3):p.id==='christmas'?0:1;
   const delta=priority(a[0])-priority(b[0]);if(delta)return delta;
  }
  return Number(b[0].id===currentScene)-Number(a[0].id===currentScene)||(yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus?Number(a[0].npc===true)-Number(b[0].npc===true):0)
- }):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);
+ }):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];el.classList.toggle("airport-word-compact",ordinaryAirport&&H<300&&p.id==="fc1");if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);
 // In the square opening view keep the Museum task just above its physical lettering.
 if(compactLayout&&currentScene===null&&openingTurn<.30&&openingDistance<5&&p.id==='museum'&&p.english==='Museum'){
  const sign=view([0,6.07,-13.37]);if(sign[2]>1.5)y=Math.min(y,project(sign)[1]-(H<510?45:74));
@@ -1545,7 +1565,33 @@ if(pictureFocus&&compactLayout){
    if(p.id==='tower-bridge'){x=W*(isPortrait()?.5:.32);y=H*(isPortrait()?.34:.40);}
  }
 }
-if(!pictureFocus&&guidePose&&p.english==='Big Ben'&&currentScene==='landmarks'){x=clamp(x+73,68,W-72);y-=22}if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=focused?(p.isWord?68:80):(p.isWord?58:76),hh=focused?(p.isWord?24:31):(p.isWord?18:25);if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
+let airportSize=null;
+if(ordinaryAirport&&(p.id==='immigration'||p.id==='fc1')){
+ // Measured CSS card bounds, with padding for font rounding. Candidate
+ // positions are derived from the visible controls and protected geometry;
+ // choose the nearest safe position, not arbitrary screen-edge pinning.
+ const hw=p.npc?74:p.id==='fc1'&&H<300?56:p.english==='Merry Christmas!'?70:74;
+ const hh=p.npc?32:(isPortrait()?23:27);
+ const intersects=(r,xx,yy,pad)=>xx+hw>r[0]-pad&&xx-hw<r[2]+pad&&yy+hh>r[1]-pad&&yy-hh<r[3]+pad;
+ const ok=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&
+  !blocked.some(r=>intersects(r,xx,yy,4))&&!airportProtected.some(r=>intersects(r,xx,yy,2))&&
+  !placed.some(q=>Math.abs(q[0]-xx)<145&&Math.abs(q[1]-yy)<55);
+ if(!ok(x,y)){
+  const xs=[x,W*.23,W*.30,W*.50,W*.70,W*.77],ys=[y,H*.27,H*.36,H*.45,H*.54,H*.63,H*.72];
+  for(const r of blocked){xs.push(r[0]-hw-4,r[2]+hw+4);ys.push(r[1]-hh-4,r[3]+hh+4);}
+  for(const r of airportProtected){xs.push(r[0]-hw-2,r[2]+hw+2);ys.push(r[1]-hh-2,r[3]+hh+2);}
+  for(const q of placed){xs.push(q[0]-145,q[0]+145);ys.push(q[1]-55,q[1]+55);}
+  let best=null,score=Infinity;
+  for(const xx of xs)for(const yy of ys){
+   if(Math.abs(xx-x)>W*.5||Math.abs(yy-y)>H*.5||!ok(xx,yy))continue;
+   const d=(xx-x)**2+(yy-y)**2;if(d<score){best=[xx,yy];score=d;}
+  }
+  if(!best){el.style.display='none';return;}
+  [x,y]=best;
+ }
+ airportSize=[hw,hh];
+}
+if(!pictureFocus&&guidePose&&p.english==='Big Ben'&&currentScene==='landmarks'){x=clamp(x+73,68,W-72);y-=22}if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
 function isPortrait(){return W<650&&H>W*1.25}
 function lens(){F=(isPortrait()?Math.min(H*.84,W*1.42):Math.min(H*.89,W*.90))*zoom;dirty=true}
 let qualityMode='auto',renderScale=1,renderSamples=[],frameProbe=null,slowFrames=0,frameCount=0;

@@ -650,3 +650,7 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 .cn-bug-frame iframe{display:block;width:100%;height:clamp(320px,65dvh,690px);border:0;background:white}
 .cn-bug-sheet .cn-bug-link{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;margin-bottom:8px}
 .cn-bug-sheet .deviceIntro{margin-bottom:10px}
+
+/* Keep the existing festive word accessible alongside airport controls on
+   the shortest horizontal viewport; allow the English phrase to wrap. */
+#world.airport-focus .hotspot.object.airport-word-compact{width:108px;min-width:108px;max-width:108px;min-height:44px;padding:5px 6px;font-size:12px;line-height:1.15;white-space:normal}
