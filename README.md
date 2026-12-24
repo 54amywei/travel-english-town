@@ -200,3 +200,6 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 
 ## V10.57 · roaming anchors
 - The hotel, Tube and Baker Street compact-view label offsets only apply near the intended camera and facing the opening direction; turning or walking away uses actual projected marker positions again. Recentring restores the exact existing opening position and orientation after camera easing, including turns near a half-circle. The original customs sign has simple posts and a higher word marker so the direction board is not hidden by its learning label. No new scene, task, audio, or asset. See [Apple's game-interface guidance](https://developer.apple.com/design/human-interface-guidelines/designing-for-games/).
+
+## V10.58 · orientation continuity
+- When dimensions change in the same document, an untouched scene opening camera adapts to the other layout's original framing. A short narrow viewport or a manually moved, rotated or zoomed camera does not reset. Scene, active lesson, audio and local progress are preserved; no page navigation. Existing resize logic and input cleanup remain. See [MDN ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver).

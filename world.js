@@ -1,7 +1,7 @@
 "use strict";
 const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'), lab=document.querySelector('#labels');
 let W=0,H=0,F=0,dpr=1, last=0, dirty=true, markerDirty=true, zoom=1, currentScene=null; const pointers=new Map(); let pinchDistance=0;
-const cam={x:0,y:2.6,z:19,yaw:0,pitch:.035}; let dest=null,drag=null,started=false;
+const cam={x:0,y:2.6,z:19,yaw:0,pitch:.035}; let dest=null,drag=null,started=false,openingPose=null;
 const faces=[], signs=[], obstacles=[], points=[], moving=new Set(), keys=new Set();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const shade=(hex,k)=>{let rgb;if(hex.startsWith('rgb'))rgb=(hex.match(/[\d.]+/g)||['128','128','128']).slice(0,3).map(Number);else{const h=hex.replace('#','');let c=parseInt(h,16);rgb=[c>>16&255,c>>8&255,c&255]}return 'rgb('+rgb.map(n=>clamp(Math.round(n*k),0,255)).join(',')+')'};
@@ -1479,7 +1479,22 @@ function isPortrait(){return W<650&&H>W*1.25}
 function lens(){F=(isPortrait()?Math.min(H*.84,W*1.42):Math.min(H*.89,W*.90))*zoom;dirty=true}
 let qualityMode='auto',renderScale=1,renderSamples=[],frameProbe=null,slowFrames=0,frameCount=0;
 function cancelBenchmark(){if(!frameProbe)return false;const b=frameProbe;frameProbe=null;b.resolve(null);return true;}
-function resize(){let b=canvas.getBoundingClientRect(),oldW=W,oldH=H,oldDpr=dpr;W=b.width;H=b.height;let target=qualityMode==='smooth'?.95:qualityMode==='quality'?1.70:(isPortrait()?1.25:1.65)*renderScale;dpr=Math.max(.70,Math.min(devicePixelRatio||1,target));const w=Math.round(W*dpr),h=Math.round(H*dpr),changed=oldW!==W||oldH!==H||oldDpr!==dpr||canvas.width!==w||canvas.height!==h;if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;lens();
+function frameMode(){return isPortrait()?'portrait':W<951&&H<510?'compact-landscape':'wide'}
+function defaultSceneZoom(id){return id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.78:id==='museum'&&!isPortrait()?1.24:!isPortrait()&&W<951&&H<510&&['landmarks','towerbridge'].includes(id)?.83:1}
+function rememberOpeningPose(id,p){openingPose={id,mode:frameMode(),x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4],zoom:defaultSceneZoom(id)}}
+function isAtOpeningPose(){
+ const p=openingPose;if(!p||p.id!==currentScene||Math.abs(zoom-p.zoom)>.001)return false;
+ const v=dest||cam,eye=dest?dest.eye:cam.y;
+ return Math.hypot(v.x-p.x,v.z-p.z)<.20&&Math.abs(Math.atan2(Math.sin(v.yaw-p.yaw),Math.cos(v.yaw-p.yaw)))<.04&&Math.abs(v.pitch-p.pitch)<.035&&Math.abs(eye-p.eye)<.12;
+}
+function resize(){let b=canvas.getBoundingClientRect(),oldW=W,oldH=H,oldDpr=dpr;const atOpening=started&&currentScene&&isAtOpeningPose();W=b.width;H=b.height;
+ // A real change to the layout's opening framing adapts only an untouched opening camera.
+ // A short narrow window (e.g. keyboard/toolbars) and manual walks/zoom keep the learner's view.
+ if(started&&currentScene&&oldW>0&&Math.abs(W-oldW)>100)clearManualInput();
+ if(atOpening&&openingPose.mode!==frameMode()&&(isPortrait()||W>=650)){
+  const p=framing(currentScene);cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;rememberOpeningPose(currentScene,p);zoom=openingPose.zoom;
+ }
+ let target=qualityMode==='smooth'?.95:qualityMode==='quality'?1.70:(isPortrait()?1.25:1.65)*renderScale;dpr=Math.max(.70,Math.min(devicePixelRatio||1,target));const w=Math.round(W*dpr),h=Math.round(H*dpr),changed=oldW!==W||oldH!==H||oldDpr!==dpr||canvas.width!==w||canvas.height!==h;if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;lens();
  if(changed){cancelBenchmark();renderSamples=[];window.dispatchEvent(new Event('earth-performance-change'));}
 }
 function setQuality(mode){cancelBenchmark();qualityMode=['auto','smooth','quality'].includes(mode)?mode:'auto';renderScale=1;slowFrames=0;renderSamples=[];resize();window.dispatchEvent(new Event('earth-performance-change'));}
@@ -1635,7 +1650,7 @@ window.closeRouteMap=(restoreFocus=false)=>{
  const map=document.querySelector('#mapPanel'),button=document.querySelector('#map');if(!map||map.hidden)return;
  map.hidden=true;window.syncModalFocus();button.setAttribute('aria-expanded','false');if(restoreFocus)button.focus({preventScroll:true});
 };
-window.goTo=(id)=>{clearManualInput();if(!started)begin();currentScene=id;const p=framing(id);setZoom(id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.78:id==='museum'&&!isPortrait()?1.24:!isPortrait()&&W<951&&H<510&&['landmarks','towerbridge'].includes(id)?.83:1);if(Math.abs(cam.x-p[0])>50||isPortrait()||['immigration','baggage','airporttrain'].includes(id)){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottingbook'?'Notting Hill · Travel Books':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':id==='magicplatform'?'King’s Cross · 9¾ 站台':id==='camriver'?'River Cam · Bridge of Sighs':id==='camturing'?'King’s College · Alan Turing':id==='camnewton'?'Trinity College · Newton':id==='poetscorner'?'Westminster Abbey · 诗人角':id==='poetsausten'?'Poets’ Corner · 简·奥斯汀':id==='poetsshakespeare'?'Poets’ Corner · 莎士比亚与文学':id==='artchair'?'National Gallery · 梵高椅子':id==='artsun'?'National Gallery · 向日葵':id==='artmonet'?'National Gallery · 莫奈睡莲池':window.lessons?.[id]?.en)||'Bloomsbury Square';window.closeRouteMap();sceneTools(id);window.syncSceneRail(true);dirty=true};
+window.goTo=(id)=>{clearManualInput();if(!started)begin();currentScene=id;const p=framing(id);rememberOpeningPose(id,p);setZoom(openingPose.zoom);if(Math.abs(cam.x-p[0])>50||isPortrait()||['immigration','baggage','airporttrain'].includes(id)){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottingbook'?'Notting Hill · Travel Books':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':id==='magicplatform'?'King’s Cross · 9¾ 站台':id==='camriver'?'River Cam · Bridge of Sighs':id==='camturing'?'King’s College · Alan Turing':id==='camnewton'?'Trinity College · Newton':id==='poetscorner'?'Westminster Abbey · 诗人角':id==='poetsausten'?'Poets’ Corner · 简·奥斯汀':id==='poetsshakespeare'?'Poets’ Corner · 莎士比亚与文学':id==='artchair'?'National Gallery · 梵高椅子':id==='artsun'?'National Gallery · 向日葵':id==='artmonet'?'National Gallery · 莫奈睡莲池':window.lessons?.[id]?.en)||'Bloomsbury Square';window.closeRouteMap();sceneTools(id);window.syncSceneRail(true);dirty=true};
 window.magicApproach=()=>{if(currentScene!=='magicplatform')window.goTo('magicplatform');setZoom(1);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=2300;cam.z=4.8;cam.y=1.83;cam.yaw=0;cam.pitch=.035;dest=null;dirty=true;}else{dest={x:2300,z:4.8,yaw:0,pitch:.035,eye:1.83};dirty=true;}};
 document.querySelector('#bookReturn').onclick=()=>window.openLesson('nottingbook');
 document.querySelector('#camReturn').onclick=()=>window.openLesson(currentScene);
