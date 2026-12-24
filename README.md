@@ -242,3 +242,7 @@ Fix overlap between Speedy’s existing café entrance and its café staff / awn
 ## V10.67 · Consistent opening camera in medium-width views
 
 Fix the same-page resize path when changing from a narrow portrait to a medium tall viewport such as 649×715: an untouched opening view now matches direct entry, without changing manual movement, zoom or short keyboard/toolbar layouts. This removes the observed Speedy’s vocabulary marker overlap caused by a stale portrait camera.
+
+## V10.68 · Direct customer bug feedback
+
+Submit from the learning page without a GitHub account. No profile, voice, photo or location is transmitted. The anonymous private receiver confirms a receipt only after storage; retry keeps the same id. Copy is a fallback if the network fails. A separate boot-failure page uses the same receiver.

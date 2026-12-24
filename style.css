@@ -639,3 +639,8 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 .bug-sheet .bug-issue[aria-disabled="true"],.bug-sheet #bugCopy:disabled{opacity:.55;cursor:default}
 #bootIssue{display:inline-flex;align-items:center;min-height:44px;font-size:12px;margin-left:6px}
 #bootIssue[hidden]{display:none!important}
+
+.bug-sheet .bug-details summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700;line-height:1.4}
+.bug-sheet #bugSubmit{width:100%;min-height:48px;font-size:16px}
+.bug-sheet #bugSubmit:disabled,.bug-sheet #bugCopy:disabled{opacity:.6;cursor:default}
+.bug-sheet .bug-submit-state{overflow-wrap:anywhere;white-space:normal;margin:8px 0}

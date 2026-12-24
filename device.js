@@ -68,7 +68,7 @@ function renderDevice(){let isPractice=diagState.mode==='pronunciation',isGuide=
  diag.querySelector('#deviceCopy').onclick=async()=>{let t=diag.querySelector('#deviceReport');try{await navigator.clipboard.writeText(t.value);diagStatus('deviceCopyState','已复制检测结果。')}catch{t.select();diagStatus('deviceCopyState','请长按选中文本后复制。')}};updateDeviceReport();}
 }
 
-// User-initiated bug feedback. No automatic transmission or persistent personal data.
+// User-initiated bug feedback. Submit explicitly to the private feedback receiver; no profile data.
 function bugTerminalFamily(ua,platform,touches){
  const system=/iPhone|iPod/.test(ua)?'iPhone / iOS':/iPad/.test(ua)||(/Mac/.test(platform)&&touches>1)?'iPad / iPadOS':/Android/.test(ua)||platform==='Android'?'Android':/Windows/.test(ua)||platform==='Windows'?'Windows':/Mac/.test(platform)||/Macintosh/.test(ua)?'macOS':/Linux/.test(ua)||platform==='Linux'?'Linux':'未知';
  const browser=/MicroMessenger/i.test(ua)?'微信内置浏览器':/MQQBrowser/i.test(ua)?'QQ 浏览器':/HuaweiBrowser/i.test(ua)?'华为浏览器':/MiuiBrowser/i.test(ua)?'小米浏览器':/UCBrowser/i.test(ua)?'UC 浏览器':/VivoBrowser/i.test(ua)?'vivo 浏览器':/HeyTapBrowser|OPPOBrowser/i.test(ua)?'OPPO 浏览器':/EdgiOS|EdgA|Edg\//.test(ua)?'Edge':/CriOS/.test(ua)?'Chrome iOS':/FxiOS|Firefox/.test(ua)?'Firefox':/SamsungBrowser/.test(ua)?'Samsung Internet':/Chrome|Chromium/.test(ua)?'Chrome / Chromium':/Safari/.test(ua)?'Safari':'未知';
@@ -92,30 +92,37 @@ function openBugFeedback(fromDiagnostics=false){
 function renderBugFeedback(){
  const snap=diagState.bugSnapshot||bugSnapshot(),fromDiagnostics=diagState.fromDiagnostics;
  diag.innerHTML='<section class="deviceSheet bug-sheet"><div class="deviceTop"><div><small>EARTH ONLINE · BUG REPORT</small><h2 id="deviceTitle" tabindex="-1">反馈问题</h2></div><button id="closeDevice" aria-label="关闭问题反馈">×</button></div>'+
- '<p class="deviceIntro">只反馈现有功能中的问题。本页不会自动上传，关闭表单会清空草稿。GitHub 提交将公开内容及账号，请勿填写姓名、电话、定位或上传私人截图、录音。</p>'+
- '<section class="deviceBlock"><b>终端信息（浏览器识别，可能不准确）</b><p id="bugContext" class="deviceStatus"></p><label for="bugModel">手机/电脑型号（选填）</label><input id="bugModel" type="text" maxlength="80" placeholder="例如 iPhone 16、华为 Mate 70"><label for="bugOSVersion">系统版本（选填）</label><input id="bugOSVersion" type="text" maxlength="50" placeholder="例如 iOS 26、Android 16"></section>'+
- '<section class="deviceBlock"><b>描述问题</b><label for="bugType">问题类型</label><select id="bugType"><option>页面布局 / 点击</option><option>听音 / 录音</option><option>3D / 卡顿</option><option>护照 / 印章 / 证书</option><option>学习内容错误</option><option>其他问题</option></select><label for="bugDescription">发生了什么？（必填）</label><textarea id="bugDescription" maxlength="350" rows="3" placeholder="例如：酒店场景点击慢读，没有声音"></textarea><label for="bugSteps">怎样复现？（选填）</label><textarea id="bugSteps" maxlength="200" rows="2" placeholder="例如：进入酒店 → 点击慢读 → 没有声音"></textarea></section>'+
- '<section class="deviceBlock"><b>核对反馈内容</b><textarea id="bugPreview" readonly rows="6" aria-label="将要提交的反馈内容"></textarea><p class="deviceStatus" id="bugLinkHint">GitHub 问题公开且需登录后自行提交；也可以复制反馈发给提供研学链接的人。</p><div class="deviceActions bug-actions"><button id="bugCopy" class="secondary" disabled>复制反馈</button><a id="bugIssue" class="primary bug-issue" target="_blank" rel="noopener noreferrer" aria-disabled="true">去 GitHub 提交</a></div><p id="bugCopyState" class="deviceStatus" role="status"></p></section>'+
+ '<p class="deviceIntro">告诉我们哪里出了问题，填写后直接提交即可，不需要登录。只发送反馈内容及必要终端信息；请勿填写姓名、手机号、定位或其他个人隐私。</p>'+
+ '<section class="deviceBlock"><b>描述问题</b><label for="bugDescription">发生了什么？（必填）</label><textarea id="bugDescription" maxlength="350" rows="3" placeholder="例如：酒店场景点击慢读，没有声音"></textarea><label for="bugType">问题类型</label><select id="bugType"><option>页面布局 / 点击</option><option>听音 / 录音</option><option>3D / 卡顿</option><option>护照 / 印章 / 证书</option><option>学习内容错误</option><option>其他问题</option></select></section>'+
+ '<details class="deviceBlock bug-details"><summary>补充信息 · 终端已自动识别</summary><label for="bugSteps">怎样复现？（选填）</label><textarea id="bugSteps" maxlength="200" rows="2" placeholder="例如：进入酒店 → 点击慢读 → 没有声音"></textarea><p id="bugContext" class="deviceStatus"></p><label for="bugModel">手机/电脑型号（选填）</label><input id="bugModel" type="text" maxlength="80" placeholder="例如 iPhone 16、华为 Mate 70"><label for="bugOSVersion">系统版本（选填）</label><input id="bugOSVersion" type="text" maxlength="50" placeholder="例如 iOS 26、Android 16"><label for="bugPreview">核对发送内容</label><textarea id="bugPreview" readonly rows="5" aria-label="将要提交的反馈内容"></textarea></details>'+
+ '<section class="deviceBlock"><button id="bugSubmit" type="button" class="primary full" disabled>提交反馈</button><p id="bugSubmitState" class="deviceStatus bug-submit-state" role="status" aria-live="polite">反馈仅由维护人员处理，不公开展示。</p><button id="bugCopy" class="secondary full" disabled>复制反馈（网络异常时备用）</button><p id="bugCopyState" class="deviceStatus" role="status"></p></section>'+
  '<button id="bugBack" class="secondary full">'+(fromDiagnostics?'返回设备检测':'关闭反馈，继续研学')+'</button></section>';
  const fields=['bugModel','bugOSVersion','bugType','bugDescription','bugSteps'].map(id=>diag.querySelector('#'+id));
- const [model,osVersion,type,desc,steps]=fields,preview=diag.querySelector('#bugPreview'),copy=diag.querySelector('#bugCopy'),issue=diag.querySelector('#bugIssue');
+ const [model,osVersion,type,desc,steps]=fields,preview=diag.querySelector('#bugPreview'),copy=diag.querySelector('#bugCopy'),submit=diag.querySelector('#bugSubmit');
  const context=['版本：'+snap.version,'位置：'+snap.section+' · '+snap.scene+(snap.stage?' · '+snap.stage:''),'终端：'+snap.system,'浏览器：'+snap.browser,'屏幕：'+snap.screen,'视口：'+snap.viewport,'3D 渲染：'+snap.renderer];
  diag.querySelector('#bugContext').textContent=context.join(' · ');
+ let pending=false,finished=false,previous='',receipt='';
+ function reportData(){return {...snap,model:model.value.trim(),os_version:osVersion.value.trim(),category:type.value,description:desc.value.trim(),steps:steps.value.trim()}}
  function update(){
   const report=['Earth Online Bug 反馈',...context,'设备型号：'+(model.value.trim()||'未填写'),'系统版本：'+(osVersion.value.trim()||'未填写'),'问题类型：'+type.value,'发生的问题：'+(desc.value.trim()||'未填写'),'复现步骤：'+(steps.value.trim()||'未填写')].join('\n');
   preview.value=report;
-  const ready=!!desc.value.trim();copy.disabled=!ready;issue.setAttribute('aria-disabled',String(!ready));
-  if(!ready){issue.removeAttribute('href');return;}
-  const url=new URL('https://github.com/54amywei/travel-english-town/issues/new');
-  url.searchParams.set('title','[Bug] '+snap.version+' · '+type.value);
-  url.searchParams.set('body',report);
-  if(url.href.length>6500){url.searchParams.set('body',context.join('\n')+'\n请粘贴完整反馈内容。');diagStatus('bugLinkHint','反馈较长，请先复制，再粘贴到公开 GitHub 问题正文。');}
-  else diagStatus('bugLinkHint','GitHub 反馈公开且需登录，打开后核对并自行提交；访问受限时复制反馈发给提供研学链接的人。');
-  issue.href=url.href;
+  const ready=!!desc.value.trim();copy.disabled=!ready||pending;submit.disabled=!ready||pending||finished;
  }
  fields.forEach(e=>e.addEventListener('input',update));type.addEventListener('change',update);
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(preview.value);diagStatus('bugCopyState','已复制反馈，可发送给提供研学链接的人。')}catch{preview.focus();preview.select();diagStatus('bugCopyState','请选择并长按复制反馈内容。')}};
- issue.addEventListener('click',e=>{if(!issue.hasAttribute('href'))e.preventDefault();});
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(preview.value);diagStatus('bugCopyState','已复制反馈，可发送给提供研学链接的人。')}catch{preview.closest('details').open=true;preview.focus();preview.select();diagStatus('bugCopyState','请选择并长按复制反馈内容。')}};
+ submit.onclick=async()=>{
+  if(pending||finished||!desc.value.trim())return;
+  const data=reportData(),body=JSON.stringify(data);
+  try{if(body!==previous||!receipt){receipt=window.EarthFeedback.id();previous=body}}catch{diagStatus('bugSubmitState','提交服务暂时不可用，请复制反馈。');return}
+  pending=true;update();fields.forEach(e=>e.disabled=true);submit.textContent='正在提交…';diagStatus('bugSubmitState','正在提交，请稍候。');
+  try{
+   const id=await window.EarthFeedback.submit({...data,id:receipt});
+   if(!submit.isConnected)return;
+   finished=true;submit.textContent='已提交 ✓';diagStatus('bugSubmitState','提交成功，感谢反馈！编号：'+id.slice(-12).toUpperCase()+'。你可以继续研学。');
+  }catch(error){
+   if(submit.isConnected){submit.textContent='重新提交';diagStatus('bugSubmitState',window.EarthFeedback?.message(error)||'暂未成功，内容已保留。')}
+  }finally{if(submit.isConnected){pending=false;fields.forEach(e=>e.disabled=finished);update()}}
+ };
  diag.querySelector('#closeDevice').onclick=dismissDevice;
  diag.querySelector('#bugBack').onclick=()=>{if(!fromDiagnostics){dismissDevice();return;}diagState.mode='diagnostics';renderDevice();diag.querySelector('#bugFeedbackOpen').focus({preventScroll:true});};
  update();diag.querySelector('#deviceTitle').focus({preventScroll:true});
