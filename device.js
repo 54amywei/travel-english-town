@@ -91,12 +91,28 @@ function openBugFeedback(fromDiagnostics=false){
 }
 function renderBugFeedback(){
  const snap=diagState.bugSnapshot||bugSnapshot(),fromDiagnostics=diagState.fromDiagnostics;
+ diag.innerHTML='<section class="deviceSheet bug-sheet cn-bug-sheet"><div class="deviceTop"><div><small>EARTH ONLINE · BUG REPORT</small><h2 id="deviceTitle" tabindex="-1">反馈问题</h2></div><button id="closeDevice" aria-label="关闭问题反馈">×</button></div>'+
+ '<p class="deviceIntro">直接填写并提交，无需登录。金数据仅保存反馈与必要终端信息；请勿填写个人隐私。</p>'+
+ '<div class="cn-bug-frame"><iframe id="cnBugFrame" title="研学问题反馈表单" sandbox="allow-scripts allow-forms allow-same-origin" referrerpolicy="no-referrer"></iframe></div>'+
+ '<p class="deviceStatus">终端信息已自动附上 · 仅用于问题排查</p>'+
+ '<details class="deviceBlock bug-details"><summary>表单无法加载？</summary><a id="cnBugLink" class="secondary full cn-bug-link" target="_blank" rel="noopener noreferrer">直接打开国内表单</a><button id="cnBugBackup" class="secondary full">备用提交（其他网络）</button></details>'+
+ '<button id="bugBack" class="secondary full">'+(fromDiagnostics?'返回设备检测':'关闭反馈，继续研学')+'</button></section>';
+ diag.querySelector('#cnBugFrame').src=window.EarthFeedback.domesticURL(snap,true);
+ diag.querySelector('#cnBugLink').href=window.EarthFeedback.domesticURL(snap);
+ diag.querySelector('#closeDevice').onclick=dismissDevice;
+ diag.querySelector('#bugBack').onclick=()=>{if(!fromDiagnostics){dismissDevice();return;}diagState.mode='diagnostics';renderDevice();diag.querySelector('#bugFeedbackOpen').focus({preventScroll:true});};
+ diag.querySelector('#cnBugBackup').onclick=renderDatabaseBugFeedback;
+ diag.querySelector('#deviceTitle').focus({preventScroll:true});
+}
+function renderDatabaseBugFeedback(){
+ const snap=diagState.bugSnapshot||bugSnapshot(),fromDiagnostics=diagState.fromDiagnostics;
  diag.innerHTML='<section class="deviceSheet bug-sheet"><div class="deviceTop"><div><small>EARTH ONLINE · BUG REPORT</small><h2 id="deviceTitle" tabindex="-1">反馈问题</h2></div><button id="closeDevice" aria-label="关闭问题反馈">×</button></div>'+
- '<p class="deviceIntro">告诉我们哪里出了问题，填写后直接提交即可，不需要登录。只发送反馈内容及必要终端信息；请勿填写姓名、手机号、定位或其他个人隐私。</p>'+
+ '<button id="cnBugReturn" class="secondary full">← 返回国内反馈表单</button><p class="deviceIntro">告诉我们哪里出了问题，填写后直接提交即可，不需要登录。只发送反馈内容及必要终端信息；请勿填写姓名、手机号、定位或其他个人隐私。</p>'+
  '<section class="deviceBlock"><b>描述问题</b><label for="bugDescription">发生了什么？（必填）</label><textarea id="bugDescription" maxlength="350" rows="3" placeholder="例如：酒店场景点击慢读，没有声音"></textarea><label for="bugType">问题类型</label><select id="bugType"><option>页面布局 / 点击</option><option>听音 / 录音</option><option>3D / 卡顿</option><option>护照 / 印章 / 证书</option><option>学习内容错误</option><option>其他问题</option></select></section>'+
  '<details class="deviceBlock bug-details"><summary>补充信息 · 终端已自动识别</summary><label for="bugSteps">怎样复现？（选填）</label><textarea id="bugSteps" maxlength="200" rows="2" placeholder="例如：进入酒店 → 点击慢读 → 没有声音"></textarea><p id="bugContext" class="deviceStatus"></p><label for="bugModel">手机/电脑型号（选填）</label><input id="bugModel" type="text" maxlength="80" placeholder="例如 iPhone 16、华为 Mate 70"><label for="bugOSVersion">系统版本（选填）</label><input id="bugOSVersion" type="text" maxlength="50" placeholder="例如 iOS 26、Android 16"><label for="bugPreview">核对发送内容</label><textarea id="bugPreview" readonly rows="5" aria-label="将要提交的反馈内容"></textarea></details>'+
  '<section class="deviceBlock"><button id="bugSubmit" type="button" class="primary full" disabled>提交反馈</button><p id="bugSubmitState" class="deviceStatus bug-submit-state" role="status" aria-live="polite">反馈仅由维护人员处理，不公开展示。</p><button id="bugCopy" class="secondary full" disabled>复制反馈（网络异常时备用）</button><p id="bugCopyState" class="deviceStatus" role="status"></p></section>'+
  '<button id="bugBack" class="secondary full">'+(fromDiagnostics?'返回设备检测':'关闭反馈，继续研学')+'</button></section>';
+ diag.querySelector('#cnBugReturn').onclick=renderBugFeedback;
  const fields=['bugModel','bugOSVersion','bugType','bugDescription','bugSteps'].map(id=>diag.querySelector('#'+id));
  const [model,osVersion,type,desc,steps]=fields,preview=diag.querySelector('#bugPreview'),copy=diag.querySelector('#bugCopy'),submit=diag.querySelector('#bugSubmit');
  const context=['版本：'+snap.version,'位置：'+snap.section+' · '+snap.scene+(snap.stage?' · '+snap.stage:''),'终端：'+snap.system,'浏览器：'+snap.browser,'屏幕：'+snap.screen,'视口：'+snap.viewport,'3D 渲染：'+snap.renderer];

@@ -246,3 +246,7 @@ Fix the same-page resize path when changing from a narrow portrait to a medium t
 ## V10.68 · Direct customer bug feedback
 
 Submit from the learning page without a GitHub account. No profile, voice, photo or location is transmitted. The anonymous private receiver confirms a receipt only after storage; retry keeps the same id. Copy is a fallback if the network fails. A separate boot-failure page uses the same receiver.
+
+
+### V10.69 · 国内网络反馈修复
+默认在原反馈窗口内嵌官方金数据匿名表单，必要粗粒度终端信息经扩展属性传递；不发送账号、头像、原始UA或学习记录。原匿名数据库提交保留为备用；启动失败页亦支持国内表单。版本检查显示当前运行版本与可更新版本，不自动刷新学习。实际大陆网络真机待复测。

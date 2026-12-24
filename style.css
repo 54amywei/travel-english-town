@@ -644,3 +644,9 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 .bug-sheet #bugSubmit{width:100%;min-height:48px;font-size:16px}
 .bug-sheet #bugSubmit:disabled,.bug-sheet #bugCopy:disabled{opacity:.6;cursor:default}
 .bug-sheet .bug-submit-state{overflow-wrap:anywhere;white-space:normal;margin:8px 0}
+
+/* Official cross-origin form stays inside the existing feedback dialog. */
+.cn-bug-frame{border:1px solid #d2d9cb;border-radius:12px;overflow:hidden;background:white;width:100%;box-sizing:border-box}
+.cn-bug-frame iframe{display:block;width:100%;height:clamp(320px,65dvh,690px);border:0;background:white}
+.cn-bug-sheet .cn-bug-link{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;margin-bottom:8px}
+.cn-bug-sheet .deviceIntro{margin-bottom:10px}
