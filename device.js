@@ -31,13 +31,13 @@ document.addEventListener('focusin',queueMobileLayout);document.addEventListener
 // On-device checks: nothing is uploaded; no speech score is generated.
 const diag=document.createElement('div');diag.id='deviceOverlay';diag.hidden=true;diag.setAttribute('role','dialog');diag.setAttribute('aria-modal','true');diag.setAttribute('aria-labelledby','deviceTitle');
 document.body.append(diag);
-const deviceBtn=document.createElement('button');deviceBtn.id='deviceCheck';deviceBtn.className='device-check';deviceBtn.textContent='设备检测';deviceBtn.setAttribute('aria-label','手机音频录音与性能检查');document.querySelector('header').append(deviceBtn);
+const deviceBtn=document.createElement('button');deviceBtn.id='deviceCheck';deviceBtn.className='device-check';deviceBtn.textContent='设备/反馈';deviceBtn.setAttribute('aria-label','设备检测与问题反馈');document.querySelector('header').append(deviceBtn);
 let diagReturnFocus=null,diagBenchPending=false;
 let diagState={mode:'diagnostics',phrase:'Welcome to London!',zh:'欢迎来到伦敦！'},diagRec=null,diagStream=null,diagURL=null,diagEpoch=0,diagTimer=null,diagResult={audio:'未试听',recording:'未录音',performance:'未测试',quality:'自动'};
 const escText=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
 function diagStatus(id,text){const e=diag.querySelector('#'+id);if(e)e.textContent=text;}
 function cleanupDevice(){if(diagBenchPending){diagBenchPending=false;diagResult.performance='上次测速已取消';}window.worldDebug?.cancelBenchmark?.();diagEpoch++;if(diagTimer)clearTimeout(diagTimer);diagTimer=null;try{if(diagRec?.state==='recording')diagRec.stop()}catch{}diagStream?.getTracks().forEach(t=>t.stop());diagStream=null;diagRec=null;if(diagURL)URL.revokeObjectURL(diagURL);diagURL=null;diag.querySelector('#devicePlayback')?.pause();stopAudio();}
-function dismissDevice(){cleanupDevice();diag.hidden=true;window.syncModalFocus();deviceBtn.setAttribute('aria-expanded','false');if(diagReturnFocus?.isConnected)diagReturnFocus.focus();else if(diagState.mode==='diagnostics')deviceBtn.focus();diagReturnFocus=null;}
+function dismissDevice(){cleanupDevice();diag.hidden=true;window.syncModalFocus();deviceBtn.setAttribute('aria-expanded','false');if(diagReturnFocus?.isConnected)diagReturnFocus.focus();else if(diagState.mode==='diagnostics'||diagState.mode==='feedback')deviceBtn.focus();diagReturnFocus=null;if(diagState.mode==='feedback'){diag.innerHTML='';diagState.bugSnapshot=null;}}
 function fmtStats(s){return s.renderer+' · '+s.resolution+' · '+s.pixelRatio+'×'+(s.mesh?' · '+s.mesh.resident+'/'+s.mesh.districts+'区已载入':'')}
 window.addEventListener('earth-renderer-change',()=>{
  diagResult.performance='渲染方式已切换，需重新测试';
@@ -50,11 +50,12 @@ window.addEventListener('earth-performance-change',()=>{
 function renderDevice(){let isPractice=diagState.mode==='pronunciation',isGuide=diagState.mode==='guide'||isPractice;const secure=window.isSecureContext,canMic=!!navigator.mediaDevices?.getUserMedia&&!!window.MediaRecorder;const s=window.worldDebug.stats();
  diag.innerHTML='<section class="deviceSheet"><div class="deviceTop"><div><small>'+ (isPractice?'SPEAKING LAB · 本机回听':isGuide?'ROWAN · SPEAK WITH ME':'MOBILE TEST · 本机检测')+'</small><h2 id="deviceTitle">'+(isPractice?'英式自然口语 · 本机回听':isGuide?'跟 Rowan 开口说':'手机体验自检')+'</h2></div><button id="closeDevice" aria-label="关闭设备检测">×</button></div>'+
  '<p class="deviceIntro">'+(isGuide?'先听本站英式范读，再录一遍并回听。练习不评分，也不影响护照印章。':'无需登录。用三步验证这部手机能否正常听音、录音和渲染3D。测试数据不上传。')+'</p>'+
+ (isGuide?'':'<button id="bugFeedbackOpen" class="secondary full bug-entry">反馈问题 · Bug</button><p class="deviceStatus">遇到无法点击、听不到声音或画面异常？可生成设备信息和问题报告。</p>')+
  '<section class="deviceBlock"><b>1 · 听与跟读</b><div class="devicePhrase"><strong>'+escText(diagState.phrase)+'</strong><small>'+escText(diagState.zh)+'</small></div><div class="deviceActions"><button id="devicePlay" class="primary">▶ 正常速度</button><button id="deviceSlow" class="secondary">🐢 慢速</button></div><p id="deviceAudioState" class="deviceStatus" role="status">点击播放，确认听到声音。</p><div class="deviceActions"><button id="deviceHeard" class="secondary">听到了</button><button id="deviceSilent" class="secondary">没有声音</button></div></section>'+
  '<section class="deviceBlock"><b>2 · 录音回听</b><small class="deviceStatus">'+(secure&&canMic?'浏览器支持录音接口；真正权限需点击后验证。':!secure?'当前页面不是安全连接；请使用 HTTPS Safari。':'浏览器未提供录音接口；请改用支持录音的 Safari。')+'</small><div class="deviceActions"><button id="deviceRecord" class="primary" '+(secure&&canMic?'':'disabled')+'>● 开始录音</button><button id="deviceStop" class="secondary" disabled>停止</button></div><p id="deviceRecordState" class="deviceStatus" role="status">录制最长 8 秒，仅保留在本次页面。</p><audio id="devicePlayback" controls playsinline preload="metadata" hidden></audio><button id="deviceReplay" class="secondary" hidden>▶ 回听我的声音</button></section>'+
  (isGuide?'':'<section class="deviceBlock"><b>3 · 3D性能</b><p class="deviceStatus" id="deviceRenderInfo">'+escText(fmtStats(s))+'</p><label for="deviceQuality">画质选择</label><select id="deviceQuality"><option value="auto">自动（推荐）</option><option value="smooth">流畅优先</option><option value="quality">细节优先</option></select><div class="deviceActions"><button id="deviceBench" class="primary">测3D渲染速度（约2秒）</button></div><p id="deviceBenchState" class="deviceStatus" role="status">测量当前浏览器画面提交频率及CPU提交耗时，不等同于显示器刷新率或标准跑分。</p></section><section class="deviceBlock"><b>结果</b><textarea id="deviceReport" readonly aria-label="本机检测结果"></textarea><button id="deviceCopy" class="secondary">复制结果（不含录音）</button><p id="deviceCopyState" class="deviceStatus" role="status"></p></section>')+
  '<button id="deviceDone" class="primary full">'+(isPractice?'完成回听，返回口语练习':isGuide?'完成练习，回到向导':'关闭并继续研学')+'</button></section>';
- diag.querySelector('#closeDevice').onclick=dismissDevice;diag.querySelector('#deviceDone').onclick=dismissDevice;
+ diag.querySelector('#closeDevice').onclick=dismissDevice;diag.querySelector('#deviceDone').onclick=dismissDevice;diag.querySelector('#bugFeedbackOpen')?.addEventListener('click',()=>openBugFeedback(true));
  const phrase=diagState.phrase;prefetchLine(phrase);
  diag.querySelector('#devicePlay').onclick=()=>{diagResult.audio='播放请求';updateDeviceReport();diag.querySelector('#devicePlayback')?.pause();listen(phrase,.92);};
  diag.querySelector('#deviceSlow').onclick=()=>{diagResult.audio='慢速播放请求';updateDeviceReport();diag.querySelector('#devicePlayback')?.pause();listen(phrase,.67);};
@@ -66,6 +67,60 @@ function renderDevice(){let isPractice=diagState.mode==='pronunciation',isGuide=
  const b=diag.querySelector('#deviceBench');b.onclick=async()=>{b.disabled=true;diagBenchPending=true;diagResult.performance='正在采样';updateDeviceReport();diagStatus('deviceBenchState','正在采样，请保持页面前台…');try{const r=await window.worldDebug.benchmark();if(!b.isConnected||diag.hidden)return;if(!r){if(!/已变化|已切换/.test(diagResult.performance))diagResult.performance='测试中断（页面、画质或渲染方式改变），请保持前台并重试。';diagStatus('deviceBenchState',diagResult.performance);updateDeviceReport();return}diagStatus('deviceRenderInfo',fmtStats(window.worldDebug.stats()));diagResult.performance=r.fps+' 帧/秒（当前浏览器提交速率），CPU提交平均 '+r.avgRenderMs+'ms/帧；'+fmtStats(r);diagStatus('deviceBenchState',diagResult.performance);updateDeviceReport()}catch(e){if(b.isConnected&&!diag.hidden){diagResult.performance='性能采样未完成：'+e.message;diagStatus('deviceBenchState',diagResult.performance);updateDeviceReport()}}finally{if(b.isConnected){diagBenchPending=false;b.disabled=false}}};
  diag.querySelector('#deviceCopy').onclick=async()=>{let t=diag.querySelector('#deviceReport');try{await navigator.clipboard.writeText(t.value);diagStatus('deviceCopyState','已复制检测结果。')}catch{t.select();diagStatus('deviceCopyState','请长按选中文本后复制。')}};updateDeviceReport();}
 }
+
+// User-initiated bug feedback. No automatic transmission or persistent personal data.
+function bugTerminalFamily(ua,platform,touches){
+ const system=/iPhone|iPod/.test(ua)?'iPhone / iOS':/iPad/.test(ua)||(/Mac/.test(platform)&&touches>1)?'iPad / iPadOS':/Android/.test(ua)||platform==='Android'?'Android':/Windows/.test(ua)||platform==='Windows'?'Windows':/Mac/.test(platform)||/Macintosh/.test(ua)?'macOS':/Linux/.test(ua)||platform==='Linux'?'Linux':'未知';
+ const browser=/MicroMessenger/i.test(ua)?'微信内置浏览器':/MQQBrowser/i.test(ua)?'QQ 浏览器':/HuaweiBrowser/i.test(ua)?'华为浏览器':/MiuiBrowser/i.test(ua)?'小米浏览器':/UCBrowser/i.test(ua)?'UC 浏览器':/VivoBrowser/i.test(ua)?'vivo 浏览器':/HeyTapBrowser|OPPOBrowser/i.test(ua)?'OPPO 浏览器':/EdgiOS|EdgA|Edg\//.test(ua)?'Edge':/CriOS/.test(ua)?'Chrome iOS':/FxiOS|Firefox/.test(ua)?'Firefox':/SamsungBrowser/.test(ua)?'Samsung Internet':/Chrome|Chromium/.test(ua)?'Chrome / Chromium':/Safari/.test(ua)?'Safari':'未知';
+ return {system,browser};
+}
+function bugSnapshot(){
+ const terminal=bugTerminalFamily(navigator.userAgent||'',navigator.userAgentData?.platform||navigator.platform||'',navigator.maxTouchPoints||0);
+ const section=!document.getElementById('lesson').hidden?'课程':!document.getElementById('guideCard')?.hidden?'Rowan 导览':!document.getElementById('intro').hidden?'首页':'3D 场景';
+ const scene=section==='首页'?'Earth Online 首页':section==='课程'?(document.getElementById('lessonTitle')?.textContent?.trim()||'课程'):(document.getElementById('locName')?.textContent?.trim()||'未知场景');
+ const stage=section==='课程'&&current?({demo:'示范',repeat:'跟读',roleplay:'角色扮演',quiz:'情境题',done:'通关'}[phase]||'学习中'):'';
+ return {version:document.querySelector('meta[name=earth-build]')?.content||'未知版本',section,scene,stage,...terminal,screen:screen.width+'×'+screen.height+' CSS px',viewport:innerWidth+'×'+innerHeight+' CSS px',renderer:window.worldDebug?.stats?.().renderer||'未知'};
+}
+function openBugFeedback(fromDiagnostics=false){
+ const snapshot=bugSnapshot();
+ if(!fromDiagnostics)diagReturnFocus=document.activeElement;
+ // Cancel only an active/pending lesson recording. A completed local recording is not erased.
+ if(recButton)clearRecord();document.querySelector('#lesson #recorded')?.pause();
+ cleanupDevice();window.onGuideAudioState?.('已暂停 · 返回向导后点击播放');diagState={...diagState,mode:'feedback',bugSnapshot:snapshot,fromDiagnostics};
+ diag.hidden=false;window.syncModalFocus();deviceBtn.setAttribute('aria-expanded','true');renderBugFeedback();
+}
+function renderBugFeedback(){
+ const snap=diagState.bugSnapshot||bugSnapshot(),fromDiagnostics=diagState.fromDiagnostics;
+ diag.innerHTML='<section class="deviceSheet bug-sheet"><div class="deviceTop"><div><small>EARTH ONLINE · BUG REPORT</small><h2 id="deviceTitle" tabindex="-1">反馈问题</h2></div><button id="closeDevice" aria-label="关闭问题反馈">×</button></div>'+
+ '<p class="deviceIntro">只反馈现有功能中的问题。本页不会自动上传，关闭表单会清空草稿。GitHub 提交将公开内容及账号，请勿填写姓名、电话、定位或上传私人截图、录音。</p>'+
+ '<section class="deviceBlock"><b>终端信息（浏览器识别，可能不准确）</b><p id="bugContext" class="deviceStatus"></p><label for="bugModel">手机/电脑型号（选填）</label><input id="bugModel" type="text" maxlength="80" placeholder="例如 iPhone 16、华为 Mate 70"><label for="bugOSVersion">系统版本（选填）</label><input id="bugOSVersion" type="text" maxlength="50" placeholder="例如 iOS 26、Android 16"></section>'+
+ '<section class="deviceBlock"><b>描述问题</b><label for="bugType">问题类型</label><select id="bugType"><option>页面布局 / 点击</option><option>听音 / 录音</option><option>3D / 卡顿</option><option>护照 / 印章 / 证书</option><option>学习内容错误</option><option>其他问题</option></select><label for="bugDescription">发生了什么？（必填）</label><textarea id="bugDescription" maxlength="350" rows="3" placeholder="例如：酒店场景点击慢读，没有声音"></textarea><label for="bugSteps">怎样复现？（选填）</label><textarea id="bugSteps" maxlength="200" rows="2" placeholder="例如：进入酒店 → 点击慢读 → 没有声音"></textarea></section>'+
+ '<section class="deviceBlock"><b>核对反馈内容</b><textarea id="bugPreview" readonly rows="6" aria-label="将要提交的反馈内容"></textarea><p class="deviceStatus" id="bugLinkHint">GitHub 问题公开且需登录后自行提交；也可以复制反馈发给提供研学链接的人。</p><div class="deviceActions bug-actions"><button id="bugCopy" class="secondary" disabled>复制反馈</button><a id="bugIssue" class="primary bug-issue" target="_blank" rel="noopener noreferrer" aria-disabled="true">去 GitHub 提交</a></div><p id="bugCopyState" class="deviceStatus" role="status"></p></section>'+
+ '<button id="bugBack" class="secondary full">'+(fromDiagnostics?'返回设备检测':'关闭反馈，继续研学')+'</button></section>';
+ const fields=['bugModel','bugOSVersion','bugType','bugDescription','bugSteps'].map(id=>diag.querySelector('#'+id));
+ const [model,osVersion,type,desc,steps]=fields,preview=diag.querySelector('#bugPreview'),copy=diag.querySelector('#bugCopy'),issue=diag.querySelector('#bugIssue');
+ const context=['版本：'+snap.version,'位置：'+snap.section+' · '+snap.scene+(snap.stage?' · '+snap.stage:''),'终端：'+snap.system,'浏览器：'+snap.browser,'屏幕：'+snap.screen,'视口：'+snap.viewport,'3D 渲染：'+snap.renderer];
+ diag.querySelector('#bugContext').textContent=context.join(' · ');
+ function update(){
+  const report=['Earth Online Bug 反馈',...context,'设备型号：'+(model.value.trim()||'未填写'),'系统版本：'+(osVersion.value.trim()||'未填写'),'问题类型：'+type.value,'发生的问题：'+(desc.value.trim()||'未填写'),'复现步骤：'+(steps.value.trim()||'未填写')].join('\n');
+  preview.value=report;
+  const ready=!!desc.value.trim();copy.disabled=!ready;issue.setAttribute('aria-disabled',String(!ready));
+  if(!ready){issue.removeAttribute('href');return;}
+  const url=new URL('https://github.com/54amywei/travel-english-town/issues/new');
+  url.searchParams.set('title','[Bug] '+snap.version+' · '+type.value);
+  url.searchParams.set('body',report);
+  if(url.href.length>6500){url.searchParams.set('body',context.join('\n')+'\n请粘贴完整反馈内容。');diagStatus('bugLinkHint','反馈较长，请先复制，再粘贴到公开 GitHub 问题正文。');}
+  else diagStatus('bugLinkHint','GitHub 反馈公开且需登录，打开后核对并自行提交；访问受限时复制反馈发给提供研学链接的人。');
+  issue.href=url.href;
+ }
+ fields.forEach(e=>e.addEventListener('input',update));type.addEventListener('change',update);
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(preview.value);diagStatus('bugCopyState','已复制反馈，可发送给提供研学链接的人。')}catch{preview.focus();preview.select();diagStatus('bugCopyState','请选择并长按复制反馈内容。')}};
+ issue.addEventListener('click',e=>{if(!issue.hasAttribute('href'))e.preventDefault();});
+ diag.querySelector('#closeDevice').onclick=dismissDevice;
+ diag.querySelector('#bugBack').onclick=()=>{if(!fromDiagnostics){dismissDevice();return;}diagState.mode='diagnostics';renderDevice();diag.querySelector('#bugFeedbackOpen').focus({preventScroll:true});};
+ update();diag.querySelector('#deviceTitle').focus({preventScroll:true});
+}
+const lessonBug=document.createElement('button');lessonBug.id='lessonBugFeedback';lessonBug.className='lesson-bug-feedback';lessonBug.textContent='反馈';lessonBug.setAttribute('aria-label','反馈当前课程的问题');lessonBug.onclick=()=>openBugFeedback(false);document.querySelector('#lesson .sheethead').insertBefore(lessonBug,document.querySelector('#closeLesson'));
 function updateDeviceReport(){const e=diag.querySelector('#deviceReport');if(e){e.value=['Earth Online '+(document.querySelector('meta[name=earth-build]')?.content?.match(/^V\d+\.\d+/)?.[0]||'')+' 本机检测','播放：'+diagResult.audio,'录音：'+diagResult.recording,'性能：'+diagResult.performance,'画质：'+diagResult.quality,'视口：'+innerWidth+'×'+innerHeight,'可见区域：'+(window.visualViewport?Math.round(visualViewport.width)+'×'+Math.round(visualViewport.height):'未提供'),'安全区（上／右／下／左）：'+[getComputedStyle(document.body).paddingTop,getComputedStyle(document.body).paddingRight,getComputedStyle(document.body).paddingBottom,getComputedStyle(document.body).paddingLeft].join(' / '),'说明：没有上传音频、照片、姓名或定位。'].join('\n')}}
 function lockDeviceModel(locked){for(const id of ['devicePlay','deviceSlow','deviceReplay']){const b=diag.querySelector('#'+id);if(b)b.disabled=locked}}
 async function startDeviceRecord(){const epoch=++diagEpoch,btn=diag.querySelector('#deviceRecord'),stopBtn=diag.querySelector('#deviceStop');btn.disabled=true;stopBtn.disabled=false;stopBtn.textContent='取消授权等待';lockDeviceModel(true);stopAudio();const playback=diag.querySelector('#devicePlayback');playback.pause();playback.hidden=true;diag.querySelector('#deviceReplay').hidden=true;if(diagURL)URL.revokeObjectURL(diagURL);diagURL=null;playback.removeAttribute('src');let stream=null;

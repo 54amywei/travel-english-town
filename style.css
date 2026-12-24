@@ -625,3 +625,17 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
  #guideCard[data-framing]:not([data-framing=""]) .guide-footer{min-height:13px;margin-top:1px}
  #guideCard[data-framing]:not([data-framing=""]) .guide-footer span{line-height:1.2}
 }
+
+
+/* User-initiated problem feedback: reuse the existing diagnostics and lesson surfaces. */
+.bug-entry{width:100%;min-height:44px;margin:3px 0}
+.lesson-bug-feedback{flex:none;min-width:44px;min-height:44px;border:1px solid #cfdbce;border-radius:10px;background:#f4f4e8;padding:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.bug-sheet label{display:block;font-size:13px;font-weight:700;margin:9px 0 4px}
+.bug-sheet input,.bug-sheet textarea{display:block;width:100%;min-width:0;border:1px solid #c8c8b5;border-radius:9px;background:#f6f4e9;color:#243e35;padding:8px 9px;font:16px/1.4 system-ui}
+.bug-sheet input{min-height:44px}.bug-sheet textarea{resize:vertical}
+.bug-sheet #bugPreview{font-size:13px;background:#e9eee3}
+.bug-sheet .bug-actions>*{flex:1;min-width:0;min-height:44px}
+.bug-sheet .bug-issue{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-size:13px;padding:9px 8px}
+.bug-sheet .bug-issue[aria-disabled="true"],.bug-sheet #bugCopy:disabled{opacity:.55;cursor:default}
+#bootIssue{display:inline-flex;align-items:center;min-height:44px;font-size:12px;margin-left:6px}
+#bootIssue[hidden]{display:none!important}

@@ -1439,16 +1439,35 @@ if(stationFocus&&compactLayout){
 if(serviceFocus&&compactLayout){
  const portrait=isPortrait();
  if(currentScene==='rental'||currentScene==='emergency'){
-  if(p.id===currentScene&&!p.npc){x=W*(portrait?(currentScene==='rental'?.76:.25):.66);y=H*(portrait?.33:.49);}
-  if(p.id===currentScene&&p.npc){x=W*(portrait?(currentScene==='rental'?.25:.76):.34);y=H*(portrait?.45:.55);}
+  if(p.id===currentScene&&!p.npc){x=W*(portrait?(currentScene==='rental'?.76:.25):.66);y=H*(portrait?.33:currentScene==='rental'?.35:.49);}
+  if(p.id===currentScene&&p.npc){x=W*(portrait?(currentScene==='rental'?.25:.76):.34);y=H*(currentScene==='rental'?(portrait?.39:H<510?.36:.37):portrait?.45:.55);}
  }
  if(currentScene==='christmas'){
-  if(p.id==='christmas'&&!p.npc&&!p.isWord){x=W*(portrait?.50:.33);y=H*(portrait?.31:.44);}
-  if(p.id==='christmas'&&p.npc){x=W*(portrait?.25:.72);y=H*(portrait?.43:.49);}
-  if(p.id==='gift'){x=W*(portrait?.25:.30);y=H*(portrait?(W<390?.525:.535):.63);}
-  if(p.id==='chocolate'){x=W*(portrait?.76:.50);y=H*(portrait?.43:.63);}
-  if(p.english==='a magic wand'){x=W*(portrait?(W<390?.192:.22):.36);y=H*(portrait?(W<390?.62:.63):.72);}
-  if(p.english==='a cup of cocoa'){x=W*(portrait?.76:.74);y=H*(portrait?.56:.65);}
+  const tall=portrait||(W<651&&H>=510);
+  if(tall){
+   // Keep the two existing stall vocabularies above the actual sellers' heads.
+   // The paired anchors move together so all six original targets keep their clearance.
+   const leftHead=view([795.6,2.72,3.2]),rightHead=view([804.4,2.72,4.2]);
+   const giftY=Math.min(H*(W<390?.525:.535),leftHead[2]>1.5?project(leftHead)[1]-26:Infinity);
+   const cocoaY=Math.min(H*.56,rightHead[2]>1.5?project(rightHead)[1]-26:Infinity);
+   const sellerY=Math.min(H*.43,giftY-57),hotY=Math.min(H*.43,cocoaY-57);
+   if(p.id==='christmas'&&!p.npc&&!p.isWord){x=W*.50;y=Math.min(H*.31,sellerY-57,hotY-57);}
+   if(p.id==='christmas'&&p.npc){x=W*.25;y=sellerY;}
+   if(p.id==='gift'){x=W*.25;y=giftY;}
+   if(p.id==='chocolate'){x=W*.76;y=hotY;}
+   if(p.english==='a magic wand'){x=W*(W<390?.192:.22);y=H*(W<390?.62:.63);}
+   if(p.english==='a cup of cocoa'){x=W*.76;y=cocoaY;}
+  }else{
+   // On wide short screens the two stalls fit opposite each other, with the
+   // existing quest above the tree and the two active word cards below the signs.
+   const wide=W>=700&&H>=300;
+   if(p.id==='christmas'&&!p.npc&&!p.isWord){x=W*(wide?.50:.33);y=H*(wide?.30:.44);}
+   if(p.id==='christmas'&&p.npc){x=W*(wide?.30:.72);y=H*(wide?.33:.49);}
+   if(p.id==='gift'){x=W*.30;y=H*(wide?.66:.63);}
+   if(p.id==='chocolate'){x=W*(wide?.71:.50);y=H*(wide?.66:.63);}
+   if(p.english==='a magic wand'){x=W*.36;y=H*.72;}
+   if(p.english==='a cup of cocoa'){x=W*.74;y=H*(wide&&W>=800?.46:.65);}
+  }
  }
 }
 // Keep opening labels clear of the chalk silhouette, bookshop door and castle tower.
