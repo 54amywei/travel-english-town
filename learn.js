@@ -87,7 +87,7 @@ const photoInfo={
 };
 window.photoInfo=photoInfo;
 function photoCard(id){const p=photoInfo[id];return p?'<figure class="reference-card"><img src="'+p[0]+'" loading="lazy" alt="'+p[1]+'"><figcaption>'+p[1]+' · '+p[2]+'</figcaption></figure>':''}
-function turnerQuest(){return '<section class="turner-task"><div class="memory-label">ART DETECTIVE · £20</div><h3>一张纸币，一幅画</h3><p>请查看下方英格兰银行和国家美术馆的官方图像链接，再进行比较。</p><p>这两件事有什么联系？找到正确答案，再听英文。</p><div class="compare-card"><div><b>£20</b><span>twenty pounds</span><small>教学示意，非纸币图</small></div><div><b>1839</b><span>The Fighting Temeraire</span><small>J. M. W. Turner</small></div></div><button class="option" data-art="ship">A ship and a sunset.</button><button class="option" data-art="train">A train and a station.</button><div class="art-result" aria-live="polite">看图后选一句。</div><button class="secondary full" data-art-speak>🔊 听：The same painting is on the banknote!</button><div class="art-links"><a href="https://www.bankofengland.co.uk/banknotes/polymer-20-pound-note" target="_blank" rel="noopener noreferrer">英格兰银行：看真实£20</a><a href="https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire/" target="_blank" rel="noopener noreferrer">国家美术馆：看清晰原作</a></div></section>'}
+function turnerQuest(){return '<section class="turner-task"><div class="memory-label">ART DETECTIVE · £20</div><h3>一张纸币，一幅画</h3><p>先观察站内透纳画作模型，再看下方线索：英国20英镑纸币背面有透纳肖像和这幅画的图案。</p><p>画中一艘旧帆船由蒸汽拖船牵引，远处是日落。选出英文描述，再听示范。官方原图是选看资料，不打开也能完成练习。</p><div class="compare-card"><div><b>£20</b><span>twenty pounds</span><small>教学示意，非纸币图</small></div><div><b>1839</b><span>The Fighting Temeraire</span><small>J. M. W. Turner</small></div></div><button class="option" data-art="ship">A ship and a sunset.</button><button class="option" data-art="train">A train and a station.</button><div class="art-result" aria-live="polite">Read the clues. 根据画面与线索选一句。</div><button class="secondary full" data-art-speak>🔊 听：The same painting is on the banknote!</button><div class="art-links"><a href="https://www.bankofengland.co.uk/banknotes/polymer-20-pound-note" target="_blank" rel="noopener noreferrer">选看 · 英格兰银行：真实£20</a><a href="https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire/" target="_blank" rel="noopener noreferrer">选看 · 国家美术馆：原作</a></div></section>'}
 const seasonalPhrases={
  immigration:['Merry Christmas!','圣诞快乐！'],baggage:['Is this the way out?','这是出口吗？'],hotel:['Is there a Christmas dinner?','这里有圣诞晚餐吗？'],transport:['Is the Tube running on Christmas Day?','圣诞节当天伦敦地铁运行吗？'],directions:['Where are the Christmas lights?','圣诞彩灯在哪里？'],cafe:['Could I have a hot chocolate, please?','请给我一杯热巧克力。'],museum:['Is the museum open during the Christmas holidays?','圣诞假日期间博物馆开放吗？'],gallery:['I like the colours and the light.','我喜欢它的颜色和光线。'],rail:['Is there a later train?','有更晚的火车吗？'],restaurant:['Could I see the Christmas menu?','我能看一下圣诞菜单吗？'],punting:['Is it cold on the river?','河上冷吗？'],emergency:['I need help, please.','请帮帮我。'],landmarks:['Could you take a Christmas photo for me?','能帮我拍张圣诞照片吗？'],towerbridge:['Happy Christmas!','圣诞快乐！'],bakerplatform:['Which way is the exit?','出口怎么走？'],speedys:['Could I have a cup of tea, please?','请给我一杯茶。'],readingroom:['What a beautiful room!','多美的房间！'],theatre:['Is there a Christmas show?','有圣诞演出吗？'],yorkalley:['Where are the Christmas lights?','圣诞彩灯在哪里？'],shopping:['Could you gift-wrap this?','可以帮我包装成礼物吗？'],cambridgecollege:['Have a lovely Christmas!','祝你圣诞愉快！'],airporttrain:['Welcome to London!','欢迎来到伦敦！'],christmas:['I’m looking for a Christmas present.','我在找圣诞礼物。'],rental:['Is it safe to drive in the snow?','在雪天开车安全吗？'],hiking:['Is it windy today?','今天风大吗？'],yorkmarket:['I’m looking for a Christmas present.','我在找圣诞礼物。']
 };
@@ -820,7 +820,10 @@ function bindPostcard(id){
  const ta=body.querySelector('#postcardMessage'),count=body.querySelector('#postcardCount'),example=body.querySelector('#postcardExample');
  if(!ta||!count||!example)return;
  const show=()=>count.textContent=ta.value.length+'/240 characters · 英文寄语';
- ta.addEventListener('input',show);example.onclick=()=>{ta.value=cardPlaces[id].sample;show();ta.focus()};show();
+ const dest=body.querySelector('#checkinPreview');
+ const invalidate=()=>{if(!dest)return;dest.dataset.revision=String(Number(dest.dataset.revision||0)+1);if(dest.querySelector('.postcard-output')){dest.replaceChildren();dest.textContent='内容已修改，请重新生成后保存。';}};
+ ta.addEventListener('input',()=>{show();invalidate()});example.onclick=()=>{if(ta.value!==cardPlaces[id].sample){ta.value=cardPlaces[id].sample;invalidate()}show();ta.focus()};
+ body.querySelectorAll('[name=pcStyle],#postcardIdentity').forEach(control=>control.addEventListener('change',invalidate));show();
 }
 function artLine(g,x1,y1,x2,y2,colour,width=2){g.strokeStyle=colour;g.lineWidth=width;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
 function artPoly(g,points,colour){g.fillStyle=colour;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
@@ -877,7 +880,7 @@ async function makeCheckin(id){
  const dest=document.querySelector('#checkinPreview'),place=cardPlaces[id],field=document.querySelector('#postcardMessage');if(!dest||!place||!field)return;
  const button=body.querySelector('[data-checkin]'),style=body.querySelector('[name=pcStyle]:checked')?.value||'bluehour',withIdentity=body.querySelector('#postcardIdentity')?.checked;
  const text=field.value.trim().slice(0,240);if(!text){notify('请写一句英文寄语，或使用范例。');field.focus();return;}
- if(!button||button.disabled)return;button.disabled=true;
+ if(!button||button.disabled)return;button.disabled=true;const revision=dest.dataset.revision||"0";
  try{
   const c=document.createElement('canvas'),sc0=document.querySelector('#scene'),portrait=style==='scene'&&sc0.width<sc0.height;c.width=portrait?1000:1500;c.height=portrait?1500:1000;const g=c.getContext('2d');
   g.fillStyle='#fffaf1';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#d7ccb3';g.lineWidth=2;g.strokeRect(20,20,c.width-40,c.height-40);
@@ -896,15 +899,16 @@ async function makeCheckin(id){
   b.fillStyle='#e2dcc5';b.fillRect(1207,68,218,218);b.strokeStyle='#7f9a8e';b.lineWidth=3;b.setLineDash([4,5]);b.strokeRect(1218,79,196,196);b.setLineDash([]);b.fillStyle='#2b5a50';b.font='bold 19px Georgia';b.fillText('EARTH ONLINE',1233,109);b.fillStyle='#b97a50';artPoly(b,[[1235,184],[1264,145],[1277,168],[1320,168],[1333,145],[1361,184],[1340,219],[1298,245],[1256,219]],'#b97a50');artPoly(b,[[1259,200],[1298,225],[1337,200],[1319,234],[1298,247],[1277,234]],'#f7e2c3');b.fillStyle='#263e3a';b.beginPath();b.arc(1280,188,4,0,Math.PI*2);b.arc(1316,188,4,0,Math.PI*2);b.fill();b.font='bold 15px sans-serif';b.fillText('STUDY STAMP',1247,266);
   b.strokeStyle='#487c8b';b.lineWidth=4;b.beginPath();b.arc(1105,197,77,0,Math.PI*2);b.stroke();b.beginPath();b.arc(1105,197,65,0,Math.PI*2);b.stroke();b.fillStyle='#487c8b';b.textAlign='center';b.font='bold 17px Georgia';b.fillText('LONDON',1105,181);b.font='16px sans-serif';b.fillText('STUDY TOUR',1105,208);b.textAlign='left';for(let i=0;i<3;i++){b.beginPath();b.moveTo(1178,178+i*20);b.quadraticCurveTo(1215,194+i*20,1250,178+i*20);b.stroke()}
   b.font='bold 25px Georgia';b.fillStyle='#30524a';b.fillText('TO:',822,368);b.font='24px Georgia';b.fillText('A friend',880,368);for(let yy of [430,527,624,721])artLine(b,821,yy,1414,yy,'#adad99',2);b.font='19px system-ui';b.fillStyle='#6b776d';b.fillText('Address lines intentionally blank',821,785);b.fillText('Digital study souvenir · not valid for postage',821,918,600);
-  if(!dest.isConnected)return;
-  refreshProfileStorage();if(!localProfile.checkins.includes(id)){persistProfile({checkins:[id]});}
+  if(!dest.isConnected||(dest.dataset.revision||"0")!==revision)return;
+  const fronts=[c.toDataURL('image/png'),back.toDataURL('image/png')],buttons=[];
+  if(fronts.some(src=>!src.startsWith('data:image/png;base64,')))throw new Error('postcard export failed');
+  refreshProfileStorage();let stored=true;if(!localProfile.checkins.includes(id)||unsavedCheckins.includes(id)){stored=persistProfile({checkins:[id]})}
   const out=document.createElement('div');out.className='postcard-output';
   const ctl=document.createElement('div');ctl.className='postcard-tabs';const img=document.createElement('img');img.alt='地标明信片正面';
-  const fronts=[c.toDataURL('image/png'),back.toDataURL('image/png')],buttons=[];
   for(let i=0;i<2;i++){const t=document.createElement('button');t.type='button';t.className='secondary';t.textContent=i?'背面 · 英文寄语':'正面 · 风景';t.setAttribute('aria-pressed',String(i===0));t.onclick=()=>{img.src=fronts[i];img.alt=i?'地标明信片背面':'地标明信片正面';buttons.forEach((v,j)=>v.setAttribute('aria-pressed',String(j===i)))};buttons.push(t);ctl.append(t)}
   img.src=fronts[0];out.append(ctl,img);
   for(let i=0;i<2;i++){const a=document.createElement('a');a.href=fronts[i];a.download='Earth-Online-'+id+(i?'-back.png':'-front.png');a.className='certificate-download';a.textContent=i?'保存背面 PNG':'保存正面 PNG';out.append(a)}
-  const note=document.createElement('p');note.textContent='地标打卡已保存到本机护照。正反面可分别保存；不实际寄送。';out.append(note);dest.replaceChildren(out);notify('双面明信片制作完成');
+  const note=document.createElement('p');note.textContent=(stored?'地标打卡已保存到本机护照。':'明信片已生成，但本机护照暂未能持久保存打卡。')+(portrait?'3D正面为竖版，书写背面为横版。':'正反两面均为横版。')+' 可分别保存；不实际寄送。';out.append(note);dest.replaceChildren(out);button.textContent='重新制作双面明信片';focusLearningPart(lesson,'#checkinPreview .postcard-tabs button:first-child');notify(stored?'双面明信片制作完成':'双面明信片已生成，打卡暂未持久保存');
  }finally{if(button?.isConnected)button.disabled=false;}
 }
 function animateFlight(){cancelAnimationFrame(flightFrame);const route=document.querySelector('#santaRoute'),marker=document.querySelector('#santaMarker'),status=document.querySelector('#flightStatus'),length=route.getTotalLength();

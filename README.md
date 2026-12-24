@@ -185,3 +185,6 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 
 ## V10.52 · daily practice feedback
 - Hotel breakfast locks a correctly answered step, restores focus at the prompt, feedback and completion, and stops model audio on restart. In restaurant and shop practice, clearing or undoing the final item restores focus to the menu; the existing receipt is a status region. Prices, quantities, practice-only payment, resources and 26-stamp rules are unchanged.
+
+## V10.53 · postcard and art clarity
+- The Turner comparison includes on-site clues based on the Bank of England and National Gallery; official image links are optional. Existing postcard previews are invalidated when their inputs change; a superseded render cannot mark a check-in, and export precedes check-in persistence. Successful generation focuses the front preview, explains front/back orientation and distinguishes local storage failure. No new assets or formal stamp changes.
