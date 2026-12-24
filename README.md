@@ -314,3 +314,7 @@ Optional 2027 study resource in the existing library: fictional age examples for
 ## V10.86 · Big Ben clock detective
 
 Optional textbook field study inside the existing Big Ben lesson: an original Roman-numeral analogue dial, two read-clock questions, an interactive set-the-clock exercise and the difference between Elizabeth Tower and the Great Bell. Local in-session practice only; no live time claim, extra stamp, new audio, personal-data capture or registration. The original postcard and 26 core lessons remain. Corrected residual English result wording to Study stamp unlocked.
+
+## V10.87 · New Year growth note
+
+Optional anonymous 2027 goal card in the existing Study Travel Journal and family rehearsal summary. Three concrete at-home speaking challenges, matching existing learning scenes, explicit self-reported practice and local actual stamp/rehearsal counts. Optional locally generated PNG has no name or avatar. No extra stamps, certification, account, telemetry, or personal data; goals live only in the current browser session/page. Christmas remains intact.
