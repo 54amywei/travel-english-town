@@ -596,3 +596,32 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
  #world .hotspot.object{width:max-content;min-width:44px;min-height:44px}
  #world .hotspot.object>span{overflow-wrap:normal;word-break:normal}
 }
+
+
+/* V10.63: keep the existing landscape guide within its protected scene window.
+   Use one phrase row and a persistent, non-interactive overflow cue. */
+.guide-scroll-cue{display:none}
+@media(min-width:651px) and (max-width:950px) and (max-height:510px){
+ #guideCard[data-framing]:not([data-framing=""]){scrollbar-width:thin;scroll-padding-top:45px;scroll-padding-bottom:5px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-header{gap:4px;padding:0 6px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-identity{min-width:0;gap:0}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-count{padding:4px 6px;flex:none}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-scroll-cue:not([hidden]){display:inline-block;color:#fff5d8;font-size:11px;font-weight:700;white-space:nowrap;flex:none}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-content{padding:3px 7px 4px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-content h3{font-size:15px;line-height:1.18;margin:0 0 3px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-phrase{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,44px);gap:3px;padding:2px;align-items:center}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-phrase>div{grid-column:auto}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-phrase b{font-size:13px;line-height:1.2}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-phrase small{font-size:11px;line-height:1.25}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-phrase button{padding:2px;line-height:1.15;font-size:11px;min-width:44px;white-space:nowrap}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-phrase [data-guide-record]{font-size:18px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-question{line-height:1.25;margin:3px 0}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-choices{gap:4px}
+}
+@media(min-width:651px) and (max-width:950px) and (max-height:360px){
+ #guideCard[data-framing]:not([data-framing=""]) .guide-identity small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-content{padding-bottom:1px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-question{line-height:1.15;margin:2px 0}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-footer{min-height:13px;margin-top:1px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-footer span{line-height:1.2}
+}

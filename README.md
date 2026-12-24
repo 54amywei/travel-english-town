@@ -220,3 +220,7 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 ## V10.62 · Readable and tappable world vocabulary
 - Preserve natural English word boundaries on compact screens and use intrinsic word-marker widths; every visible vocabulary marker and top scene-navigation button has at least a 44 CSS-pixel touch target.
 - Verified 34 destinations × 4 simulated mobile viewports, all 122 visible vocabulary markers (no new clipping, collisions or lost labels versus V10.61), six existing built-in word clips at both speeds, and explicit device-reading fallback. No content, audio or progress changes.
+
+## V10.63 · Compact landscape guide questions
+- Existing Heathrow and Seven Sisters guided cards use a compact phrase/audio row on landscape screens, with all original controls at least 44 CSS pixels. At 852×393 both answer choices fit on entry; shorter screens show a persistent directional scrolling cue when more content is available.
+- Wrong-answer feedback scrolls into view in the compact card, keeping the original next-stop and formal quiz behavior. Verified both tours at six simulated mobile sizes without changing the protected scenery, portrait layout, audio, or passport rules. No new assets.

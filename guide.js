@@ -38,7 +38,17 @@ function prefetchLine(t){const f=clipPath(t),p=audioCatalog().packed?.[f];if(p)l
 const guideMap=document.querySelector('#mapPanel');
 function updateGuideEntry(){entry.hidden=!(current&&tours[current]);guideButton.hidden=!document.querySelector('#intro').hidden||!document.querySelector('#lesson').hidden||!card.hidden||!guideMap.hidden;}
 function leaveGuide(){stopAudio();guidePausedForMap=false;route=null;card.hidden=true;delete card.dataset.framing;document.body.classList.remove('guided');window.rowanHide();updateGuideEntry()}
-function focusGuidePrompt(){const title=card.querySelector('.guide-content h3');if(!title)return;card.scrollTop=0;title.tabIndex=-1;title.setAttribute('aria-label',(card.querySelector('.guide-count')?.textContent||'')+'：'+title.textContent);title.focus({preventScroll:true});}
+// Compact, scrollable cards announce hidden content visually without changing the lesson flow.
+function updateGuideScrollCue(){
+ const cue=card.querySelector('.guide-scroll-cue');if(!cue)return;
+ const max=card.scrollHeight-card.clientHeight;
+ if(card.hidden||max<=2){cue.hidden=true;return;}
+ cue.hidden=false;const label=card.scrollTop<max-2?'↓ 下滑':'↑ 上滑';if(cue.textContent!==label)cue.textContent=label;
+}
+card.addEventListener('scroll',updateGuideScrollCue,{passive:true});
+window.addEventListener('resize',updateGuideScrollCue,{passive:true});
+if(typeof ResizeObserver==='function')new ResizeObserver(updateGuideScrollCue).observe(card);
+function focusGuidePrompt(){const title=card.querySelector('.guide-content h3');if(!title)return;card.scrollTop=0;title.tabIndex=-1;title.setAttribute('aria-label',(card.querySelector('.guide-count')?.textContent||'')+'：'+title.textContent);title.focus({preventScroll:true});updateGuideScrollCue();}
 function closeGuideByUser(){leaveGuide();guideButton.focus({preventScroll:true});}
 function chooseTour(id){if(!tours[id])return;leaveGuide();closeLesson();sceneForGuide=id;route=id;step=0;solved=false;wrong=false;heard=false;card.hidden=false;document.body.classList.add('guided');window.rowanCamera(id,tours[id].stops[0],true);renderGuide();updateGuideEntry();focusGuidePrompt();}
 function showTourPicker(){if(current&&tours[current]){chooseTour(current);return;}card.hidden=false;delete card.dataset.framing;document.body.classList.add('guided');card.innerHTML='<div class="guide-header"><div class="guide-identity"><small>CHOOSE A MINI TOUR</small><b>Rowan · 罗文</b></div><button data-guide-close aria-label="关闭向导菜单">×</button></div><p>选择七段精彩导览；全部26个章仍需逐场完成。</p>'+itinerary.map(id=>[id,tours[id]]).map(([id,t])=>'<button class="guide-pick" data-guide-route="'+id+'">'+t.tag+' · '+t.name+' <span>→</span></button>').join('');card.querySelector('[data-guide-close]').onclick=closeGuideByUser;card.querySelectorAll('[data-guide-route]').forEach(b=>b.onclick=()=>chooseTour(b.dataset.guideRoute));updateGuideEntry();focusLearningPart(card,'.guide-pick',true);}
@@ -48,7 +58,8 @@ function renderGuide(){
  card.dataset.framing=['hiking','immigration'].includes(route)?route:'';
  const t=tours[route],p=t.stops[step],end=step===t.stops.length-1;
  prefetchLine(p.phrase);if(p.extra)prefetchLine(p.extra);
- card.innerHTML='<div class="guide-header"><div class="rowan-avatar">'+faceIcon+'</div><div class="guide-identity"><small>'+t.tag+' · 原创向导</small><b>Rowan · 罗文</b></div><span class="guide-count">'+(step+1)+'/'+t.stops.length+'</span><button data-guide-close aria-label="退出向导">×</button></div><div class="guide-content"><h3>'+p.title+'</h3><p class="guide-hint">'+p.hint+'</p><div class="guide-phrase"><div><b>'+p.phrase+'</b><small>'+p.zh+'</small></div><button data-guide-say aria-label="听句子">'+(p.extra?'🔊 对话':'🔊 听')+'</button><button data-guide-slow aria-label="慢速跟读">慢读</button><button data-guide-record aria-label="录音跟读">🎙️</button></div><p class="guide-question">'+p.q+'</p><div class="guide-choices">'+p.options.map((o,i)=>'<button data-guide-answer="'+i+'" '+(solved?'disabled':'')+' class="'+(solved&&i===p.a?'good':'')+'">'+o+'</button>').join('')+'</div><div class="guide-footer"><span role="status" id="guideStatus">'+(solved?'✓ 说得好！'+(end?'正式挑战集章。':'走向下一站。'):wrong?'再观察一下，继续试。':heard?'跟读一次后选择。':'先听一句，再回答。')+'</span>'+(solved?'<button class="guide-next" data-guide-next aria-describedby="guideStatus">'+ (end?'正式挑战 · 盖章':'跟 Rowan 走 →')+'</button>':'')+'</div></div>';
+ card.innerHTML='<div class="guide-header"><div class="rowan-avatar">'+faceIcon+'</div><div class="guide-identity"><small>'+t.tag+' · 原创向导</small><b>Rowan · 罗文</b></div><span class="guide-count">'+(step+1)+'/'+t.stops.length+'</span><span class="guide-scroll-cue" aria-hidden="true" hidden></span><button data-guide-close aria-label="退出向导">×</button></div><div class="guide-content"><h3>'+p.title+'</h3><p class="guide-hint">'+p.hint+'</p><div class="guide-phrase"><div><b>'+p.phrase+'</b><small>'+p.zh+'</small></div><button data-guide-say aria-label="听句子">'+(p.extra?'🔊 对话':'🔊 听')+'</button><button data-guide-slow aria-label="慢速跟读">慢读</button><button data-guide-record aria-label="录音跟读">🎙️</button></div><p class="guide-question">'+p.q+'</p><div class="guide-choices">'+p.options.map((o,i)=>'<button data-guide-answer="'+i+'" '+(solved?'disabled':'')+' class="'+(solved&&i===p.a?'good':'')+'">'+o+'</button>').join('')+'</div><div class="guide-footer"><span role="status" id="guideStatus">'+(solved?'✓ 说得好！'+(end?'正式挑战集章。':'走向下一站。'):wrong?'再观察一下，继续试。':heard?'跟读一次后选择。':'先听一句，再回答。')+'</span>'+(solved?'<button class="guide-next" data-guide-next aria-describedby="guideStatus">'+ (end?'正式挑战 · 盖章':'跟 Rowan 走 →')+'</button>':'')+'</div></div>';
+ updateGuideScrollCue();
  card.querySelector('[data-guide-close]').onclick=closeGuideByUser;
  card.querySelector('[data-guide-record]').onclick=()=>{if(guideAudioToken!==null){stopAudio();guideAudioToken=null;card.querySelector('#guideStatus').textContent='录音跟读后，可返回重新播放。';}window.openVoicePractice?.(p.phrase,p.zh);};
  for(let [sel,rate] of [['[data-guide-say]',.92],['[data-guide-slow]',.67]])card.querySelector(sel).onclick=()=>{
@@ -62,7 +73,7 @@ function renderGuide(){
    label('正在听第1句…');speak(a,rate,()=>{if(!active())return;label('正在听第2句…');speak(b,rate,()=>finish('轮到你了：可以慢读或录音。'));});
   }else{label(rate===.92?'正在听示范…':'正在慢速示范…');speak(p.phrase,rate,()=>finish('轮到你了：说一遍，再选择。'));}
  };
- card.querySelectorAll('[data-guide-answer]').forEach(b=>b.onclick=()=>{stopAudio();guideAudioToken=null;solved=+b.dataset.guideAnswer===p.a;wrong=!solved;if(!solved){card.querySelector('#guideStatus').textContent='再观察一下，继续试。';return;}renderGuide();focusLearningPart(card,'[data-guide-next]');});
+ card.querySelectorAll('[data-guide-answer]').forEach(b=>b.onclick=()=>{stopAudio();guideAudioToken=null;solved=+b.dataset.guideAnswer===p.a;wrong=!solved;if(!solved){const status=card.querySelector('#guideStatus');status.textContent='再观察一下，继续试。';const cue=card.querySelector('.guide-scroll-cue');if(cue&&cue.offsetWidth){const need=status.getBoundingClientRect().bottom-card.getBoundingClientRect().bottom+4;if(need>0)card.scrollTop+=need;}updateGuideScrollCue();return;}renderGuide();focusLearningPart(card,'[data-guide-next]');});
  card.querySelector('[data-guide-next]')?.addEventListener('click',()=>{
   if(end){let id=route;lastGuided=id;leaveGuide();openLesson(id);phase='quiz';stepIndex=0;correctCount=0;selected=null;renderLesson();focusLessonStep();updateGuideEntry();}
   else {stopAudio();step++;solved=false;wrong=false;heard=false;window.rowanCamera(route,t.stops[step]);renderGuide();focusGuidePrompt();}
