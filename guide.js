@@ -89,7 +89,7 @@ function showGuideContinue(){
  if(!lastGuided||current!==lastGuided||phase!=='done'||correctCount!==lessons[current].quiz.length)return;
  if(document.querySelector('#guideContinue'))return;
  const idx=itinerary.indexOf(current),next=itinerary[idx+1];const block=document.createElement('section');block.id='guideContinue';block.className='guide-continue';
- block.innerHTML='<b>Rowan · 下一站</b><p>'+(next?'继续我们的七段精彩旅程：'+tours[next].name:'七段精彩导览已结束；完成其余研学场景才能领取证书。')+'</p><button class="primary full" id="guideContinueNext">'+(next?'跟 Rowan 继续 →':'查看完整研学护照')+'</button>'+(current==='landmarks'?'<button class="secondary full" id="guideMakeCheckin">📖 制作课本地标打卡卡片</button>':'');
+ block.innerHTML='<b>Rowan · 下一站</b><p>'+(next?'继续我们的七段精彩旅程：'+tours[next].name:'七段精彩导览已结束；完成其余研学场景才能领取证书。')+'</p><button class="primary full" id="guideContinueNext">'+(next?'跟 Rowan 继续 →':'查看完整研学旅行手册')+'</button>'+(current==='landmarks'?'<button class="secondary full" id="guideMakeCheckin">📖 制作课本地标打卡卡片</button>':'');
  const anchor=document.querySelector('.stamp-result');if(anchor)anchor.after(block);else body.append(block);
  block.querySelector('#guideContinueNext').onclick=()=>{if(next)chooseTour(next);else showPassport()};
  block.querySelector('#guideMakeCheckin')?.addEventListener('click',()=>{openLesson('landmarks');const e=document.querySelector('[data-checkin]');e?.scrollIntoView({block:'center'});});
