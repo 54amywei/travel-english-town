@@ -298,3 +298,7 @@ Original procedural late-Perpendicular-style exterior for the existing Alan Turi
 - Original educational scenery inspired by historic King's Cross train-shed architecture: stock-brick walls, curved iron ribs, long glazed canopy, platform-like passenger space and neutral passenger coaches. Not a survey, a real platform layout or live departure board.
 - Original rail exercises, railway staff, magic-platform photo stop and vocabulary kept. Clearer training departure board, visible safety line and passenger-area collision boundaries.
 - References: [Network Rail history of King's Cross](https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/) and [Historic England listing 1078328](https://historicengland.org.uk/listing/the-list/list-entry/1078328). No imported artwork, logos or sound.
+
+## V10.83 · Friendly travel staff prototype
+
+One original Heathrow foreground officer gains smoother facial shading, ears, a restrained smile, naturally tapered limbs, relaxed asymmetric sleeves, a folded collar and a rounded fictional cap. Other staff, Rowan, scene camera, learning interactions and study journal are unchanged. No real uniform insignia, likeness, media or tracking is added. This is a lightweight stylised model rather than a photoreal scan.

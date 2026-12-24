@@ -85,6 +85,66 @@ function person(x,z,coat,skin='#e5b97d',style='local'){
  makingNPC=false;
 }
 
+// One original, friendly staff prototype. Keep other travellers and Rowan unchanged.
+// More natural head/shoulder proportions, rounded fabric folds and a relaxed stance.
+// The cap and name rectangle are fictional, not real Border Force insignia.
+function friendlyOfficer(x,z,coat,skin){
+ makingNPC=true;
+ const hair='#524538',trouser='#344656',shoe='#30383e',shirt='#c3d1d7',trim='#334351';
+ shadow(x+.08,z-.04,.57,.38);
+ for(let d of [-1,1]){
+  const heel=[x+d*.155,.16,z+(d===1?.065:.015)],knee=[x+d*.16,.59,z+(d===1?.045:0)],hip=[x+d*.145,1.20,z];
+  jointTube(heel,knee,.103,.119,trouser,12);jointTube(knee,hip,.127,.143,trouser,12);
+  ellipsoid(x+d*.155,.105,z+(d===1?.13:.08),.129,.095,.23,shoe,12,5);
+ }
+ tailoredCoat(x,z,coat,false);
+ // Relaxed asymmetric sleeves; cuffs and rounded hands remain on the sides.
+ for(let d of [-1,1]){
+  let shoulder=[x+d*.335,1.88,z],elbow=[x+d*.407,1.51,z+(d===1?.06:.015)],wrist=[x+d*.365,1.18,z+(d===1?.14:.04)];
+  rowanSmooth=true;ellipsoid(...shoulder,.143,.164,.16,coat,10,5);rowanSmooth=false;
+  jointTube(shoulder,elbow,.128,.104,coat,12);jointTube(elbow,wrist,.106,.081,coat,12);
+  jointTube([wrist[0]+d*.006,wrist[1]+.074,wrist[2]-.012],wrist,.091,.084,trim,10);
+  rowanSmooth=true;ellipsoid(wrist[0],1.095,wrist[2]+.004,.077,.11,.069,skin,10,5);rowanSmooth=false;
+ }
+ jointTube([x,2.015,z],[x,2.18,z],.095,.105,skin,12);
+ // Smooth skin normals only for this sample; retain deliberately simplified friendly features.
+ rowanSmooth=true;
+ ellipsoid(x,2.337,z,.193,.259,.186,skin,18,10);
+ for(let d of [-1,1]){
+  ellipsoid(x+d*.186,2.34,z+.002,.039,.075,.048,skin,10,5);
+  ellipsoid(x+d*.196,2.343,z+.031,.018,.038,.013,shade(skin,.88),8,4);
+ }
+ ellipsoid(x,2.508,z-.039,.197,.112,.178,hair,14,6);
+ for(let d of [-1,1])ellipsoid(x+d*.162,2.395,z-.069,.048,.114,.096,hair,10,5);
+ ellipsoid(x,2.305,z+.174,.022,.043,.042,skin,8,5);
+ // Small warm natural eyes (no large bright sclera), subtly curved brows.
+ for(let d of [-1,1]){
+  ellipsoid(x+d*.070,2.36,z+.176,.032,.017,.012,'#d8bc9b',8,4);
+  ellipsoid(x+d*.070,2.36,z+.185,.017,.013,.008,'#423b35',8,4);
+  ellipsoid(x+d*.071,2.396,z+.176,.035,.008,.011,hair,8,4);
+ }
+ rowanSmooth=false;
+ // Slight upturned corners, no teeth. Follow the curve of the rounded cheek.
+ const smile='#875f51';for(let [a,b,h1,h2] of [[-.046,-.023,2.267,2.256],[-.023,0,2.256,2.253],[0,.023,2.253,2.256],[.023,.046,2.256,2.267]]){
+  const za=z+.174+(1-Math.abs(a)/.046)*.011,zb=z+.174+(1-Math.abs(b)/.046)*.011;
+  face([[x+a,h1,za],[x+b,h2,zb],[x+b,h2-.007,zb],[x+a,h1-.007,za]],smile)
+ }
+ // Folded collar, light shirt insert, dark tie and a fine seam.
+ face([[x-.112,2.043,z+.136],[x+.112,2.043,z+.136],[x,1.72,z+.222]],shirt);
+ face([[x-.026,1.97,z+.183],[x+.026,1.97,z+.183],[x+.025,1.80,z+.223],[x,1.75,z+.226],[x-.025,1.80,z+.223]],'#354654');
+ face([[x-.275,1.97,z+.14],[x-.12,2.025,z+.164],[x-.038,1.75,z+.23],[x-.17,1.78,z+.213]],shade(coat,.77));
+ face([[x+.275,1.97,z+.14],[x+.12,2.025,z+.164],[x+.038,1.75,z+.23],[x+.17,1.78,z+.213]],shade(coat,.84));
+ box(x,1.23,z+.226,.014,.46,.014,shade(coat,.82));
+ for(let yy of [1.26,1.43,1.60])ellipsoid(x+.035,yy,z+.228,.018,.020,.01,'#a89775',8,4);
+ box(x+.165,1.785,z+.229,.142,.053,.018,'#c1b397');box(x+.165,1.773,z+.241,.115,.008,.005,'#9b8f78');
+ // Rounded fictional peaked cap, slimmer brim than the blocky original.
+ cyl(x,2.53,z,.21,.119,'#2a3949',18,.202);
+ rowanSmooth=true;ellipsoid(x,2.647,z-.016,.205,.065,.183,'#334857',14,5);
+ ellipsoid(x,2.535,z+.148,.183,.027,.142,'#26333c',12,4);rowanSmooth=false;
+ box(x,2.565,z+.189,.066,.039,.024,'#bcab86');
+ makingNPC=false;
+}
+
 // Georgian facades, Cafe, guesthouse and shops
 building(-13,-15,8.5,7,7.9,'#b47e63','#3b685f');
 building(13,-15,8.5,7,7.9,'#c9b798','#7a473d');frontSign(13,2.46,-11.12,'THE LONDON HOTEL',.34);
@@ -777,7 +837,7 @@ for(let x=1805.05;x<1813;x+=.18)box(x,.708,.91,.032,.018,.35,'#63737b');
 box(1809,.60,1.34,8.8,.065,.10,'#a0afa9');
 plaque(1809,3.3,-3.6,7,.55,'#30475b','BAGGAGE RECLAIM  ·  5',.28);
 person(1805.6,2.0,'#406271','#cfa878','station');npc('baggage',1805.6,2.0,'Baggage staff','行李服务');
-person(1794,2.1,'#415571','#cfa878','security');npc('immigration',1794,2.1,'Border officer','入境官');
+friendlyOfficer(1794,2.1,'#415571','#cfa878');npc('immigration',1794,2.1,'Border officer','入境官');
 // A freestanding arrivals-to-rail directory, with a frame rather than floating boards.
 for(let x of [1814.25,1819.75]){box(x,0,6.37,.13,4.36,.14,'#667c84');box(x,0,6.37,.48,.09,.46,'#829092')}
 box(1817,1.25,6.35,6.1,3.0,.13,'#324b53');
