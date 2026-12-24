@@ -534,3 +534,7 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 }
 #lesson .dialogue-line{grid-template-columns:66px minmax(0,1fr) 44px}
 #lesson .dialogue-line>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+
+/* V10.49: supplementary resource links remain distinct and easy to tap. */
+.video-card .video-resource-link{display:flex;align-items:center;min-height:44px;padding:8px 10px;border:1px solid #d3c5a7;border-radius:9px;color:#174941;background:#fff9ed;overflow-wrap:anywhere;line-height:1.45;text-underline-offset:2px}
+.local-pass-profile #editProfile{min-height:44px}

@@ -427,7 +427,7 @@ const studyVideos={
  pronunciation:{title:'BBC 音标主题 · 92 集 B站汇编',publisher:'TED官方英语（B站第三方账号，并非 BBC 官方发布）',url:'https://www.bilibili.com/video/BV1gFtKzREa3/',focus:'从合集中第11个分P认识 /ə/，再练本站弱读与重音。该汇编页面标注 YouTube 来源，原权利人授权未核实。',practice:'听一个音，不要求一次看完整个合集。回来比较 Can I pay by card? 的轻重节奏。'},
  dining:{title:'如何用英语点餐 · English on Simmer / 英语慢煮',publisher:'恰恰英语猫',url:'https://www.bilibili.com/video/BV1wLzpYzEy1/',focus:'听听餐厅情境中如何开口、选择食物、询价与结账。站外页面明确禁止未经授权转载。',practice:'回来在站内用自己的话选一道菜，练 Could I have the fish and chips, please? 与 Could I have the bill, please?。'}
 };
-function studyVideoCard(k){const t=studyVideos[k];if(!t)return '';return `<article class="video-card" data-video-card="${k}"><div class="memory-label">OPTIONAL · 外链选学</div><h3>${t.title}</h3><p class="video-source">B站发布者：${t.publisher}</p><p>${t.focus}</p><p><b>回站内练：</b>${t.practice}</p><a class="video-link" data-video-link="${k}" href="${t.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ 打开 B站原页面 ↗</a>${k==='pronunciation'?'<p><a href="https://www.bilibili.com/video/BV1gFtKzREa3/?p=11" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">建议从第11集 /ə/ 开始</a></p><p><a href="https://downloads.bbc.co.uk/learningenglish/towardsadvanced/unit_6/bbc_tims_pron_wkshp_schwa.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">BBC 官方 /ə/ 发音学习资料（原站）</a></p>':''}<small>站外推荐，本站仅提供链接，不转载、不嵌入；视频为选学，未成年人建议家长选择，无需购买付费资料。</small></article>`;}
+function studyVideoCard(k){const t=studyVideos[k];if(!t)return '';return `<article class="video-card" data-video-card="${k}"><div class="memory-label">OPTIONAL · 外链选学</div><h3>${t.title}</h3><p class="video-source">B站发布者：${t.publisher}</p><p>${t.focus}</p><p><b>回站内练：</b>${t.practice}</p><a class="video-link" data-video-link="${k}" href="${t.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ 打开 B站原页面 ↗</a>${k==='pronunciation'?'<p><a class="video-resource-link" href="https://www.bilibili.com/video/BV1gFtKzREa3/?p=11" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">建议从第11集 /ə/ 开始</a></p><p><a class="video-resource-link" href="https://downloads.bbc.co.uk/learningenglish/towardsadvanced/unit_6/bbc_tims_pron_wkshp_schwa.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">BBC 官方 /ə/ 发音学习资料（原站）</a></p>':''}<small>站外推荐，本站仅提供链接，不转载、不嵌入；视频为选学，未成年人建议家长选择，无需购买付费资料。</small></article>`;}
 function contextVideos(id){const key=id==='hotel'?'hotel':['restaurant','cafe','speedys'].includes(id)?'dining':null;return key?`<details class="video-details"><summary>🎬 站外视频拓展 · ${key==='hotel'?'入住与早餐':'餐厅点餐'}</summary>${studyVideoCard(key)}</details>`:''}
 const libraryTitles={all:'全部',hotel:'酒店',pronunciation:'英式发音',dining:'点餐'};
 function learningMediaHub(filter='all',standalone=false){
@@ -442,7 +442,11 @@ function openStudyLibrary(filter='all'){
  document.querySelector('#lessonTag').textContent='ROWAN’S STUDY LIBRARY · 学习资料库';
  document.querySelector('#lessonTitle').textContent='📚 旅行英语 · 学习资料库';
  body.innerHTML=learningMediaHub(filter,true);
- body.querySelectorAll('[data-library-filter]').forEach(b=>b.onclick=()=>openStudyLibrary(b.dataset.libraryFilter));
+ body.querySelectorAll('[data-library-filter]').forEach(b=>b.onclick=()=>{
+  const key=b.dataset.libraryFilter;openStudyLibrary(key);
+  // The filter is recreated with the cards. Keep focus on the selected filter, not the close button.
+  focusLearningPart(lesson,'[data-library-filter="'+key+'"]');
+ });
  body.querySelectorAll('[data-resource-practice]').forEach(b=>b.onclick=()=>{const k=b.dataset.resourcePractice;if(k==='pronunciation'){openPronunciation('pay');return}const id=k==='hotel'?'hotel':'restaurant';goTo(id);openLesson(id)});
  lesson.scrollTop=0;state();
 }

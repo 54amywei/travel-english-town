@@ -173,3 +173,6 @@ The existing update button revalidates the exact same-origin target before navig
 
 ## V10.48 — Comfortable listening targets
 The existing vocabulary and individual-dialogue playback buttons now offer 44 × 44 CSS-pixel touch targets with centred icons and a dedicated 44px dialogue grid column. Individual dialogue playback controls have precise accessible labels identifying the existing spoken line. No new content, audio, data or navigation. Reference: [WCAG Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html).
+
+## V10.49 · study-library interaction
+- Category changes restore focus to the selected filter after rendering. Two existing supplementary pronunciation references now have distinct 44px touch targets, and the passport editor is at least 44px tall. No new media, resources, learning content, or missions.
