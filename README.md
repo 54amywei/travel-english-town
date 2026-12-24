@@ -203,3 +203,7 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 
 ## V10.58 · orientation continuity
 - When dimensions change in the same document, an untouched scene opening camera adapts to the other layout's original framing. A short narrow viewport or a manually moved, rotated or zoomed camera does not reset. Scene, active lesson, audio and local progress are preserved; no page navigation. Existing resize logic and input cleanup remain. See [MDN ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver).
+
+## V10.59 · Guided audio feedback and device result
+- Rowan guide: loading, ready/retry and actual playback status follow the current audio request; interrupted or answered steps cannot overwrite feedback. Slow-pack playback still requires a fresh user tap.
+- Device Check: copying the report no longer overwrites the measured render status. No new media or learner data.

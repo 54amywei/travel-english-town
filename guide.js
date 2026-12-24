@@ -33,7 +33,7 @@ const card=document.createElement('section');card.id='guideCard';card.hidden=tru
 document.querySelector('#world').append(guideButton,card);
 const entry=document.createElement('button');entry.id='guideInLesson';entry.className='secondary';entry.textContent='🧭 跟 Rowan 探索';entry.hidden=true;
 document.querySelector('#lesson .sheethead').after(entry);
-let route=null,step=0,solved=false,wrong=false,heard=false,sceneForGuide=null,lastGuided=null,guideStartPending=false,guidePausedForMap=false;
+let route=null,step=0,solved=false,wrong=false,heard=false,sceneForGuide=null,lastGuided=null,guideStartPending=false,guidePausedForMap=false,guideAudioToken=null,guideAudioLabel='';
 function prefetchLine(t){const f=clipPath(t),p=audioCatalog().packed?.[f];if(p)loadAudioPack(p).catch(()=>{});}
 const guideMap=document.querySelector('#mapPanel');
 function updateGuideEntry(){entry.hidden=!(current&&tours[current]);guideButton.hidden=!document.querySelector('#intro').hidden||!document.querySelector('#lesson').hidden||!card.hidden||!guideMap.hidden;}
@@ -44,13 +44,24 @@ function chooseTour(id){if(!tours[id])return;leaveGuide();closeLesson();sceneFor
 function showTourPicker(){if(current&&tours[current]){chooseTour(current);return;}card.hidden=false;document.body.classList.add('guided');card.innerHTML='<div class="guide-header"><div class="guide-identity"><small>CHOOSE A MINI TOUR</small><b>Rowan · 罗文</b></div><button data-guide-close aria-label="关闭向导菜单">×</button></div><p>选择七段精彩导览；全部26个章仍需逐场完成。</p>'+itinerary.map(id=>[id,tours[id]]).map(([id,t])=>'<button class="guide-pick" data-guide-route="'+id+'">'+t.tag+' · '+t.name+' <span>→</span></button>').join('');card.querySelector('[data-guide-close]').onclick=closeGuideByUser;card.querySelectorAll('[data-guide-route]').forEach(b=>b.onclick=()=>chooseTour(b.dataset.guideRoute));updateGuideEntry();focusLearningPart(card,'.guide-pick',true);}
 const faceIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 29 9 4 30 20 34 20 55 4 49 29" fill="#bd7445" stroke="#71442e" stroke-width="1.5"/><path d="M15 23 13 9 25 21M49 23 51 9 39 21" fill="#e8bba3"/><path d="M8 32Q8 18 32 19Q56 18 56 32Q54 47 32 55Q10 47 8 32Z" fill="#bd7445"/><path d="M10 38Q18 30 32 42Q46 30 54 38Q48 50 32 55Q16 50 10 38Z" fill="#f5e5c8"/><circle cx="22" cy="31" r="3" fill="#39322a"/><circle cx="42" cy="31" r="3" fill="#39322a"/><path d="M26 43Q32 40 38 43L32 48Z" fill="#493730"/><path d="M19 56Q32 62 45 56L47 62H17Z" fill="#355a4c"/></svg>';
 function renderGuide(){
+ guideAudioToken=null;guideAudioLabel='';
  const t=tours[route],p=t.stops[step],end=step===t.stops.length-1;
  prefetchLine(p.phrase);if(p.extra)prefetchLine(p.extra);
  card.innerHTML='<div class="guide-header"><div class="rowan-avatar">'+faceIcon+'</div><div class="guide-identity"><small>'+t.tag+' · 原创向导</small><b>Rowan · 罗文</b></div><span class="guide-count">'+(step+1)+'/'+t.stops.length+'</span><button data-guide-close aria-label="退出向导">×</button></div><div class="guide-content"><h3>'+p.title+'</h3><p class="guide-hint">'+p.hint+'</p><div class="guide-phrase"><div><b>'+p.phrase+'</b><small>'+p.zh+'</small></div><button data-guide-say aria-label="听句子">'+(p.extra?'🔊 对话':'🔊 听')+'</button><button data-guide-slow aria-label="慢速跟读">慢读</button><button data-guide-record aria-label="录音跟读">🎙️</button></div><p class="guide-question">'+p.q+'</p><div class="guide-choices">'+p.options.map((o,i)=>'<button data-guide-answer="'+i+'" '+(solved?'disabled':'')+' class="'+(solved&&i===p.a?'good':'')+'">'+o+'</button>').join('')+'</div><div class="guide-footer"><span role="status" id="guideStatus">'+(solved?'✓ 说得好！'+(end?'正式挑战集章。':'走向下一站。'):wrong?'再观察一下，继续试。':heard?'跟读一次后选择。':'先听一句，再回答。')+'</span>'+(solved?'<button class="guide-next" data-guide-next aria-describedby="guideStatus">'+ (end?'正式挑战 · 盖章':'跟 Rowan 走 →')+'</button>':'')+'</div></div>';
  card.querySelector('[data-guide-close]').onclick=closeGuideByUser;
- card.querySelector('[data-guide-record]').onclick=()=>window.openVoicePractice?.(p.phrase,p.zh);
- for(let [sel,rate] of [['[data-guide-say]',.92],['[data-guide-slow]',.67]])card.querySelector(sel).onclick=()=>{heard=true;const status=card.querySelector('.guide-footer span');if(p.extra&&rate===.92){stopAudio();let [a,b]=p.extraFirst?[p.extra,p.phrase]:[p.phrase,p.extra];const token=audioToken;status.textContent='正在听第1句…';speak(a,rate,()=>{if(token!==audioToken)return;status.textContent='正在听第2句…';speak(b,rate,()=>{if(token===audioToken)status.textContent='轮到你了：可以慢读或录音。';});});}else{stopAudio();status.textContent='正在慢速示范…';speak(p.phrase,rate,()=>status.textContent='轮到你了：说一遍，再选择。');}};
- card.querySelectorAll('[data-guide-answer]').forEach(b=>b.onclick=()=>{solved=+b.dataset.guideAnswer===p.a;wrong=!solved;if(!solved){card.querySelector('#guideStatus').textContent='再观察一下，继续试。';return;}renderGuide();focusLearningPart(card,'[data-guide-next]');});
+ card.querySelector('[data-guide-record]').onclick=()=>{if(guideAudioToken!==null){stopAudio();guideAudioToken=null;card.querySelector('#guideStatus').textContent='录音跟读后，可返回重新播放。';}window.openVoicePractice?.(p.phrase,p.zh);};
+ for(let [sel,rate] of [['[data-guide-say]',.92],['[data-guide-slow]',.67]])card.querySelector(sel).onclick=()=>{
+  heard=true;stopAudio();const status=card.querySelector('#guideStatus'),token=audioToken;
+  guideAudioToken=token;
+  const active=()=>token===audioToken&&guideAudioToken===token&&status.isConnected&&!card.hidden;
+  const label=msg=>{guideAudioLabel=msg;status.textContent=msg;};
+  const finish=msg=>{if(active()){status.textContent=msg;guideAudioToken=null;guideAudioLabel='';}};
+  if(p.extra&&rate===.92){
+   const [a,b]=p.extraFirst?[p.extra,p.phrase]:[p.phrase,p.extra];
+   label('正在听第1句…');speak(a,rate,()=>{if(!active())return;label('正在听第2句…');speak(b,rate,()=>finish('轮到你了：可以慢读或录音。'));});
+  }else{label(rate===.92?'正在听示范…':'正在慢速示范…');speak(p.phrase,rate,()=>finish('轮到你了：说一遍，再选择。'));}
+ };
+ card.querySelectorAll('[data-guide-answer]').forEach(b=>b.onclick=()=>{stopAudio();guideAudioToken=null;solved=+b.dataset.guideAnswer===p.a;wrong=!solved;if(!solved){card.querySelector('#guideStatus').textContent='再观察一下，继续试。';return;}renderGuide();focusLearningPart(card,'[data-guide-next]');});
  card.querySelector('[data-guide-next]')?.addEventListener('click',()=>{
   if(end){let id=route;lastGuided=id;leaveGuide();openLesson(id);phase='quiz';stepIndex=0;correctCount=0;selected=null;renderLesson();focusLessonStep();updateGuideEntry();}
   else {stopAudio();step++;solved=false;wrong=false;heard=false;window.rowanCamera(route,t.stops[step]);renderGuide();focusGuidePrompt();}
@@ -90,4 +101,11 @@ new MutationObserver(()=>{
 document.querySelector('#reset').addEventListener('click',()=>{leaveGuide();sceneForGuide=null});document.querySelector('#progress').addEventListener('click',()=>{if(route)leaveGuide()});
 updateGuideEntry();
 
-window.onGuideAudioState=msg=>{if(!card.hidden&&route&&/音频正在加载|音频加载失败|音频未播放/.test(msg))card.querySelector('.guide-footer span').textContent=msg};
+window.onGuideAudioState=msg=>{
+ if(card.hidden||!route||guideAudioToken===null)return;
+ const status=card.querySelector('#guideStatus');if(!status)return;
+ if(/^已暂停/.test(msg)){guideAudioToken=null;guideAudioLabel='';status.textContent=msg;return;}
+ if(guideAudioToken!==audioToken)return;
+ if(/^正在播放/.test(msg)){status.textContent=guideAudioLabel||msg;return;}
+ if(/音频正在加载|正在加载所选音频|音频仍在加载|内置音频已就绪|音频文件未就绪|此句音频暂不可用|音频加载失败|音频未播放|系统语音未播放|系统朗读不可用/.test(msg))status.textContent=msg;
+};
