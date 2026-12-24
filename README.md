@@ -282,3 +282,6 @@ Submit from the learning page without a GitHub account. No profile, voice, photo
 
 ## V10.78 · 旅行小规划师
 八步预演第3步：示例伦敦半日行程，选择交通、艺术参观、午餐休息，实时剩余预算和时间；多种可行组合，至少保留£5和30分钟。教学假设，不是真实报价或开放安排。家长查 [TfL官方票价](https://tfl.gov.uk/fares/find-fares/single-fare-finder) 与 [国家美术馆参观官网](https://www.nationalgallery.org.uk/visiting/plan-your-visit)。不新增个人资料或正式印章。
+
+## V10.79 · Trinity Great Gate visual refinement
+Original low-poly easterly gatehouse interpretation: layered ashlar, three-storey composition, polygonal turrets, solid Tudor doorway, abstract carved niche and stone shields, recessed mullioned windows, slate roof and traditional lamps. Educational scale, not a measured reconstruction. Historic England NHLE 1106371 and 1125499: https://historicengland.org.uk/listing/the-list/list-entry/1106371 and https://historicengland.org.uk/listing/the-list/list-entry/1125499 . Existing Cambridge learning markers, guide, tree, course, local progress, all media and family rehearsal unchanged. No external assets.
