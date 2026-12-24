@@ -170,3 +170,6 @@ Stationary 3D scene hotspots recompute when existing navigation, guide or sheet 
 
 ## V10.47 — Safe version refresh
 The existing update button revalidates the exact same-origin target before navigation; stale, malformed or unavailable responses keep the working page. A learner who starts interacting or leaves the page while confirmation is pending is not reloaded. Background checks never navigate and previously saved local progress remains compatible. See [MDN Request.cache](https://developer.mozilla.org/en-US/docs/Web/API/Request/cache).
+
+## V10.48 — Comfortable listening targets
+The existing vocabulary and individual-dialogue playback buttons now offer 44 × 44 CSS-pixel touch targets with centred icons and a dedicated 44px dialogue grid column. Individual dialogue playback controls have precise accessible labels identifying the existing spoken line. No new content, audio, data or navigation. Reference: [WCAG Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html).

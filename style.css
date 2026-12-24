@@ -526,3 +526,11 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
  html[data-short-view] #lesson .postcard-writing textarea{height:clamp(84px,calc(var(--available-h)*.27),132px);min-height:84px}
  html[data-short-view] #lesson #backupPasteText{min-height:80px;height:clamp(80px,calc(var(--available-h)*.25),125px)}
 }
+
+/* V10.48: comfortable targets for high-frequency lesson listening. */
+#lesson .vocab .speak,#lesson .dialogue-line .speak{
+ min-width:44px;width:44px;min-height:44px;height:44px;flex:0 0 44px;
+ display:inline-flex;align-items:center;justify-content:center;padding:0;
+}
+#lesson .dialogue-line{grid-template-columns:66px minmax(0,1fr) 44px}
+#lesson .dialogue-line>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
