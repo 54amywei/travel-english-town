@@ -191,3 +191,6 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 
 ## V10.54 · coastal marker legibility
 - Seven Sisters, Notting Hill, the travel bookshop and Windsor retain their established camera positions and label anchors. Compact-view labels use their actual content width rather than shrinking into unnecessary lines; coastal vocabulary hit targets are at least 44 CSS pixels tall. No new locations, art or learning content.
+
+## V10.55 · platform vocabulary clarity
+- Preserve the visible Way out wording and reuse its existing lowercase British recording rather than device speech. Only the street-vocabulary lookup uses the exact lowercase recording when the original case has no match. Unrecorded phrases remain labelled device speech; no new media. The Baker Street platform's mobile opening camera and existing four markers place the exit phrase within the study view without covering the navigation controls. See [MDN toLowerCase](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase).

@@ -352,7 +352,9 @@ function openLesson(id){if(id==='studylibrary'){openStudyLibrary();return;}if(id
 window.openLesson=openLesson;
 window.openWord=(p)=>{
  stopAudio();clearRecord();current=null;showLessonSheet();
- const file=clipPath(p.english),pack=audioCatalog().packed?.[file],hasRecorded=Boolean(file);
+ // Preserve display casing; prefer the exact existing lowercase recording when available.
+ const lower=p.english.toLowerCase(),audioText=clipPath(p.english)?p.english:clipPath(lower)?lower:p.english;
+ const file=clipPath(audioText),pack=audioCatalog().packed?.[file],hasRecorded=Boolean(file);
  document.querySelector('#lessonTag').textContent='街区词汇 · STREET WORD';document.querySelector('#lessonTitle').textContent=p.english;
  body.innerHTML='<div class="bubble">'+p.zh+'</div><div class="speakrow"><button class="primary" id="wordAudio">'+(hasRecorded?'🔊 听英式发音':'🔊 设备朗读')+'</button><button class="secondary" id="wordSlow">慢速听</button></div><p id="audioStatus" class="audio-status" role="status" aria-live="polite"></p><p class="muted">'+(hasRecorded?'内置英式词汇音频。跟读一次，再回到街上探索。':'此词暂无内置录音，设备朗读优先英式语音，实际发音取决于设备。也可直接阅读和跟读。')+'</p><button class="primary" id="wordClose">继续漫游</button>';
  const normal=body.querySelector('#wordAudio'),slow=body.querySelector('#wordSlow'),status=body.querySelector('#audioStatus');
@@ -366,11 +368,11 @@ window.openWord=(p)=>{
   normal.disabled=true;slow.disabled=true;normal.textContent='正在加载…';audioState('正在准备内置英式音频…');
   loadAudioPack(pack).then(()=>{if(!active())return;if(window.earthAudioData?.[file])ready();else{delete packPromises[pack];retry();}}).catch(retry);
  }
- normal.onclick=()=>{if(hasRecorded&&!window.earthAudioData?.[file])prepare();else listen(p.english)};
- slow.onclick=()=>listen(p.english,.67);
+ normal.onclick=()=>{if(hasRecorded&&!window.earthAudioData?.[file])prepare();else listen(audioText)};
+ slow.onclick=()=>listen(audioText,.67);
  body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
  if(hasRecorded&&!window.earthAudioData?.[file])prepare();
- else{audioState(hasRecorded?'内置英式音频已就绪 · 点击播放':'设备朗读 · 此词暂无内置录音');listen(p.english);}
+ else{audioState(hasRecorded?'内置英式音频已就绪 · 点击播放':'设备朗读 · 此词暂无内置录音');listen(audioText);}
 }
 function closeLesson(){
  audioState('准备播放');stopAudio();clearRecord();lesson.hidden=true;window.syncModalFocus();current=null;state();
