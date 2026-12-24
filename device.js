@@ -92,12 +92,17 @@ function openBugFeedback(fromDiagnostics=false){
 function renderBugFeedback(){
  const snap=diagState.bugSnapshot||bugSnapshot(),fromDiagnostics=diagState.fromDiagnostics;
  diag.innerHTML='<section class="deviceSheet bug-sheet cn-bug-sheet"><div class="deviceTop"><div><small>EARTH ONLINE · BUG REPORT</small><h2 id="deviceTitle" tabindex="-1">反馈问题</h2></div><button id="closeDevice" aria-label="关闭问题反馈">×</button></div>'+
- '<p class="deviceIntro">直接填写并提交，无需登录。金数据仅保存反馈与必要终端信息；请勿填写个人隐私。</p>'+
+ '<p class="deviceIntro">填写后点击提交，无需登录。看到「反馈已提交成功」与编号即已保存；无需重复提交。请勿填写个人隐私。</p>'+
  '<div class="cn-bug-frame"><iframe id="cnBugFrame" title="研学问题反馈表单" sandbox="allow-scripts allow-forms allow-same-origin" referrerpolicy="no-referrer"></iframe></div>'+
- '<p class="deviceStatus">终端信息已自动附上 · 仅用于问题排查</p>'+
+ '<p class="deviceStatus">终端信息仅用于排查 · 其他问题请关闭后重新打开反馈</p>'+
  '<details class="deviceBlock bug-details"><summary>表单无法加载？</summary><a id="cnBugLink" class="secondary full cn-bug-link" target="_blank" rel="noopener noreferrer">直接打开国内表单</a><button id="cnBugBackup" class="secondary full">备用提交（其他网络）</button></details>'+
  '<button id="bugBack" class="secondary full">'+(fromDiagnostics?'返回设备检测':'关闭反馈，继续研学')+'</button></section>';
- diag.querySelector('#cnBugFrame').src=window.EarthFeedback.domesticURL(snap,true);
+ // The provider owns the cross-origin receipt. A frame load alone cannot
+ // prove success; simply bring its current page into view after navigation.
+ // No automatic reset, duplicate submission or false receipt.
+ const frame=diag.querySelector('#cnBugFrame'),sheet=frame.closest('.deviceSheet');
+ frame.addEventListener('load',()=>{if(frame.isConnected&&!diag.hidden)requestAnimationFrame(()=>{if(frame.isConnected&&!diag.hidden)sheet.scrollTop=0;});});
+ frame.src=window.EarthFeedback.domesticURL(snap,true);
  diag.querySelector('#cnBugLink').href=window.EarthFeedback.domesticURL(snap);
  diag.querySelector('#closeDevice').onclick=dismissDevice;
  diag.querySelector('#bugBack').onclick=()=>{if(!fromDiagnostics){dismissDevice();return;}diagState.mode='diagnostics';renderDevice();diag.querySelector('#bugFeedbackOpen').focus({preventScroll:true});};
