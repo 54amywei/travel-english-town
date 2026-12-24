@@ -310,3 +310,7 @@ Reuse the lightweight friendly staff construction for the original hotel welcome
 ## V10.85 · Family summer study information desk
 
 Optional 2027 study resource in the existing library: fictional age examples for campus visits, official youth/college-run summer programmes and adult pathways. Primary source links, date and fee snapshot, provider distinction, parent checks and no personal-data collection. Age is not eligibility; no admissions, payment, or visa action. No new home entry, stamps or changes to the eight-step rehearsal.
+
+## V10.86 · Big Ben clock detective
+
+Optional textbook field study inside the existing Big Ben lesson: an original Roman-numeral analogue dial, two read-clock questions, an interactive set-the-clock exercise and the difference between Elizabeth Tower and the Great Bell. Local in-session practice only; no live time claim, extra stamp, new audio, personal-data capture or registration. The original postcard and 26 core lessons remain. Corrected residual English result wording to Study stamp unlocked.
