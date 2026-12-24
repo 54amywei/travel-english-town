@@ -285,3 +285,6 @@ Submit from the learning page without a GitHub account. No profile, voice, photo
 
 ## V10.79 · Trinity Great Gate visual refinement
 Original low-poly easterly gatehouse interpretation: layered ashlar, three-storey composition, polygonal turrets, solid Tudor doorway, abstract carved niche and stone shields, recessed mullioned windows, slate roof and traditional lamps. Educational scale, not a measured reconstruction. Historic England NHLE 1106371 and 1125499: https://historicengland.org.uk/listing/the-list/list-entry/1106371 and https://historicengland.org.uk/listing/the-list/list-entry/1125499 . Existing Cambridge learning markers, guide, tree, course, local progress, all media and family rehearsal unchanged. No external assets.
+
+## V10.80 · King's College Chapel architectural impression
+Original procedural late-Perpendicular-style exterior for the existing Alan Turing study branch: compressed window bays with original stained-glass colour blocks and tracery, stepped buttresses, a pierced parapet and low lead roof, octagonal pinnacled turrets. Based on https://www.kings.cam.ac.uk/history-chapel and https://historicengland.org.uk/listing/the-list/list-entry/1139003 ; educational framing rather than a measured survey. Keep the existing fictional Turing learning desk and science tasks, audio and 26 stamps unchanged.
