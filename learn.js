@@ -500,13 +500,14 @@ function openPronunciation(key='pay'){
  const transcript=body.querySelector('#pronTranscript'),reveal=body.querySelector('#pronReveal');
  function revealText(on){transcript.hidden=!on;reveal.textContent=on?'隐藏英文字幕':'显示英文字幕与中文';reveal.setAttribute('aria-expanded',String(on));}
  reveal.onclick=()=>revealText(transcript.hidden);
- body.querySelectorAll('[data-pron-tab]').forEach(b=>b.onclick=()=>openPronunciation(b.dataset.pronTab));
+ const route=k=>{openPronunciation(k);focusLearningPart(lesson,'[data-pron-tab="'+k+'"]')};
+ body.querySelectorAll('[data-pron-tab]').forEach(b=>b.onclick=()=>route(b.dataset.pronTab));
  body.querySelectorAll('[data-pron-answer]').forEach(b=>b.onclick=()=>{if(+b.dataset.pronAnswer!==t.answer){body.querySelector('#pronFeedback').textContent='再听一次，注意关键词。';return}understood=true;revealText(true);body.querySelector('#pronFeedback').textContent='✓ '+t.answers[t.answer];body.querySelector('#pronRhythm').hidden=false;});
  body.querySelectorAll('[data-pron-concept]').forEach(b=>b.onclick=()=>{if(!understood)return;if(+b.dataset.pronConcept!==t.correct){body.querySelector('#pronConceptResult').textContent='再看一下上方的发音提示。';return}conceptDone=true;body.querySelector('#pronConceptResult').textContent='✓ '+t.explain;pronDone.add(key);panel.textContent=pronDone.size+'/4';body.querySelector('#pronPractice').hidden=false;const active=body.querySelector('.pron-tabs .active');if(!active.textContent.startsWith('✓'))active.textContent='✓ '+active.textContent;});
  record.onclick=()=>window.openVoicePractice(t.phrase,t.zh,'pronunciation');
  const formal=()=>{goTo(t.scene);openLesson(t.scene)};
  body.querySelector('#pronScene').onclick=formal;
- body.querySelector('#pronNext').onclick=()=>{if(!conceptDone)return;let next=keys[keys.indexOf(key)+1];if(next)openPronunciation(next);else formal()};
+ body.querySelector('#pronNext').onclick=()=>{if(!conceptDone)return;let next=keys[keys.indexOf(key)+1];if(next)route(next);else formal()};
  lesson.scrollTop=0;state();
 }
 
@@ -612,7 +613,7 @@ function openArtWalk(id){
 // Optional on-location photo role-play. No added required stamp or persistent learner image.
 let magicStage=0;
 const magicAsk='Where is the platform?',magicPhoto='Could you take a photo for me?';
-function openMagicPlatform(){
+function openMagicPlatform(restarted=false){
  stopAudio();clearRecord();current=null;showLessonSheet();
  document.querySelector('#lessonTag').textContent='KING’S CROSS · PLATFORM 9¾';
  document.querySelector('#lessonTitle').textContent='🚂 国王十字 · 魔法行李拍照';
@@ -628,9 +629,10 @@ function openMagicPlatform(){
  body.querySelectorAll('[data-magic-answer]').forEach(b=>b.onclick=()=>{if(b.dataset.magicAnswer!=='1'){document.querySelector('#magicResult').textContent='Try again. 想一想你的旅行情境。';return;}magicStage=magicStage===0?1:3;openMagicPlatform();document.querySelector('#magicResult').textContent='✓ Well done!';listen(phrase);});
  document.querySelector('#magicWalk')?.addEventListener('click',()=>{magicStage=2;closeLesson();window.magicApproach();});
  document.querySelector('#magicCapture')?.addEventListener('click',()=>{try{makeMagicPostcard()}catch{document.querySelector('#magicResult').textContent='未能生成图片，请重试。'}});
- document.querySelector('#magicRepeat')?.addEventListener('click',()=>{magicStage=0;goTo('magicplatform');openMagicPlatform()});
+ document.querySelector('#magicRepeat')?.addEventListener('click',()=>{magicStage=0;goTo('magicplatform');openMagicPlatform(true)});
  document.querySelector('#magicFormal').onclick=()=>{goTo('rail');openLesson('rail')};
  lesson.scrollTop=0;state();
+ if(magicStage>0||restarted){const target=body.querySelector('.magic-card + .magic-card h3');focusLearningPart(lesson,'.magic-card + .magic-card h3',true,'MISSION '+Math.min(magicStage+1,3)+' / 3 · '+target.textContent)}
 }
 function makeMagicPostcard(){
  // Capture the original scene, including its canvas signs. No pupil data or external images.
@@ -675,7 +677,7 @@ const nhBookTasks=[
  {label:'02 · ASK THE PRICE',prompt:'You have chosen the walking guide. Ask how much it costs.',phrase:'How much is this?',choices:['How far is this?','How much is this?','What time is breakfast?'],right:1},
  {label:'03 · PAY AT THE TILL',prompt:'Your book costs £8. You have £10 and want to pay by card. What do you say?',phrase:'I’ll take this one. Can I pay by card?',choices:['Could you take a photo for me?','I need a return ticket.','I’ll take this one. Can I pay by card?'],right:2}
 ];
-function openNottingBook(){
+function openNottingBook(restarted=false){
  stopAudio();clearRecord();current=null;showLessonSheet();document.querySelector('#lessonTag').textContent='NOTTING HILL · TRAVEL BOOKSHOP';document.querySelector('#lessonTitle').textContent='📚 Travel Books · 诺丁山旅行书店';
  const done=nhBookDone,step=nhBookTasks[nhBookStep]||nhBookTasks[0];
  const selection=nhBooks.find(b=>b.id===nhBookChosen);
@@ -687,7 +689,7 @@ function openNottingBook(){
  <section class="notting-card"><button id="nhStreet" class="secondary full">← 返回诺丁山街区任务</button><button id="nhFormal" class="secondary full">继续正式约克购物任务 · 盖章</button><p class="muted">真实街区参考：<a href="https://www.visitlondon.com/things-to-do/london-areas/notting-hill" target="_blank" rel="noopener noreferrer">伦敦官方旅游指南</a> · 波多贝罗路古董市集与彩色排屋闻名；同名电影中的店面与今天的独立书店并非同一个店面。</p></section>`;
  const street=()=>{goTo('nottinghill');openNottingHill()};
  body.querySelector('#nhStreet').onclick=street;body.querySelector('#nhLook').onclick=()=>{closeLesson();goTo('nottingbook')};body.querySelector('#nhFormal').onclick=()=>{goTo('shopping');openLesson('shopping')};
- if(done){body.querySelector('#nhAgain').onclick=()=>{nhBookDone=false;nhBookStep=0;nhBookChosen='';nhBookPassed.clear();openNottingBook()};lesson.scrollTop=0;state();return}
+ if(done){body.querySelector('#nhAgain').onclick=()=>{nhBookDone=false;nhBookStep=0;nhBookChosen='';nhBookPassed.clear();openNottingBook(true)};lesson.scrollTop=0;state();focusLearningPart(lesson,'.nh-book[aria-label] h3',true);return}
  let passed=nhBookPassed.has(nhBookStep);const next=body.querySelector('#nhNext'),feedback=body.querySelector('#nhFeedback');
  if(passed){next.disabled=false;feedback.textContent='✓ 已答对 · 继续下一步。';const selected=nhBookStep===0?body.querySelector('[data-nh-book=london]'):body.querySelector('[data-nh-step="'+step.right+'"]');selected?.classList.add('chosen');}
  function pass(text){if(passed)return;passed=true;nhBookPassed.add(nhBookStep);feedback.textContent=text;next.disabled=false;}
@@ -709,6 +711,7 @@ function openNottingBook(){
  }
  next.onclick=()=>{if(!passed||next.disabled)return;next.disabled=true;stopAudio();if(nhBookStep===2){nhBookDone=true;nhBookStep=0}else nhBookStep++;openNottingBook()};
  lesson.scrollTop=0;state();
+ if(nhBookStep>0||passed||restarted)focusLearningPart(lesson,'.nh-book[aria-label] h3',true,step.label+' · '+step.prompt);
 }
 
 function initNavigation(){const nav=document.querySelector('#places'),mp=document.querySelector('#mapList');['immigration','baggage','airporttrain',...allMissions.filter(x=>!['immigration','baggage','airporttrain'].includes(x))].forEach((id,i)=>{let l=lessons[id],b=document.createElement('button');b.dataset.id=id;b.title=l.en+' · '+l.zh;b.innerHTML='<span class="icon">'+l.emoji+'</span><span>'+shortNames[id]+'</span><span class="zh">'+l.zh+'</span>';if(id==='christmas')b.classList.add('festive');b.onclick=()=>{goTo(id);openLesson(id)};nav.append(b);let m=document.createElement('button');m.dataset.id=id;m.innerHTML='<span>'+(i<12?String(i+1).padStart(2,'0'):'✦')+'　'+l.emoji+' '+l.zh+'</span><small>'+category[id]+'</small>';m.onclick=()=>{goTo(id);openLesson(id)};mp.append(m)});let b=document.createElement('button');b.dataset.id='nottinghill';b.title='Notting Hill · 诺丁山 Citywalk';b.innerHTML='<span class="icon">🎶</span><span>Notting Hill</span><span class="zh">诺丁山彩蛋</span>';b.onclick=()=>{goTo('nottinghill');openNottingHill()};nav.append(b);let m=document.createElement('button');m.dataset.id='nottinghill';m.innerHTML='<span>🎶　诺丁山音乐电影 Citywalk</span><small>文化彩蛋 · 不另计章</small>';m.onclick=b.onclick;mp.append(m);let w=document.createElement('button');w.dataset.id='windsor';w.title='Windsor Castle · 温莎城堡';w.innerHTML='<span class="icon">🏰</span><span>Windsor</span><span class="zh">温莎城堡 · 圣诞致辞</span>';w.onclick=()=>{goTo('windsor');openWindsor()};nav.append(w);let wm=document.createElement('button');wm.dataset.id='windsor';wm.innerHTML='<span>🏰　温莎城堡 · 女王圣诞致辞</span><small>文化彩蛋 · 不另计章</small>';wm.onclick=w.onclick;mp.append(wm);let p=document.createElement('button');p.dataset.id='magicplatform';p.title='King’s Cross · Platform 9¾';p.innerHTML='<span class="icon">🚂</span><span>Platform 9¾</span><span class="zh">魔法拍照点</span>';p.onclick=()=>{goTo('magicplatform');openMagicPlatform()};nav.append(p);let pm=document.createElement('button');pm.dataset.id='magicplatform';pm.innerHTML='<span>🚂　9¾ 站台 · 魔法行李拍照</span><small>文化支线 · 不另计章</small>';pm.onclick=p.onclick;mp.append(pm);let a=document.createElement('button');a.dataset.id='artchair';a.title='National Gallery · Art observation';a.innerHTML='<span class="icon">🎨</span><span>Art Walk</span><span class="zh">梵高 · 莫奈</span>';a.onclick=()=>{goTo('artchair');openArtWalk('artchair')};nav.append(a);let am=document.createElement('button');am.dataset.id='artchair';am.innerHTML='<span>🎨　艺术观察室 · 梵高与莫奈</span><small>艺术支线 · 不另计章</small>';am.onclick=a.onclick;mp.append(am);let po=document.createElement('button');po.dataset.id='poetscorner';po.title='Westminster Abbey · Poets’ Corner';po.innerHTML='<span class="icon">📚</span><span>Poets’ Corner</span><span class="zh">诗人角 · 文学</span>';po.onclick=()=>{goTo('poetscorner');openPoetsWalk('poetscorner')};nav.append(po);let pom=document.createElement('button');pom.dataset.id='poetscorner';pom.innerHTML='<span>📚　威斯敏斯特教堂 · 诗人角</span><small>文学支线 · 不另计章</small>';pom.onclick=po.onclick;mp.append(pom);let cb=document.createElement('button');cb.dataset.id='camriver';cb.title='Cambridge · River & Science';cb.innerHTML='<span class="icon">🧭</span><span>Cambridge Study</span><span class="zh">康河 · 科学探索</span>';cb.onclick=()=>{goTo('camriver');openCamWalk('camriver')};nav.append(cb);let cm=document.createElement('button');cm.dataset.id='camriver';cm.innerHTML='<span>🧭　剑桥康河与科学探索</span><small>可选科学支线 · 不另计章</small>';cm.onclick=cb.onclick;mp.append(cm);let pr=document.createElement('button');pr.dataset.id='pronunciation';pr.title='British English · Speaking Lab';pr.innerHTML='<span class="icon">🎧</span><span>Speaking Lab</span><span class="zh">英式自然口语</span>';pr.onclick=()=>openPronunciation();nav.append(pr);let prm=document.createElement('button');prm.dataset.id='pronunciation';prm.innerHTML='<span>🎧　英式自然口语 · 四句练习</span><small>可选口语练习 · 不另计章</small>';prm.onclick=pr.onclick;mp.append(prm);let lb=document.createElement('button');lb.dataset.id='studylibrary';lb.title='Rowan’s Study Library · 学习资料库';lb.innerHTML='<span class="icon">📚</span><span>Study Library</span><span class="zh">学习资料库</span>';lb.onclick=()=>openStudyLibrary();nav.append(lb);let lm=document.createElement('button');lm.dataset.id='studylibrary';lm.innerHTML='<span>📚　旅行英语学习资料库</span><small>独立选学 · 不另计章</small>';lm.onclick=lb.onclick;mp.append(lm);state()}
