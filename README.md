@@ -216,3 +216,7 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 - Keep all safe-area padding and touch geometry while visually extending the matching header, rail and lesson surfaces into system-only safe regions. No controls placed under the system cutouts.
 - Existing lesson notifications now temporarily use the inert header region, not certificate or recorder content; subsequent feedback cancels the previous dismissal timer.
 - Checked the existing audio manifest and all 27 packs: 475 distinct individual MP3 clips, 26 complete dialogues, 501 corresponding nonempty packaged data entries. No media changes.
+
+## V10.62 · Readable and tappable world vocabulary
+- Preserve natural English word boundaries on compact screens and use intrinsic word-marker widths; every visible vocabulary marker and top scene-navigation button has at least a 44 CSS-pixel touch target.
+- Verified 34 destinations × 4 simulated mobile viewports, all 122 visible vocabulary markers (no new clipping, collisions or lost labels versus V10.61), six existing built-in word clips at both speeds, and explicit device-reading fallback. No content, audio or progress changes.

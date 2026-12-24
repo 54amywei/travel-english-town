@@ -588,3 +588,11 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
  body{--shell-header-h:47px}
  body:has(#lesson:not([hidden]):not([inert])) #toast{font-size:12px;line-height:1.1;padding:3px 9px}
 }
+
+/* V10.62: English vocabulary remains legible and tappable on compact screens.
+   Intrinsic width avoids absolute-position shrink-to-fit splitting a word. */
+@media(max-width:650px),(max-width:950px) and (max-height:510px){
+ .topbar button,.topbar button#reset{min-width:44px;min-height:44px;height:44px}
+ #world .hotspot.object{width:max-content;min-width:44px;min-height:44px}
+ #world .hotspot.object>span{overflow-wrap:normal;word-break:normal}
+}
