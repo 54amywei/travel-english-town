@@ -288,3 +288,8 @@ Original low-poly easterly gatehouse interpretation: layered ashlar, three-store
 
 ## V10.80 · King's College Chapel architectural impression
 Original procedural late-Perpendicular-style exterior for the existing Alan Turing study branch: compressed window bays with original stained-glass colour blocks and tracery, stepped buttresses, a pierced parapet and low lead roof, octagonal pinnacled turrets. Based on https://www.kings.cam.ac.uk/history-chapel and https://historicengland.org.uk/listing/the-list/list-entry/1139003 ; educational framing rather than a measured survey. Keep the existing fictional Turing learning desk and science tasks, audio and 26 stamps unchanged.
+
+## V10.81 · National Gallery interior
+- Original gallery interior inspired by the real National Gallery's historic materials: red wall cloth, oak flooring, gilded architectural mouldings, clerestory lighting. Not an exact reconstruction of the Turner display or Room 32; original educational study artwork remains unchanged.
+- Sculpted wall trim and frames, illustrated abstract side studies, warm parquet, clear centre aisle and upholstered seats. Preserves Turner vocabulary, guide, learning interactions and stamp state.
+- Architectural reference: [National Gallery refurbishment of Room 32](https://www.nationalgallery.org.uk/stories/the-refurbishment-of-room-32). No external imagery or sound added.

@@ -263,11 +263,35 @@ for(let x of [296.3,300,303.7]){for(let dx of [-1.25,1.25])for(let dz of [-.92,.
 plaque(296.3,1.52,3.13,2.55,.36,'#384844','ROSETTA STONE',.22);plaque(303.7,1.52,3.13,2.55,.36,'#384844','CHINESE CERAMICS',.19);
 
 person(302.7,4.1,'#547c76','#b7855e','museum');spot('museum',300,4,-2.2,'🏛️','Great Court','大英博物馆');spot('stone',296.3,2.88,2,'','Rosetta Stone','罗塞塔石碑',true);spot('porcelain',303.7,2.88,2,'','porcelain','瓷器',true);
-// National Gallery: salon with framed landscapes, skylight and velvet benches.
-district(400,'#b8a083');box(400,0,-13,30,7.8,.4,'#733f52');box(385,0,-3,.4,7.8,20,'#6a394d');box(415,0,-3,.4,7.8,20,'#6a394d');box(400,0,-12.65,30,.5,.1,'#dac9af');box(400,7,-12.64,30,.45,.12,'#e3d2b5');
-for(let i=0;i<5;i++)wallArt(390+i*5,2,-12.58,3.5,3.0,[['#6c98aa','#baccbd','#8b9979','#545f46'],['#44596d','#a7b999','#d7bf79','#5d5942']][i%2]);
-for(let x=389;x<416;x+=7){box(x,.02,2,3,.68,1,'#9b6b4a');box(x,.69,2,3.1,.17,1.1,'#6f433e')}
-person(403,-3,'#633d59','#e3be88','gallery');frontSign(400,6.05,-12.48,'THE NATIONAL GALLERY',.53,'#ecdbb8');spot('gallery',400,3.3,-7,'🖼️','National Gallery','国家美术馆');spot('painting',395,5.1,-11.9,'','painting','画作',true);
+// National Gallery: an original British gallery interior, not a survey of the actual Turner room.
+district(400,'#b39a7c');
+box(400,0,-13,30,7.8,.4,'#683b48');box(385,0,-3,.4,7.8,20,'#6a394d');box(415,0,-3,.4,7.8,20,'#6a394d');
+// Warm oak parquet, modelled as flush alternating boards rather than a carpet texture.
+const galleryOak=['#a98964','#b59671','#ae8e68','#bba07c','#a78660','#b39876'];
+for(let r=0;r<16;r++){let z=-12.65+r*1.40;for(let i=0;i<8;i++){let x=385.5+i*3.62+((r%2)?1.05:0);let x2=Math.min(414.8,x+3.58);if(x2>x)face([[x,.025,z],[x2,.025,z],[x2,.025,z+1.365],[x,.025,z+1.365]],galleryOak[(r*5+i*3+(i*r)%5)%6]);}
+ if(r%2)face([[385.2,.025,z],[386.51,.025,z],[386.51,.025,z+1.365],[385.2,.025,z+1.365]],galleryOak[r%6]);}
+for(let x of [385.5,414.5]){box(x,.026,-2.6,.45,.012,20,'#77593d');box(x,.04,-2.6,.065,.008,20,'#c9ab7d')}
+// Stone skirting and a projecting cream-gilt cornice anchor the cloth walls.
+for(let y of [0,.48,6.35,6.54,7.10]){let h=y===0?.48:y===.48?.085:y===6.35?.17:y===6.54?.075:.20,c=y===6.54?'#b89b67':'#e5d2b2';box(400,y,-12.62,30,h,.22,c);for(let x of [385.28,414.72])box(x,y,-3,.22,h,20,c)}
+for(let x of [387.5,397.3,402.7,412.5]){box(x,.56,-12.45,.48,5.75,.21,'#9a715f');box(x,.62,-12.30,.29,5.62,.08,'#b79a76');box(x,.52,-12.23,.75,.18,.34,'#dbc5a4');box(x,6.04,-12.24,.77,.26,.33,'#e2c99c');}
+// Restrained decorative frieze: inset emerald panels and small gold lozenges.
+for(let x of [389.8,394.7,400,405.3,410.2]){
+ face([[x-1.75,6.72,-12.50],[x+1.75,6.72,-12.50],[x+1.15,7.05,-12.50],[x-1.15,7.05,-12.50]],'#69766a');
+ face([[x-.18,6.88,-12.47],[x,7.02,-12.47],[x+.18,6.88,-12.47],[x,6.75,-12.47]],'#c8ae72');
+}
+// Side studies are invented miniature landscapes, not copied collection paintings.
+for(let i of [0,1,3,4]){let x=390+i*5,w=3.5,y=2.0,z=-12.38;
+ box(x,y,z,w+.3,3.25,.13,'#78512f');box(x,y+.09,z+.13,w+.13,3.06,.08,'#c6a260');box(x,y+.20,z+.18,w-.10,2.84,.035,'#e6c999');
+ let l=x-1.59,r=x+1.59,zz=z+.214;
+ face([[l,y+.26,zz],[r,y+.26,zz],[r,y+2.94,zz],[l,y+2.94,zz]],i%2?'#9caeaf':'#b0c1b4');
+ face([[l,y+.26,zz+.006],[r,y+.26,zz+.006],[r,y+1.65,zz+.006],[x+.45,y+1.95,zz+.006],[x-.45,y+1.55,zz+.006],[l,y+1.85,zz+.006]],i%2?'#6f8276':'#899276');
+ face([[l,y+.26,zz+.012],[r,y+.26,zz+.012],[r,y+.97,zz+.012],[x+.58,y+.78,zz+.012],[x-.25,y+1.12,zz+.012],[l,y+.92,zz+.012]],i%2?'#796e58':'#5d7c6e');
+ face([[x-.35,y+.26,zz+.018],[x+.95,y+.26,zz+.018],[x+.42,y+.70,zz+.018],[x+.12,y+1.05,zz+.018]],'#c5b491');
+ box(x,y-.24,z+.1,1.06,.17,.07,'#d4c8a9');
+}
+// Low upholstered settees stand clear of the main viewing aisle, with broad oak feet.
+for(let x of [392.3,407.7]){for(let dx of [-1.30,1.30])box(x+dx,0,2.7,.23,.43,1.0,'#6c4c36');box(x,.38,2.7,3.0,.27,1.05,'#835d3e');box(x,.64,2.7,3.04,.18,1.08,'#7b4145');box(x,.81,2.7,2.87,.05,.96,'#a05d5c');obstacles.push([x-1.52,x+1.52,2.16,3.24]);}
+person(402.45,-5.2,'#633d59','#e3be88','gallery');frontSign(400,6.05,-12.27,'THE NATIONAL GALLERY',.46,'#ecdbb8');spot('gallery',400,3.3,-7,'🖼️','National Gallery','国家美术馆');spot('painting',395,5.1,-11.9,'','painting','画作',true);
 // York, Shambles-inspired timbering, wand shop, tavern & tables.
 district(500,'#b8a084');for(let i=-2;i<=2;i++){let x=500+i*7;building(x,-8,6.6,6.5,7.6,'#dfc8a4',i===0?'#773e39':'#40574e','#e9d9bd','#57574f');for(let yy=3;yy<7;yy+=2){box(x,yy,-4.52,6.65,.16,.14,'#694735');for(let dx of [-2.7,-1.4,0,1.4,2.7])box(x+dx,yy,-4.42,.16,1.83,.11,'#614733');for(let d of [-1,1])face([[x+d*2.7,yy,-4.29],[x+d*.18,yy+1.9,-4.29],[x+d*.30,yy+1.9,-4.29],[x+d*2.84,yy,-4.29]],'#634737')}}
 frontSign(500,2.43,-4.26,'THE SHAMBLES TAVERN',.26);frontSign(507,2.43,-4.26,'WAND & BOOKS',.33);plaque(493,3.02,-4.23,5.3,.4,'#f2e0b8','YORK',.28,'#423a31');
@@ -386,7 +410,7 @@ npc('hotel',11.4,-8.4,'Receptionist','酒店前台 · 对话');
 npc('transport',102,1,'Tube staff','地铁站务员 · 对话','🚇');
 npc('directions',203,-2,'The Detective','贝克街侦探 · 对话','🔎');
 npc('museum',302.7,4.1,'Museum guide','博物馆向导 · 对话');
-npc('gallery',403,-3,'Gallery guide','艺术馆向导 · 对话');
+npc('gallery',402.45,-5.2,'Gallery guide','艺术馆向导 · 对话');
 npc('restaurant',502,-1,'York waiter','约克服务员 · 对话');
 npc('punting',598,3,'Punt guide','剑桥向导 · 对话','🛶');
 npc('rail',697,2,'Rail staff','火车站务员 · 对话');
@@ -928,9 +952,21 @@ for(let x of [1294.2,1305.8]){box(x,0,-4.0,1.35,.93,1.35,'#684834');box(x,.95,-4
 for(let x of [1295,1305]){cyl(x,4.9,-2.8,.045,1.45,'#775a39',10);cyl(x,4.3,-2.8,.34,.5,'#dec58d',16,.25);cyl(x,4.25,-2.8,.38,.05,'#a67b43',16);ball(x,4.48,-2.8,.15,'#f5df9f');}
 for(let x of [1297.8,1300,1302.2]){box(x,1.45,-1.15,.98,.045,.33,'#44312a');ribbon([x-.40,1.55,-1.15],[x+.40,1.55,-1.15],.045,'#b28a5e');}
 // Gallery wall: framed original sunset and silhouette, explicitly an educational interpretation.
-box(400,7.73,-3.1,30,.25,20,'#d8d1be');for(let x=386;x<=414;x+=4)box(x,7.38,-3.3,.14,.22,20,'#a79b85');
-for(let x=386;x<=414;x+=2.2){box(x,.52,-12.61,2.0,.90,.08,'#593045');box(x,.58,-12.53,1.86,.76,.04,'#865267');}
-box(400,2.03,-12.32,4.72,3.48,.16,'#ad864b');box(400,2.15,-12.18,4.44,3.18,.08,'#dbb878');box(400,2.28,-12.08,4.20,2.92,.04,'#bda888');
+// An original clerestory roof with softly lit panes and coved plaster side bays.
+for(let side of [-1,1]){
+ let x0=400+side*15,x1=400+side*10,x2=400+side*5.6;
+ face([[x0,7.3,-13],[x1,8.5,-13],[x1,8.5,7],[x0,7.3,7]],'#bdb6a4');
+ face([[x1,8.5,-13],[x2,9.1,-13],[x2,9.1,7],[x1,8.5,7]],'#e6dcc6');
+ box(x1,8.43,-3,.14,.13,20,'#c7bb9e');box(x2,9.02,-3,.18,.13,20,'#c7bb9e');
+}
+for(let z=-12.6;z<7;z+=2.45){
+ face([[394.4,9.1,z],[405.6,9.1,z],[405.6,9.1,Math.min(z+2.35,7)],[394.4,9.1,Math.min(z+2.35,7)]],'#d9e3df');
+ box(400,9.02,z,11.36,.095,.12,'#b1b7ab');
+}
+for(let x of [396.3,398.15,400,401.85,403.7])box(x,9.0,-3,.095,.09,20,'#bbc3ba');
+face([[385,7.25,-12.93],[390,8.49,-12.93],[394.4,9.1,-12.93],[405.6,9.1,-12.93],[410,8.49,-12.93],[415,7.25,-12.93]],'#ddd1b9');
+for(let x=386;x<=414;x+=2.2){box(x,.61,-12.48,2.0,.76,.075,'#583042');face([[x-.85,.67,-12.42],[x+.85,.67,-12.42],[x+.85,1.30,-12.42],[x-.85,1.30,-12.42]],'#805065');}
+box(400,1.94,-12.29,4.98,3.66,.12,'#60412e');box(400,2.03,-12.16,4.72,3.48,.07,'#b88d49');box(400,2.15,-12.18,4.44,3.18,.08,'#dbb878');box(400,2.28,-12.08,4.20,2.92,.04,'#bda888');
 const sunsetColors=['#607477','#7b9291','#ad9d89','#cba16e','#d8b387','#b5a99e','#9ca9a9'];
 for(let i=0;i<sunsetColors.length;i++)box(400,2.31+i*.41,-12.04,4.12,.42,.025,sunsetColors[i]);
 // Clearer warm dusk, low sun and watery reflections using original geometry.
@@ -1853,7 +1889,7 @@ function setQuality(mode){cancelBenchmark();qualityMode=['auto','smooth','qualit
 function benchmark(){return new Promise(resolve=>{if(frameProbe||document.hidden){resolve(null);return}frameProbe={start:performance.now(),count:0,total:0,resolve};dirty=true})}
 function performanceStats(){return {mode:qualityMode,renderer:gpu?'WebGL':'Canvas fallback',pixelRatio:Number(dpr.toFixed(2)),resolution:canvas.width+'×'+canvas.height,mesh:gpu?.stats??null,renderMs:renderSamples.length?Math.round(renderSamples.reduce((a,b)=>a+b,0)/renderSamples.length*10)/10:null}}
 new ResizeObserver(resize).observe(canvas);resize();
-function canWalk(x,z){const c=Math.round(cam.x/100)*100; if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||z>(c===2600?31:21))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+function canWalk(x,z){const c=Math.round(cam.x/100)*100; if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||z>(c===2600?31:21))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1937,9 +1973,9 @@ document.querySelectorAll('[data-move]').forEach(el=>{
 // Also handle release outside the original target if a browser loses capture.
 window.addEventListener('pointerup',e=>{endPointer(e);stopPad(e)});
 window.addEventListener('pointercancel',e=>{endPointer(e);stopPad(e)});
-const targets={nottingbook:[2700,5.8,0],camriver:[600,7.4,0],camturing:[2600,30,0],camnewton:[1207,7.1,0],poetscorner:[2500,12.7,0],poetsausten:[2490,7.1,0],poetsshakespeare:[2510,7.1,0],artchair:[2390,5.3,0],artsun:[2400,5.3,0],artmonet:[2410,5.3,0],magicplatform:[2300,8.4,0],windsor:[2200,20,0],nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1817,19.0,0],yorkalley:[1500,12,0],readingroom:[1600,8.3,0],speedys:[1700,11,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1201.2,16,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,21,0],gallery:[400,10,0],rail:[700,10,0],punting:[608,16,0],museum:[300,19.8,0],cafe:[-13,2.1,0],hotel:[13,2.0,0],transport:[100,13.8,0],airport:[1794,12.5,0],emergency:[22.5,5.2,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-23.25,20.8,0],hiking:[1900,18.5,0],directions:[200,13.5,0],help:[20,0,0]};
-const mobileViews={rental:[-23.25,20.8,0,.015,2.25],emergency:[22.5,5.2,0,-.06,2.15],cafe:[-13,2.1,0,-.07,2.05],museum:[300,19.8,0,-.065,2.3],hotel:[13,2.0,0,-.075,2.05],transport:[101.5,19.5,0,-.055,2.05],directions:[200,13.5,0,-.055,2.1],nottingbook:[2700,5.8,0,.05,2.05],punting:[602.5,23,0,.015,2.35],camriver:[600,7.4,0,.02,1.58],camturing:[2600,30,0,.035,2.35],camnewton:[1207,10.6,0,.015,2.25],poetscorner:[2500,12.7,0,-.12,2.65],poetsausten:[2490,7.1,0,.06,2.55],poetsshakespeare:[2510,7.1,0,.06,2.55],artchair:[2390,5.3,0,.035,2.45],artsun:[2400,5.3,0,.035,2.45],artmonet:[2410,6.3,0,.035,2.45],magicplatform:[2301,12.6,0,.025,2.05],windsor:[2202.5,25,0,-.11,3.25],nottinghill:[2099,21,0,-.10,2.3],yorkmarket:[2000,21.5,0,-.09,2.35],hiking:[1900,22.7,0,.17,3.65],shopping:[1300.8,8.8,0,.04,2.15],christmas:[800,20.5,0,-.02,2.45],restaurant:[500,14,0,-.03,2.35],yorkalley:[1500,10,0,.065,2.05],gallery:[400,3.5,0,.04,2.05],bakerplatform:[1102,18,0,.025,2.20],speedys:[1700,11,0,-.07,2.05],rail:[702,20,0,-.035,2.15],immigration:[1794,11.5,0,.04,2.05],baggage:[1809,14.8,0,.07,2.05],airporttrain:[1817,19,0,.025,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1202.5,21,0,-.07,2.20],theatre:[1402,20,0,-.10,2.15],readingroom:[1600,8.3,0,-.07,2.4]};
-function framing(id){let p=targets[id]||[0,18,0];if(!isPortrait()&&W<951&&H<510){if(id==='rental')return [-23.25,20.8,0,.015,2.35];if(id==='emergency')return [22.5,5.2,0,-.04,2.35];if(id==='christmas')return [800,19,0,-.03,2.45];if(id==='gallery')return [400,5.0,0,.04,2.05];if(id==='rail')return [702,19,0,-.04,2.35];if(id==='theatre')return [1402,19,0,-.10,2.35];if(id==='magicplatform')return [2301,12.6,0,.02,2.35];if(id==='hiking')return [1900,23,0,.12,3.65];if(id==='nottinghill')return [2100,20,0,-.08,2.3];if(id==='windsor')return [2202.5,25,0,-.12,3.25];if(id==='punting')return [602.5,19,0,.025,2.35];if(id==='cambridgecollege')return [1201.5,15,0,.02,2.35];if(id==='landmarks')return [900,20,0,-.20,2.35];if(id==='towerbridge')return [1000,21,0,-.18,2.5];}return (isPortrait()||['camriver','camturing','camnewton'].includes(id))&&mobileViews[id]?mobileViews[id]:[...p,.02,2.35]}
+const targets={nottingbook:[2700,5.8,0],camriver:[600,7.4,0],camturing:[2600,30,0],camnewton:[1207,7.1,0],poetscorner:[2500,12.7,0],poetsausten:[2490,7.1,0],poetsshakespeare:[2510,7.1,0],artchair:[2390,5.3,0],artsun:[2400,5.3,0],artmonet:[2410,5.3,0],magicplatform:[2300,8.4,0],windsor:[2200,20,0],nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1817,19.0,0],yorkalley:[1500,12,0],readingroom:[1600,8.3,0],speedys:[1700,11,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1201.2,16,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,21,0],gallery:[400,6.2,0],rail:[700,10,0],punting:[608,16,0],museum:[300,19.8,0],cafe:[-13,2.1,0],hotel:[13,2.0,0],transport:[100,13.8,0],airport:[1794,12.5,0],emergency:[22.5,5.2,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-23.25,20.8,0],hiking:[1900,18.5,0],directions:[200,13.5,0],help:[20,0,0]};
+const mobileViews={rental:[-23.25,20.8,0,.015,2.25],emergency:[22.5,5.2,0,-.06,2.15],cafe:[-13,2.1,0,-.07,2.05],museum:[300,19.8,0,-.065,2.3],hotel:[13,2.0,0,-.075,2.05],transport:[101.5,19.5,0,-.055,2.05],directions:[200,13.5,0,-.055,2.1],nottingbook:[2700,5.8,0,.05,2.05],punting:[602.5,23,0,.015,2.35],camriver:[600,7.4,0,.02,1.58],camturing:[2600,30,0,.035,2.35],camnewton:[1207,10.6,0,.015,2.25],poetscorner:[2500,12.7,0,-.12,2.65],poetsausten:[2490,7.1,0,.06,2.55],poetsshakespeare:[2510,7.1,0,.06,2.55],artchair:[2390,5.3,0,.035,2.45],artsun:[2400,5.3,0,.035,2.45],artmonet:[2410,6.3,0,.035,2.45],magicplatform:[2301,12.6,0,.025,2.05],windsor:[2202.5,25,0,-.11,3.25],nottinghill:[2099,21,0,-.10,2.3],yorkmarket:[2000,21.5,0,-.09,2.35],hiking:[1900,22.7,0,.17,3.65],shopping:[1300.8,8.8,0,.04,2.15],christmas:[800,20.5,0,-.02,2.45],restaurant:[500,14,0,-.03,2.35],yorkalley:[1500,10,0,.065,2.05],gallery:[400,5.0,0,.012,2.15],bakerplatform:[1102,18,0,.025,2.20],speedys:[1700,11,0,-.07,2.05],rail:[702,20,0,-.035,2.15],immigration:[1794,11.5,0,.04,2.05],baggage:[1809,14.8,0,.07,2.05],airporttrain:[1817,19,0,.025,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1202.5,21,0,-.07,2.20],theatre:[1402,20,0,-.10,2.15],readingroom:[1600,8.3,0,-.07,2.4]};
+function framing(id){let p=targets[id]||[0,18,0];if(!isPortrait()&&W<951&&H<510){if(id==='rental')return [-23.25,20.8,0,.015,2.35];if(id==='emergency')return [22.5,5.2,0,-.04,2.35];if(id==='christmas')return [800,19,0,-.03,2.45];if(id==='gallery')return [400,6.2,0,-.015,2.15];if(id==='rail')return [702,19,0,-.04,2.35];if(id==='theatre')return [1402,19,0,-.10,2.35];if(id==='magicplatform')return [2301,12.6,0,.02,2.35];if(id==='hiking')return [1900,23,0,.12,3.65];if(id==='nottinghill')return [2100,20,0,-.08,2.3];if(id==='windsor')return [2202.5,25,0,-.12,3.25];if(id==='punting')return [602.5,19,0,.025,2.35];if(id==='cambridgecollege')return [1201.5,15,0,.02,2.35];if(id==='landmarks')return [900,20,0,-.20,2.35];if(id==='towerbridge')return [1000,21,0,-.18,2.5];}return (isPortrait()||['camriver','camturing','camnewton'].includes(id))&&mobileViews[id]?mobileViews[id]:[...p,.02,2.35]}
 function sceneTools(id){document.querySelector('#world').classList.toggle('coastal-focus',['hiking','nottinghill','nottingbook','windsor'].includes(id));document.querySelector('#world').classList.toggle('station-focus',['rail','theatre','magicplatform','bakerplatform','rental','emergency','christmas'].includes(id));document.querySelector('#world').classList.toggle('airport-focus',['immigration','baggage','airporttrain'].includes(id));document.querySelector('#world').classList.toggle('town-focus',['hotel','transport','directions','cafe','speedys','museum','readingroom'].includes(id));const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#magicReturn').hidden=id!=='magicplatform';document.querySelector('#artReturn').hidden=!['artchair','artsun','artmonet'].includes(id);document.querySelector('#bookReturn').hidden=id!=='nottingbook';document.querySelector('#camReturn').hidden=!['camriver','camturing','camnewton'].includes(id);document.querySelector('#camMove').hidden=id!=='camriver';document.querySelector('#poetsReturn').hidden=!['poetscorner','poetsausten','poetsshakespeare'].includes(id);document.querySelector('#sceneTools').hidden=!started;}
 // Keep the destination rail aligned with the actual 3D place, not the open lesson.
 function sceneRailId(){return ({nottingbook:'nottinghill',artsun:'artchair',artmonet:'artchair',poetsausten:'poetscorner',poetsshakespeare:'poetscorner',camturing:'camriver',camnewton:'camriver',airport:'immigration',help:'emergency'})[currentScene]||currentScene;}
