@@ -224,3 +224,8 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 ## V10.63 · Compact landscape guide questions
 - Existing Heathrow and Seven Sisters guided cards use a compact phrase/audio row on landscape screens, with all original controls at least 44 CSS pixels. At 852×393 both answer choices fit on entry; shorter screens show a persistent directional scrolling cue when more content is available.
 - Wrong-answer feedback scrolls into view in the compact card, keeping the original next-stop and formal quiz behavior. Verified both tours at six simulated mobile sizes without changing the protected scenery, portrait layout, audio, or passport rules. No new assets.
+
+## V10.64 · Clearer scene signs and teaching markers
+- In the compact opening views, separate the existing Bloomsbury Museum and fountain markers from physical lettering and the guide’s face; adjust Heathrow baggage markers to reveal the actual reclaim sign and staff.
+- In the authored portrait Heathrow Rowan guide, keep the original Welcome to London marker clear of the officers’ heads and physical arrivals banner without removing its lesson entry. Walking/turning retains the existing projected-marker behavior.
+- Verified the targeted scenes across six simulated mobile sizes, both Heathrow guide stops, and the standard 136-entry regression. No new scenes, assets, audio, or passport changes.

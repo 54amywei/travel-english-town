@@ -1339,7 +1339,22 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
   const delta=priority(a[0])-priority(b[0]);if(delta)return delta;
  }
  return Number(b[0].id===currentScene)-Number(a[0].id===currentScene)||(yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus?Number(a[0].npc===true)-Number(b[0].npc===true):0)
- }):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);if(airportFocus&&!isPortrait()&&compactLayout&&p.id===currentScene&&p.emoji&&!p.npc){x+=138;y+=63;}if(townFocus&&compactLayout){
+ }):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);
+// In the square opening view keep the Museum task just above its physical lettering.
+if(compactLayout&&currentScene===null&&openingTurn<.30&&openingDistance<5&&p.id==='museum'&&p.english==='Museum'){
+ const sign=view([0,6.07,-13.37]);if(sign[2]>1.5)y=Math.min(y,project(sign)[1]-(H<510?45:74));
+}
+// The original fountain word fits after the sign moves. In tight landscape
+// keep it below the background guide's face; in taller views shift it slightly left.
+if(compactLayout&&currentScene===null&&openingTurn<.30&&openingDistance<5&&p.id==='fountain'){
+ if(H<510){const head=view([2,2.05,-8.3]);if(head[2]>1.5)y=Math.max(y,project(head)[1]+27);}
+ else x-=16;
+}
+// Keep the airport guide's clickable welcome card away from the far passport desks.
+if(compactLayout&&isPortrait()&&currentScene==='immigration'&&activeGuideFrame?.id==='immigration'&&isAtGuideFrame()&&p.english==='Welcome to London'){
+ const head=view([1798,2.05,-8.8]);if(head[2]>1.5){x=clamp(W*.78,85,W-85);y=Math.max(y,project(head)[1]+25);}
+}
+if(airportFocus&&!isPortrait()&&compactLayout&&p.id===currentScene&&p.emoji&&!p.npc){x+=138;y+=63;}if(townFocus&&compactLayout){
  if(p.npc&&p.id===currentScene){x=clamp(x+(currentScene==='hotel'?-31:24),85,W-85);y-=currentScene==='transport'?90:52;if(!isPortrait())y=clamp(y,94,H*.38);}
  if(p.id===currentScene&&!p.npc){x=clamp(x,85,W-85);if(currentScene==='hotel'&&isPortrait())y-=128;if(!isPortrait()){x=clamp(x+(currentScene==='hotel'?65:190),85,W-85);y=clamp(y,H*.48,H*.56);}}
 }
@@ -1353,8 +1368,8 @@ if(compactLayout&&['transport','baggage'].includes(currentScene)&&openingTurn<.3
   if(p.id==='platform'){x=W*(portrait?.76:.50);y=H*(portrait?.55:.63);}
  }
  if(currentScene==='baggage'){
-  if(p.id==='baggage'&&!p.npc){x=W*(portrait?.74:.68);y=H*(portrait?.32:.46);}
-  if(p.id==='baggage'&&p.npc){x=W*(portrait?.25:.33);y=H*(portrait?.42:.49);}
+  if(p.id==='baggage'&&!p.npc){x=W*(portrait?.74:.68);y=H*(portrait?.32:H<510?.46:.36);}
+  if(p.id==='baggage'&&p.npc){x=W*(portrait?.25:H<510?.42:.33);y=H*(portrait?.33:H<510?.33:.36);}
   if(p.id==='carousel'){x=W*(portrait?.73:.52);y=H*(portrait?.55:.66);}
  }
 }
