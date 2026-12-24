@@ -432,12 +432,24 @@ const studyVideos={
 };
 function studyVideoCard(k){const t=studyVideos[k];if(!t)return '';return `<article class="video-card" data-video-card="${k}"><div class="memory-label">OPTIONAL · 外链选学</div><h3>${t.title}</h3><p class="video-source">B站发布者：${t.publisher}</p><p>${t.focus}</p><p><b>回站内练：</b>${t.practice}</p><a class="video-link" data-video-link="${k}" href="${t.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ 打开 B站原页面 ↗</a>${k==='pronunciation'?'<p><a class="video-resource-link" href="https://www.bilibili.com/video/BV1gFtKzREa3/?p=11" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">建议从第11集 /ə/ 开始</a></p><p><a class="video-resource-link" href="https://downloads.bbc.co.uk/learningenglish/towardsadvanced/unit_6/bbc_tims_pron_wkshp_schwa.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">BBC 官方 /ə/ 发音学习资料（原站）</a></p>':''}<small>站外推荐，本站仅提供链接，不转载、不嵌入；视频为选学，未成年人建议家长选择，无需购买付费资料。</small></article>`;}
 function contextVideos(id){const key=id==='hotel'?'hotel':['restaurant','cafe','speedys'].includes(id)?'dining':null;return key?`<details class="video-details"><summary>🎬 站外视频拓展 · ${key==='hotel'?'入住与早餐':'餐厅点餐'}</summary>${studyVideoCard(key)}</details>`:''}
-const libraryTitles={all:'全部',hotel:'酒店',pronunciation:'英式发音',dining:'点餐'};
+// Official links are freely accessible at the source; no material copied or sold.
+const officialStudy={
+ cambridgeTour:{title:'剑桥大学 · 360° 校园与学院',source:'University of Cambridge',url:'https://www.virtualtour.study.cam.ac.uk/',focus:'浏览学院、住宿、学科和校园设施。选一个庭院或图书馆观察，不必看完整站。',practice:'用英文介绍你最想去的学院：I would like to visit this college because …',scene:'cambridgecollege',button:'进入剑桥学院英语练习'},
+ cambridgeEnglish:{title:'剑桥英语 · 分级口语与听读练习',source:'Cambridge English',url:'https://www.cambridgeenglish.org/learning-english/activities-for-learners/',focus:'官方练习依据英语能力、技能和时间筛选。初学可选 A1–A2，进阶可选 B1–B2；挑选适合自己的5分钟任务。',practice:'完成一项适合自己的口语或发音任务，再回站内跟读。',scene:'pronunciation',button:'进入英式发音练习'},
+ parliament:{title:'伦敦大本钟 · 历史、建筑与导览',source:'UK Parliament',url:'https://www.parliament.uk/bigben/',focus:'从英国议会官网认识时钟、塔楼的历史、修复与参观信息。留意 Big Ben 与 Elizabeth Tower 的不同称呼。',practice:'用两句英文介绍伦敦地标：This is … It is famous for …',scene:'landmarks',button:'进入课本地标打卡'},
+ travelPrep:{title:'英国旅游出发前 · 官方签证信息导航',source:'GOV.UK',url:'https://www.gov.uk/check-uk-visa',extra:'https://www.gov.uk/standard-visitor',focus:'自行通过英国政府检查器了解需要查阅的入境类别，并阅读官方出发准备信息。具体要求、费用、材料及时间以最新官方页面为准；复杂个案请咨询受监管的专业人士。',practice:'准备完旅行之后，在本站练习回答访问目的和停留时间。课程不是签证申请或审批依据。',scene:'immigration',button:'进入希思罗入境英语练习',skill:'skills/uk-visitor-diy-v1.zip',skillTitle:'免费下载 · 英国签证 DIY 官方信息导航 Skill V1.0'},
+ summerSchool:{title:'伦敦与剑桥 · 访校 / 夏校准备工具箱',source:'University of Cambridge PACE / UCL / Imperial College London',url:'https://www.pace.cam.ac.uk/course-type/international-summer-programme',focus:'先区分自主校园参访和正式暑期课程，再按年龄、英语水平、学术要求、预算和报名年份核对学校官网。剑桥 PACE 成人18+课程、UCL大学生及毕业生项目、Imperial 16–17岁青少年 Global Summer School 分属不同人群；资格和日期以官方实时要求为准。',extraLinks:[['UCL 官方夏校','https://www.ucl.ac.uk/study/prospective-students/summer-school'],['Imperial 青少年 Global Summer School','https://www.imperial.ac.uk/lifelong-learning/for-individuals/global-summer-experiences/global-summer-school/'],['UCL 自主访校','https://www.ucl.ac.uk/about/campuses-and-facilities/tours-and-visits']],practice:'用英文介绍自己想研究的学科，练习礼貌询问参访开放与报名要求。',scene:'cambridgecollege',button:'进入剑桥学院英语练习',skill:'skills/uk-study-trip-planner-v1.zip',skillTitle:'免费下载 · 伦敦剑桥访校与夏校 Skill V1.0'}
+};
+function officialStudyCard(k,standalone){
+ const t=officialStudy[k];return '<article class="video-card" data-official-card="'+k+'"><div class="memory-label">OFFICIAL · 官方原站（免费资料导航）</div><h3>'+t.title+'</h3><p class="video-source">'+t.source+' · 核验 2026-12-24</p><p>'+t.focus+'</p><p><b>回站内练：</b>'+t.practice+'</p><a class="video-link" href="'+t.url+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">打开官方原页面 ↗</a>'+(t.extra?'<a class="video-resource-link" href="'+t.extra+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Standard Visitor 官方说明 ↗</a>':'')+(t.extraLinks?t.extraLinks.map(([name,url])=>'<a class="video-resource-link" href="'+url+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+name+' ↗</a>').join(''):'')+(t.skill?'<a class="video-resource-link" href="'+t.skill+'" download>'+t.skillTitle+'</a><small>ZIP 内含 Skill 与原创 Markdown 模板；可解压阅读，或导入支持 Skill 的 AI 工具。无需提交个人资料，非学校或政府官方产品。</small>':'')+(standalone?'<button class="secondary full" data-official-practice="'+k+'">→ '+t.button+'</button>':'')+'<small>第三方官网可能受网络环境、开放时间或地区限制；原站资料不属于本站收费内容。</small></article>';
+}
+const libraryTitles={all:'全部',hotel:'酒店',pronunciation:'英式发音',dining:'点餐',official:'官方研学'};
 function learningMediaHub(filter='all',standalone=false){
- const keys=filter==='all'?Object.keys(studyVideos):[filter];
- const filterBar=standalone?'<div class="library-filter">'+Object.keys(libraryTitles).map(k=>'<button class="secondary '+(filter===k?'active':'')+'" aria-pressed="'+(filter===k)+'" data-library-filter="'+k+'">'+libraryTitles[k]+(k==='all'?' · '+Object.keys(studyVideos).length:'')+'</button>').join('')+'</div>':'';
+ const keys=filter==='all'?Object.keys(studyVideos):filter==='official'?[]:[filter];
+ const filterBar=standalone?'<div class="library-filter">'+Object.keys(libraryTitles).map(k=>'<button class="secondary '+(filter===k?'active':'')+'" aria-pressed="'+(filter===k)+'" data-library-filter="'+k+'">'+libraryTitles[k]+(k==='all'?' · '+(Object.keys(studyVideos).length+Object.keys(officialStudy).length):'')+'</button>').join('')+'</div>':'';
  const cards=keys.map(k=>standalone?studyVideoCard(k).replace('</article>','<button class="secondary full" data-resource-practice="'+k+'">→ 进入站内对应英语练习</button></article>'):studyVideoCard(k)).join('');
- return '<section class="video-hub"><div class="memory-label">STUDY LIBRARY · 学习资料库</div><h3>精选英语学习资料</h3><p>旅行场景、英式发音与听力。先按兴趣选学，再进入本站练习。资料库将持续更新。</p>'+filterBar+cards+(standalone?'':'<button class="primary full" data-open-library>📚 打开完整学习资料库</button>')+'<small>视频是选学；本站不记录站外观看进度。外链由第三方平台提供，核心互动无需登录、付费或观看视频。</small></section>';
+ const official=(standalone&&(filter==='all'||filter==='official'))?Object.keys(officialStudy).map(k=>officialStudyCard(k,true)).join(''):'';
+ return '<section class="video-hub"><div class="memory-label">STUDY LIBRARY · 学习资料库</div><h3>精选英语学习资料</h3><p>旅行场景、英式发音与英国官方研学资源。先按兴趣选学，再进入本站练习。资料库将持续核验。</p>'+filterBar+cards+official+(standalone?'':'<button class="primary full" data-open-library>📚 打开完整学习资料库</button>')+'<small>站外内容均为选学；本站不记录站外观看进度。核心互动无需登录、付费或访问外链。</small></section>';
 }
 function openStudyLibrary(filter='all'){
  if(!Object.keys(libraryTitles).includes(filter))filter='all';
@@ -447,10 +459,11 @@ function openStudyLibrary(filter='all'){
  body.innerHTML=learningMediaHub(filter,true);
  body.querySelectorAll('[data-library-filter]').forEach(b=>b.onclick=()=>{
   const key=b.dataset.libraryFilter;openStudyLibrary(key);
-  // The filter is recreated with the cards. Keep focus on the selected filter, not the close button.
+  // Keep focus on the selected filter, not the close button.
   focusLearningPart(lesson,'[data-library-filter="'+key+'"]');
  });
  body.querySelectorAll('[data-resource-practice]').forEach(b=>b.onclick=()=>{const k=b.dataset.resourcePractice;if(k==='pronunciation'){openPronunciation('pay');return}const id=k==='hotel'?'hotel':'restaurant';goTo(id);openLesson(id)});
+ body.querySelectorAll('[data-official-practice]').forEach(b=>b.onclick=()=>{const t=officialStudy[b.dataset.officialPractice];if(!t)return;if(t.scene==='pronunciation'){openPronunciation('pay');return}goTo(t.scene);openLesson(t.scene)});
  lesson.scrollTop=0;state();
 }
 const hotelBreakfastSteps=[
