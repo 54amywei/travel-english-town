@@ -671,3 +671,12 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 .flight-head b{color:#795720;background:#f0e7cc;border-radius:4px;padding:3px 6px;font-size:10px}
 .flight-route{display:grid;gap:3px;padding:12px 0 9px;border-bottom:1px dashed #baa980}.flight-route span,.flight-times small{font-size:10px;letter-spacing:.04em;color:#526b60}.flight-route strong{font:700 21px Georgia,serif;overflow-wrap:anywhere}
 .flight-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.flight-times>div{display:grid;gap:3px;min-width:0}.flight-times b{font:700 25px Georgia,serif}.flight-times span{font-size:11px;color:#567064}.flight-sample p{font-size:11px;line-height:1.5}.flight-checks{display:flex;flex-wrap:wrap;gap:5px}.flight-checks span{font-size:11px;padding:4px 7px;border:1px solid #d6cba9;border-radius:14px}.flight-checks span.done{color:#16543f;background:#e0eee0;border-color:#88aa91;font-weight:700}
+/* Calm, legible museum sign: no alarm imagery or simulated personal data. */
+.help-sample{background:#edf0e9;border:1px solid #b5c4b7;border-radius:11px;margin:10px 0;padding:11px;color:#244d43}
+.help-sign-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:10px;font-weight:700;letter-spacing:.05em}
+.help-sign-head small{font-weight:400;letter-spacing:0}
+.help-sign-primary{display:flex;align-items:center;gap:11px;background:#244e47;color:#fff8df;margin:9px 0 7px;border-radius:6px;padding:12px}
+.info-icon{display:grid;align-items:center;justify-items:center;flex-shrink:0;width:33px;height:33px;border:2px solid currentColor;border-radius:50%;font:700 24px Georgia,serif}
+.help-sign-primary>div{min-width:0;display:grid;gap:2px}.help-sign-primary strong{font-size:clamp(12px,4vw,20px);letter-spacing:.06em;overflow-wrap:anywhere}.help-sign-primary small{font-size:11px}
+.help-sign-secondary{display:flex;flex-wrap:wrap;gap:6px;font-size:11px}.help-sign-secondary span{background:#fffdf5;border-radius:5px;padding:5px 8px;border:1px solid #c1cdbb}
+.help-sample p{font-size:12px;margin:9px 0}
