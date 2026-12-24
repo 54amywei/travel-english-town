@@ -138,13 +138,68 @@ for(let i=0;i<9;i++){let x=-16.45+i*.83;face([[x,2.97,-11.02],[x+.83,2.97,-11.02
 box(-16,0,-8.02,.72,.065,.54,'#6a5845');box(-16,.06,-8.02,.65,1.02,.11,'#594836');plaque(-16,.27,-7.94,.53,.69,'#293e35','MENU',.13);
 frontSign(-13,3.14,-10.74,'BLOOMSBURY CAFÉ',.35);
 for(let [x,z] of [[-16.8,-9.8],[-9.2,-9.8],[9.5,-10.6],[16.5,-10.6]]){cyl(x,0,z,.34,.42,'#8f694e',12,.42);ball(x,.60,z,.38,'#6a8956');for(let j=0;j<3;j++)ball(x-.2+j*.2,.91,z,.09,'#cf957c');}
-// The hotel entrance is a covered arrival point, with a clearly lit threshold and luggage.
-box(13,3.04,-10.48,3.9,.13,1.32,'#5d3934');
-for(let dx of [-1.78,1.78]){box(13+dx,2.81,-10.02,.11,.2,.21,'#ae9061');box(13+dx,0,-9.94,.085,2.87,.10,'#6c5141')}
+// London townhouse hotel: a layered, sheltered threshold and warm window bays.
+// Original low-poly joinery, inspired by traditional London Georgian door surrounds.
+const hotelFront=-11.0,hotelWood='#454a41',hotelBrass='#bda372',hotelStone='#b9a88e';
+// Double timber doors with glazed upper leaves and raised solid lower panels.
+box(13,.18,hotelFront,1.32,1.91,.12,hotelWood);
+for(const dx of [-.30,.30]){
+ box(13+dx,.93,hotelFront+.076,.49,1.04,.037,'#b3a17c');
+ box(13+dx,1.00,hotelFront+.102,.38,.86,.014,'#667d76');
+ box(13+dx,1.40,hotelFront+.119,.38,.031,.018,hotelWood);
+ box(13+dx,.97,hotelFront+.119,.032,.96,.018,hotelWood);
+ box(13+dx,.31,hotelFront+.076,.49,.53,.045,'#68705b');
+ box(13+dx,.37,hotelFront+.104,.37,.41,.026,'#3f4a43');
+ box(13+dx*.34,.93,hotelFront+.15,.065,.30,.06,hotelBrass);
+}
+box(13,.17,hotelFront+.13,.038,1.92,.048,'#2c342e');
+// Projecting moulded doorcase, stone bases and a warm transom.
+for(const dx of [-.77,.77]){
+ box(13+dx,.14,hotelFront+.02,.18,1.99,.21,'#d0bea0');
+ box(13+dx,.10,hotelFront+.07,.25,.19,.26,hotelStone);
+ box(13+dx,1.96,hotelFront+.07,.27,.18,.26,'#e1cfac');
+}
+box(13,2.08,hotelFront,1.77,.17,.24,'#e2cfab');
+box(13,2.12,hotelFront+.16,1.34,.20,.045,'#baa16d');
+for(let j=-2;j<=2;j++)box(13+j*.22,2.14,hotelFront+.19,.025,.15,.018,'#5c5744');
+// Side bays show amber lit interior tones, beadings and curtain folds instead of plain flat glass.
+for(const x of [11.45,14.8]){
+ for(const dx of [-.70,.70]){
+  box(x+dx,.45,hotelFront+.025,.56,1.48,.025,'#ad9874');
+  box(x+dx*.7,.46,hotelFront+.052,.18,1.46,.020,'#c8b990');
+ }
+ box(x,.43,hotelFront+.085,.065,1.60,.055,'#d4c4a6');
+ box(x,1.20,hotelFront+.085,2.12,.062,.055,'#d4c4a6');
+ box(x,.27,hotelFront+.072,2.12,.14,.15,'#a99a83');
+}
+// A quieter traditional green canopy with a trim edge; keep the original hotel name visible below.
+box(13,3.04,-10.48,3.9,.13,1.32,'#394b3e');
+box(13,3.01,-9.80,3.91,.07,.08,hotelBrass);
+for(let dx of [-1.78,1.78]){
+ box(13+dx,0,-9.94,.085,2.87,.10,'#4b5140');
+ box(13+dx,2.81,-10.02,.17,.23,.21,'#ae9061');
+ box(13+dx,.04,-9.94,.15,.14,.15,'#8e7753');
+}
 box(13,.018,-10.32,2.15,.075,1.18,'#795448');
 box(13,.094,-10.32,1.91,.018,.96,'#a17d57');
-for(let dx of [-1,1]){box(13+dx*1.25,1.84,-11.08,.26,.43,.19,'#bd9460');box(13+dx*1.25,1.91,-10.93,.16,.30,.05,'#efdb9c')}
-box(10.36,.1,-8.44,.54,.72,.32,'#5f524b');box(10.36,.44,-8.25,.45,.08,.04,'#ba9b64');for(let dx of [-.16,.16]){box(10.36+dx,.82,-8.44,.045,.24,.045,'#b4b6a8');ball(10.36+dx,.085,-8.44,.085,'#293331')}box(10.36,1.04,-8.44,.36,.045,.06,'#50443f');
+box(13,.10,-10.29,1.68,.012,.75,'#7e5741');
+for(let i=0;i<5;i++)box(12.32+i*.34,.114,-10.29,.013,.006,.68,'#bd9964');
+// Warm lanterns and genuine luggage silhouette (unchanged walking/interaction bounds).
+for(let dx of [-1,1]){
+ const x=13+dx*1.25;
+ box(x,1.84,-11.08,.26,.43,.19,'#6d6147');
+ box(x,1.91,-10.93,.16,.30,.05,'#f2d790');
+ box(x,2.20,-10.99,.32,.08,.23,'#584e39');
+ box(x,1.89,-10.89,.025,.30,.025,hotelBrass);
+}
+box(10.36,.1,-8.44,.54,.72,.32,'#5f524b');
+for(let dx of [-.16,.16]){
+ box(10.36+dx,.17,-8.25,.055,.61,.033,'#ad8c5e');
+ box(10.36+dx,.82,-8.44,.045,.24,.045,'#b4b6a8');
+ ball(10.36+dx,.085,-8.44,.085,'#293331')
+}
+box(10.36,1.04,-8.44,.36,.045,.06,'#50443f');
+box(10.36,.61,-8.22,.15,.08,.025,'#c4ae7e');
 // street name, traffic bollards, bins, flower planters
 box(5.2,0,-6.5,.11,2.85,.11,'#40514b');plaque(5.2,2.41,-6.5,1.8,.42,'#f0e6d2','GREAT RUSSELL ST',.14,'#334842');
 for(let x=-17;x<=17;x+=5){for(let z of [13.8]){cyl(x,0,z,.11,.92,'#42564d',10,.09);ball(x,.96,z,.13,'#42564d');}}
