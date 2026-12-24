@@ -302,3 +302,7 @@ Original procedural late-Perpendicular-style exterior for the existing Alan Turi
 ## V10.83 · Friendly travel staff prototype
 
 One original Heathrow foreground officer gains smoother facial shading, ears, a restrained smile, naturally tapered limbs, relaxed asymmetric sleeves, a folded collar and a rounded fictional cap. Other staff, Rowan, scene camera, learning interactions and study journal are unchanged. No real uniform insignia, likeness, media or tracking is added. This is a lightweight stylised model rather than a photoreal scan.
+
+## V10.84 · Friendly hotel host
+
+Reuse the lightweight friendly staff construction for the original hotel welcome host only. Preserve the host’s original skin tone and position, with a distinct short-hair silhouette, blazer, warm ivory shirt, burgundy tie and small name badge. The first Heathrow sample, all other characters, Rowan, camera and lesson interactions remain unchanged.

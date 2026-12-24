@@ -88,9 +88,10 @@ function person(x,z,coat,skin='#e5b97d',style='local'){
 // One original, friendly staff prototype. Keep other travellers and Rowan unchanged.
 // More natural head/shoulder proportions, rounded fabric folds and a relaxed stance.
 // The cap and name rectangle are fictional, not real Border Force insignia.
-function friendlyOfficer(x,z,coat,skin){
+function friendlyStaff(x,z,coat,skin,role='officer'){
+ const hotel=role==='hotel';
  makingNPC=true;
- const hair='#524538',trouser='#344656',shoe='#30383e',shirt='#c3d1d7',trim='#334351';
+ const hair=hotel?'#302822':'#524538',trouser='#344656',shoe='#30383e',shirt=hotel?'#e7ddc9':'#c3d1d7',trim='#334351';
  shadow(x+.08,z-.04,.57,.38);
  for(let d of [-1,1]){
   const heel=[x+d*.155,.16,z+(d===1?.065:.015)],knee=[x+d*.16,.59,z+(d===1?.045:0)],hip=[x+d*.145,1.20,z];
@@ -115,6 +116,7 @@ function friendlyOfficer(x,z,coat,skin){
   ellipsoid(x+d*.196,2.343,z+.031,.018,.038,.013,shade(skin,.88),8,4);
  }
  ellipsoid(x,2.508,z-.039,.197,.112,.178,hair,14,6);
+ if(hotel){ellipsoid(x-.039,2.548,z+.022,.157,.074,.153,hair,14,5);ellipsoid(x+.093,2.526,z+.006,.097,.079,.158,hair,10,5);}
  for(let d of [-1,1])ellipsoid(x+d*.162,2.395,z-.069,.048,.114,.096,hair,10,5);
  ellipsoid(x,2.305,z+.174,.022,.043,.042,skin,8,5);
  // Small warm natural eyes (no large bright sclera), subtly curved brows.
@@ -125,23 +127,25 @@ function friendlyOfficer(x,z,coat,skin){
  }
  rowanSmooth=false;
  // Slight upturned corners, no teeth. Follow the curve of the rounded cheek.
- const smile='#875f51';for(let [a,b,h1,h2] of [[-.046,-.023,2.267,2.256],[-.023,0,2.256,2.253],[0,.023,2.253,2.256],[.023,.046,2.256,2.267]]){
-  const za=z+.174+(1-Math.abs(a)/.046)*.011,zb=z+.174+(1-Math.abs(b)/.046)*.011;
+ const smile=hotel?'#754f3c':'#875f51';for(let [a,b,h1,h2] of [[-.046,-.023,2.267,2.256],[-.023,0,2.256,2.253],[0,.023,2.253,2.256],[.023,.046,2.256,2.267]]){
+  const za=z+.174+(hotel?.012:0)+(1-Math.abs(a)/.046)*.011,zb=z+.174+(hotel?.012:0)+(1-Math.abs(b)/.046)*.011;
   face([[x+a,h1,za],[x+b,h2,zb],[x+b,h2-.007,zb],[x+a,h1-.007,za]],smile)
  }
  // Folded collar, light shirt insert, dark tie and a fine seam.
- face([[x-.112,2.043,z+.136],[x+.112,2.043,z+.136],[x,1.72,z+.222]],shirt);
- face([[x-.026,1.97,z+.183],[x+.026,1.97,z+.183],[x+.025,1.80,z+.223],[x,1.75,z+.226],[x-.025,1.80,z+.223]],'#354654');
+ const collarDepth=hotel?.037:0;
+ face([[x-.112,2.043,z+.136+collarDepth],[x+.112,2.043,z+.136+collarDepth],[x,1.72,z+.222+collarDepth]],shirt);
+ face([[x-.026,1.97,z+.183+collarDepth],[x+.026,1.97,z+.183+collarDepth],[x+.025,1.80,z+.223+collarDepth],[x,1.75,z+.226+collarDepth],[x-.025,1.80,z+.223+collarDepth]],hotel?'#84524b':'#354654');
  face([[x-.275,1.97,z+.14],[x-.12,2.025,z+.164],[x-.038,1.75,z+.23],[x-.17,1.78,z+.213]],shade(coat,.77));
  face([[x+.275,1.97,z+.14],[x+.12,2.025,z+.164],[x+.038,1.75,z+.23],[x+.17,1.78,z+.213]],shade(coat,.84));
  box(x,1.23,z+.226,.014,.46,.014,shade(coat,.82));
  for(let yy of [1.26,1.43,1.60])ellipsoid(x+.035,yy,z+.228,.018,.020,.01,'#a89775',8,4);
  box(x+.165,1.785,z+.229,.142,.053,.018,'#c1b397');box(x+.165,1.773,z+.241,.115,.008,.005,'#9b8f78');
- // Rounded fictional peaked cap, slimmer brim than the blocky original.
- cyl(x,2.53,z,.21,.119,'#2a3949',18,.202);
+ // Distinct styling: hotel host wears a blazer and short hair, not a security cap.
+ if(!hotel){cyl(x,2.53,z,.21,.119,'#2a3949',18,.202);
  rowanSmooth=true;ellipsoid(x,2.647,z-.016,.205,.065,.183,'#334857',14,5);
  ellipsoid(x,2.535,z+.148,.183,.027,.142,'#26333c',12,4);rowanSmooth=false;
- box(x,2.565,z+.189,.066,.039,.024,'#bcab86');
+ box(x,2.565,z+.189,.066,.039,.024,'#bcab86');}
+ else {box(x-.18,1.69,z+.232,.085,.021,.009,'#84524b');}
  makingNPC=false;
 }
 
@@ -169,7 +173,7 @@ box(-6,0,9,1.28,2.82,1.28,'#b52c2d');box(-6,2.76,9,1.36,.36,1.36,'#d3453a');for(
 box(-12,.47,16,5.9,2.95,2.15,'#bc3236');box(-12,1.79,16,6.04,.12,2.22,'#a42f30');for(let x=-14.35;x<-9.5;x+=.84){for(let y of [.98,2.22])box(x,y,17.1,.65,.78,.04,'#799ca1')}box(-8.97,.85,16, .06,.92,1.8,'#7c9c9b');for(let x of [-14,-10]){box(x,0,16,.85,.65,2.28,'#384441');box(x,.15,17.15,.44,.42,.14,'#949e97')}frontSign(-12,3.27,17.14,'24 · WESTMINSTER',.22);obstacles.push([-15.2,-8.8,14.5,17.4]);
 // cafe terrace
 for(let x of [-15.4,-10.8]){cyl(x,0,-8.7,.075,.97,'#364e49');cyl(x,.94,-8.7,.68,.11,'#bf9867',12);cyl(x,1.05,-8.7,.07,1.58,'#7a6044');cyl(x,2.63,-8.7,1.05,.4,'#d9ba85',10,.12);for(let d of [-1,1]){box(x+d*.98,.45,-8.7,.55,.12,.55,'#8c674b');box(x+d*.98,0,-8.7,.12,.46,.12,'#405045');}}
-person(-11.5,-8.0,'#648574','#d9a878','barista');person(2,-8.5,'#475e82','#bc8c60','museum');person(10,11,'#a14a47','#e5b97d','traveller');person(-3,10,'#6a8990','#e6b991','local');person(11.4,-8.4,'#344b63','#b68156','hotel');
+person(-11.5,-8.0,'#648574','#d9a878','barista');person(2,-8.5,'#475e82','#bc8c60','museum');person(10,11,'#a14a47','#e5b97d','traveller');person(-3,10,'#6a8990','#e6b991','local');friendlyStaff(11.4,-8.4,'#344b63','#b68156','hotel');
 // Big Ben silhouette beyond town
 box(17,0,-35,3.9,15,3.9,'#aa8e67');for(let y=1;y<15;y+=2.8){box(17,y,-32.98,3.7,.22,.1,'#d2bc92');for(let x of [15.65,16.55,17.45,18.35])box(x,y+.25,-32.98,.37,1.32,.08,'#625e51')};box(17,15,-35,4.3,3.9,4.1,'#bca37a');box(17,16.1,-32.91,2.35,2.35,.08,'#ede3be');frontSign(17,17.22,-32.80,'◷',1.8,'#3c5048');roof(17,18.9,-35,4.5,4.5,3.8,'#61645c');cyl(17,22.7,-35,.18,1.55,'#a49164',6,.01);
 // background row houses
@@ -837,7 +841,7 @@ for(let x=1805.05;x<1813;x+=.18)box(x,.708,.91,.032,.018,.35,'#63737b');
 box(1809,.60,1.34,8.8,.065,.10,'#a0afa9');
 plaque(1809,3.3,-3.6,7,.55,'#30475b','BAGGAGE RECLAIM  ·  5',.28);
 person(1805.6,2.0,'#406271','#cfa878','station');npc('baggage',1805.6,2.0,'Baggage staff','行李服务');
-friendlyOfficer(1794,2.1,'#415571','#cfa878');npc('immigration',1794,2.1,'Border officer','入境官');
+friendlyStaff(1794,2.1,'#415571','#cfa878');npc('immigration',1794,2.1,'Border officer','入境官');
 // A freestanding arrivals-to-rail directory, with a frame rather than floating boards.
 for(let x of [1814.25,1819.75]){box(x,0,6.37,.13,4.36,.14,'#667c84');box(x,0,6.37,.48,.09,.46,'#829092')}
 box(1817,1.25,6.35,6.1,3.0,.13,'#324b53');
