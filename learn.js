@@ -223,7 +223,8 @@ function focusRoleStep(){
  const count=body.querySelector('.roleplay-head .memory-label'),prompt=body.querySelector('.roleplay-card.partner h3');
  focusLearningPart(lesson,'.roleplay-card.partner h3',true,(count?.textContent||'')+'：'+(prompt?.textContent||''));
 }
-function notify(s){toast.textContent=s;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)}
+let toastTimer=null;
+function notify(s){if(toastTimer!==null)clearTimeout(toastTimer);toast.textContent=s;toast.classList.add('show');toastTimer=setTimeout(()=>{toast.classList.remove('show');toastTimer=null},2600)}
 function syncRouteMarks(){
  const suggested=allMissions.find(id=>!saved[id]);
  document.querySelectorAll('#mapList button[data-id],.journal-timeline button[data-jump]').forEach(button=>{
