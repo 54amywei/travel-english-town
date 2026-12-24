@@ -176,3 +176,6 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 
 ## V10.49 · study-library interaction
 - Category changes restore focus to the selected filter after rendering. Two existing supplementary pronunciation references now have distinct 44px touch targets, and the passport editor is at least 44px tall. No new media, resources, learning content, or missions.
+
+## V10.50 · cultural walk continuity
+- Art, Poets’ Corner and Cambridge optional walks retain focus on the selected stop when switching or advancing. Current stop and previously answered feedback are explicit on return within the session. No new content, media or passport stamps.
