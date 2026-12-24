@@ -234,3 +234,7 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 - Christmas market and car-hire opening labels move away from the vendors, staff and physical signs. All original visible tasks remain available; two existing drink vocabulary markers regain a visible place on the 649×715 viewport.
 - The user-requested problem feedback entry is available through “设备/反馈” on the shell and “反馈” within lessons; the existing device checks remain available. The report previews build, scene and lesson phase, coarse OS/browser category, CSS screen/viewport, rendering mode, optional device model/system version and a description/reproduction steps. No raw user agent, identity, passport, microphone, photo, location or other private data is included automatically.
 - No server, tracking or automatic submission. Learners intentionally copy the report or open the repository's public GitHub issue form (GitHub login and a final user submission are required). Long reports can be copied and pasted; clipboard denial and boot errors have explicit fallback instructions. Closing the feedback form discards the draft. Only reproducible bugs are in scope for maintainer triage.
+
+## V10.66 · Café marker clearance
+
+Fix overlap between Speedy’s existing café entrance and its café staff / awning letter sign, plus the hot chocolate vocabulary marker on compact views. Existing scene, language, progress, assets and public bug-report flow remain unchanged.

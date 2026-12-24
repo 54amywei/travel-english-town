@@ -1397,6 +1397,18 @@ if(cultureFocus&&compactLayout&&p.isWord&&Math.abs(cam.yaw)<.33&&!isPortrait()){
  if(currentScene==='speedys'&&['menu','fc5'].includes(p.id)){x=p.id==='menu'?W*.34:W*.56;y=H*.60;}
  if(currentScene==='cafe'&&p.id==='menu'){x=W*.34;y=H*.60;}
 }
+// Speedy's existing opening tasks must not cover the actual café worker or awning sign.
+if(currentScene==='speedys'&&cultureFocus&&compactLayout&&openingTurn<.30&&openingDistance<5){
+ const tall=isPortrait(),short=H<510;
+ if(!tall&&!short&&p.id==='speedys'&&!p.npc)y=H*.37;
+ if(!tall&&short&&p.id==='fc5')x=W*(W<700?.67:.65);
+ if(!tall&&short&&H>=300&&p.id==='speedys'&&!p.npc)x=W*.86;
+ if(tall&&p.id==='fc5'){
+  const head=view([1702,2.72,-1.3]),sign=view([1700,2.97,-3.28]);
+  if(head[2]>1.5)y=Math.min(y,project(head)[1]-27);
+  if(sign[2]>1.5)y=Math.min(y,project(sign)[1]-27);
+ }
+}
 // Preserve the river and college facades, with the two existing task markers separated.
 if(camFocus&&compactLayout){
  const portrait=isPortrait();
