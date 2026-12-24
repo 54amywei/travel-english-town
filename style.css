@@ -538,3 +538,11 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 /* V10.49: supplementary resource links remain distinct and easy to tap. */
 .video-card .video-resource-link{display:flex;align-items:center;min-height:44px;padding:8px 10px;border:1px solid #d3c5a7;border-radius:9px;color:#174941;background:#fff9ed;overflow-wrap:anywhere;line-height:1.45;text-underline-offset:2px}
 .local-pass-profile #editProfile{min-height:44px}
+
+/* V10.54: avoid shrink-to-fit wrapping at the right edge of the coastal views.
+   Keep these existing labels centred on their established anchors. */
+@media(max-width:650px),(max-height:510px) and (max-width:950px){
+ #world.coastal-focus .hotspot{width:max-content;max-width:150px;min-height:44px}
+ #world.coastal-focus .hotspot.object{max-width:136px;min-height:44px}
+ #world.coastal-focus .hotspot>span{overflow-wrap:normal;word-break:normal}
+}

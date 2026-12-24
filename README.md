@@ -188,3 +188,6 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 
 ## V10.53 · postcard and art clarity
 - The Turner comparison includes on-site clues based on the Bank of England and National Gallery; official image links are optional. Existing postcard previews are invalidated when their inputs change; a superseded render cannot mark a check-in, and export precedes check-in persistence. Successful generation focuses the front preview, explains front/back orientation and distinguishes local storage failure. No new assets or formal stamp changes.
+
+## V10.54 · coastal marker legibility
+- Seven Sisters, Notting Hill, the travel bookshop and Windsor retain their established camera positions and label anchors. Compact-view labels use their actual content width rather than shrinking into unnecessary lines; coastal vocabulary hit targets are at least 44 CSS pixels tall. No new locations, art or learning content.
