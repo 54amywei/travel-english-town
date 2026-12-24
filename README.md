@@ -194,3 +194,6 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 
 ## V10.55 · platform vocabulary clarity
 - Preserve the visible Way out wording and reuse its existing lowercase British recording rather than device speech. Only the street-vocabulary lookup uses the exact lowercase recording when the original case has no match. Unrecorded phrases remain labelled device speech; no new media. The Baker Street platform's mobile opening camera and existing four markers place the exit phrase within the study view without covering the navigation controls. See [MDN toLowerCase](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase).
+
+## V10.56 · travel hotspot accessibility
+- The existing Tube platform and tap-in words, baggage staff and carousel, and Christmas stall words use separated compact-view anchors in their actual opening scene. The recorded gift wrapping and hot chocolate labels take precedence over competing labels at the same booth when space is limited; no recording, new place, or lesson is added. See [Apple game interface guidance](https://developer.apple.com/design/human-interface-guidelines/designing-for-games/).
