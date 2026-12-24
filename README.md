@@ -182,3 +182,6 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 
 ## V10.51 · optional mission flow
 - Travel-bookshop and Platform 9¾ tasks focus the active prompt when advancing, resuming or replaying; the Speaking Lab retains focus on the selected phrase after switching and advancing. No changes to learning content, media, progress storage or certificate requirements.
+
+## V10.52 · daily practice feedback
+- Hotel breakfast locks a correctly answered step, restores focus at the prompt, feedback and completion, and stops model audio on restart. In restaurant and shop practice, clearing or undoing the final item restores focus to the menu; the existing receipt is a status region. Prices, quantities, practice-only payment, resources and 26-stamp rules are unchanged.

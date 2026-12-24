@@ -78,7 +78,7 @@ function priceEnglish(pence){
 function interactiveReceipt(id){
  const shop=id==='shopping';if(!shop&&id!=='restaurant')return '';
  const products=shop?[['Wooden wand','木魔杖',12],['Wizard scarf','魔法围巾',8],['Spell notebook','魔法笔记本',5]]:[['Fish & chips','炸鱼薯条',18.95],['Steak & ale pie','牛肉啤酒派',17.45],['Garden salad','蔬菜沙拉',2.50],['Sticky toffee pudding','太妃布丁',6.45]];
- return '<section class="receipt-task"><div class="memory-label">'+(shop?'WAND SHOP · PRACTICE':'YORK TAVERN · PRACTICE MENU')+'</div><h3>'+(shop?'选一个纪念品，练习询价':'阅读菜单并生成模拟小票')+'</h3><p>纯虚构小票及练习价格，无银行卡、真实交易或支付信息。</p><div class="menu-items">'+products.map(([en,zh,p])=>'<button data-product="'+en+'" data-cost="'+p+'"><b>'+en+'</b><small>'+zh+'</small><strong>£'+p.toFixed(2)+'</strong></button>').join('')+'</div><div id="mockReceipt" class="mockreceipt"><b>TRAINING RECEIPT · DEMO</b><p>请先选择一项。</p></div><div class="receipt-language"><small>YOUR TURN · 点单与金额口语</small><p id="receiptTarget">选择商品后，这里显示准确英文句子。</p><p id="receiptModel">英式范句使用内置录音；金额和商品全名请按显示的单词自行朗读。</p><p id="receiptAudio" aria-hidden="true" class="audio-status">正在准备内置英式范读…</p><button id="receiptReplay" class="secondary full" disabled>🔊 重播内置范句</button></div><div class="speakrow"><button id="readReceipt" class="secondary">🔊 结账范读 + 英文金额</button><button id="mockPay" class="primary">Can I pay by card?</button></div><div class="speakrow"><button id="receiptUndo" class="secondary" disabled>撤回一项</button><button id="receiptClear" class="secondary" disabled>清空小票</button></div><small>不进行任何真实付款。动态金额请自己朗读；音频为固定英式范句。</small></section>'
+ return '<section class="receipt-task"><div class="memory-label">'+(shop?'WAND SHOP · PRACTICE':'YORK TAVERN · PRACTICE MENU')+'</div><h3>'+(shop?'选一个纪念品，练习询价':'阅读菜单并生成模拟小票')+'</h3><p>纯虚构小票及练习价格，无银行卡、真实交易或支付信息。</p><div class="menu-items">'+products.map(([en,zh,p])=>'<button data-product="'+en+'" data-cost="'+p+'"><b>'+en+'</b><small>'+zh+'</small><strong>£'+p.toFixed(2)+'</strong></button>').join('')+'</div><div id="mockReceipt" class="mockreceipt" role="status" aria-atomic="true"><b>TRAINING RECEIPT · DEMO</b><p>请先选择一项。</p></div><div class="receipt-language"><small>YOUR TURN · 点单与金额口语</small><p id="receiptTarget">选择商品后，这里显示准确英文句子。</p><p id="receiptModel">英式范句使用内置录音；金额和商品全名请按显示的单词自行朗读。</p><p id="receiptAudio" aria-hidden="true" class="audio-status">正在准备内置英式范读…</p><button id="receiptReplay" class="secondary full" disabled>🔊 重播内置范句</button></div><div class="speakrow"><button id="readReceipt" class="secondary">🔊 结账范读 + 英文金额</button><button id="mockPay" class="primary">Can I pay by card?</button></div><div class="speakrow"><button id="receiptUndo" class="secondary" disabled>撤回一项</button><button id="receiptClear" class="secondary" disabled>清空小票</button></div><small>不进行任何真实付款。动态金额请自己朗读；音频为固定英式范句。</small></section>'
 }
 const photoInfo={
  shopping:['assets/shop.jpg','约克魔法主题商店实拍','实拍店面供地点对照；购物课程为独立模拟。'],
@@ -137,8 +137,8 @@ function bindExtras(id){if(id==='hotel')bindBreakfast();if(id==='hiking'){body.q
  replay.onclick=()=>{if(lastPhrase)speakReceipt(lastPhrase)};
  document.querySelector('#readReceipt').onclick=()=>{if(!selected.length){notify('请先选择商品');return;}target.textContent=englishTotal()+'  · 请自己读出金额';speakReceipt(id==='shopping'?'How much is this one?':'Could I have the bill, please?');};
  document.querySelector('#mockPay').onclick=()=>{if(!selected.length){notify('请先选择商品');return;}target.textContent=englishTotal()+' Can I pay by card, please?';paid=true;draw();speakReceipt('Can I pay by card, please?');};
- undo.onclick=()=>{if(!selected.length)return;selected.pop();paid=false;draw();target.textContent=selected.length?englishTotal():'请先选择商品。';stopAudio();lastPhrase=null;replay.disabled=true;model.textContent='选择商品或结账后，听内置英式范句。';};
- clear.onclick=()=>{selected=[];paid=false;draw();stopAudio();lastPhrase=null;replay.disabled=true;target.textContent='小票已清空；请重新选择商品。';model.textContent='选择商品或结账后，听内置英式范句。';};
+ undo.onclick=()=>{if(!selected.length)return;const removed=selected.pop();paid=false;draw();target.textContent=selected.length?englishTotal():'请先选择商品。';stopAudio();lastPhrase=null;replay.disabled=true;model.textContent='选择商品或结账后，听内置英式范句。';if(!selected.length)focusLearningPart(lesson,'[data-product='+JSON.stringify(removed[0])+']');};
+ clear.onclick=()=>{selected=[];paid=false;draw();stopAudio();lastPhrase=null;replay.disabled=true;target.textContent='小票已清空；请重新选择商品。';model.textContent='选择商品或结账后，听内置英式范句。';focusLearningPart(lesson,'[data-product]');};
 }
 
 window.lessons=lessons;
@@ -461,15 +461,22 @@ function bindBreakfast(){
  let idx=0,done=0;
  function render(){
   const step=hotelBreakfastSteps[idx];
-  if(!step){task.innerHTML='<div class="breakfast-done" role="status">✓ Hotel day · '+done+'/3 完成！这是一项可选训练，不增加正式护照章。<br>继续原酒店入住任务即可盖章。</div><button class="secondary full" id="breakfastAgain">再练一次</button>';task.querySelector('#breakfastAgain').onclick=()=>{idx=0;done=0;render()};return;}
+  if(!step){task.innerHTML='<div class="breakfast-done" role="status">✓ Hotel day · '+done+'/3 完成！这是一项可选训练，不增加正式护照章。<br>继续原酒店入住任务即可盖章。</div><button class="secondary full" id="breakfastAgain">再练一次</button>';task.querySelector('#breakfastAgain').onclick=()=>{idx=0;done=0;stopAudio();render()};focusLearningPart(lesson,'#breakfastTask .breakfast-done');return;}
   task.innerHTML=`<div class="breakfast-step"><small>STEP ${idx+1}/3</small><h3>${step.title}</h3><p>${step.prompt}</p><button id="breakfastListen" class="secondary full" disabled>🔊 听英式范句</button><p id="breakfastAudio" class="audio-status" role="status">正在准备音频…</p><button id="breakfastRetry" class="secondary full" hidden>重新准备音频</button>${step.choices.map((a,i)=>`<button class="option" data-breakfast-choice="${i}">${a}</button>`).join('')}<p id="breakfastFeedback" role="status"></p><div id="breakfastResult" hidden><p><b>${step.phrase}</b><br>${step.zh}</p><p>${step.note}</p><button class="primary full" id="breakfastNext">${idx===2?'完成酒店日常':'下一段'}</button></div></div>`;
   const btn=task.querySelector('#breakfastListen'),status=task.querySelector('#breakfastAudio'),retry=task.querySelector('#breakfastRetry'),result=task.querySelector('#breakfastResult');let passed=false;
   async function ready(){retry.hidden=true;status.textContent='正在准备音频…';try{const f=clipPath(step.phrase);if(!f)throw Error('clip');if(!window.earthAudioData?.[f]){const p=audioCatalog().packed?.[f];if(!p)throw Error('pack');await loadAudioPack(p);}if(!window.earthAudioData?.[f])throw Error('asset');if(!btn.isConnected)return;btn.disabled=false;status.textContent='内置英式音频已就绪 · 点击播放'}catch{if(btn.isConnected){status.textContent='音频加载失败，可以先阅读练习或重试。';retry.hidden=false}}}
   ready();retry.onclick=ready;btn.onclick=()=>listen(step.phrase,.92);
-  task.querySelectorAll('[data-breakfast-choice]').forEach(b=>b.onclick=()=>{if(+b.dataset.breakfastChoice!==step.correct){task.querySelector('#breakfastFeedback').textContent='Try again. 看看情境提示，再选择。';return}if(!passed){done++;passed=true;}task.querySelector('#breakfastFeedback').textContent='✓ Well done!';result.hidden=false;});
+  task.querySelectorAll('[data-breakfast-choice]').forEach(b=>b.onclick=()=>{
+   if(passed)return;
+   if(+b.dataset.breakfastChoice!==step.correct){task.querySelector('#breakfastFeedback').textContent='Try again. 看看情境提示，再选择。';return}
+   done++;passed=true;task.querySelector('#breakfastFeedback').textContent='✓ Well done!';result.hidden=false;
+   b.classList.add('correct');task.querySelectorAll('[data-breakfast-choice]').forEach(choice=>choice.disabled=true);
+   focusLearningPart(lesson,'#breakfastFeedback',false,'✓ Well done! '+step.phrase);
+  });
   task.querySelector('#breakfastNext').onclick=e=>{if(!passed||e.currentTarget.disabled)return;e.currentTarget.disabled=true;passed=false;idx++;stopAudio();render()};
+  focusLearningPart(lesson,'#breakfastTask .breakfast-step h3',false,'STEP '+(idx+1)+'/3 · '+step.title);
  }
- start.onclick=()=>{start.hidden=true;render()};
+ start.onclick=()=>{stopAudio();start.hidden=true;render()};
 }
 
 const pronCases={
