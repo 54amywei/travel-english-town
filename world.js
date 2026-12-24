@@ -551,7 +551,7 @@ for(let z=-13;z<=10;z+=3.4){box(1801.5,7.7,z,38.5,.22,.22,'#a5b9c0');box(1801.5,
 // Compact two-line arrival signage with a separate interactive marker above it.
 box(1794,4.92,-6.85,10.4,1.03,.10,'#293f58');
 frontSign(1794,5.56,-6.73,'LONDON HEATHROW (LHR)',.39,'#f8e7b9');
-frontSign(1794,5.15,-6.73,'ARRIVALS · PASSPORT CONTROL',.22,'#ede9d7');
+frontSign(1794,5.15,-6.73,'ARRIVALS · PASSPORT CONTROL',.32,'#ede9d7');
 for(let x of [1789.2,1798.8])box(x,5.95,-6.85,.065,1.67,.065,'#677e87');
 for(let x of [1790,1794,1798]){
  box(x,0,-8,2.6,1.1,1.5,'#63717a');box(x,1.10,-8,2.75,.12,1.6,'#a3b7ba');
@@ -1084,7 +1084,7 @@ const hotspotEls=points.map(p=>{let el=document.createElement('button');el.class
 
 // ROWAN: original field-guide fox, reusable independent 3D mesh.
 // Forest wool, amber fur, linen scarf and study journal; no licensed character assets.
-let guidePose=null, guideGoal=null, guideWalking=false,guideHeading=0,guideGait=0,guideSwing=0;
+let guidePose=null, guideGoal=null, guideWalking=false,guideHeading=0,guideGait=0,guideSwing=0,activeGuideFrame=null;
 let guideMeshFaces;
 function makeRowan(){
  const start=faces.length;makingNPC=true;rowanSmooth=true;
@@ -1140,17 +1140,33 @@ function makeRowan(){
 makeRowan();
 function rowanIdle(){let t=last/1000;const speaking=!!window.rowanSpeaking,blink=(t%4.8);return [Math.sin(t*1.9)*.095+guideSwing*Math.sin(guideGait)*.08,blink<.15?Math.max(.10,Math.abs(blink-.075)/.075):1,speaking?Math.sin(t*4)*.9:0,Math.sin(t*2.2)]}
 function guideTranslation(pose){return [pose.x,guideSwing*.026*Math.abs(Math.sin(guideGait)),pose.z]}
+function guideFrameMode(){return W<650?'portrait':W<951&&H<510?'landscape':'wide'}
+function guideView(point){
+ const mode=guideFrameMode(),variant=point.mobileFrame?.[mode],p=variant?{...point,...variant}:point;
+ const side=(p.gx??(p.x+(p.side??.64)))-p.x;
+ // Authored mobile variants already fit the available teaching window.
+ const goal={x:p.x+(isPortrait()&&!variant?clamp(side,-.95,.95):side),z:p.gz??(p.z-4.45)};
+ const d={x:p.x,z:p.z,yaw:p.yaw||0,pitch:p.viewPitch??.33,eye:p.eye??1.28};
+ return {mode,goal,d,zoom:clamp(p.zoom??.91,.72,1.65)};
+}
+function isAtGuideFrame(){
+ const g=activeGuideFrame;if(!g||!guidePose||g.id!==currentScene||Math.abs(zoom-g.zoom)>.001)return false;
+ const v=dest||cam,eye=dest?dest.eye:cam.y;
+ return Math.hypot(v.x-g.d.x,v.z-g.d.z)<.20&&Math.abs(Math.atan2(Math.sin(v.yaw-g.d.yaw),Math.cos(v.yaw-g.d.yaw)))<.04&&Math.abs(v.pitch-g.d.pitch)<.035&&Math.abs(eye-g.d.eye)<.12;
+}
+function applyGuideView(v,immediate){
+ guideGoal=v.goal;
+ if(immediate){Object.assign(cam,{x:v.d.x,z:v.d.z,yaw:v.d.yaw,pitch:v.d.pitch,y:v.d.eye});guidePose={...guideGoal};guideHeading=0;guideSwing=0;dest=null}
+ else dest=v.d;
+ setZoom(v.zoom);dirty=true;
+}
 window.rowanCamera=(id,point,initial=false)=>{
- // Preserve the authored guide positions but keep Rowan inside the narrow opening view.
- const side=(point.gx??(point.x+(point.side??.64)))-point.x;
- const px=point.x+(isPortrait()?clamp(side,-.95,.95):side),pz=point.gz??(point.z-4.45);if(initial||currentScene!==id){window.goTo(id);guidePose={x:px,z:pz};}
- const d={x:point.x,z:point.z,yaw:point.yaw||0,pitch:point.viewPitch??.33,eye:point.eye??1.28};
- guideGoal={x:px,z:pz};
- if(initial||matchMedia('(prefers-reduced-motion: reduce)').matches){Object.assign(cam,{x:d.x,z:d.z,yaw:d.yaw,pitch:d.pitch,y:d.eye});guidePose={...guideGoal};guideHeading=0;guideSwing=0;dest=null}
- else dest=d;
- setZoom(point.zoom??.91);dirty=true;
+ const v=guideView(point),enter=initial||currentScene!==id;
+ if(enter){window.goTo(id);guidePose={...v.goal};}
+ activeGuideFrame=point.mobileFrame?{...v,id,point}:null;
+ applyGuideView(v,enter||matchMedia('(prefers-reduced-motion: reduce)').matches);
 };
-window.rowanHide=()=>{const visible=!!guidePose;guidePose=null;guideGoal=null;guideWalking=false;if(visible)dirty=true;else markerDirty=true};
+window.rowanHide=()=>{const visible=!!guidePose;guidePose=null;guideGoal=null;guideWalking=false;activeGuideFrame=null;if(visible)dirty=true;else markerDirty=true};
 function moveRowan(dt){if(!guidePose||!guideGoal)return;
  const dx=guideGoal.x-guidePose.x,dz=guideGoal.z-guidePose.z,d=Math.hypot(dx,dz);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1306,6 +1322,15 @@ markerDirty=false;
 const compactLayout=W<651||(H<510&&W<951);
 const blocked=[];if(started&&compactLayout){const base=canvas.getBoundingClientRect();for(const el of document.querySelectorAll('.topbar,.dpad,.compass,#sceneTools,#guideLaunch,#guideCard,#places')){if(el.hidden||getComputedStyle(el).visibility==='hidden')continue;const r=el.getBoundingClientRect();if(r.width>0&&r.height>0)blocked.push([r.left-base.left,r.top-base.top,r.right-base.left,r.bottom-base.top]);}}
 // Compact overlays may shift near the opening camera, but must not cling to a screen edge while walking or turning away.
+// In the two focused guides, preserve actual sight lines to Rowan's full silhouette
+// and the arrivals sign. Test bounding projections against existing marker placement;
+// no scene hotspots are removed, and all restore immediately on leaving the guide.
+if(compactLayout&&activeGuideFrame&&guidePose&&currentScene===activeGuideFrame.id){
+ const protect=(vertices)=>{const vs=vertices.map(view);if(!vs.every(v=>v[2]>.22))return;const xy=vs.map(project);blocked.push([Math.min(...xy.map(p=>p[0])),Math.min(...xy.map(p=>p[1])),Math.max(...xy.map(p=>p[0])),Math.max(...xy.map(p=>p[1]))]);};
+ const box=[];for(const x of [-.72,.72])for(const y of [0,2.03])for(const z of [-.72,.72])box.push([guidePose.x+x,y,guidePose.z+z]);
+ protect(box);
+ if(currentScene==='immigration')protect([[1788.8,4.92,-6.73],[1799.2,4.92,-6.73],[1788.8,5.95,-6.73],[1799.2,5.95,-6.73]]);
+}
 const openingFrame=framing(currentScene),openingTurn=Math.abs(Math.atan2(Math.sin(cam.yaw),Math.cos(cam.yaw))),openingDistance=Math.hypot(cam.x-openingFrame[0],cam.z-openingFrame[1]);
 const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<7,cultureFocus=['cafe','speedys','museum','readingroom'].includes(currentScene)&&Math.hypot(cam.x-targets[currentScene][0],cam.z-targets[currentScene][1])<4,yorkFocus=['yorkalley','shopping','yorkmarket','restaurant'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<5,camFocus=['punting','cambridgecollege'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,coastalFocus=['hiking','nottinghill','nottingbook','windsor'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,serviceFocus=['rental','emergency','christmas'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,stationFocus=['rail','theatre','magicplatform','bakerplatform'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,airportFocus=['immigration','baggage','airporttrain'].includes(currentScene),townFocus=['hotel','transport','directions'].includes(currentScene)&&openingTurn<.33&&openingDistance<5,focused=airportFocus||townFocus||cultureFocus||pictureFocus||yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus; (focused?[...rankedHotspots].sort((a,b)=>{
  // In a compact Christmas opening view, give the existing recorded stall words first use of the limited hit regions.
@@ -1487,11 +1512,13 @@ function isAtOpeningPose(){
  const v=dest||cam,eye=dest?dest.eye:cam.y;
  return Math.hypot(v.x-p.x,v.z-p.z)<.20&&Math.abs(Math.atan2(Math.sin(v.yaw-p.yaw),Math.cos(v.yaw-p.yaw)))<.04&&Math.abs(v.pitch-p.pitch)<.035&&Math.abs(eye-p.eye)<.12;
 }
-function resize(){let b=canvas.getBoundingClientRect(),oldW=W,oldH=H,oldDpr=dpr;const atOpening=started&&currentScene&&isAtOpeningPose();W=b.width;H=b.height;
+function resize(){let b=canvas.getBoundingClientRect(),oldW=W,oldH=H,oldDpr=dpr;const atOpening=started&&currentScene&&isAtOpeningPose(),atGuide=started&&isAtGuideFrame();W=b.width;H=b.height;
  // A real change to the layout's opening framing adapts only an untouched opening camera.
  // A short narrow window (e.g. keyboard/toolbars) and manual walks/zoom keep the learner's view.
  if(started&&currentScene&&oldW>0&&Math.abs(W-oldW)>100)clearManualInput();
- if(atOpening&&openingPose.mode!==frameMode()&&(isPortrait()||W>=650)){
+ if(atGuide&&activeGuideFrame.mode!==guideFrameMode()){
+  const {id,point}=activeGuideFrame,v=guideView(point);activeGuideFrame={...v,id,point};applyGuideView(v,true);
+ }else if(atOpening&&openingPose.mode!==frameMode()&&(isPortrait()||W>=650)){
   const p=framing(currentScene);cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;rememberOpeningPose(currentScene,p);zoom=openingPose.zoom;
  }
  let target=qualityMode==='smooth'?.95:qualityMode==='quality'?1.70:(isPortrait()?1.25:1.65)*renderScale;dpr=Math.max(.70,Math.min(devicePixelRatio||1,target));const w=Math.round(W*dpr),h=Math.round(H*dpr),changed=oldW!==W||oldH!==H||oldDpr!==dpr||canvas.width!==w||canvas.height!==h;if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;lens();

@@ -546,3 +546,24 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
  #world.coastal-focus .hotspot.object{max-width:136px;min-height:44px}
  #world.coastal-focus .hotspot>span{overflow-wrap:normal;word-break:normal}
 }
+
+/* V10.60: reserve a visible teaching window for the existing Heathrow and coast guides. */
+@media(max-width:650px),(max-width:950px) and (max-height:510px){
+ body.guided:has(#guideCard[data-framing]:not([data-framing=""]):not([hidden])) .topbar{grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px}
+ body.guided:has(#guideCard[data-framing]:not([data-framing=""]):not([hidden])) .topbar .location{grid-column:auto;width:auto;min-width:0;height:34px;padding:4px 6px}
+ body.guided:has(#guideCard[data-framing]:not([data-framing=""]):not([hidden])) .topbar button{min-height:44px;height:44px;min-width:44px;padding:4px 7px;white-space:nowrap}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-header{padding:0 8px;min-height:44px;gap:6px}
+ #guideCard[data-framing]:not([data-framing=""]) .rowan-avatar{width:33px;height:33px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-header button{min-height:44px;width:44px;height:44px;flex:none}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-content{padding:6px 9px 4px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-content h3{margin:0 0 3px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-hint{line-height:1.35;margin:0 0 4px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-phrase{padding:4px;gap:4px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-phrase small{margin-top:1px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-question{margin:5px 0 4px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-choices button{padding:5px}
+ #guideCard[data-framing]:not([data-framing=""]) .guide-footer{min-height:16px;margin-top:2px}
+}
+@media(min-width:651px) and (max-width:950px) and (max-height:510px){
+ #guideCard[data-framing]:not([data-framing=""]){width:min(340px,45%);max-height:calc(100% - var(--rail-height) - 60px)}
+}

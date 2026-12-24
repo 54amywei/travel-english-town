@@ -207,3 +207,7 @@ The existing vocabulary and individual-dialogue playback buttons now offer 44 ×
 ## V10.59 · Guided audio feedback and device result
 - Rowan guide: loading, ready/retry and actual playback status follow the current audio request; interrupted or answered steps cannot overwrite feedback. Slow-pack playback still requires a fresh user tap.
 - Device Check: copying the report no longer overwrites the measured render status. No new media or learner data.
+
+## V10.60 · Guided scene framing on mobile
+- Existing Heathrow arrivals and Seven Sisters tours use compact, separately authored portrait/landscape guide views, retaining familiar guide controls and navigation; the role and physical arrivals sign are visible above/beside the guide card. Only overlapping marker projections are temporarily suppressed. The ordinary scene views are unchanged.
+- Existing guide question heading begins below its sticky header. On orientation changes an untouched authored guide view adapts without resetting the question or audio; a manually turned view is preserved. No new media, models, content or data collection.
