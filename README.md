@@ -356,3 +356,7 @@ Also allow inward-only walking from the authored wide opening viewpoints of Camb
 ## V10.96 · Heathrow walking collision
 
 Match the three existing passport-control desks and five solid support columns to their walkable footprints; preserve gaps, signs, lesson anchors and previous geometry.
+
+## V10.97 · Audio lifecycle
+
+Stop simulated sea ambience on the shared stop path, stop it and pause (not erase) completed recording playback on backgrounding, and suppress obsolete AudioContext resume failures. Explicit tap to play again.
