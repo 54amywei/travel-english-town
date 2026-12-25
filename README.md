@@ -325,3 +325,9 @@ Optional free anonymous idea intake for destinations, learning tasks and improve
 ## V10.89 · Wish Pool fallback visibility
 
 Move the existing independent form link above the embedded form so it remains visible if the iframe is blank or slow on mobile. No changes to form destination, submission/receipt, privacy, learning content, stamps, or backend.
+
+
+## V10.90 · Auto quality recovery
+
+- Mobile auto quality temporarily reduces render scale during slow motion as before. When navigation is stationary for one continuous second, restore full auto detail once, without changing manual smooth/quality modes, movement, learning routes or saved stamps.
+- Visibility changes and explicit measurement reset the idle interval. No new visual assets or changes to the 26-lesson certificate.

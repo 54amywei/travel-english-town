@@ -1966,7 +1966,7 @@ if(ordinaryAirport&&(p.id==='immigration'||p.id==='fc1')){
 if(!pictureFocus&&guidePose&&p.english==='Big Ben'&&currentScene==='landmarks'){x=clamp(x+73,68,W-72);y-=22}if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
 function isPortrait(){return W<650&&H>W*1.25}
 function lens(){F=(isPortrait()?Math.min(H*.84,W*1.42):Math.min(H*.89,W*.90))*zoom;dirty=true}
-let qualityMode='auto',renderScale=1,renderSamples=[],frameProbe=null,slowFrames=0,frameCount=0;
+let qualityMode='auto',renderScale=1,renderSamples=[],frameProbe=null,slowFrames=0,frameCount=0,autoIdleSince=null;
 function cancelBenchmark(){if(!frameProbe)return false;const b=frameProbe;frameProbe=null;b.resolve(null);return true;}
 function frameMode(){return isPortrait()?'portrait':W<951&&H<510?'compact-landscape':'wide'}
 function defaultSceneZoom(id){return id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.78:id==='museum'&&!isPortrait()?1.24:!isPortrait()&&W<951&&H<510&&['landmarks','towerbridge'].includes(id)?.83:1}
@@ -1991,7 +1991,7 @@ function resize(){let b=canvas.getBoundingClientRect(),oldW=W,oldH=H,oldDpr=dpr;
  let target=qualityMode==='smooth'?.95:qualityMode==='quality'?1.70:(isPortrait()?1.25:1.65)*renderScale;dpr=Math.max(.70,Math.min(devicePixelRatio||1,target));const w=Math.round(W*dpr),h=Math.round(H*dpr),changed=oldW!==W||oldH!==H||oldDpr!==dpr||canvas.width!==w||canvas.height!==h;if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;lens();
  if(changed){cancelBenchmark();renderSamples=[];window.dispatchEvent(new Event('earth-performance-change'));}
 }
-function setQuality(mode){cancelBenchmark();qualityMode=['auto','smooth','quality'].includes(mode)?mode:'auto';renderScale=1;slowFrames=0;renderSamples=[];resize();window.dispatchEvent(new Event('earth-performance-change'));}
+function setQuality(mode){cancelBenchmark();qualityMode=['auto','smooth','quality'].includes(mode)?mode:'auto';renderScale=1;slowFrames=0;autoIdleSince=null;renderSamples=[];resize();window.dispatchEvent(new Event('earth-performance-change'));}
 function benchmark(){return new Promise(resolve=>{if(frameProbe||document.hidden){resolve(null);return}frameProbe={start:performance.now(),count:0,total:0,resolve};dirty=true})}
 function performanceStats(){return {mode:qualityMode,renderer:gpu?'WebGL':'Canvas fallback',pixelRatio:Number(dpr.toFixed(2)),resolution:canvas.width+'×'+canvas.height,mesh:gpu?.stats??null,renderMs:renderSamples.length?Math.round(renderSamples.reduce((a,b)=>a+b,0)/renderSamples.length*10)/10:null}}
 new ResizeObserver(resize).observe(canvas);resize();
@@ -1999,8 +1999,14 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100; if(x<c-(c?21:27)||x>c+(
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-function animate(t){if(document.hidden){cancelBenchmark();last=t;requestAnimationFrame(animate);return;}
+function animate(t){if(document.hidden){cancelBenchmark();autoIdleSince=null;last=t;requestAnimationFrame(animate);return;}
  const movement=!!dest||moving.size>0||keys.size>0||guideWalking||pointers.size>0;
+ // Recover the full auto detail after a genuine stationary interval; reset on
+ // manual movement, hidden page or explicit performance probe. No timer redraw loop.
+ if(movement||frameProbe||qualityMode!=='auto'||renderScale>=1)autoIdleSince=null;
+ else if(autoIdleSince===null)autoIdleSince=t;
+ else if(t-autoIdleSince>=1000){renderScale=1;slowFrames=0;autoIdleSince=null;resize();dirty=true;}
+
  const seasonal=started&&[0,200,500,800,900,1000,1200,1400,1500,1700,1900,2000,2200].includes(Math.round(cam.x/100)*100);
  const interval=window.rowanSpeaking?42:guidePose?78:135;
  const effectTick=!reducedMotion.matches&&(seasonal||guidePose)&&t-lastFestive>interval;
