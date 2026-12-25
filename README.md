@@ -352,3 +352,7 @@ Prevent walking through the existing King’s College Chapel exterior. Match the
 Prevent walking through the six Shambles Market counters, wayfinding board and two seasonal market huts. Retain the original central pedestrian aisle, shopping lesson, hotspots and all learning progress. No new assets.
 
 Also allow inward-only walking from the authored wide opening viewpoints of Cambridge, Seven Sisters, York Market and Windsor until reaching the existing walking boundary. No expansion of the ordinary walking zone.
+
+## V10.96 · Heathrow walking collision
+
+Match the three existing passport-control desks and five solid support columns to their walkable footprints; preserve gaps, signs, lesson anchors and previous geometry.

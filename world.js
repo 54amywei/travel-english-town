@@ -816,7 +816,7 @@ box(1820.7,0,-1.5,.16,6.9,23,'#93b4bd');
 for(let z=-12.4;z<=9.4;z+=2.4)box(1820.54,0,z,.13,7.34,.10,'#c5d2d2');
 box(1820.54,2.65,-1.5,.12,.10,23,'#d2dedc');
 box(1820.54,0,-1.5,.16,.26,23,'#657a84');
-for(let x of [1786,1793,1800,1807,1814]){cyl(x,0,-4,.28,7.5,'#a4adb0',16);box(x,7.4,-4,.64,.23,.7,'#d7dedb')}
+for(let x of [1786,1793,1800,1807,1814]){cyl(x,0,-4,.28,7.5,'#a4adb0',16);box(x,7.4,-4,.64,.23,.7,'#d7dedb');obstacles.push([x-.28,x+.28,-4.28,-3.72])}
 for(let z=-13;z<=10;z+=3.4){box(1801.5,7.7,z,38.5,.22,.22,'#a5b9c0');box(1801.5,7.47,z,35.5,.11,.16,'#ecede3')}
 // Compact two-line arrival signage with a separate interactive marker above it.
 box(1794,4.92,-6.85,10.4,1.03,.10,'#293f58');
@@ -825,6 +825,8 @@ frontSign(1794,5.15,-6.73,'ARRIVALS · PASSPORT CONTROL',.32,'#ede9d7');
 for(let x of [1789.2,1798.8])box(x,5.95,-6.85,.065,1.67,.065,'#677e87');
 for(let x of [1790,1794,1798]){
  box(x,0,-8,2.6,1.1,1.5,'#63717a');box(x,1.10,-8,2.75,.12,1.6,'#a3b7ba');
+ // Solid desk footprint includes the existing counter top; keep the gaps open.
+ obstacles.push([x-1.375,x+1.375,-8.8,-7.2]);
  box(x+.65,1.22,-7.65,.67,.57,.12,'#263e4e');
  plaque(x,3.25,-7.2,2.6,.51,'#30475b','PASSPORT CONTROL',.13);
  person(x,-9,'#304d69','#c29b70','security');
