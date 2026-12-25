@@ -321,3 +321,7 @@ Optional anonymous 2027 goal card in the existing Study Travel Journal and famil
 
 ## V10.88 · Rowan's Wish Pool
 Optional free anonymous idea intake for destinations, learning tasks and improvements. The dedicated `wish.html` does not affect any of the existing 26 mission stamps, certificates or local storage. The form opens only after explicit entry to the Wish Pool page, uses a separate Jinshuju form with one required 300-character field, no profile or contact fields, visible successful submission/sequence number and explicit retry. The original bug feedback remains separate. No public wish feed, payments, offers, trackers, fundraising, or guaranteed implementation. Submitters are reminded not to include personal information; anonymous summaries may be reviewed by the project team. The QA test is not considered a real wish.
+
+## V10.89 · Wish Pool fallback visibility
+
+Move the existing independent form link above the embedded form so it remains visible if the iframe is blank or slow on mobile. No changes to form destination, submission/receipt, privacy, learning content, stamps, or backend.
