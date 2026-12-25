@@ -342,3 +342,7 @@ Move the existing independent form link above the embedded form so it remains vi
 
 ## V10.93 · Windsor very-short safe-area layout
 - At the untouched Windsor opening on very narrow landscape canvases, jointly plan the existing three 44px-high cards where space permits; retain the original control exclusion zones, real anchors, manual exploration, portrait and guide behaviors. Corrects the reproducible synthetic 667×320 and 640×320 landscape safe-area cases.
+
+## V10.94 · Chapel walking collision
+
+Prevent walking through the existing King’s College Chapel exterior. Match the solid nave, front buttresses and corner turrets to their walking boundaries while preserving the study lawn, existing scientific exercises and all 26 completion stamps. No new model or asset.

@@ -1351,6 +1351,11 @@ district(2600,'#91a078');cobbles(2600,-2,18,21,['#b8ac92','#c8bda1','#a9a08d']);
 // clearly a compressed architectural impression, not measured survey or glass copy.
 {
  const x0=2600,zWall=-8.5,body='#b9b1a0',stone='#d2c7ad',shadowStone='#918879',top='#c5baa4';
+ // Exterior only: match the solid nave, foreground buttresses and four
+ // corner turrets to walking collision. Leave the study lawn and paths open.
+ obstacles.push([x0-12.5,x0+12.5,-14.5,-8.32]);
+ for(let i=0;i<=10;i++){const x=x0-12+i*2.4;obstacles.push([x-.42,x+.42,-8.75,-7.16]);}
+ for(let x of [2587.75,2612.25])for(let z of [-8.63,-14.36])obstacles.push([x-1.02,x+1.02,z-1.02,z+1.02]);
  box(x0,0,-11.5,25,10.4,6.0,body);
  roof(x0,10.4,-11.5,25.5,6.35,.73,'#6a7070'); // low lead roof behind pierced parapet
  box(x0,.15,zWall-.02,25,.28,.22,shadowStone);
