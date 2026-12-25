@@ -335,3 +335,7 @@ Move the existing independent form link above the embedded form so it remains vi
 
 ## V10.91 · Consistent square return
 - The existing Return to Square action now restores the same camera height, pitch and position whether returning from a distant or nearby scene. No new assets, chapters, audio or payments.
+
+
+## V10.92 · Windsor landscape marker
+- Restore the existing Christmas Broadcast learning hotspot at the untouched compact landscape Windsor opening, with the castle and chapel markers retained and UI control clearances respected. Portrait, guide mode, manual exploration and all 26-stamp rules remain unchanged.

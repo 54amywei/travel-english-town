@@ -707,3 +707,5 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 #world #intro.journey-home .home-utility .wish-entry b{color:#6a5029}
 #world #intro.journey-home .home-utility .wish-entry:focus-visible{outline:3px solid #b77024;outline-offset:2px}
 @media(max-width:390px){#world #intro.journey-home .home-utility button,#world #intro.journey-home .home-utility .wish-entry{font-size:11px;padding-inline:3px;gap:3px}}
+
+#world.coastal-focus .hotspot.windsor-short-card{width:132px;min-width:132px;max-width:132px;min-height:44px;padding:5px 7px;font-size:11px;line-height:1.12;justify-content:center;text-align:center;white-space:normal}#world.coastal-focus .hotspot.windsor-short-card>span:first-child{display:none}#world.coastal-focus .hotspot.windsor-short-card .mini{font-size:10px;line-height:1.1}
