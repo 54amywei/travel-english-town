@@ -331,3 +331,7 @@ Move the existing independent form link above the embedded form so it remains vi
 
 - Mobile auto quality temporarily reduces render scale during slow motion as before. When navigation is stationary for one continuous second, restore full auto detail once, without changing manual smooth/quality modes, movement, learning routes or saved stamps.
 - Visibility changes and explicit measurement reset the idle interval. No new visual assets or changes to the 26-lesson certificate.
+
+
+## V10.91 · Consistent square return
+- The existing Return to Square action now restores the same camera height, pitch and position whether returning from a distant or nearby scene. No new assets, chapters, audio or payments.
