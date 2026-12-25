@@ -339,3 +339,6 @@ Move the existing independent form link above the embedded form so it remains vi
 
 ## V10.92 · Windsor landscape marker
 - Restore the existing Christmas Broadcast learning hotspot at the untouched compact landscape Windsor opening, with the castle and chapel markers retained and UI control clearances respected. Portrait, guide mode, manual exploration and all 26-stamp rules remain unchanged.
+
+## V10.93 · Windsor very-short safe-area layout
+- At the untouched Windsor opening on very narrow landscape canvases, jointly plan the existing three 44px-high cards where space permits; retain the original control exclusion zones, real anchors, manual exploration, portrait and guide behaviors. Corrects the reproducible synthetic 667×320 and 640×320 landscape safe-area cases.

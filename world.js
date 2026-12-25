@@ -1719,6 +1719,33 @@ if(ordinaryAirport){
  protect([[1788.8,4.92,-6.73],[1799.2,4.92,-6.73],[1788.8,5.95,-6.73],[1799.2,5.95,-6.73]]);
 }
 
+// Very short safe-area landscape can leave only a narrow L-shaped opening.
+// Plan all three existing cards jointly when a complete non-overlapping layout exists,
+// rather than greedily using the only viable location for a later card.
+let shortWindsorPlan=null;
+if(compactLayout&&currentScene==='windsor'&&!isPortrait()&&W<620&&H<300&&!activeGuideFrame&&isAtOpeningPose()){
+ const names=['Windsor Castle','St George’s Chapel','Christmas Broadcast'];
+ const anchors=[[W*.33,H*.43],[W*.72,H*.48],[W*.36,H*.70]],hw=68,hh=27,sx=136,sy=48;
+ const xs=[hw+3,W-hw-3,...anchors.map(a=>a[0])],ys=[50,H-60,...anchors.map(a=>a[1])];
+ for(const r of blocked){xs.push(r[0]-hw-4,r[2]+hw+4);ys.push(r[1]-hh-4,r[3]+hh+4);}
+ const expand=(arr,sep)=>[...new Set(arr.flatMap(v=>[v,v-sep,v+sep]))];
+ const pts=[];
+ for(const x of expand(xs,sx))for(const y of expand(ys,sy)){
+  if(x-hw<3||x+hw>W-3||y<50||y>H-60||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4))continue;
+  pts.push([x,y]);
+ }
+ const choices=anchors.map(([x,y])=>pts.filter(p=>Math.abs(p[0]-x)<=W*.38&&Math.abs(p[1]-y)<=H*.45).map(p=>({p,c:(p[0]-x)**2+(p[1]-y)**2})).sort((a,b)=>a.c-b.c));
+ const clear=(a,b)=>Math.abs(a[0]-b[0])>=sx||Math.abs(a[1]-b[1])>=sy;
+ let best=Infinity;
+ for(const a of choices[0]){if(a.c>=best)break;
+  for(const b of choices[1]){if(a.c+b.c>=best)break;if(!clear(a.p,b.p))continue;
+   for(const c of choices[2]){const cost=a.c+b.c+c.c;if(cost>=best)break;
+    if(!clear(a.p,c.p)||!clear(b.p,c.p))continue;
+    best=cost;shortWindsorPlan=new Map(names.map((name,i)=>[name,[a.p,b.p,c.p][i]]));
+   }
+  }
+ }
+}
 const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<7,cultureFocus=['cafe','speedys','museum','readingroom'].includes(currentScene)&&Math.hypot(cam.x-targets[currentScene][0],cam.z-targets[currentScene][1])<4,yorkFocus=['yorkalley','shopping','yorkmarket','restaurant'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<5,camFocus=['punting','cambridgecollege','camturing'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,coastalFocus=['hiking','nottinghill','nottingbook','windsor'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,serviceFocus=['rental','emergency','christmas'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,stationFocus=['rail','theatre','magicplatform','bakerplatform'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,airportFocus=['immigration','baggage','airporttrain'].includes(currentScene),townFocus=['hotel','transport','directions'].includes(currentScene)&&openingTurn<.33&&openingDistance<5,focused=airportFocus||townFocus||cultureFocus||pictureFocus||yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus; (focused?[...rankedHotspots].sort((a,b)=>{
  if(coastalFocus&&compactLayout&&!isPortrait()&&currentScene==='windsor'&&!activeGuideFrame&&isAtOpeningPose()){
   const order=p=>p.english==='Windsor Castle'?0:p.english==='St George’s Chapel'?1:p.english==='Christmas Broadcast'?2:3;
@@ -1975,7 +2002,8 @@ if(coastalFocus&&compactLayout&&!isPortrait()&&currentScene==='windsor'&&!active
  const ok=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&
   !blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&
   !placed.some(q=>Math.abs(q[0]-xx)<sepX&&Math.abs(q[1]-yy)<sepY);
- if(!ok(x,y)){
+ if(shortWindsorPlan?.has(p.english)){[x,y]=shortWindsorPlan.get(p.english);}
+ else if(!ok(x,y)){
   const xs=[x,W*.32,W*.44,W*.5,W*.56,W*.64],ys=[y,H*.40,H*.48,H*.55,H*.62,H*.69];
   for(const r of blocked){xs.push(r[0]-hw-4,r[2]+hw+4);ys.push(r[1]-hh-4,r[3]+hh+4);}
   for(const q of placed){xs.push(q[0]-sepX,q[0]+sepX);ys.push(q[1]-sepY,q[1]+sepY);}
