@@ -419,7 +419,7 @@ obstacles.push([695.5,704.5,-9.28,-8.72],[707.4,712.6,-5.06,-4.35],[709.2,710.8,
 
 // Christmas research trail: miniature market, independent seasonal simulation.
 district(800,'#c5c7bc');for(let i=-2;i<=2;i++){let x=800+i*7;building(x,-8,6.7,6.5,7.3,'#d5b693','#663e39','#f0ddbd','#53585a');for(let y=3.1;y<7;y+=2){box(x,y,-4.65,6.5,.14,.1,'#74513b');for(let dx of [-2.5,0,2.5])box(x+dx,y,-4.52,.15,1.9,.08,'#74513b')}for(let j=0;j<8;j++)ball(x-2.8+j*.8,2.75,-4.3,.075,'#ffd68d')}
-for(let x of [794.6,805.4]){box(x,0,0,4,2.3,3.2,'#8e623e');roof(x,2.3,0,4.3,3.5,1.0,'#7c3239');box(x,.72,1.66,3.7,.13,.5,'#c9b585');for(let i=0;i<5;i++)ball(x-1.6+i*.8,2.45,1.7,.11,'#ffdf93');}
+for(let x of [794.6,805.4]){/* solid seasonal hut and front counter; preserve shop-side approach */obstacles.push([x-2,x+2,-1.6,2.06]);box(x,0,0,4,2.3,3.2,'#8e623e');roof(x,2.3,0,4.3,3.5,1.0,'#7c3239');box(x,.72,1.66,3.7,.13,.5,'#c9b585');for(let i=0;i<5;i++)ball(x-1.6+i*.8,2.45,1.7,.11,'#ffdf93');}
 
 for(let x of [794.6,805.4]){
  box(x,.93,1.65,3.65,.88,.055,'#493b32');
@@ -911,6 +911,8 @@ for(let x of [1985,2014])tree(x,-6,.81);
 // Open-air stalls, pitched canvas, baskets and original wayfinding board.
 for(let side of [-1,1])for(let j=0;j<3;j++){
  const x=2000+side*(5.5+j*.15),z=6.5-j*6,col=['#69423d','#3d5d51','#82704f'][j];
+ // Counter, posts and front sign have physical footprints; leave central aisle and gaps.
+ obstacles.push([x-2.475,x+2.475,z-1.25,z+1.47]);
  box(x,0,z,4.8,.78,2.4,'#624a38');box(x,.78,z,4.95,.15,2.5,'#a08356');
  for(let dx of [-2.32,2.32])for(let dz of [-1.12,1.12])box(x+dx,0,z+dz,.14,2.85,.15,'#665541');
  roof(x,2.83,z,4.95,2.63,.87,col);
@@ -919,6 +921,8 @@ for(let side of [-1,1])for(let j=0;j<3;j++){
  plaque(x,2.32,z+1.40,3.75,.36,'#344b40',j===0?'LOCAL GIFTS':j===1?'TEA & COFFEE':'FRESH PRODUCE',.21);
  for(let k=0;k<8;k++){let xx=x-2.1+k*.6;ball(xx,2.53,z+1.43,.055,'#f3d49a');festiveLights.push([xx,2.53,z+1.43]);}
 }
+// The wayfinding board is at eye height; do not walk through it.
+obstacles.push([1994.3,1997.7,10.9,11.2]);
 box(1996,0,11,0.16,3.1,.18,'#574b38');box(1996,1.65,11.0,3.4,1.85,.15,'#423e35');box(1996,1.78,11.10,3.1,1.57,.04,'#d6cbb0');
 frontSign(1996,3.02,11.20,'SHAMBLES MARKET',.22,'#2b4439');frontSign(1996,2.68,11.18,'YORK MINSTER  ↑',.17,'#594b37');frontSign(1996,2.28,11.18,'YOU ARE HERE',.16,'#594b37');
 for(let x of [1988,2012])lamp(x,11.4);
@@ -2049,7 +2053,12 @@ function setQuality(mode){cancelBenchmark();qualityMode=['auto','smooth','qualit
 function benchmark(){return new Promise(resolve=>{if(frameProbe||document.hidden){resolve(null);return}frameProbe={start:performance.now(),count:0,total:0,resolve};dirty=true})}
 function performanceStats(){return {mode:qualityMode,renderer:gpu?'WebGL':'Canvas fallback',pixelRatio:Number(dpr.toFixed(2)),resolution:canvas.width+'×'+canvas.height,mesh:gpu?.stats??null,renderMs:renderSamples.length?Math.round(renderSamples.reduce((a,b)=>a+b,0)/renderSamples.length*10)/10:null}}
 new ResizeObserver(resize).observe(canvas);resize();
-function canWalk(x,z){const c=Math.round(cam.x/100)*100; if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||z>(c===2600?31:21))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:21;
+ // Some deliberately wide opening cameras are beyond the ordinary walking limit.
+ // Permit only inward progress from those authored views, never walking farther
+ // outside or sideways until the ordinary boundary has been re-entered.
+ const entering=[600,1900,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');

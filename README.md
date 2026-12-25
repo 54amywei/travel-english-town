@@ -346,3 +346,9 @@ Move the existing independent form link above the embedded form so it remains vi
 ## V10.94 · Chapel walking collision
 
 Prevent walking through the existing King’s College Chapel exterior. Match the solid nave, front buttresses and corner turrets to their walking boundaries while preserving the study lawn, existing scientific exercises and all 26 completion stamps. No new model or asset.
+
+## V10.95 · York market walking collision
+
+Prevent walking through the six Shambles Market counters, wayfinding board and two seasonal market huts. Retain the original central pedestrian aisle, shopping lesson, hotspots and all learning progress. No new assets.
+
+Also allow inward-only walking from the authored wide opening viewpoints of Cambridge, Seven Sisters, York Market and Windsor until reaching the existing walking boundary. No expansion of the ordinary walking zone.
