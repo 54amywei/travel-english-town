@@ -971,7 +971,24 @@ box(196.8,3.26,3.71,.44,.055,.16,'#54594e');for(let d of [-1,1])cyl(196.8+d*.35,
 plaque(196.8,.14,4.35,1.7,.43,'#3d4944','THE GREAT DETECTIVE',.105);
 spot('statue',196.8,3.75,3.5,'','detective statue','侦探雕像',true);
 // Cafe micro-scene based on the maroon awning and black Georgian door, no copied graffiti.
-district(1700,'#b5af9e');cobbles(1700,-5,13,26);building(1700,-9,10,7,9.4,'#9f998c','#39423b','#e0d1b8','#626661');building(1710,-9,8,7,8,'#a2866d','#6a4c45','#cfbd9e');
+district(1700,'#a5a398');
+// North Gower Street-inspired original pavement and carriageway, with a continuous walking surface.
+box(1700,-.008,8.6,46,.025,17.7,'#656b6b');
+box(1700,.025,-2.1,46,.075,6.7,'#b9b2a1');
+for(let row=0;row<6;row++)for(let x=1677.5+(row%2)*.55;x<1723;x+=1.1)
+ box(x,.102,-5.25+row*1.10,1.065,.012,1.065,['#b8b3a6','#c2bbac','#aba89d','#b9b6ad'][(Math.round(x*10)+row*7)%4]);
+for(let x=1677.5;x<1723;x+=1.55)box(x,.064,1.30,1.50,.09,.22,'#a9a59a');
+for(let x=1678;x<1723;x+=4.0)box(x,.022,8.6,1.7,.012,.11,'#d1cbbb');
+building(1700,-9,10,7,9.4,'#9f998c','#39423b','#e0d1b8','#626661');building(1710,-9,8,7,8,'#a2866d','#6a4c45','#cfbd9e');
+// The adjoining Georgian terrace gives the café its street context; no copied façade texture.
+building(1690,-9,8.75,7,9.4,'#a99780','#4c4b42','#d0c4ad');
+for(let x of [1690,1700,1710]){
+ const left=x===1700?1695.3:x-3.85,right=x===1700?1704.7:x+3.85;
+ for(let y=3.15, row=0;y<9.1;y+=.24,row++)for(let xx=left+(row%2)*.31;xx<right;xx+=.62){
+   // Fine mortar only in the solid side piers, avoiding the window glass.
+   if(Math.abs(xx-x)<.48||Math.abs(xx-left)<.42||Math.abs(xx-right)<.42)box(xx,y,-5.408,.57,.018,.026,'#b7afa0');
+ }
+}
 for(let x of [1696,1703]){box(x,0,-5.43,1.4,2.8,.16,'#303832');gothicWindow(x,2.42,-5.27,1.15,.83,'#aaa494','#617d84')}
 face([[1695.1,3.55,-5.17],[1704.8,3.55,-5.17],[1704.8,2.89,-3.48],[1695.1,2.89,-3.48]],'#844f5c');
 box(1700,2.56,-3.38,9.8,.35,.14,'#854b58');for(let i=0;i<15;i++)cyl(1695.3+i*.67,2.45,-3.38,.10,.14,'#b37d83',8,.13);
@@ -980,7 +997,7 @@ box(1700,.015,-4.62,3.4,.06,1.38,'#9d8c77');
 for(let x of [1697.55,1699.25,1701.1])box(x,.45,-5.41,.046,1.87,.06,'#49443b');
 for(let x of [1696.1,1703.5])box(x,3.44,-5.13,.19,.20,.25,'#c2a579');
 
-for(let x of [1696.7,1703.55]){box(x,0,-2.9,.62,.7,.65,'#94714f');ball(x,.95,-2.9,.39,'#67805b')}
+for(let x of [1696.7,1703.55]){box(x,.11,-2.9,.62,.7,.65,'#94714f');ball(x,1.06,-2.9,.39,'#67805b');obstacles.push([x-.39,x+.39,-3.29,-2.51]);}
 box(1700,4.35,-5.21,9.6,.14,.58,'#bcb7a7');for(let x=1695.4;x<1704.8;x+=.31)cyl(x,4.50,-4.97,.036,.76,'#3b443e',8);
 person(1702,-1.5,'#496856','#d0a06d','barista');npc('speedys',1702,-1.5,'Café staff','英伦咖啡师');
 spot('speedys',1700,3.65,-3.0,'☕','Speedy’s Café','神探剧集咖啡店取景地');spot('menu',1697,1.75,-3.0,'','sandwich menu','三明治菜单',true);

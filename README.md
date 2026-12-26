@@ -446,3 +446,8 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 
 ## V10.117 · River Cam learning landing
 - Punting now opens on an original timber landing, connected to a paved bank instead of an out-of-bounds water-level panorama. Walk along the bank and platform without entering the river. The separate River Cam seated viewpoint and its existing study controls remain. Original Cambridge landmark geometry, words, interactions and 26 formal stamps unchanged.
+
+## V10.118 · North Gower Street café
+- Original street geometry distinguishes pavement from the carriageway, adds adjoining terrace and subtle masonry. Existing café vocabulary and lesson are unchanged.
+- Planter collision prevents walking through the existing foreground props; solid building collision is retained.
+- Architecture reference: https://historicengland.org.uk/listing/the-list/list-entry/1322073 (visual study, not an exact street survey).
