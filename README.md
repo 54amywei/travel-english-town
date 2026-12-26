@@ -451,3 +451,8 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 - Original street geometry distinguishes pavement from the carriageway, adds adjoining terrace and subtle masonry. Existing café vocabulary and lesson are unchanged.
 - Planter collision prevents walking through the existing foreground props; solid building collision is retained.
 - Architecture reference: https://historicengland.org.uk/listing/the-list/list-entry/1322073 (visual study, not an exact street survey).
+
+## V10.119 · Round Reading Room
+- Original radial reading desks and brass lamps, book details and ringed carpet; desk and central counter collision now matches the furniture.
+- Existing dome vocabulary marker positioned in the clear portrait area; the existing formal lesson remains unchanged.
+- Reference: British Museum education materials (historical reading room), not a surveyed floor plan.

@@ -958,8 +958,20 @@ for(let i=0;i<N;i++){let a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N;let pt=(ang,r,y)=>[
  face([pt(a,r-.019,y),pt(a+.019,r-.019,y),pt(a+.019,R-.019,Y),pt(a,R-.019,Y)],'#dfc89b');
  if(k===0||k===3)face([pt(a,r-.07,y+.04),pt(b,r-.07,y+.04),pt(b,r-.08,y+.11),pt(a,r-.08,y+.11)],'#d8bf86');}
 }
-cyl(1600,0,0,1.7,.8,'#8e6746',24);cyl(1600,.80,0,1.85,.16,'#b08b62',24);
-for(let i=0;i<8;i++){let a=i*Math.PI/4,x=1600+5.35*Math.cos(a),z=5.35*Math.sin(a);box(x,0,z,2,.82,1.3,'#795b43',a);box(x,.82,z,2.11,.12,1.4,'#ad865d',a);box(x,.95,z,.9,.075,.65,'#d9c8a4',a);cyl(x+.45,.95,z,.055,.45,'#c6a46e',10);box(x+.45,1.4,z,.37,.14,.21,'#516e5b')}
+// Original radial reading desks, carpet ring and joinery; preserve clear walking aisles.
+for(let i=0;i<72;i++){let a=i*Math.PI/36,b=(i+1)*Math.PI/36,pt=(ang,r,y)=>[1600+r*Math.cos(ang),y,r*Math.sin(ang)];
+ face([pt(a,2.05,.009),pt(b,2.05,.009),pt(b,8.75,.009),pt(a,8.75,.009)],i%9===0?'#b7a086':'#c0ad95');
+ for(let [r,R,col] of [[2.2,2.28,'#8e735e'],[7.9,8.0,'#8e735e'],[8.36,8.44,'#a78b6d']])
+  face([pt(a,r,.016),pt(b,r,.016),pt(b,R,.016),pt(a,R,.016)],col);
+}
+cyl(1600,0,0,1.7,.8,'#8e6746',48);cyl(1600,.12,0,1.76,.10,'#a5815c',48);cyl(1600,.80,0,1.85,.16,'#b08b62',48);
+for(let i=0;i<24;i++){let a=i*Math.PI/12;box(1600+1.72*Math.cos(a),.20,1.72*Math.sin(a),.045,.57,.095,'#bd9870',a);}
+for(let i=0;i<8;i++){let a=i*Math.PI/4,x=1600+5.35*Math.cos(a),z=5.35*Math.sin(a),px=(u,v)=>[x+u*Math.cos(a)-v*Math.sin(a),z+u*Math.sin(a)+v*Math.cos(a)];
+ box(x,.025,z,2,.795,1.3,'#795b43',a);box(x,.82,z,2.11,.12,1.4,'#ad865d',a);
+ for(let v of [-.60,.60]){let [xx,zz]=px(0,v);box(xx,.18,zz,1.84,.065,.045,'#ab8058',a);}
+ let [bx,bz]=px(-.23,0);box(bx,.95,bz,.80,.045,.54,'#d9c8a4',a);box(bx,.997,bz,.025,.007,.50,'#a68c68',a);
+ let [lx,lz]=px(.53,0);cyl(lx,.95,lz,.19,.05,'#9b794a',16);cyl(lx,1,lz,.04,.40,'#c6a46e',12);box(lx,1.4,lz,.40,.15,.23,'#516e5b',a);
+}
 person(1602.05,-1.7,'#547166','#b59069','museum');npc('readingroom',1602.05,-1.7,'Reading Room guide','阅览室向导');
 spot('readingroom',1600,4,-3,'📚','Round Reading Room','圆形阅览室');spot('bookshelf',1593,2.1,-4,'','bookshelf','书架',true);spot('dome',1600,10,-4,'','dome','穹顶',true);
 // Sherlock landmark, interpreted as a simple bronze sculpture (not a photograph/face).
@@ -2366,7 +2378,7 @@ if(cultureFocus&&compactLayout&&p.id===currentScene&&Math.abs(cam.yaw)<.33){
 }
 if(cultureFocus&&compactLayout&&p.isWord&&Math.abs(cam.yaw)<.33&&isPortrait()){
  if(currentScene==='museum'&&['stone','porcelain'].includes(p.id)){x=p.id==='stone'?W*.205:W*.795;y=H*.52;}
- if(currentScene==='readingroom'&&p.id==='dome'){x=W*.5;y=H*.25;}
+ if(currentScene==='readingroom'&&p.id==='dome'){x=W*.27;y=H*.35;}
  if(currentScene==='readingroom'&&p.id==='bookshelf'){x=W*.24;y=H*.625;}
  if(currentScene==='speedys'&&p.id==='fc5'){x=W*.73;y=H*.51;}
  if(currentScene==='cafe'&&p.id==='menu'){x=W*.22;y=H*.60;}
@@ -2630,7 +2642,10 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:c===190
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===600&&currentScene==='punting'){const onBank=x>=607.36&&x<=613.45&&z>=-3.10&&z<=21.0,onLanding=x>=601.84&&x<607.36&&z>=17.32&&z<=21.0;if(!onBank&&!onLanding)return false;}if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===600&&currentScene==='punting'){const onBank=x>=607.36&&x<=613.45&&z>=-3.10&&z<=21.0,onLanding=x>=601.84&&x<607.36&&z>=17.32&&z<=21.0;if(!onBank&&!onLanding)return false;}if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600){
+ const r=Math.hypot(x-c,z);if(r>9.05||r<2.09)return false;
+ for(let i=0;i<8;i++){const a=i*Math.PI/4,dx=x-c-5.35*Math.cos(a),dz=z-5.35*Math.sin(a),u=dx*Math.cos(a)+dz*Math.sin(a),v=-dx*Math.sin(a)+dz*Math.cos(a);if(Math.abs(u)<1.30&&Math.abs(v)<.94)return false;}
+ }if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;const ox=cam.x,oz=cam.z;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;
 const eye=isPortrait()?2.05:2.35;
