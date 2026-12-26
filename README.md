@@ -432,3 +432,7 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 ## V10.113 · Heathrow concourse
 - Enclosed the existing arrivals, baggage and rail-learning model with neutral ceiling panels, continuous walls, lights and pedestrian bounds. Terminal-neutral teaching model, not a live airport layout.
 - No new learning chapters or assets; existing official rail references and all 26 stamps retained.
+
+## V10.114 · York magic-shop interior
+- Existing shopping room gets oak ceiling beams, warm static floor-board colouring, leaded windows, side infill and lamps; existing shop staff, display, questions, receipt and real-photo reference remain intact.
+- Shelf and room collision, plus a return marker to the existing Shambles lesson. Original educational interpretation, not an actual shop floorplan. All unique stamps, archive replay and payment training remain local.

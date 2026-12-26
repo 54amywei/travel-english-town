@@ -761,6 +761,72 @@ spot('cambridgecollege',1200,3.65,-6.6,'🎓','Great Gate','剑桥学院');spot(
 // York magic shop and immersive timber-lined interior
 district(1300,'#c1aa85');cobbles(1300,-5,12,26,['#bdad90','#c6b59a','#b2a18a']);
 box(1300,0,-10,24,6.5,.5,'#47352e');box(1288,0,-4,.5,6.5,13,'#5d4435');box(1312,0,-4,.5,6.5,13,'#5d4435');
+// Shambles-inspired independent shop room. Continuous shell: close the
+// previously open sides/rear/roof without reproducing a real shop floorplan.
+const shopL=1287.72,shopR=1312.28,shopN=-10.48,shopS=13.58,shopH=6.75;
+const shopD=shopS-shopN,shopZ=(shopS+shopN)/2;
+box(1300,-.06,shopN,25.03,shopH+.3,.55,'#584436');
+box(shopL,-.06,shopZ,.55,shopH+.3,shopD+.55,'#634b3a');
+box(shopR,-.06,shopZ,.55,shopH+.3,shopD+.55,'#634b3a');
+box(1300,-.06,shopS,25.03,shopH+.3,.55,'#644b39');
+box(1300,shopH,shopZ,25.2,.28,shopD+.75,'#614e3c');
+face([[shopL-.3,shopH,shopN-.3],[shopR+.3,shopH,shopN-.3],[shopR+.3,shopH,shopS+.3],[shopL-.3,shopH,shopS+.3]],'#c8af8f');
+// Staggered floorboards and static ambient contact / pool colours, not real-time lights.
+box(1300,0,shopZ,24.6,.085,24.1,'#806046');
+{
+ const a=1288.04,b=1311.96,c=-10.2,d=13.3,cols=40;
+ const furn=[[1297.35,1302.65,-3.1,-.9],[1288.1,1293.3,-9.8,-8.22],[1293.5,1298.4,-9.8,-8.22],[1301.5,1306.5,-9.8,-8.22],[1306.7,1311.9,-9.8,-8.22]];
+ const db=(x,z,r)=>Math.hypot(Math.max(r[0]-x,0,x-r[1]),Math.max(r[2]-z,0,z-r[3]));
+ function tone(x,z,v){let warm=Math.min(1.2,[1294,1306].reduce((n,u)=>n+Math.exp(-((x-u)**2+(z+4)**2)/32),0));
+  let contact=Math.max(...furn.map(r=>Math.exp(-(db(x,z,r)**2)/.55))),edge=Math.exp(-(Math.min(x-a,b-x,z-c,d-z)**2)/.7),q=1-.17*contact-.09*edge;
+  return [(165+v*2)*q+warm*20,(123+v*1.6)*q+warm*11,(87+v*1.3)*q+warm*3].map(n=>Math.min(1,n/255)).concat(1)}
+ for(let i=0;i<cols;i++){let j=0,z=c;while(z<d-.01){let end=Math.min(d,z+(j?2.6+(i+j)%3*.43:1+.55*(i%4))),x=a+(b-a)*i/cols,X=a+(b-a)*(i+1)/cols;
+  if(end-z>.025){let vs=[[x+.012,.100,end-.010],[X-.012,.100,end-.010],[X-.012,.100,z+.010],[x+.012,.100,z+.010]],vr=((i*17+j*29)%9)-4,vc=vs.map(q=>tone(q[0],q[2],vr)),rgb=[0,1,2].map(k=>Math.round(vc.reduce((n,q)=>n+q[k],0)*255/4));face(vs,'rgb('+rgb.join(',')+')');let f=faces[faces.length-1];f.vertexColours=vc;f.materialOverride=4}
+  z=end;j++;
+ }}
+}
+// Heavy oak transverse beams and small longitudinal ceiling battens.
+for(let z=-9;z<13.5;z+=3.6){
+ box(1300,6.32,z,24.8,.43,.38,'#5c4430');
+ face([[1287.65,6.32,z-.2],[1312.35,6.32,z-.2],[1312.35,6.32,z+.2],[1287.65,6.32,z+.2]],'#735039');
+}
+for(let x=1289;x<1312;x+=2.1){box(x,6.59,shopZ,.14,.19,shopD,'#876649');face([[x-.08,6.59,shopN],[x+.08,6.59,shopN],[x+.08,6.59,shopS],[x-.08,6.59,shopS]],'#94704e')}
+for(let side of [-1,1]){
+ const x=1300+12.0*side;
+ // Infilled panels, rails and exposed timber direction visible from the interior.
+ for(let z=-7.6;z<13;z+=4.22){
+  box(x-side*.19,1.22,z,.13,4.74,3.96,'#bb9d77');
+  box(x-side*.29,3.63,z,.09,.14,4.06,'#6c4d34');
+  box(x-side*.28,1.14,z,.11,.16,4.06,'#785739');
+  box(x-side*.28,1.21,z-1.98,.12,4.75,.18,'#674b34');
+  let w=x-side*.38;
+  face([[w,3.76,z-1.87],[w,3.76,z-1.62],[w,5.85,z+1.57],[w,5.85,z+1.86]],'#79583c');
+  face([[w,3.76,z+1.87],[w,3.76,z+1.62],[w,5.85,z-1.57],[w,5.85,z-1.86]],'#79583c');
+ }
+ box(x-side*.15,0,shopZ,.17,.17,shopD,'#472f25');
+}
+// Leaded display windows, carved door and warm panes at entrance.
+for(let x of [1292.3,1307.7]){
+ box(x,.40,13.22,6.4,4.75,.20,'#584235');
+ box(x,1.12,13.08,5.75,3.40,.18,'#baa680');
+ box(x,1.17,12.96,5.4,3.29,.11,'#728385');
+ for(let j=-2;j<=2;j++)box(x+j*1.05,1.17,12.86,.085,3.26,.11,'#5b493a');
+ for(let y of [1.19,2.26,3.34,4.42])box(x,y,12.86,5.6,.10,.11,'#5b493a');
+ box(x,.28,12.91,6.13,.72,.21,'#745238');
+}
+box(1300,.08,13.06,2.92,4.65,.28,'#5d4230');box(1300,.18,12.89,2.68,4.25,.16,'#795637');
+box(1300,2.25,12.77,2.28,1.85,.13,'#8b8c73');box(1300,2.31,12.68,.10,1.72,.10,'#624a33');
+for(let y of [2.28,3.14,4.05])box(1300,y,12.68,2.28,.09,.10,'#624a33');
+box(1300,.43,12.76,2.27,1.46,.11,'#916943');ball(1301.08,1.75,12.63,.11,'#d6ad62');
+box(1300,4.70,13.00,3.56,.35,.35,'#67482f');
+for(let x of [1294,1306])for(let z of [-3.8,5.8]){
+ cyl(x,5.32,z,.032,1.30,'#463b2c',10);cyl(x,5.27,z,.17,.12,'#98743c',14);
+ cyl(x,4.82,z,.38,.46,'#ba8e50',16,.18);cyl(x,4.77,z,.40,.055,'#d2a66a',16);
+ const disk=[];for(let j=0;j<16;j++){let t=j*Math.PI/8;disk.push([x+.36*Math.cos(t),4.80,z+.36*Math.sin(t)])}face(disk,'#f6ddb0');
+}
+// Keep original display and payment paths; add only a return marker for the existing alley.
+spot('yorkalley',1300,2.72,12.56,'','Back to the Shambles','返回约克古巷');
+for(let x of [1291,1296,1304,1309])obstacles.push([x-2.27,x+2.27,-9.84,-8.24]);
 for(let x of [1291,1296,1304,1309]){box(x,.8,-9.55,4.5,4.45,.42,'#755334');for(let y of [1.0,2.15,3.25,4.37]){box(x,y,-9.1,4.52,.12,.95,'#a37b49');for(let j=0;j<5;j++){let xx=x-1.65+j*.78;box(xx,y+.15,-8.72,.46,.48+(j%3)*.12,.34,['#594337','#4b6553','#8b4644','#c3a46d'][j%4]);box(xx,y+.46,-8.53,.23,.04,.03,'#d9b774')}}}
 box(1300,0,-2,5.0,1.22,1.8,'#714c36');box(1300,1.23,-2,5.15,.16,1.9,'#a67b52');
 for(let i=0;i<6;i++){let x=1297.9+i*.81;box(x,1.4,-1.9,.6,.12,.35,'#d1b483');box(x,1.55,-1.94,.07,.43,.07,'#5d3b2b')}
@@ -2480,7 +2546,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:21;
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,1900,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
