@@ -496,3 +496,6 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 
 - Original low woven-hazel fence, wildflowers and mounted apple-tree sign inspired by Trinity’s reimagined garden: https://www.trin.cam.ac.uk/news/john-rays-garden-reimagined/ . The garden remains a study impression, not a surveyed replica. Protect the planted bed and guide from walk-through; preserve surrounding route and 26 formal stamps.
 - Give the narrow and short-landscape existing Great Gate, guide and apple-tree learning targets room around controls.
+
+### V10.129 optional lesson audio status
+Guard asynchronous pack status by the initiating request and lesson element. Late results cannot affect another optional or formal lesson. Existing playback, assets, 26 stamps and certificate are unchanged.
