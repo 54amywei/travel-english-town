@@ -428,3 +428,7 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 
 - Adds a cut-and-cover-inspired vaulted enclosure, warm stone arches, tiled rear wall and suspended light fixtures to the existing original Baker Street learning space, not an exact station layout.
 - Prevents walking through benches and outside the platform walls without moving the original signage, station staff, or English mission.
+
+## V10.113 · Heathrow concourse
+- Enclosed the existing arrivals, baggage and rail-learning model with neutral ceiling panels, continuous walls, lights and pedestrian bounds. Terminal-neutral teaching model, not a live airport layout.
+- No new learning chapters or assets; existing official rail references and all 26 stamps retained.

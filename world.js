@@ -895,6 +895,47 @@ box(1820.54,2.65,-1.5,.12,.10,23,'#d2dedc');
 box(1820.54,0,-1.5,.16,.26,23,'#657a84');
 for(let x of [1786,1793,1800,1807,1814]){cyl(x,0,-4,.28,7.5,'#a4adb0',16);box(x,7.4,-4,.64,.23,.7,'#d7dedb');obstacles.push([x-.28,x+.28,-4.28,-3.72])}
 for(let z=-13;z<=10;z+=3.4){box(1801.5,7.7,z,38.5,.22,.22,'#a5b9c0');box(1801.5,7.47,z,35.5,.11,.16,'#ecede3')}
+// Terminal-neutral enclosed concourse, retaining original three learning zones.
+const hallL=1780.60,hallR=1820.70,hallBack=20.60,hallFront=-13.05,hallW=hallR-hallL,hallD=hallBack-hallFront,hallX=(hallL+hallR)/2,hallZ=(hallFront+hallBack)/2;
+// A continuous acoustic-panel ceiling, with recessed neutral fixtures and seams.
+box(hallX,7.63,hallZ,hallW+.42,.19,hallD+.38,'#b6c6c9');
+for(let z=-10;z<20;z+=3.4){
+ box(hallX,7.52,z,hallW,.065,.065,'#829aa3');
+ for(let x of [1786,1794,1802,1810,1817]){
+  box(x,7.36,z,3.05,.16,.56,'#728891');
+  box(x,7.33,z,2.88,.06,.42,'#f2f2dc');
+ }
+}
+// The original north and east glazing remain visible; neutral panels enclose
+// the unbuilt west, rear, and the east extension behind the wayfinding board.
+box(hallL,0,hallZ,.20,7.83,hallD,'#a1b8be');
+box(hallR,0,15.05,.22,7.83,11.12,'#99b0b9');
+box(hallX,0,hallBack,hallW+.12,7.83,.22,'#9eb4bd');
+box(hallX,-.06,hallFront-.08,hallW+.60,7.91,.52,'#a7bfc7');
+box(hallR+.08,-.06,hallZ,.38,7.91,hallD+.52,'#93b4bd');
+box(hallL-.05,-.06,hallZ,.35,7.91,hallD+.52,'#a1b8be');
+box(hallX,-.06,hallBack+.06,hallW+.6,7.91,.35,'#9eb4bd');
+for(let x of [1780.76,1819.24])box(x,0,hallFront,1.86,7.83,.42,'#b7cbd0');
+for(let z=hallFront+.7;z<hallBack;z+=3){
+ box(hallL+.13,0,z,.14,7.8,.13,'#d3dedf');
+ box(hallL+.16,1.0,z,.12,.10,2.84,'#829ba6');
+}
+for(let z=10.6;z<hallBack;z+=2.5){box(hallR-.14,0,z,.13,7.8,.13,'#d2dedc');box(hallR-.15,1.0,z,.1,.10,2.35,'#829ba6')}
+for(let x=1782;x<1819;x+=3.2){
+ box(x,0,hallBack-.15,.13,7.81,.16,'#d2dedc');
+ box(x,1.0,hallBack-.17,3.05,.1,.13,'#829ba6');
+}
+box(hallX,0,hallBack-.20,hallW,.23,.18,'#707f85');
+box(hallL+.18,0,hallZ,.17,.23,hallD,'#707f85');
+box(hallR-.18,0,15.05,.17,.23,11.1,'#707f85');
+// Architectural panels only; do not imply a particular terminal or live gate.
+for(let x of [1785,1797,1809,1817]){
+ box(x,.34,hallBack-.23,2.75,3.45,.12,'#607c89');
+ box(x,.46,hallBack-.31,2.49,3.12,.06,'#8ba8b3');
+ box(x,.52,hallBack-.36,.09,2.99,.04,'#c0cdd0');
+ box(x,3.43,hallBack-.36,2.45,.085,.04,'#cad8d8');
+}
+
 // Compact two-line arrival signage with a separate interactive marker above it.
 box(1794,4.92,-6.85,10.4,1.03,.10,'#293f58');
 frontSign(1794,5.56,-6.73,'LONDON HEATHROW (LHR)',.39,'#f8e7b9');
@@ -2439,7 +2480,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:21;
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,1900,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
