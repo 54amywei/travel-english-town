@@ -393,3 +393,8 @@ The final release gate also guards an asynchronous replay status callback when t
 ## V10.105 · Astra Big Ben
 
 The original Elizabeth Tower educational placeholder is retained as a loading and Canvas fallback. The original Blender-generated 96 m tower is integrated as a 306 KB distance LOD and a 1.08 MB close-reading LOD in the existing WebGL context; no external model/texture fetch. The fixed 10:10 observation camera shows all four faces, supports returning to the same riverbank pose, and remains separate from the abstract time quiz. No new stamp or learning record.
+
+
+## V10.106 · York folklore clue
+
+Optional 3D historical-cultural clue in York Magical Alley: find a horseshoe, identify the object and distinguish a historical folk belief from a prediction. The original 3D prop is illustrative rather than a specific York artifact. Includes a non-WebGL observation option, a short English phrase, and an [English Heritage source](https://www.english-heritage.org.uk/visit/inspire-me/historical-ways-to-protect-against-evil-spirits). No new formal lesson, stamp, certificate condition, personal data, or payment. Existing 26-stamp progression is unchanged.

@@ -770,6 +770,23 @@ for(let z of [-11,-5,1,7]){for(const d of [-1,1]){
 }}
 for(const d of [-1,1])for(let z=-12;z<=9;z+=3.2){let x=1500+d*1.97;box(x,6.75,z,.28,.17,3.2,'#443c35');}
 
+// Optional English folklore object: original teaching prop, not a claim about a particular York shop.
+const YORK_FOLKLORE={x:1501.92,y:3.02,z:6.56};
+{
+ const {x,y,z}=YORK_FOLKLORE;
+ box(x+.15,y+.36,z-.09,.48,.09,.10,'#514435'); // bracket meets the right-hand exterior wall
+ box(x,y-.41,z-.07,.79,.81,.09,'#bea581');
+ for(let j=-3;j<=3;j++)box(x+j*.10,y-.38,z-.012,.017,.75,.008,'#9b7759');
+ const r=.325,ri=.235,n=24,lo=.86*Math.PI,hi=2.14*Math.PI;
+ const pt=(a,k,h)=>[x+k*Math.cos(a),y+k*Math.sin(a),z+h];
+ for(let j=0;j<n;j++){let a=lo+(hi-lo)*j/n,b=lo+(hi-lo)*(j+1)/n;
+  const a0=pt(a,r,.035),a1=pt(a,ri,.035),b0=pt(b,r,.035),b1=pt(b,ri,.035),a2=pt(a,r,.095),a3=pt(a,ri,.095),b2=pt(b,r,.095),b3=pt(b,ri,.095);
+  face([a2,b2,b3,a3],['#555b5e','#5f6566','#51595e'][j%3]);face([a0,b0,b2,a2],'#303638');face([a1,a3,b3,b1],'#3c4244');face([a0,a1,b1,b0],'#353b3c');
+  if(j===0)face([a0,a2,a3,a1],'#5e6263');if(j===n-1)face([b0,b1,b3,b2],'#4e5355');
+  if([3,6,9,15,18,21].includes(j)){const t=(a+b)/2,u=pt(t,(r+ri)/2,.103);box(u[0],u[1]-.019,u[2],.038,.038,.012,'#a1a6a4');}
+ }
+ spot('folklore-horseshoe',x,y,z+.11,'','Look closer','观察历史小物件',true);
+}
 person(1501.0,-3.5,'#625345','#c1a075','shop');npc('yorkalley',1501.0,-3.5,'Street guide','魔法小巷问路');
 spot('shopping',1498.4,-0+2.6,1,'🪄','Wand shop','进去购物');spot('restaurant',1501.7,2.25,-1.4,'🍽️','Tavern','去吃午餐');spot('yorkalley',1500,4.15,-11,'✨','Explore the Shambles','约克古巷');spot('yorkmarket',1500,2.20,-10.5,'','Shambles Market','走到约克集市');
 // Circular Reading Room: azure radial dome cells, fine gold outlines, annular shelves.
@@ -1470,7 +1487,7 @@ spot('camturing',2598,4.8,6.9,'🎓','King’s College','图灵与计算思维')
 for(let a of [[-.66,3.24,3.63],[.58,3.52,3.69],[-.17,3.82,3.60],[.98,3.13,3.55]]){ball(1207+a[0],a[1],a[2],.16,'#b43c35');jointTube([1207+a[0],a[1]+.12,a[2]],[1207+a[0]+.04,a[1]+.24,a[2]-.03],.018,.014,'#694b33',6)}
 spot('camnewton',1207,5.05,2,'🍎','Newton study','苹果与重力');
 
-const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);el.onclick=()=>{if(!started)begin();if(p.isWord)window.openWord(p);else {if(!p.npc)window.goTo(p.id);window.openLesson(p.id);if(p.npc)window.enterNPC?.(p)}};lab.append(el);return el});
+const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.id==='folklore-horseshoe'?'<span>🔎 Look closer</span>':p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);el.onclick=()=>{if(!started)begin();if(p.isWord)window.openWord(p);else {if(!p.npc)window.goTo(p.id);window.openLesson(p.id);if(p.npc)window.enterNPC?.(p)}};lab.append(el);return el});
 
 // ROWAN: original field-guide fox, reusable independent 3D mesh.
 // Forest wool, amber fur, linen scarf and study journal; no licensed character assets.
@@ -1684,7 +1701,7 @@ function createGPU(){
  gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  gl.uniform3f(uni.eye,cam.x,cam.y,cam.z);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0);gl.uniform4f(uni.rowanAnim,0,1,0,0);gl.uniform4f(uni.direction,Math.cos(cam.yaw),Math.sin(cam.yaw),Math.cos(cam.pitch),Math.sin(cam.pitch));
  gl.uniform2f(uni.focal,2*F/W,2*F/H);gl.uniform3f(uni.mist,festive?.66:.79,festive?.71:.85,festive?.77:.86);
- const district=Math.round(cam.x/100)*100,ready=astra?.sync(district,astraClockPixels(),!!clockObservation);
+ const district=Math.round(cam.x/100)*100,ready=astra?.sync(district,district===900?astraClockPixels():0,!!clockObservation);
  const m=meshFor(district);gl.depthMask(true);gl.disable(gl.BLEND);draw(m?.[0]);
  if(astra){const old=mesh.get(ASTRA_OLD_GROUP);if(district===900&&!ready)draw(meshFor(ASTRA_OLD_GROUP)?.[0]);else if(old){for(const part of old)gl.deleteBuffer(part.buffer);mesh.delete(ASTRA_OLD_GROUP)}
   if(ready)astra.draw(cam,[2*F/W,2*F/H],[festive?.66:.79,festive?.71:.85,festive?.77:.86]);
@@ -1815,9 +1832,11 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
  }
  return Number(b[0].id===currentScene)-Number(a[0].id===currentScene)||(yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus?Number(a[0].npc===true)-Number(b[0].npc===true):0)
  }):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];
+ if(p.id==='folklore-horseshoe'&&(currentScene!=='yorkalley'||Math.hypot(p.x-cam.x,p.z-cam.z)>6.8)){el.style.display='none';return;}
  if(!memoryWords.checked&&archiveWords.has(p.id)){el.style.display='none';return;}
  el.classList.toggle("airport-word-compact",ordinaryAirport&&H<300&&p.id==="fc1");const windsorShort=coastalFocus&&compactLayout&&!isPortrait()&&H<300&&currentScene==="windsor"&&!activeGuideFrame&&isAtOpeningPose()&&["Windsor Castle","Christmas Broadcast","St George’s Chapel"].includes(p.english);el.classList.toggle("windsor-short-card",windsorShort);if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);
-// In the square opening view keep the Museum task just above its physical lettering.
+ if(p.id==='folklore-horseshoe'){y+=Math.max(52,Math.min(84,F*.43/v[2]+26));}
+ // In the square opening view keep the Museum task just above its physical lettering.
 if(compactLayout&&currentScene===null&&openingTurn<.30&&openingDistance<5&&p.id==='museum'&&p.english==='Museum'){
  const sign=view([0,6.07,-13.37]);if(sign[2]>1.5)y=Math.min(y,project(sign)[1]-(H<510?45:74));
 }
@@ -2308,4 +2327,5 @@ document.querySelector('#photoToLesson').onclick=()=>{document.querySelector('#p
 
 document.querySelector('#reset').onclick=()=>{if(clockObservation)exitClockObservation(false);clearManualInput();if(!started)begin();currentScene=null;window.closeRouteMap();window.syncSceneRail();document.querySelector('#places').scrollTo({left:0,behavior:'instant'});setZoom(1);sceneTools(null);const square={x:0,z:18,yaw:0,pitch:.035,eye:2.15};if(Math.abs(cam.x)>50){cam.x=square.x;cam.z=square.z;cam.yaw=square.yaw;cam.pitch=square.pitch;cam.y=square.eye;dest=null;}else dest=square;document.querySelector('#locName').textContent='Bloomsbury Square';dirty=true};
 document.querySelector('#map').onclick=()=>{let m=document.querySelector('#mapPanel');if(!m.hidden){window.closeRouteMap(true);return;}m.hidden=false;window.syncModalFocus();document.querySelector('#map').setAttribute('aria-expanded','true');document.querySelector('#closeMap').focus({preventScroll:true});};document.querySelector('#closeMap').onclick=()=>window.closeRouteMap(true);
+window.seekYorkFolklore=()=>{if(currentScene!=='yorkalley')window.goTo('yorkalley');clearManualInput();dest=null;Object.assign(cam,{x:1499.60,y:2.15,z:10.7,yaw:.50,pitch:-.12});setZoom(1);dirty=true;};
 window.worldDebug={cam,faces,points,render,goTo:window.goTo,astraClockRects,astraClockPixels,get rowan(){return guidePose?{...guidePose,walking:guideWalking}:null},get renderer(){return gpu?'WebGL (depth-buffered)':'Canvas perspective fallback'},stats:performanceStats,benchmark,cancelBenchmark,setQuality};

@@ -140,7 +140,7 @@ function bindClockLab(){
  }
  d.addEventListener('toggle',()=>{if(d.open)clockStarted=true});bind();
 }
-function bindExtras(id){if(id==='landmarks')bindClockLab();if(id==='hotel')bindBreakfast();if(id==='hiking'){body.querySelector('#seaBreeze')?.addEventListener('click',playSea);body.querySelector('#coastWeather')?.addEventListener('click',()=>{stopSea();listen('Is it windy today? Should we check the tide times?',.87)});}
+function bindExtras(id){if(id==='yorkalley'){body.querySelector('#folkloreSeek')?.addEventListener('click',()=>{closeLesson();window.seekYorkFolklore?.()});body.querySelector('#folkloreRead')?.addEventListener('click',()=>openYorkFolklore(true));}if(id==='landmarks')bindClockLab();if(id==='hotel')bindBreakfast();if(id==='hiking'){body.querySelector('#seaBreeze')?.addEventListener('click',playSea);body.querySelector('#coastWeather')?.addEventListener('click',()=>{stopSea();listen('Is it windy today? Should we check the tide times?',.87)});}
 
  const memoryToggle=body.querySelector('[data-memory-words]');
  if(memoryToggle){
@@ -414,7 +414,30 @@ async function recordPractice(btn){
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAudio();body.querySelector('#recorded')?.pause();if(recButton){clearRecord();recordFeedback('录音已中断，返回后可重新开始。')}else audioState('已暂停 · 返回后点击播放');}});
 function openLesson(id){if(id==='studylibrary'){openStudyLibrary();return;}if(id==='pronunciation'){openPronunciation();return;}if(['camriver','camturing','camnewton'].includes(id)){openCamWalk(id);return;}if(['poetscorner','poetsausten','poetsshakespeare'].includes(id)){openPoetsWalk(id);return;}if(['artchair','artsun','artmonet'].includes(id)){openArtWalk(id);return;}if(id==='magicplatform'){openMagicPlatform();return;}if(id==='windsor'){openWindsor();return;}if(id==='nottingbook'){openNottingBook();return;}if(id==='nottinghill'){openNottingHill();return;}if(id==='airport')id='immigration';if(!lessons[id])return;rememberMission(id);stopAudio();clearRecord();current=id;phase='demo';stepIndex=0;correctCount=0;selected=null;readCount=0;showLessonSheet();document.querySelector('#lessonTag').textContent=category[id]+' · TRAVEL ENGLISH';document.querySelector('#lessonTitle').textContent=lessons[id].emoji+' '+lessons[id].en+' · '+lessons[id].zh;renderLesson();primeAudio(id);state();lesson.scrollTop=0}
 window.openLesson=openLesson;
+function folkloreSketch(){return '<svg class="folklore-sketch" viewBox="0 0 240 190" role="img" aria-label="U形深灰金属器，有六颗小钉孔"><defs><linearGradient id="ironPatina" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8d989a"/><stop offset=".45" stop-color="#3b474d"/><stop offset="1" stop-color="#687478"/></linearGradient></defs><rect x="18" y="12" width="204" height="166" rx="12" fill="#cfb58b"/><path d="M60 37 C27 104 67 157 120 157 C173 157 213 104 180 37 L158 49 C180 105 153 133 120 133 C87 133 60 105 82 49 Z" fill="url(#ironPatina)" stroke="#303b3e" stroke-width="3"/>'+[[56,76],[64,104],[87,132],[153,132],[176,104],[184,76]].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="7" height="10" rx="1" fill="#d7c59c"/>').join('')+'</svg>'}
+function openYorkFolklore(accessible=false){
+ stopAudio();clearRecord();current=null;showLessonSheet();
+ document.querySelector('#lessonTag').textContent='YORK · FOLKLORE FIELD NOTE';
+ document.querySelector('#lessonTitle').textContent='A lucky find · 古街文化彩蛋';
+ let stage=0;
+ const src='https://www.english-heritage.org.uk/visit/inspire-me/historical-ways-to-protect-against-evil-spirits';
+ const question=(heading,prompt,opts)=>'<h3 tabindex="-1" id="folkloreQuestion">'+heading+'</h3><p>'+prompt+'</p><div class="folklore-options">'+opts.map(([a,b],i)=>'<button class="secondary full" data-folk-answer="'+i+'"><b>'+a+'</b><small>'+b+'</small></button>').join('')+'</div><p id="folkloreFeedback" class="resource-note" role="status" aria-live="polite">先观察，再选择。</p>';
+ function render(){
+  const base='<section class="folklore-note"><div class="memory-label">OPTIONAL DISCOVERY · '+(stage===2?'COMPLETE':stage===1?'02 / 02':'01 / 02')+'</div>';
+  const note='<p class="resource-note">原创研学道具，非真实约克某门店文物。文化观察题不会改变正式印章，也不会预测运气。</p>';
+  const read='<button class="secondary full" data-folk-audio="It’s a horseshoe. Some people once hung horseshoes above doors for good luck.">🔊 设备朗读 · 英语例句</button><p class="audio-status" id="audioStatus" role="status">可点击设备朗读；也可直接朗读文字。</p>';
+  if(stage===0){body.innerHTML=base+'<p>'+(accessible?'观察这个 U 形教学道具。':'你发现了贴在木架上的历史小物件！')+'</p>'+folkloreSketch()+question('What is it?','看形状，说出它是什么。',[['A key','一把钥匙'],['A horseshoe','一枚马蹄铁'],['A bell','一口钟']])+note+'</section>';}
+  else if(stage===1){body.innerHTML=base+'<p class="folklore-win">✓ It’s a horseshoe. 马蹄铁原本用于保护马蹄。</p>'+question('Which is a tradition?','在英国历史上，有些人把马蹄铁挂在门上，寄托对好运的愿望。请选择表达传统民俗、而不是预测结果的英文。',[['It always makes people rich.','它总能让人发财。'],['Some people hung it above doors for good luck.','有些人曾把它挂在门上祈求好运。'],['It can tell the future.','它可以预知未来。']])+note+'</section>';}
+  else{body.innerHTML=base+'<h3 tabindex="-1" id="folkloreQuestion">发现完成！ Folk belief, not a prediction.</h3><p>英国历史中的马蹄铁常被视作好运象征。它是历史民俗，不是改变命运的证据。</p><div class="bubble"><b>It’s a horseshoe.</b><p>Some people once hung horseshoes above doors for good luck.</p><small>这是马蹄铁。有些人曾把它挂在门上，寄托好运愿望。</small></div>'+read+'<a class="secondary full folklore-source" href="'+src+'" target="_blank" rel="noopener noreferrer">English Heritage · 英国遗产委员会资料 ↗</a>'+note+'<button class="primary full" id="folkloreDone">返回约克古街</button><button class="secondary full" id="folkloreRestart">再玩一次</button></section>';}
+  body.querySelectorAll('[data-folk-answer]').forEach(btn=>btn.onclick=()=>{if(Number(btn.dataset.folkAnswer)!==1){body.querySelector('#folkloreFeedback').textContent=stage===0?'再看形状：它有 U 形弧线和钉孔。Try again.':'再想想：民俗是人们过去的做法，而不是必然发生的结果。';return;}stage++;render();focusLearningPart(lesson,'#folkloreQuestion',true);});
+  body.querySelector('[data-folk-audio]')?.addEventListener('click',e=>listen(e.currentTarget.dataset.folkAudio,.83));
+  body.querySelector('#folkloreDone')?.addEventListener('click',closeLesson);
+  body.querySelector('#folkloreRestart')?.addEventListener('click',()=>{stage=0;stopAudio();render();focusLearningPart(lesson,'#folkloreQuestion',true)});
+ }
+ render();lesson.scrollTop=0;
+}
 window.openWord=(p)=>{
+ if(p.id==='folklore-horseshoe'){openYorkFolklore(false);return;}
  stopAudio();clearRecord();current=null;showLessonSheet();
  // Preserve display casing; prefer the exact existing lowercase recording when available.
  const lower=p.english.toLowerCase(),audioText=clipPath(p.english)?p.english:clipPath(lower)?lower:p.english;
@@ -1164,7 +1187,7 @@ function officialMemory(id){
  if(id==='airporttrain')return '<section class="welcome-card"><div class="memory-label">HEATHROW · GETTING TO CENTRAL LONDON</div><h3>Which train should I take?</h3><p>跟随 TRAINS / UNDERGROUND 标识，按照实际航站楼和目的地选择。此为模拟英语研学场景。</p><div class="heathrow-options"><div><b>Heathrow Express</b><small>前往 Paddington（帕丁顿站）</small></div><div><b>Elizabeth line</b><small>前往伦敦多处市中心车站</small></div><div><b>Piccadilly line</b><small>伦敦地铁，蓝色线路</small></div></div><p class="muted">节假日与工程施工可能影响列车安排。<a href="https://www.heathrow.com/transport-and-directions/getting-to-central-london" target="_blank" rel="noopener noreferrer">查看希思罗官方交通与实时提示</a>。</p></section>';
  if(id==='gallery')return turnerQuest()+'<section class="official-memory"><h3>走进艺术观察室</h3><p>看梵高的黄色椅子、向日葵、莫奈的睡莲池，再用英文描述颜色和画面。</p><button class="primary full" data-scene-jump="artchair">🎨 进入 3D 艺术观察室</button></section>'+'<div class="official-memory"><div class="memory-label">艺术与音乐 · 国内拓展</div><p>周杰伦《最伟大的作品》把音乐与艺术相连。它是艺术文化拓展，不是本馆实景记录。</p><a href="https://www.bilibili.com/video/BV1ua411p7iA/" target="_blank" rel="noopener noreferrer">▶ B站 · 杰威尔音乐官方 MV</a></div>';
  if(id==='landmarks'||id==='towerbridge')return (id==='landmarks'?clockLab():'')+photoCard(id)+'<div class="official-memory"><div class="memory-label">从英语课本走进地球 Online</div><p>先找出大本钟、双塔桥与泰晤士河，再用英语问路、拍照和描绘现场。</p><p>音乐文化彩蛋：周杰伦《大笨钟》官方 MV 与伦敦地标，一起走进诺丁山。</p><button class="secondary full" data-scene-jump="nottinghill">🎶 前往诺丁山 Citywalk</button></div>';
- if(id==='yorkalley')return photoCard(id)+'<div class="official-memory"><div class="memory-label">YORK · MAGICAL ALLEY</div><p>沿石板路找一找魔杖铺。试着用英语问路，再听向导说该在哪里左转。</p></div>';
+ if(id==='yorkalley')return photoCard(id)+'<div class="official-memory"><div class="memory-label">YORK · MAGICAL ALLEY</div><p>沿石板路找一找魔杖铺。试着用英语问路，再听向导说该在哪里左转。</p></div><section class="folklore-note"><div class="memory-label">BONUS · 文化彩蛋</div><h3>约克古街 · 好运小物件</h3><p>在街巷门旁找到一件 U 形铁器，辨认它是什么，并听懂一个英国民俗故事。</p><button class="primary full" id="folkloreSeek">走进街巷，寻找线索 →</button><button class="secondary full" id="folkloreRead">直接观察线索（无障碍）</button><small>选学 · 约1分钟 · 不增加正式研学印章</small></section>';
  if(id==='christmas')return photoCard(id)+'<div class="official-memory"><div class="memory-label">YORK · MAGICAL WINTER STUDY TOUR</div><p>沿约克古街寻三枚魔法线索：寻找魔杖、包装圣诞礼物、购买热巧克力。完成全部情境题，点亮专属徽章。出行时请查看实际集市营业信息。</p><button class="secondary full" data-scene-jump="windsor">🏰 温莎城堡与女王圣诞致辞</button></div>';
  return photoCard(id);
 }
