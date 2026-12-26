@@ -443,3 +443,6 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 
 ## V10.116 · New Year streets and preserved Christmas memories
 - Ordinary scenes default to everyday architecture without seasonal wreaths, wrapped gifts or holiday-only strings; the existing memory toggle restores the original decor, words and snow. Dedicated York Christmas and Windsor learning scenes retain their seasonal setting. Both WebGL and Canvas use the same visibility rule; district meshes retain a capped cache. No new stamps, data, media, or external assets.
+
+## V10.117 · River Cam learning landing
+- Punting now opens on an original timber landing, connected to a paved bank instead of an out-of-bounds water-level panorama. Walk along the bank and platform without entering the river. The separate River Cam seated viewpoint and its existing study controls remain. Original Cambridge landmark geometry, words, interactions and 26 formal stamps unchanged.
