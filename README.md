@@ -363,3 +363,7 @@ Stop simulated sea ambience on the shared stop path, stop it and pause (not eras
 
 ## V10.98 · Direction controls
 - Keyboard and assistive-technology activation of the existing direction buttons now takes one bounded, collision-checked step; normal held pointer movement is unchanged.
+
+## V10.99 · British Museum walking boundaries
+
+- Match the three existing display plinths and the circular Great Court rotunda to walking collision; preserve inter-display aisles, lessons, audio and camera framing.
