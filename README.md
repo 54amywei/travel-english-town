@@ -465,3 +465,8 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 ## V10.121 · York market stalls
 - Extend the original cobbled approach through the walking area; differentiate existing gift, tea and produce stalls with original canvas, merchandise and static contact shading. Restore the existing market wayfinding hotspot at short landscape heights. No new routes or tasks.
 - Market context: https://visityork.org/history-of-york-market (original interpretation, not a site survey).
+
+## V10.122 · Pharmacy storefront
+- Refine the existing generic shopfront with an original green cross, neutral window display, glazed door and paving. Preserve existing help/pharmacy content, not a real pharmacy or medical product offer.
+- Prevent walking through the pharmacist while preserving the doorway and both lesson hotspots.
+- Context: https://www.nhs.uk/nhs-services/pharmacies/how-pharmacies-can-help/

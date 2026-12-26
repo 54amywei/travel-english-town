@@ -154,6 +154,32 @@ building(-13,-15,8.5,7,7.9,'#b47e63','#3b685f');
 building(13,-15,8.5,7,7.9,'#c9b798','#7a473d');frontSign(13,2.46,-11.12,'THE LONDON HOTEL',.34);
 building(-22,-13,7,7,7.6,'#b5a589','#8b403a');frontSign(-22,2.47,-9.13,'MARKET',.46);
 building(22,-13,7,7,7.4,'#9eada4','#335f64');frontSign(22,2.47,-9.13,'PHARMACY',.39);
+// The existing pharmacy is an unbranded learning storefront: window display,
+// recognisable green cross and stone threshold, without medicine names or claims.
+const phZ=-9.0,phCream='#d9d8c5',phGreen='#39726c';
+for(const x of [20.45,23.8]){
+ box(x,.45,phZ,1.82,1.36,.025,'#a4bdb5');
+ for(const y of [.71,1.12,1.52]){
+  box(x,y,phZ+.045,1.78,.045,.085,'#f0e3bd');
+  for(let k=0;k<5;k++){let q=x-.67+k*.32,hh=.16+.055*((k+Math.round(y*10))%3);box(q,y+.045,phZ+.078,.18,hh,.095,['#d9d2ac','#b2c8bf','#e5e1cf'][k%3]);}
+ }
+ for(const dx of [-.90,.90])box(x+dx,.44,phZ+.14,.065,1.40,.065,phCream);
+ box(x,1.84,phZ+.14,1.86,.065,.065,phCream);
+ box(x,.43,phZ+.14,1.86,.065,.065,phCream);
+}
+box(22,.13,phZ+.01,1.05,1.94,.07,'#355952');
+box(22,.85,phZ+.056,.83,1.05,.026,'#6e9290');
+box(22,1.33,phZ+.094,.86,.042,.045,phCream);
+box(21.67,1.01,phZ+.11,.066,.18,.055,'#c4b48b');
+box(22,.05,-8.82,1.45,.095,.50,'#9d998b');
+box(24.72,2.84,phZ,.72,.72,.24,'#e4e4d3');
+box(24.72,2.95,phZ+.135,.19,.50,.045,phGreen);
+box(24.72,3.105,phZ+.135,.50,.19,.045,phGreen);
+for(let ix=0;ix<10;ix++)for(let iz=0;iz<6;iz++){
+ const xx=18.05+ix*.79,zz=-9+iz*.64,col=['#b9b4a4','#c4bdad','#ada99a'][(ix+iz)%3];
+ face([[xx,.037,zz],[xx+.76,.037,zz],[xx+.76,.037,zz+.61],[xx,.037,zz+.61]],col);
+}
+
 // British Museum-inspired classical portico
 box(0,0,-19,16,6.5,8,'#c7c1aa');box(0,.03,-13.65,15.5,.32,4.1,'#b4ae9b');box(0,.34,-14.0,14.8,.32,3.35,'#d2cbb5');box(0,.66,-14.3,14,.32,2.65,'#d9d4c2');
 for(let x=-6.4;x<=6.5;x+=1.6){cyl(x,.97,-14.1,.48,.24,'#b5b4a6',12);cyl(x,1.2,-14.1,.31,4.25,'#e1ddd0',10,.27);cyl(x,5.45,-14.1,.43,.25,'#d0cbbb',12)}
@@ -519,6 +545,8 @@ function npc(id,x,z,name,role,emoji='💬'){points.push({id,x,y:3.22,z,emoji,eng
 person(-18,8,'#364e70','#d8a975','security');npc('immigration',-18,8,'Border officer','入境官 · 对话','💬');
 person(-21,8,'#768b74','#ba865e','station');npc('baggage',-21,8,'Airport staff','行李服务员 · 对话');
 person(23.7,-7,'#607869','#e9b57a','museum');npc('emergency',23.7,-7,'Pharmacist','药店人员 · 对话');
+// Preserve walking space around the pharmacist but stop the camera passing through them.
+obstacles.push([23.36,24.04,-7.22,-6.75]);shadow(23.7,-7,.38,.27);
 // Car-hire lesson: a compact original pick-up office and parked vehicle in the existing square.
 box(-24,0,8,5.2,.15,4.0,'#b9b5a7');
 box(-24,0,7.0,4.7,2.65,1.55,'#8a9d95');
