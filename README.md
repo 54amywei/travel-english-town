@@ -482,3 +482,7 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 ## V10.125 · Study journal calendar dates
 - Date new stamps using the learner's device calendar day instead of UTC; the backup fallback for legacy undated stamps follows the same rule. Keep existing dates and strict imported-date validation unchanged.
 - Validate last landmark chapter, 25/26 lock → 26/26 certificate, reload, replay and local-day rollover in positive/negative timezone fixtures.
+
+## V10.126 · Heathrow baggage reclaim polish
+
+- Original belt edging, suspended practice belt signage and parked luggage trolley; collision footprints for baggage staff and trolley. Real airport guide: https://www.heathrow.com/arrivals/baggage-reclaim . The static practice belt number is not a live assignment. No new lesson, route, audio or external asset.

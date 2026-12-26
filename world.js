@@ -1166,8 +1166,35 @@ for(let i=0;i<5;i++){let x=1805.6+i*1.68,z=-2.65,h=[.69,.59,.78,.63,.71][i],c=['
 }
 for(let x=1805.05;x<1813;x+=.18)box(x,.708,.91,.032,.018,.35,'#63737b');
 box(1809,.60,1.34,8.8,.065,.10,'#a0afa9');
-plaque(1809,3.3,-3.6,7,.55,'#30475b','BAGGAGE RECLAIM  ·  5',.28);
+box(1809,3.16,-3.62,5.65,.065,.14,'#8296a0');
+// A readable, terminal-neutral carousel: slatted belt edges and a suspended
+// information board. The number is a practice belt, not a live allocation.
+for(let x=1804.75;x<1813.3;x+=.18){
+ for(let z of [-3.14,1.12])box(x,.71,z,.025,.032,.27,'#77898e');
+}
+box(1809,3.18,-3.62,5.65,.92,.14,'#344957');
+for(let x of [1806.52,1811.48])box(x,4.10,-3.62,.065,3.48,.065,'#758992');
+frontSign(1809,3.75,-3.53,'BAGGAGE RECLAIM',.34,'#f4de98');
+frontSign(1809,3.42,-3.53,'BELT 5',.30,'#e9ece2');
+// One parked airport trolley: an original tubular metal frame, tray and wheels.
+const trolleyX=1813.0,trolleyZ=3.2;
+box(trolleyX,.19,trolleyZ,.64,.065,1.12,'#9babaf');
+for(let z of [trolleyZ-.41,trolleyZ+.41])for(let x of [trolleyX-.265,trolleyX+.265]){
+ cyl(x,0,z,.11,.17,'#394347',12);
+ box(x,.15,z,.075,.14,.075,'#626f77');
+}
+for(let x of [trolleyX-.29,trolleyX+.29]){
+ box(x,.21,trolleyZ,.048,.045,1.12,'#c2d0d3');
+ box(x,.26,trolleyZ+.46,.055,.86,.055,'#b7c8cc');
+ box(x,.26,trolleyZ-.48,.055,.36,.055,'#b7c8cc');
+}
+box(trolleyX,1.09,trolleyZ+.46,.66,.075,.065,'#344c56');
+box(trolleyX,.59,trolleyZ-.48,.65,.055,.055,'#b7c8cc');
+for(let i=0;i<5;i++)box(trolleyX-.24+i*.12,.26,trolleyZ,.025,.035,1.04,'#bccacc');
+obstacles.push([trolleyX-.34,trolleyX+.34,trolleyZ-.59,trolleyZ+.59]);
 person(1805.6,2.0,'#406271','#cfa878','station');npc('baggage',1805.6,2.0,'Baggage staff','行李服务');
+// The nearby staff member was visible but had no collision footprint.
+obstacles.push([1805.12,1806.08,1.70,2.32]);
 friendlyStaff(1794,2.1,'#415571','#cfa878');npc('immigration',1794,2.1,'Border officer','入境官');
 // A freestanding arrivals-to-rail directory, with a frame rather than floating boards.
 for(let x of [1814.25,1819.75]){box(x,0,6.37,.13,4.36,.14,'#667c84');box(x,0,6.37,.48,.09,.46,'#829092')}
