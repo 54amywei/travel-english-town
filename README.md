@@ -502,3 +502,6 @@ Guard asynchronous pack status by the initiating request and lesson element. Lat
 
 ### V10.130 King’s College study desk
 Mount the original Turing study board to supported furniture, refine the existing numbered tiles and prevent walking through the guide. Preserve the existing task marker in short landscape. Historical reference: https://turingarchive.kings.cam.ac.uk/about-alan-turing (Turing entered King’s in 1931). The desk is fictional learning furniture. No changes to formal stamps.
+
+### V10.131 York Shambles frontage
+Original panelled door, small-pane shop windows, timber shelf and brace details inspired by the street’s surviving shelf tradition (https://visityork.org/business-directory/category/shambles). The modern shopfronts are fictional. Prevent walking through window shelves or the guide; restore the primary short-landscape street marker; preserve all route and stamp rules.

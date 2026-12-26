@@ -1045,6 +1045,44 @@ for(const d of [-1,1]){
   for(let z of [-10,-4,2,8]){box(x-d*3.55,0,z,.13,3.57,.14,'#433c33');}
   for(let z of [-9,-1,7]){box(x-d*2.94,0,z,1.05,2.45,1.82,'#46574c')}
 }
+// Shambles-inspired shopfronts: modern small-paned windows and surviving
+// timber shelf tradition. Original geometry, not a recreation of any real shop.
+for(const d of [-1,1]){
+ const wall=1500+d*2.25,faceX=wall-d*.13,wood=d===-1?'#6d5140':'#46574b';
+ for(let z of [-6.1,3.7,9.35]){
+  box(faceX,.45,z,.26,2.19,1.92,wood);
+  box(faceX-d*.15,.79,z,.07,1.59,1.57,'#253f43');
+  for(let a of [-.50,0,.50])for(let b of [1.02,1.53,2.04]){
+   box(faceX-d*.20,b,z+a,.035,.39,.435,(a===0&&b===1.53)?'#bfa479':'#72817e');
+   if(b===2.04)box(faceX-d*.222,b+.10,z+a+.07,.012,.035,.29,'#c8d0bc');
+  }
+  for(let q of [-.75,-.25,.25,.75])box(faceX-d*.235,.78,z+q,.065,1.67,.053,wood);
+  for(let y of [.81,1.29,1.80,2.30])box(faceX-d*.235,y,z,.065,.053,1.57,wood);
+  // Shelves support the windows and remain part of the walking collision.
+  box(wall-d*.28,.64,z,.60,.13,2.0,'#9b805a');
+  for(let q of [-.72,.72]){
+   box(wall-d*.23,.46,z+q,.21,.20,.13,'#674d39');
+   ribbon([wall-d*.36,.60,z+q],[wall-d*.10,.37,z+q],.085,'#71563e');
+  }
+  const inner=wall-d*.58;
+  obstacles.push([Math.min(wall,inner),Math.max(wall,inner),z-1.01,z+1.01]);
+  box(faceX-d*.08,2.57,z,.22,.18,2.03,'#594637');
+ }
+ for(let z of [-9,-1,7]){
+  // Panelled street doors; existing door leaf remains the substrate.
+  const door=wall-d*.27;
+  for(let y of [.15,2.37])box(door,y,z,.095,.14,1.62,wood);
+  for(let q of [-.78,.78])box(door,.15,z+q,.095,2.26,.10,wood);
+  for(let y of [.53,1.31])for(let q of [-.39,.39])box(door-d*.065,y,z+q,.065,.56,.62,'#53685d');
+  box(door-d*.11,1.12,z+.60,.08,.10,.11,'#bea371');
+ }
+ // Diagonal braces make the upper rendered panels read as timber framing.
+ for(let z of [-12.4,-6.5,-.6,5.3]){
+  const x=wall-d*.41;
+  ribbon([x,3.56,z],[x,5.4,z+.74],.13,'#564333');
+  ribbon([x,3.56,z+1.48],[x,5.4,z+.74],.13,'#564333');
+ }
+}
 // stone alley lantern, cathedral-like gateway and medieval street depth
 box(1500,0,-15,6.4,7,1.4,'#a09279');gothicWindow(1500,.4,-14.2,3.25,5.4,'#c7b699','#566259');
 for(let z of [-7,1,9]){for(let x of [1497.9,1502.1]){box(x,3.18,z,.29,.10,.11,'#48433b');box(x,2.8,z,.31,.38,.28,'#e7bc65');roof(x,3.18,z,.45,.45,.18,'#514639')}}
@@ -1085,7 +1123,7 @@ const YORK_FOLKLORE={x:1501.92,y:3.02,z:6.56};
  }
  spot('folklore-horseshoe',x,y,z+.11,'','Look closer','观察历史小物件',true);
 }
-person(1501.0,-3.5,'#625345','#c1a075','shop');npc('yorkalley',1501.0,-3.5,'Street guide','魔法小巷问路');
+obstacles.push([1500.66,1501.34,-3.84,-3.16]);person(1501.0,-3.5,'#625345','#c1a075','shop');npc('yorkalley',1501.0,-3.5,'Street guide','魔法小巷问路');
 spot('shopping',1498.4,-0+2.6,1,'🪄','Wand shop','进去购物');spot('restaurant',1501.7,2.25,-1.4,'🍽️','Tavern','去吃午餐');spot('yorkalley',1500,4.15,-11,'✨','Explore the Shambles','约克古巷');spot('yorkmarket',1500,2.20,-10.5,'','Shambles Market','走到约克集市');
 // Circular Reading Room: azure radial dome cells, fine gold outlines, annular shelves.
 district(1600,'#d3c5a7');const domeR=10.8, N=36;
@@ -2708,9 +2746,11 @@ if(coastalFocus&&compactLayout){
 if(yorkFocus&&compactLayout){
  const portrait=isPortrait();
  if(currentScene==='yorkalley'){
-  if(p.id==='yorkalley'&&!p.npc){x=W*(portrait?.26:.5);y=H*(portrait?.34:.40);}
+  const short=!portrait&&H<360&&!activeGuideFrame&&isAtOpeningPose();
+  if(p.id==='yorkalley'&&!p.npc){x=W*(portrait?.26:short?.42:.5);y=H*(portrait?.34:short?.29:.40);}
   if(p.id==='christmas'){x=W*(portrait?.25:.30);y=H*(portrait?.58:.59);}
-  if(p.id==='yorkalley'&&p.npc){x=W*(portrait?.76:.70);y=H*(portrait?.49:.59);}
+  if(p.id==='yorkalley'&&p.npc){x=W*(portrait?.76:short?.73:.70);y=H*(portrait?.49:short?.55:.59);}
+  if(short&&p.id==='shopping'){x=W*.42;y=H*.58;}
  }
  if(currentScene==='shopping'){
   if(p.id==='shopping'&&!p.npc){x=W*(portrait?.24:.32);y=H*(portrait?.40:.43);}
