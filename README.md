@@ -456,3 +456,8 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 - Original radial reading desks and brass lamps, book details and ringed carpet; desk and central counter collision now matches the furniture.
 - Existing dome vocabulary marker positioned in the clear portrait area; the existing formal lesson remains unchanged.
 - Reference: British Museum education materials (historical reading room), not a surveyed floor plan.
+
+## V10.120 · West End theatre frontage
+- Original canopy underside, warm trim and lights, framed ticket window, sidewalk and carriageway. Existing ticket-office learning and formal theatre lesson are unchanged.
+- Ticket booth collision and landscape box office label corrected.
+- Architecture reference: https://historicengland.org.uk/listing/the-list/list-entry/1236175 (study model, not a venue or street survey).

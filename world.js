@@ -873,16 +873,38 @@ spot('shopping',1300,2.5,-0.8,'🪄','Choose your wand','魔杖商店');spot('no
 spot('scarf',1306,2.7,-8.3,'','scarf','围巾',true);
 plaque(500,1.65,1.8,3.4,.8,'#775334','FISH & CHIPS  ·  PIE',.21);spot('shopping',507,3.7,-3.8,'🪄','Wand shop','进入魔杖店');
 // London West End theatre: angled corner, dark curved marquee, rows of art-deco windows.
-district(1400,'#8e918e');cobbles(1400,-6,8,27,['#b0a999','#b9b2a4','#a29d91']);
+district(1400,'#8e918e');
+// Original Shaftesbury Avenue-inspired paved frontage and roadway; no real road-layout claim.
+box(1400,-.007,12,46,.022,22,'#59616a');
+box(1400,.018,-2.0,46,.074,9.6,'#b2ab9c');
+for(let row=0;row<9;row++)for(let x=1377.5+(row%2)*.5;x<1423;x+=1.0)
+ box(x,.094,-6.55+row*1.05,.967,.012,1.015,['#afa99e','#bdb6a9','#a49e95','#b6afa4'][(Math.round(x*10)+row*7)%4]);
+for(let x=1377.5;x<1423;x+=1.4)box(x,.05,2.92,1.36,.10,.24,'#a6a39b');
+for(let x=1378;x<1422;x+=4.3)box(x,.018,11.0,1.9,.012,.11,'#b7b2a0');
 box(1400,0,-11,12.7,8.9,8,'#474b4c');box(1400,2.7,-6.92,12.7,1.08,.24,'#142e52');frontSign(1400,3.24,-6.73,'SONDHEIM THEATRE',.40,'#f1d9a2');
 for(let x=1395;x<=1405;x+=1.55){for(let y of [5.9,7.35]){box(x,y,-6.91,1.35,1.16,.1,'#455b6d');box(x,y+.10,-6.78,1.14,.97,.04,'#73909c');box(x,y+.57,-6.72,1.13,.055,.04,'#bec2b6')}}
 let marquee=[[-6.6,-7],[-4.3,-6.42],[0,-6.12],[4.3,-6.42],[6.6,-7]];
 for(let i=0;i<marquee.length-1;i++){let [a,z]=marquee[i],[b,Z]=marquee[i+1];face([[1400+a,3.9,z],[1400+b,3.9,Z],[1400+b,5.78,Z],[1400+a,5.78,z]],'#23416a');face([[1400+a,3.86,z+.07],[1400+b,3.86,Z+.07],[1400+b,3.62,Z+.07],[1400+a,3.62,z+.07]],'#ab4749')}
 frontSign(1400,4.97,-5.99,'Les Misérables',.64,'#f2e4c6');frontSign(1400,4.25,-5.98,'WEST END MUSICAL',.23,'#e2cfad');
-for(let x=1394.1;x<=1406;x+=.52)ball(x,3.61,-6.21,.06,'#ffdda1');
+// Continuous canopy underside, warm edge lights and bronze metal window framing.
+for(let i=0;i<marquee.length-1;i++){let [a,z]=marquee[i],[b,Z]=marquee[i+1];
+ const A=1400+a,B=1400+b;
+ face([[A,3.58,-7.02],[B,3.58,-7.02],[B,3.58,Z+.11],[A,3.58,z+.11]],'#d3b486');
+ face([[A,5.78,-7.03],[B,5.78,-7.03],[B,5.78,Z],[A,5.78,z]],'#263446');
+ face([[A,5.63,z+.018],[B,5.63,Z+.018],[B,5.77,Z+.018],[A,5.77,z+.018]],'#ac8954');
+ for(let u=.09;u<1;u+=.12){const x=A+(B-A)*u,zz=z+(Z-z)*u;ball(x,3.59,zz+.06,.065,'#ffdda1',8);}
+}
+for(let x=1395;x<=1405;x+=1.55)for(let y of [5.9,7.35]){
+ box(x,y-.085,-6.72,1.33,.095,.12,'#a49277');box(x,y+1.12,-6.73,1.33,.07,.10,'#a49277');
+ box(x,y+.10,-6.70,.045,.97,.035,'#b7aa91');
+}
+for(let x of [1394.1,1398.25,1401.75,1405.8])box(x,.05,-6.72,.20,2.55,.28,'#b2976b');
 for(let x of [1396.5,1400,1403.5]){box(x,.12,-6.91,2.2,2.5,.16,'#192b3b');box(x,.30,-6.76,1.9,2.06,.04,'#536675');box(x,1.3,-6.70,1.8,.075,.08,'#cfb16d')}
 building(1388,-10,10,7.5,10.0,'#b5b2a2','#614a46','#ddceb5','#686964');building(1412,-10,10,7.6,10.8,'#996d5a','#405c57','#ccab89','#555b5c');
-box(1406,0,-3.6,2.4,2.5,1.4,'#303d50');plaque(1406,2.12,-2.83,2.2,.43,'#263c5b','BOX OFFICE',.25);
+box(1406,.10,-3.6,2.4,2.5,1.4,'#303d50');plaque(1406,2.22,-2.83,2.2,.43,'#263c5b','BOX OFFICE',.25);
+box(1406,.91,-2.84,1.90,1.20,.09,'#b0a37e');box(1406,1.025,-2.76,1.68,.98,.035,'#435665');
+box(1406,1.62,-2.72,1.68,.05,.045,'#e5ba76');box(1406,.95,-2.63,2.12,.13,.38,'#c2a56d');
+box(1406,2.60,-3.60,2.52,.13,1.52,'#b39765');obstacles.push([1404.75,1407.25,-4.36,-2.44]);
 person(1404,-1,'#374e64','#cca173','hotel');npc('theatre',1404,-1,'Theatre usher','剧院引导员');
 spot('theatre',1400,4.15,-5.8,'🎭','Les Misérables','伦敦西区音乐剧');spot('boxoffice',1406,2.9,-2.7,'','box office','售票处',true);
 
@@ -2431,8 +2453,8 @@ if(stationFocus&&compactLayout){
  }
  if(currentScene==='theatre'){
   if(p.id==='theatre'&&!p.npc){x=W*(portrait?.25:.33);y=H*(portrait?.32:.47);}
-  if(p.id==='theatre'&&p.npc){x=W*(portrait?.76:.73);y=H*(portrait?.43:.56);}
-  if(p.id==='boxoffice'){x=W*(portrait?.77:.64);y=H*(portrait?.57:.70);}
+  if(p.id==='theatre'&&p.npc){x=W*(portrait?.76:H<360?.78:.73);y=H*(portrait?.43:.56);}
+  if(p.id==='boxoffice'){x=W*(portrait?.77:H<360?.54:.64);y=H*(portrait?.57:H<360?.44:.70);}
  }
  if(currentScene==='bakerplatform'){
   if(p.id==='bakerplatform'&&!p.npc){x=W*(portrait?.26:.33);y=H*(portrait?.36:.44);}
