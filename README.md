@@ -423,3 +423,8 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 
 - Adds an original steel-ribbed station canopy, side and rear wall panels, filtered daylight and overhead luminaires to the existing photo-prop scene. Preserves the brick wall, luggage and existing optional English mission, not a mapped replica.
 - Restricts walking within the rendered concourse; preserves the same three-step photo mission and 840×1000 PNG postcard.
+
+## V10.112 · Baker Street platform vault
+
+- Adds a cut-and-cover-inspired vaulted enclosure, warm stone arches, tiled rear wall and suspended light fixtures to the existing original Baker Street learning space, not an exact station layout.
+- Prevents walking through benches and outside the platform walls without moving the original signage, station staff, or English mission.
