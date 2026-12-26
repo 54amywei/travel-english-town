@@ -408,3 +408,8 @@ Repair the missing interior-facing front wall of the original Notting Hill teach
 ## V10.108 · Bookshop ceiling and static warm floor shading
 
 Seal the original shop ceiling gap in all directions, correctly attach the pendant lamps, add wood trim and joinery, and replace the square tiles with staggered directional wood planks. The floor uses a static per-vertex warm light and contact-colour approximation, not physically traced GI or real-time lighting; the same native WebGL stride and draw batching are retained, with average colour for Canvas fallback. Existing room boundaries, door, lessons, and 26 stamps are unchanged.
+
+## V10.109 · Art study room enclosure
+
+- Encloses the original National Gallery-inspired relief learning room with a light-panel ceiling, rear wall and decorated return door, rather than an open sky. No change to the three reliefs or lesson content.
+- Adds a return marker to the existing National Gallery lesson and keeps walking within walls. All 26 stamp rules remain unchanged.

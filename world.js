@@ -1329,6 +1329,42 @@ district(2400,'#b08e67');
 for(let z=-6;z<20;z+=.65)for(let x=2383;x<2417;x+=2.4){let a=x+((Math.round(z*10)&1)?.45:0);face([[a,.024,z],[a+2.33,.024,z],[a+2.33,.024,z+.60],[a,.024,z+.60]],['#b2916d','#bc9a72','#a88664','#c3a27b'][(Math.round(x*10+z*10)+50000)%4]);}
 box(2400,0,-6.7,34,12.6,.6,'#45615a');box(2400,7.40,-6.26,34,.28,.31,'#c5b497');box(2400,7.7,-6.28,34,4.8,.14,'#d2c8af');for(let x of [2388,2394,2400,2406,2412]){box(x,8.0,-6.04,4.0,3.0,.12,'#b6aa8d');box(x,8.12,-5.97,3.75,2.74,.10,'#d8cdb5');box(x,9.43,-5.90,3.6,.058,.045,'#b8aa8f');}
 box(2383,0,3,.5,12.6,20,'#50665e');box(2417,0,3,.5,12.6,20,'#50665e');
+// Enclosed, original gallery interior. Opaque ceiling and clerestory-inspired
+// lighting panels are authored geometry, not a surveyed museum reconstruction.
+box(2400,0,13.1,34.8,12.6,.65,'#45615a');
+face([[2382.6,12.45,-7.2],[2382.6,12.45,13.45],[2417.4,12.45,13.45],[2417.4,12.45,-7.2]],'#d7cfb9');
+for(const y of [.12,1.05,6.57,7.02,11.8,12.25]){
+ box(2400,y,12.72,34,.16,.28,'#b5a588');
+}
+for(const x of [2383.45,2416.55]){
+ box(x,11.95,3,.46,.30,20,'#b9aa90');box(x,12.23,3,.70,.22,20,'#ded4bd');
+}
+for(const x of [2390,2400,2410]){
+ // Downward-facing opaque light surface with shadow line and moulded surround.
+ box(x,12.17,2.6,7.45,.28,11.9,'#aa9b80');
+ face([[x-3.72,12.17,-3.35],[x-3.72,12.17,8.55],[x+3.72,12.17,8.55],[x+3.72,12.17,-3.35]],'#b7a98c');
+ face([[x-3.35,12.12,-2.95],[x-3.35,12.12,8.15],[x+3.35,12.12,8.15],[x+3.35,12.12,-2.95]],'#f3e9cd');
+ for(const dx of [-3.39,3.39])box(x+dx,12.01,2.6,.10,.20,11.25,'#b8a479');
+ for(const zz of [-2.96,.74,4.45,8.16])box(x,12.01,zz,6.8,.16,.085,'#c6b797');
+}
+// A legible return door, connected to the pre-existing National Gallery lesson.
+for(const x of [2386.5,2393,2407,2413.5]){
+ box(x,1.25,12.72,4.6,4.8,.15,'#708176');
+ box(x,1.46,12.60,4.22,4.37,.10,'#536f65');
+}
+box(2400,.11,12.70,5.00,6.48,.24,'#c4b391');
+box(2400,.14,12.52,4.55,6.06,.20,'#543e30');
+for(const x of [2398.87,2401.13]){
+ box(x,.18,12.40,2.10,5.88,.14,'#785443');
+ for(const y of [.5,3.25]){
+  box(x,y,12.29,1.70,2.34,.12,'#a17a57');
+  box(x,y+.13,12.19,1.44,2.08,.08,'#694938');
+ }
+}
+for(const x of [2399.76,2400.24])box(x,2.65,12.10,.13,.29,.13,'#ddc187');
+box(2400,6.25,12.56,5.42,.40,.36,'#d0c0a0');
+frontSign(2400,6.90,12.50,'GALLERY EXIT',.43,'#ece0c4');
+
 for(let yy of [.12,1.05,6.57,7.02]){box(2400,yy,-6.32,34,.14,.20,'#b5a588');for(let xx of [2383.35,2416.65])box(xx,yy,3,.22,.14,20,'#b5a588')}
 for(let x of [2384,2395,2405,2416]){box(x,.2,-6.15,.42,6.66,.56,'#728478');box(x,6.34,-6.12,.78,.25,.64,'#c7b899');box(x,.12,-6.05,.76,.24,.72,'#a6a28b');}
 for(let x of [2390,2400,2410]){
@@ -1383,6 +1419,7 @@ plaque(2400,6.48,-5.97,8.7,.46,'#324b45','ART & COLOUR · LEARNING ROOM',.23,'#e
 spot('artchair',2390,4.9,-5.30,'🪑','Chair','梵高的椅子');
 spot('artsun',2400,4.9,-5.30,'🌻','Sunflowers','向日葵');
 spot('artmonet',2410,4.9,-5.30,'🌿','Water-Lily Pond','睡莲池');
+spot('gallery',2400,3.4,12.50,'','Return to National Gallery','返回国家美术馆');
 obstacles.push([2383,2417,-7.1,-5.45],[2382.5,2383.75,-6.4,13],[2416.25,2417.5,-6.4,13],[2392.2,2395.8,2.0,3.3],[2404.2,2407.8,2.0,3.3]);
 
 // Westminster Abbey Poets' Corner study room: original, interpretive Gothic architecture.
@@ -2250,7 +2287,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:21;
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,1900,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
