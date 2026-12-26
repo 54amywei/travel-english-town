@@ -383,3 +383,9 @@ Stop simulated sea ambience on the shared stop path, stop it and pause (not eras
 ## V10.103 · Sync dialogue lines to actual media time
 
 - Keep the original recordings and cue timestamps. Follow the media clock at visible playback frames for full-dialogue highlighting, with timeupdate fallback, cancel when stopped, finished, hidden, or switched to another activity.
+
+## V10.104 · 2027 New Year journey
+
+A new responsive, travel-photo-led landing page, Rowan guide and four familiar destination tiles. Christmas lessons and commemorative stamps remain accessible as seasonal memories; the 26-stamp completion gate and the existing anonymous feedback/wish flows are unchanged. Existing photos and audio are retained.
+
+The final release gate also guards an asynchronous replay status callback when the learner leaves the page, retaining the recording and preventing a stale playing label.

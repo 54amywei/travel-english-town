@@ -1,0 +1,238 @@
+/* Local candidate. The existing scene shell takes over when begin() hides #intro. */
+.trip-icon {width:1.25em;height:1.25em;flex:none;display:block}
+#versionCheck .round {background:#142d4e;box-shadow:none}
+.round svg {width:100%;height:100%}
+#progress {display:flex;align-items:center;gap:4px}
+body:has(.uk-home:not([hidden])) {
+  --page-edge:max(4vw,(100% - 1120px)/2);
+  --paper:#fcfaf4;
+  --ink:#132e50;
+  --serif:Georgia,'Songti SC','STSong','Noto Serif CJK SC',serif;
+  background:var(--paper);
+}
+body:has(.uk-home:not([hidden])) header {
+  background:var(--paper);box-shadow:none;color:var(--ink);padding-inline:var(--page-edge);gap:10px
+}
+body:has(.uk-home:not([hidden])) header button {min-height:44px;color:var(--ink)}
+body:has(.uk-home:not([hidden])) .version-check[data-state=current] #versionStatus {color:#435774}
+body:has(.uk-home:not([hidden])) #progress {margin-left:auto;background:#e4ebf4;color:var(--ink)}
+body:has(.uk-home:not([hidden])) #deviceCheck {background:transparent;border:1px solid #b7c4d4;color:var(--ink)}
+#world:has(.uk-home:not([hidden])) :is(.topbar,#places,.controls,#sceneTools,#labels,#scene,.gpu-scene,#gesture) {visibility:hidden;pointer-events:none}
+#world #intro.uk-home {
+  inset:0;width:100%;height:100%;max-width:none;max-height:none;transform:none;
+  background:var(--paper);color:var(--ink);text-align:left;margin:0;padding:0 var(--page-edge) 0;
+  border:0;box-shadow:none;border-radius:0;display:block;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;container-type:size
+}
+#world #intro.uk-home[hidden] {display:none!important}
+.trip-wrap {max-width:1120px;margin:auto}
+.trip-wrap :is(button,a,summary) {touch-action:manipulation;min-height:44px;min-width:44px}
+.trip-wrap :is(button,a,summary):focus-visible,
+body:has(.uk-home:not([hidden])) header button:focus-visible {outline:3px solid #145292;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.trip-hero {
+  isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;
+  background:#122746;color:white;min-height:clamp(355px,54cqh,495px);border-radius:26px;
+  padding:clamp(24px,4cqh,44px) 6%
+}
+.trip-photo {position:absolute;inset:0 0 0 auto;width:70%;height:100%;object-fit:cover;object-position:50% 47%;z-index:-2}
+.trip-hero::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#0a1d3a 0%,#102847 30%,rgba(11,31,62,.85) 40%,transparent 66%),
+             linear-gradient(0deg,rgba(24,32,28,.33),transparent 50%);
+}
+.trip-pin,.trip-kicker,#world #intro.uk-home #start,.trip-heading,#homeMap,.trip-links>*,
+#world #intro.uk-home #homeGuide span {display:flex;align-items:center;justify-content:center}
+.trip-kicker {color:#ffda88;gap:.6em;font-weight:650;justify-content:flex-start;letter-spacing:.06em;font-size:17px}
+.trip-kicker .trip-icon {width:1.6em;height:1.6em}
+.trip-pin {position:absolute;top:22px;right:24px;gap:5px;background:#0c2140e5;border:1px solid #ffffff42;color:#fff8e6;font-size:12px;font-weight:550;border-radius:30px;padding:6px 12px}
+.trip-copy {width:46%}
+#world #intro.uk-home h1 {font:700 clamp(40px,5.4cqw,68px)/1.22 var(--serif);letter-spacing:.01em;color:#fffbec;margin:16px 0}
+#world #intro.uk-home .trip-example {font-size:clamp(15px,1.6cqw,18px);line-height:1.6;color:#f7f6e6;margin:0 0 clamp(18px,3cqh,30px)}
+#world #intro.uk-home #start {
+  width:max-content;max-width:100%;min-height:56px;gap:30px;justify-content:space-between;
+  padding:10px 24px 10px 28px;border-radius:50px;font-size:18px;letter-spacing:.04em;
+  background:#ffd171;color:#102340;box-shadow:0 4px 20px #061b1830
+}
+.trip-station {font-size:14px;line-height:1.55;margin-top:12px;color:#fff6df;overflow-wrap:anywhere}
+#homeResumeHint:not(:empty) {display:block;font-size:.92em;color:#e8edf6}
+#world #intro.uk-home #homeGuide {
+  position:absolute;bottom:7%;right:3%;display:flex;flex-direction:column;align-items:center;
+  background:none;border:0;padding:0;margin:0;width:clamp(135px,19cqw,205px);font-size:15px;
+  color:#152f52;font-weight:700;line-height:1.25;isolation:isolate;border-radius:18px
+}
+#homeGuide .rowan {width:100%;height:auto;display:block;filter:drop-shadow(0 4px 5px #241a1460)}
+.rowan-head {transform-origin:52% 62%}
+#world #intro.uk-home #homeGuide span {position:relative;margin-top:-6%;box-shadow:0 4px 16px #142e2840;background:#fff9e8;min-height:44px;padding:4px 16px;gap:9px;border-radius:30px;white-space:nowrap}
+.trip-heading {justify-content:space-between;gap:4px;margin:clamp(6px,2cqh,21px) 0 clamp(6px,1.2cqh,14px)}
+.trip-heading h2 {font:700 clamp(21px,2.4cqw,28px)/1.2 var(--serif);margin:0}
+#homeMap {gap:8px;background:transparent;font-weight:650;font-size:14px;color:#23466a;padding:0 3px 0 9px}
+#homeMap svg:last-child {width:1.1em}
+.uk-home .featured-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4cqw,18px)}
+.uk-home .journey-tile {
+  display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;
+  border-radius:18px;min-height:clamp(120px,18.5cqh,164px);padding:13px 0 13px clamp(12px,1.55cqw,20px);
+  box-shadow:inset 0 0 0 1px #1424180d;border:0
+}
+.uk-home .tile-london {color:#48351c;background:linear-gradient(128deg,#ffe4a0,#efbe62)}
+.uk-home .tile-york {color:#fff7db;background:linear-gradient(135deg,#993d46,#692133)}
+.uk-home .tile-coast {color:#123d50;background:linear-gradient(130deg,#ccebf3,#93cedc)}
+.uk-home .tile-notting {color:#183d34;background:linear-gradient(135deg,#dcebd6,#abd2ae)}
+.uk-home .tile-copy {gap:6px;align-self:center}
+.uk-home .tile-copy small {margin:0 0 3px;font:700 clamp(10px,1.05cqw,12px)/1.15 Georgia,serif;letter-spacing:.08em;opacity:1}
+.uk-home .tile-copy b {font-size:clamp(14px,1.8cqw,21px);letter-spacing:-.03em;line-height:1.3}
+.uk-home .tile-copy>span {max-width:none;font-size:clamp(12px,1.2cqw,14px);opacity:1}
+.uk-home .tile-art {position:static;align-self:end;justify-self:end;display:block;width:100%;max-width:min(13cqh,116px);height:auto;margin-bottom:-11px}
+.uk-home .tile-arrow {top:12px;right:14px;opacity:1;font:500 17px/1 system-ui}
+.trip-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:6px;border-block:1px solid #cdd7e0;margin-top:clamp(12px,2.5cqh,24px)}
+#world #intro.uk-home .trip-links :is(#libraryStart,#setupProfile,#wishPool) {order:0}
+.trip-links>* {position:relative;background:none;font-size:15px;font-weight:650;gap:10px;color:#1c395a;padding:0;text-decoration:none;line-height:1.25}
+.trip-links>*+*::before {content:"";width:1px;height:50%;background:#c4cfdc;position:absolute;left:0}
+.trip-links .trip-icon {height:1.45em;width:1.45em}
+.trip-links a svg {color:#93601c}
+.uk-home .trip-more .home-explore {background:transparent;border:none;padding:0;text-align:center;max-width:700px;margin:0 auto}
+.uk-home .trip-more summary {font-size:13px;line-height:1.5;min-height:44px;padding:12px 0;color:#405672}
+.uk-home #homeExplore :is(small,.intro-sub) {color:#4e6056}
+#world #intro.uk-home #homeHow {margin:12px auto;font-size:13px}
+#world #intro.uk-home .home-destinations button,#closeMap {min-height:44px}
+#world:has(.uk-home:not([hidden])) #mapPanel:not([hidden]) {
+  inset:8px 0 auto 0;max-width:min(480px,95%);width:100%;margin:auto;
+  max-height:calc(100% - 16px);display:flex;flex-direction:column;box-shadow:0 0 0 100vmax #0c211c80
+}
+#world:has(.uk-home:not([hidden])) #mapList {overflow:auto;min-height:0;overscroll-behavior:contain}
+#world:has(.uk-home:not([hidden])) #mapPanel h3 {font-size:18px}
+#world:has(.uk-home:not([hidden])) #mapPanel p {color:#435a50}
+#world:has(.uk-home:not([hidden])) #mapList button {min-height:44px}
+
+@media(max-width:650px){
+  body:has(.uk-home:not([hidden])) {--page-edge:3.6vw}
+  body:has(.uk-home:not([hidden])) header {gap:5px}
+  body:has(.uk-home:not([hidden])) #progress {gap:3px;font-size:12px}
+  body:has(.uk-home:not([hidden])) #deviceCheck {padding:6px}
+}
+@container (max-width:820px) {
+  .trip-hero {min-height:clamp(264px,48cqh,410px);padding:18px 5.2%;border-radius:20px}
+  .trip-photo {width:100%;object-position:50% 43%;left:14%}
+  .trip-hero::before {background:linear-gradient(90deg,#071a38fa 1%,#0b2548da 46%,#0a2142b9 58%,#12223b08 71%),linear-gradient(0deg,#09251fd6,transparent 53%)}
+  .trip-copy {width:63%}
+  .trip-kicker {font-size:clamp(13px,3.5cqw,16px);gap:5px;letter-spacing:.025em}
+  .trip-pin {font-size:11px;top:13px;right:12px;padding:5px 9px;gap:4px}
+  #world #intro.uk-home h1 {font-size:clamp(25px,8.5cqw,46px);margin:clamp(8px,1.55cqh,15px) 0 8px;line-height:1.28}
+  #world #intro.uk-home .trip-example {font-size:clamp(12px,3.35cqw,15px);line-height:1.5;margin:0 0 clamp(12px,2cqh,19px)}
+  #world #intro.uk-home #start {min-height:48px;font-size:16px;padding:10px 19px 10px 22px;gap:17px}
+  .trip-station {font-size:12px;margin-top:9px;line-height:1.45}
+  #world #intro.uk-home #homeGuide {bottom:7%;width:clamp(96px,32cqw,153px);font-size:13px;right:3%}
+  #world #intro.uk-home #homeGuide span {padding:4px 11px;gap:4px;min-height:38px}
+  .trip-heading {margin:5px 0}
+  .trip-heading h2 {font-size:20px}
+  #homeMap {font-size:13px;gap:5px}
+  .uk-home .featured-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .uk-home .journey-tile {min-height:clamp(90px,15.2cqh,128px);border-radius:14px;padding:10px 0 10px clamp(10px,3.2cqw,16px)}
+  .uk-home .tile-copy {gap:5px}
+  .uk-home .tile-copy small {font-size:clamp(10px,2.5cqw,12px);margin-bottom:0;letter-spacing:.065em}
+  .uk-home .tile-copy b {font-size:clamp(13px,4.12cqw,19px)}
+  .uk-home .tile-copy>span {font-size:clamp(11px,3.15cqw,14px)}
+  .uk-home .tile-art {max-width:min(12cqh,112px);margin-bottom:-9px}
+  .uk-home .tile-arrow {font-size:14px;top:9px;right:10px}
+  .trip-links {margin-top:clamp(10px,2cqh,16px);padding-block:3px}
+  .trip-links>* {font-size:clamp(12px,3.5cqw,14px);gap:5px}
+}
+@container (max-width:820px) and (max-height:640px) {
+  .trip-hero {min-height:clamp(237px,45cqh,290px);padding-block:15px}
+  .trip-heading {margin:2px 0}
+  .uk-home .journey-tile {min-height:clamp(86px,15cqh,96px)}
+  .uk-home .featured-grid {gap:8px}
+  .trip-links {margin-top:10px;padding-block:1px}
+}
+/* Short landscape. Keep the four real actions alongside the street. */
+@container (min-width:530px) and (max-height:460px) {
+  .trip-wrap {display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:3px 12px;align-items:stretch}
+  .trip-wrap :is(.boot-status,.trip-more) {grid-column:1/-1}
+  .trip-hero {padding:12px 5%;border-radius:17px;min-height:0}
+  .trip-photo {width:100%;left:14%}
+  .trip-copy {width:64%}
+  .trip-kicker {font-size:11px}
+  .trip-pin {font-size:10px;top:10px;right:9px;padding:4px 7px}
+  #world #intro.uk-home h1 {font-size:clamp(23px,4.1cqw,40px);line-height:1.2;margin:7px 0}
+  #world #intro.uk-home .trip-example {font-size:11px;line-height:1.4;margin:0 0 9px}
+  #world #intro.uk-home #start {min-height:44px;font-size:15px;gap:18px;padding:8px 18px}
+  .trip-station {font-size:11px;margin-top:7px}
+  #world #intro.uk-home #homeGuide {width:31%;right:3%;font-size:12px}
+  #world #intro.uk-home #homeGuide span {min-height:32px;gap:2px;padding:4px 8px}
+  .trip-heading {margin:0}
+  .trip-heading h2 {font-size:18px}
+  .uk-home .featured-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .uk-home .journey-tile {min-height:clamp(84px,26.5cqh,125px);padding:9px 0 9px 10px;border-radius:12px}
+  .uk-home .tile-copy small {font-size:10px}
+  .uk-home .tile-copy b {font-size:clamp(12px,2.06cqw,17px)}
+  .uk-home .tile-copy>span {font-size:11px}
+  .uk-home .tile-art {max-width:19cqh;margin-bottom:-8px}
+  .trip-links {grid-column:1/-1;padding:0;margin-top:2px}
+  .trip-links>* {font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .rowan-head {animation:rowan-hello 1s cubic-bezier(.2,.8,.3,1) .2s both}
+  .uk-home :is(.journey-tile,#start,.trip-icon,.rowan,.tile-art,.tile-arrow,.trip-links>*) {transition:transform .23s ease,background-color .2s ease,color .2s ease}
+  .uk-home :is(.journey-tile,#start,#homeGuide):active {transform:scale(.975)}
+}
+@keyframes rowan-hello {0%,100%{transform:rotate(0)}45%{transform:rotate(-7deg)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .uk-home .journey-tile:hover {transform:translateY(-3px)}
+  .uk-home .journey-tile:hover .tile-art,.uk-home #homeGuide:hover .rowan {transform:translateY(-3px)}
+  .uk-home :is(#start,#homeMap):hover svg:last-child {transform:translateX(4px)}
+  .uk-home .trip-links>*:hover {color:#944111}
+}
+@media(prefers-reduced-motion:reduce) {
+  .uk-home,.uk-home * {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Keep the primary action still as the 3D controller comes online. */
+html[data-boot=loading] .uk-home #bootStatus {position:absolute;z-index:2;bottom:0;left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:92%}
+@container (min-width:530px) and (max-height:460px) {
+  .uk-home .trip-more summary {padding:9px 0}
+}
+@container (min-width:821px) and (max-height:660px) {
+  #world #intro.uk-home h1 {font-size:clamp(39px,7cqh,50px);margin:12px 0}
+  .trip-hero {min-height:300px;padding-block:20px}
+  .trip-heading {margin:4px 0}
+  .trip-links {margin-top:12px;padding:2px 0}
+  .uk-home .tile-art {max-width:94px}
+  .uk-home .journey-tile {min-height:112px}
+}
+
+/* Reserve the utility and disclosure rows on common portrait sizes.
+   Extra-large type may increase intrinsic height. The page can always scroll. */
+@container (max-width:529px) and (min-height:590px) {
+ .trip-hero {min-height:clamp(245px,calc(70cqh - 164px),410px)}
+ .trip-heading {margin:2px 0}
+ .uk-home .featured-grid {gap:8px}
+ .uk-home .journey-tile {min-height:clamp(86px,15cqh,128px)}
+ .trip-links {margin-top:10px;padding-block:1px}
+}
+
+/* The winter archive is deliberately below the primary itinerary. */
+.trip-more {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:660px;margin:0 auto;align-items:start}
+.uk-home .trip-more .home-explore {width:100%}
+.uk-home .trip-more details[open] {grid-column:1/-1;grid-row:2;padding-bottom:12px}
+.uk-home .trip-more:has(details[open]) details:not([open]) {grid-column:1/-1}
+.uk-home .trip-more summary {white-space:normal;min-height:44px;padding:11px 0}
+.uk-home .trip-more .new-goal,.uk-home .archive-copy p {font-size:13px;color:#344760;line-height:1.65;margin:10px auto}
+.uk-home .archive-copy {display:flex;gap:14px;align-items:center;text-align:left;padding:15px 10px;border-radius:12px;background:#f6ecd4}
+.archive-copy h3 {margin:0;font-size:17px}
+.uk-home .archive-copy p {margin:5px 0 0}
+.archive-stamp {flex:0 0 35%;max-width:136px}
+.archive-stamp .visa-seal {margin:auto}
+.archive-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.archive-actions button {font-size:13px;line-height:1.45;padding:9px}
+.archive-switch {display:flex;gap:8px;align-items:center;justify-content:center;min-height:48px;font-size:13px;color:#122e50;cursor:pointer}
+.archive-switch input {width:20px;height:20px;accent-color:#173762}
+#holidayMemories .santa-flight {background:#142b49;color:#fff6db}
+#holidayMemories .santa-flight small {font-size:12px!important;color:#fff2ce!important}
+#holidayMemories #replayFlight {height:44px;min-width:60px}
+#lesson .holiday-phrase {padding:0 12px}
+#lesson .holiday-phrase summary {min-height:44px;font-size:13px;font-weight:700;color:#1d3756;padding:12px 0;cursor:pointer}
+#lesson .holiday-phrase button {min-height:44px}
+@container (max-height:460px) and (min-width:530px) {
+ .trip-hero {padding-block:10px}
+ .trip-kicker {font-size:12px}
+ .trip-station {font-size:11px;line-height:1.35}
+}

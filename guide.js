@@ -80,8 +80,7 @@ function renderGuide(){
  });
 }
 entry.onclick=()=>chooseTour(current);guideButton.onclick=showTourPicker;
-const homeGuide=document.createElement('button');homeGuide.id='homeGuide';homeGuide.className='secondary guide-home';homeGuide.textContent='🧭 Rowan 导览 · 从出发准备开始';
-document.querySelector('#start').after(homeGuide);
+const homeGuide=document.querySelector('#homeGuide');
 window.startRowanImmigration=()=>{guideStartPending=true;launch('immigration');if(localProfile.registered&&current==='immigration'&&!lesson.hidden){guideStartPending=false;chooseTour('immigration')}};
 homeGuide.onclick=()=>window.openFamilyJourney?window.openFamilyJourney():window.startRowanImmigration();
 function handleGuideStart(){if(guideStartPending&&!lesson.hidden&&current==='immigration'){guideStartPending=false;chooseTour('immigration')}}
