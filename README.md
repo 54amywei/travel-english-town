@@ -486,3 +486,8 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 ## V10.126 · Heathrow baggage reclaim polish
 
 - Original belt edging, suspended practice belt signage and parked luggage trolley; collision footprints for baggage staff and trolley. Real airport guide: https://www.heathrow.com/arrivals/baggage-reclaim . The static practice belt number is not a live assignment. No new lesson, route, audio or external asset.
+
+## V10.127 · King's Cross train-shed polish
+
+- Original brick-and-arched-glass return, iron accents, hanging fixtures, linked seating and staff collision in the existing historical train-shed learning scene; the modern west concourse is distinct. Reference: https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/ . No new chapter, assets or live travel data.
+- Short-landscape opening: compact existing task and vocabulary markers adapt to control clearances.
