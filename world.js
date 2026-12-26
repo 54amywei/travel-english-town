@@ -2027,7 +2027,27 @@ if(coastalFocus&&compactLayout&&!isPortrait()&&currentScene==='windsor'&&!active
   if(best)[x,y]=best;
  }
 }
-if(!pictureFocus&&guidePose&&p.english==='Big Ben'&&currentScene==='landmarks'){x=clamp(x+73,68,W-72);y-=22}if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(windsorShort?136:focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(windsorShort?48:focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
+if(!pictureFocus&&guidePose&&p.english==='Big Ben'&&currentScene==='landmarks'){x=clamp(x+73,68,W-72);y-=22}
+// Keep the actual clock dial readable during manual pan/zoom as well as the
+// authored opening shot. Relocate its word only when it covers the dial.
+if(currentScene==='landmarks'&&p.id==='bigben'&&p.isWord&&x>=30&&x<=W-30&&y>=50&&y<=H-60){
+ const vs=[[898.84,12.52,-10.85],[901.16,12.52,-10.85],[898.84,14.84,-10.85],[901.16,14.84,-10.85]].map(view);
+ if(vs.every(v=>v[2]>1.5)){
+  const xy=vs.map(project),dial=[Math.min(...xy.map(q=>q[0])),Math.min(...xy.map(q=>q[1])),Math.max(...xy.map(q=>q[0])),Math.max(...xy.map(q=>q[1]))];
+  const hw=focused?68:58,hh=focused?24:22;
+  const intersects=(r,xx,yy,pad)=>xx+hw>r[0]-pad&&xx-hw<r[2]+pad&&yy+hh>r[1]-pad&&yy-hh<r[3]+pad;
+  if(dial[2]>0&&dial[0]<W&&dial[3]>0&&dial[1]<H&&intersects(dial,x,y,5)){
+   const minY=compactLayout?50:85,maxY=compactLayout?H-60:H-155,sepX=focused?110:95,sepY=focused?55:45;
+   let guideRect=null;
+   const ok=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=minY&&yy<=maxY&&!intersects(dial,xx,yy,5)&&!blocked.some(r=>intersects(r,xx,yy,4))&&(!guideRect||!intersects(guideRect,xx,yy,0))&&!placed.some(q=>Math.abs(q[0]-xx)<sepX&&Math.abs(q[1]-yy)<sepY);
+   const xs=[x,dial[0]-hw-6,dial[2]+hw+6,W*.22,W*.5,W*.78],ys=[y,dial[1]-hh-6,dial[3]+hh+6,H*.3,H*.45,H*.6];
+   if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);guideRect=[gx-64-F*.30/gv[2],gy-25-F*.32/gv[2],gx+64+F*.30/gv[2],gy+25+F*.32/gv[2]]}}
+   let best=null,cost=Infinity;for(const xx of xs)for(const yy of ys){if(!ok(xx,yy)||Math.abs(xx-x)>W*.40||Math.abs(yy-y)>H*.40)continue;const dd=(xx-x)**2+(yy-y)**2;if(dd<cost){best=[xx,yy];cost=dd}}
+   if(best){[x,y]=best;airportSize=[hw,hh];}else {el.hidden=true;el.style.display='none';return;}
+  }
+ }
+}
+if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(windsorShort?136:focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(windsorShort?48:focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
 function isPortrait(){return W<650&&H>W*1.25}
 function lens(){F=(isPortrait()?Math.min(H*.84,W*1.42):Math.min(H*.89,W*.90))*zoom;dirty=true}
 let qualityMode='auto',renderScale=1,renderSamples=[],frameProbe=null,slowFrames=0,frameCount=0,autoIdleSince=null;

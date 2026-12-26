@@ -375,3 +375,7 @@ Stop simulated sea ambience on the shared stop path, stop it and pause (not eras
 ## V10.101 · Preserve solid props in the textbook and York tavern walks
 
 - Apply precise walking boundaries to the existing Westminster textbook display and two York outdoor tables and benches. Leave the river boundary, clear aisles, scene art and all 26 lessons unchanged.
+
+## V10.102 · Keep the Big Ben dial visible while looking around
+
+- Preserve the original opening position of the Big Ben vocabulary label. Reposition it only if a manual pan or zoom puts it over the projected clock face, respecting nearby controls and Rowan. No change to the model or course.
