@@ -179,7 +179,19 @@ function stopDeviceRecord(){
 function openDevice(mode='diagnostics',phrase='Welcome to London!',zh='欢迎来到伦敦！'){diagReturnFocus=document.activeElement;if(recButton)clearRecord();cleanupDevice();diagState={mode,phrase,zh};diag.hidden=false;window.syncModalFocus();deviceBtn.setAttribute('aria-expanded','true');renderDevice();diag.querySelector('#closeDevice').focus()}
 window.openVoicePractice=(phrase,zh,mode='guide')=>openDevice(mode==='pronunciation'?'pronunciation':'guide',phrase,zh);
 deviceBtn.onclick=()=>openDevice();
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!diag.hidden&&diag.querySelector('#deviceRecord')?.disabled)stopDeviceRecord()});
+// The separate diagnostics / speaking-lab player must also pause when
+// the learner leaves the page. Preserve the local recording for manual replay.
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden||diag.hidden)return;
+ const playback=diag.querySelector('#devicePlayback');
+ if(playback&&!playback.paused){
+  playback.pause();
+  diagResult.recording='回听已暂停，可返回后继续回听';
+  diagStatus('deviceRecordState',diagResult.recording);
+  updateDeviceReport();
+ }
+ if(diag.querySelector('#deviceRecord')?.disabled)stopDeviceRecord();
+});
 window.addEventListener('pagehide',cleanupDevice);
 window.onDeviceAudioState=msg=>{if(!diag.hidden)diagStatus('deviceAudioState',msg)};
 

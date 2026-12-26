@@ -367,3 +367,7 @@ Stop simulated sea ambience on the shared stop path, stop it and pause (not eras
 ## V10.99 · British Museum walking boundaries
 
 - Match the three existing display plinths and the circular Great Court rotunda to walking collision; preserve inter-display aisles, lessons, audio and camera framing.
+
+## V10.100 · Pause device and speaking-lab recording playback when hidden
+
+- Pause the separate diagnostics/Rowan/speaking-lab audio element on page hide, retain its local blob, and allow the learner to resume manually.
