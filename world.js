@@ -879,7 +879,39 @@ district(1200,'#8c9e74');cobbles(1200,-5,13,20,['#c1b39a','#d1c4a9','#b6a88f']);
  }
 }
 box(1207,.075,1.7,4.2,.038,4.6,'#7c9469');for(let x of [1204.9,1209.1])box(x,.10,1.7,.15,.10,4.7,'#b4a58a');for(let z of [-.65,4.05])box(1207,.10,z,4.35,.10,.15,'#b4a58a');tree(1207,2,1.24);for(let a=0;a<11;a++){let t=a*2.4;ball(1207+1.03*Math.cos(t),3.5+(a%3)*.45,2+Math.sin(t),.12,'#b54a3e')}
-plaque(1207,1.12,3.2,3.3,.61,'#3b5e42','NEWTON’S APPLE TREE',.20);person(1205,4,'#80604b','#d7a879','teacher');npc('cambridgecollege',1205,4,'College guide','学院导览');
+// Trinity's 2026 reimagined Ray's Garden uses a woven hazel surround and
+// wildflower understorey; this is original interpretive geometry, not a survey.
+{
+ const xl=1204.96,xr=1209.04,zf=4.0,zb=-.55;
+ // The woven rails deliberately run around the entire small teaching bed.
+ for(const z of [zf,zb]){
+  for(let x=xl;x<=xr+.001;x+=.31)cyl(x,.12,z,.031,.79,'#7b6449',7);
+  for(let band=0;band<6;band++)for(let j=0;j<26;j++){
+   let a=xl+(xr-xl)*j/26,b=xl+(xr-xl)*(j+1)/26,h=.24+band*.105;
+   ribbon([a,h,z+Math.sin(j*Math.PI/2+band*.5)*.041],[b,h+.014*Math.sin(j*1.3),z+Math.sin((j+1)*Math.PI/2+band*.5)*.041],.047,['#9b7a54','#846548','#b18c60'][band%3]);
+  }
+ }
+ for(const x of [xl,xr]){
+  for(let z=zb+.27;z<zf;z+=.32)cyl(x,.12,z,.031,.79,'#7b6449',7);
+  for(let band=0;band<6;band++)for(let j=0;j<28;j++){
+   let a=zb+(zf-zb)*j/28,b=zb+(zf-zb)*(j+1)/28,h=.24+band*.105;
+   ribbon([x+Math.sin(j*Math.PI/2+band*.5)*.041,h,a],[x+Math.sin((j+1)*Math.PI/2+band*.5)*.041,h+.014*Math.sin(j*1.3),b],.047,['#9b7a54','#846548','#b18c60'][band%3]);
+  }
+ }
+ for(let i=0;i<42;i++){
+  let x=xl+.24+((i*1.397)%3.62),z=zb+.22+((i*1.113)%4.0);
+  if(Math.hypot(x-1207,z-2)<.66)continue;
+  let h=.25+(i%5)*.055,c=['#e2dfc3','#dabd5e','#a99bc4','#e8e0ce','#b8b3cf'][i%5];
+  ribbon([x,.12,z],[x+.015,h,z+.045],.025,'#4f7146');
+  for(let k=0;k<4;k++){const a=k*Math.PI/2+i*.6,dx=Math.cos(a)*.065,dz=Math.sin(a)*.065;face([[x,h,z+.045],[x+dx-dz*.36,h+.026,z+.045+dz+dx*.36],[x+dx+dz*.36,h+.026,z+.045+dz-dx*.36]],c)}
+  ball(x,h+.035,z+.045,.026,'#c6a749',6,4);
+ }
+ // The garden isn't a walking route. The approach remains open on all sides.
+ obstacles.push([xl-.05,xr+.05,zb-.05,zf+.05]);
+}
+for(let x of [1205.68,1208.32])box(x,.12,3.21,.09,1.20,.09,'#6e664f');
+plaque(1207,1.12,3.2,3.3,.61,'#3b5e42','NEWTON’S APPLE TREE',.20);
+person(1204.15,4.45,'#80604b','#d7a879','teacher');npc('cambridgecollege',1204.15,4.45,'College guide','学院导览');obstacles.push([1203.68,1204.63,4.15,4.78]);
 spot('cambridgecollege',1200,3.65,-6.6,'🎓','Great Gate','剑桥学院');spot('apple-tree',1207,3.1,2,'','apple tree','苹果树',true);
 // York magic shop and immersive timber-lined interior
 district(1300,'#c1aa85');cobbles(1300,-5,12,26,['#bdad90','#c6b59a','#b2a18a']);
@@ -2463,11 +2495,13 @@ if(compactLayout&&currentScene==='windsor'&&!isPortrait()&&W<620&&H<300&&!active
  }
 }
 const railShort=compactLayout&&currentScene==='rail'&&!isPortrait()&&H<360&&!activeGuideFrame&&isAtOpeningPose();
+const collegeShort=compactLayout&&currentScene==='cambridgecollege'&&!isPortrait()&&H<360&&!activeGuideFrame&&isAtOpeningPose();
 const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<7,cultureFocus=['cafe','speedys','museum','readingroom'].includes(currentScene)&&Math.hypot(cam.x-targets[currentScene][0],cam.z-targets[currentScene][1])<4,yorkFocus=['yorkalley','shopping','yorkmarket','restaurant'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<5,camFocus=['punting','cambridgecollege','camturing'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,coastalFocus=['hiking','nottinghill','nottingbook','windsor'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,serviceFocus=['rental','emergency','christmas'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,stationFocus=['rail','theatre','magicplatform','bakerplatform'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,airportFocus=['immigration','baggage','airporttrain'].includes(currentScene),townFocus=['hotel','transport','directions'].includes(currentScene)&&openingTurn<.33&&openingDistance<5,focused=airportFocus||townFocus||cultureFocus||pictureFocus||yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus; (focused?[...rankedHotspots].sort((a,b)=>{
  if(coastalFocus&&compactLayout&&!isPortrait()&&currentScene==='windsor'&&!activeGuideFrame&&isAtOpeningPose()){
   const order=p=>p.english==='Windsor Castle'?0:p.english==='St George’s Chapel'?1:p.english==='Christmas Broadcast'?2:3;
   const delta=order(a[0])-order(b[0]);if(delta)return delta;
  }
+ if(collegeShort){const order=p=>p.english==='Great Gate'?0:p.npc&&p.id==='cambridgecollege'?1:p.id==='apple-tree'?2:p.id==='camnewton'?3:4;const delta=order(a[0])-order(b[0]);if(delta)return delta;}
  if(railShort){const order=p=>p.english==='King’s Cross'?0:p.npc&&p.id==='rail'?1:p.english==='Magic platform'?2:p.id==='timetable'?3:p.id==='luggage'?4:5;const delta=order(a[0])-order(b[0]);if(delta)return delta;}
  if(ordinaryAirport){
   const order=p=>p.english==='Heathrow LHR'?0:p.id==='fc1'?1:p.english==='Welcome to London'?2:3;
@@ -2483,7 +2517,7 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
  if(p.id==='folklore-horseshoe'&&(currentScene!=='yorkalley'||Math.hypot(p.x-cam.x,p.z-cam.z)>6.8)){el.style.display='none';return;}
  if(currentScene==='nottingbook'&&p.english==='Portobello Road'&&p.x===2704&&Math.cos(cam.yaw)<-.35){el.style.display='none';return;}
  if(!memoryWords.checked&&archiveWords.has(p.id)){el.style.display='none';return;}
- el.classList.toggle('rail-short-card',railShort&&['rail','timetable','luggage'].includes(p.id));el.classList.toggle("airport-word-compact",ordinaryAirport&&H<300&&p.id==="fc1");const windsorShort=coastalFocus&&compactLayout&&!isPortrait()&&H<300&&currentScene==="windsor"&&!activeGuideFrame&&isAtOpeningPose()&&["Windsor Castle","Christmas Broadcast","St George’s Chapel"].includes(p.english);el.classList.toggle("windsor-short-card",windsorShort);if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);
+ el.classList.toggle('rail-short-card',(railShort&&['rail','timetable','luggage'].includes(p.id))||(collegeShort&&['cambridgecollege','apple-tree','camnewton'].includes(p.id)));el.classList.toggle("airport-word-compact",ordinaryAirport&&H<300&&p.id==="fc1");const windsorShort=coastalFocus&&compactLayout&&!isPortrait()&&H<300&&currentScene==="windsor"&&!activeGuideFrame&&isAtOpeningPose()&&["Windsor Castle","Christmas Broadcast","St George’s Chapel"].includes(p.english);el.classList.toggle("windsor-short-card",windsorShort);if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);
  if(p.id==='folklore-horseshoe'){y+=Math.max(52,Math.min(84,F*.43/v[2]+26));}
  // In the square opening view keep the Museum task just above its physical lettering.
 if(compactLayout&&currentScene===null&&openingTurn<.30&&openingDistance<5&&p.id==='museum'&&p.english==='Museum'){
@@ -2568,7 +2602,7 @@ if(camFocus&&compactLayout){
  }
  if(currentScene==='camturing'&&p.id==='camturing'){x=W*(portrait?.72:.73);y=H*(portrait?.24:.24);}
  if(currentScene==='cambridgecollege'){
-  if(p.id==='cambridgecollege'&&!p.npc){x=W*(portrait?.25:.24);y=H*(portrait?.28:.49);}
+  if(p.id==='cambridgecollege'&&!p.npc){x=W*(portrait?.25:.24);y=H*(portrait?(W<385?.36:.28):.49);}
   if(p.id==='cambridgecollege'&&p.npc){x=W*(portrait?.76:.77);y=H*(portrait?.49:.37);}
   if(p.id==='apple-tree'){x=W*(portrait?.75:.67);y=H*(portrait?.32:.70);}
  }
@@ -2695,9 +2729,9 @@ if(pictureFocus&&compactLayout){
  }
 }
 let airportSize=null;
-if(railShort&&['rail','timetable','luggage'].includes(p.id)){
+if((railShort&&['rail','timetable','luggage'].includes(p.id))||(collegeShort&&['cambridgecollege','apple-tree','camnewton'].includes(p.id))){
  const hw=66,hh=25,sepX=136,sepY=48;
- const a=p.english==='King’s Cross'?[W*.49,H*.40]:p.npc?[W*.29,H*.42]:p.english==='Magic platform'?[W*.76,H*.47]:p.id==='timetable'?[W*.48,H*.67]:[W*.72,H*.68];
+ const a=collegeShort?(p.english==='Great Gate'?[W*.46,H*.41]:p.npc?[W*.73,H*.46]:p.id==='camnewton'?[W*.69,H*.65]:[W*.48,H*.65]):p.english==='King’s Cross'?[W*.49,H*.40]:p.npc?[W*.29,H*.42]:p.english==='Magic platform'?[W*.76,H*.47]:p.id==='timetable'?[W*.48,H*.67]:[W*.72,H*.68];
  const xs=[a[0],W*.21,W*.32,W*.44,W*.56,W*.68,W*.77],ys=[a[1],H*.32,H*.42,H*.52,H*.64,H*.70];
  for(const r of blocked){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}
  for(const q of placed){xs.push(q[0]-sepX,q[0]+sepX);ys.push(q[1]-sepY,q[1]+sepY)}
@@ -2770,7 +2804,7 @@ if(currentScene==='landmarks'&&p.id==='bigben'&&p.isWord&&x>=30&&x<=W-30&&y>=50&
   }
  }
 }
-if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(windsorShort||railShort?136:focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(windsorShort||railShort?48:focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
+if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(windsorShort||railShort||collegeShort?136:focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(windsorShort||railShort||collegeShort?48:focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
 function isPortrait(){return W<650&&H>W*1.25}
 function lens(){F=(isPortrait()?Math.min(H*.84,W*1.42):Math.min(H*.89,W*.90))*zoom;dirty=true}
 let qualityMode='auto',renderScale=1,renderSamples=[],frameProbe=null,slowFrames=0,frameCount=0,autoIdleSince=null;

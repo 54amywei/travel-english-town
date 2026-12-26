@@ -491,3 +491,8 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 
 - Original brick-and-arched-glass return, iron accents, hanging fixtures, linked seating and staff collision in the existing historical train-shed learning scene; the modern west concourse is distinct. Reference: https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/ . No new chapter, assets or live travel data.
 - Short-landscape opening: compact existing task and vocabulary markers adapt to control clearances.
+
+## V10.128 · Trinity's Ray’s Garden
+
+- Original low woven-hazel fence, wildflowers and mounted apple-tree sign inspired by Trinity’s reimagined garden: https://www.trin.cam.ac.uk/news/john-rays-garden-reimagined/ . The garden remains a study impression, not a surveyed replica. Protect the planted bed and guide from walk-through; preserve surrounding route and 26 formal stamps.
+- Give the narrow and short-landscape existing Great Gate, guide and apple-tree learning targets room around controls.
