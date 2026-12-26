@@ -505,3 +505,6 @@ Mount the original Turing study board to supported furniture, refine the existin
 
 ### V10.131 York Shambles frontage
 Original panelled door, small-pane shop windows, timber shelf and brace details inspired by the street’s surviving shelf tradition (https://visityork.org/business-directory/category/shambles). The modern shopfronts are fictional. Prevent walking through window shelves or the guide; restore the primary short-landscape street marker; preserve all route and stamp rules.
+
+### V10.132 Bridge of Sighs
+Replace solid window slabs by original open Gothic tracery, narrow bars, stone jambs and covered gallery framing. Source: St John’s College https://www.joh.cam.ac.uk/about-us/our-history/the-bridge-of-sighs. Extend the existing river view and retain a seated eye and bounded river observation route. Restore the existing bridge task marker on short landscape. Not a surveyed replica; other routes remain unchanged.

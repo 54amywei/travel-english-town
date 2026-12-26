@@ -777,7 +777,38 @@ spot('bakerplatform',1100,4.8,-10.0,'🚇','Baker Street','瓷砖站台');spot('
 for(const x of [1094,1106])obstacles.push([x-1.45,x+1.45,-10.09,-9.24]);
 // Cambridge river bridge: Gothic covered stone arch spanning the river, brick college wing.
 for(let i=0;i<25;i++){let a=Math.PI*i/25,b=Math.PI*(i+1)/25;let ox=600,oy=.12;for(let z of [-11.6,-14.1])face([[ox+7*Math.cos(a),oy+3.7*Math.sin(a),z],[ox+7*Math.cos(b),oy+3.7*Math.sin(b),z],[ox+6.3*Math.cos(b),oy+3.0*Math.sin(b),z],[ox+6.3*Math.cos(a),oy+3.0*Math.sin(a),z]],'#beb29a')}
-for(let x=594;x<=606;x+=1.7){box(x,3.18,-13,1.62,2.35,2.7,'#b3a990');gothicWindow(x,3.53,-11.6,1.2,1.75,'#d3c1a1','#475c60');box(x,5.55,-11.7,.75,.42,.28,'#d4c19e')}
+// Open-sided Gothic gallery rather than solid coloured window slabs.
+{
+ const stone='#b8aa90',trim='#d6c6a8',shade='#8e826c';
+ box(600,3.12,-13,13.7,.40,2.85,stone);
+ box(600,3.48,-13,13.7,.12,2.85,trim);
+ box(600,5.40,-13,13.7,.15,2.85,stone);
+ for(const z of [-11.60,-14.40]){
+  const d=z>-13?1:-1;
+  for(let x=594;x<=606;x+=1.7){
+   for(const dx of [-.77,.77])box(x+dx,3.55,z,.19,1.90,.28,stone);
+   // Stone spandrels surround each pointed opening, with an actual open centre.
+   for(const side of [-1,1]){
+    const a=x+side*.68,b=x+side*.42;
+    face([[a,4.67,z+d*.11],[a,5.40,z+d*.11],[x,5.40,z+d*.11],[x,5.28,z+d*.11],[b,5.06,z+d*.11]],stone);
+    ribbon([a,3.60,z+d*.16],[a,4.67,z+d*.16],.075,trim);
+    ribbon([a,4.67,z+d*.16],[b,5.06,z+d*.16],.075,trim);
+    ribbon([b,5.06,z+d*.16],[x,5.28,z+d*.16],.075,trim);
+   }
+   for(const dx of [-.40,0,.40]){
+    box(x+dx,3.56,z,.055,dx===0?1.63:1.40,.09,trim);
+    // Thin dark iron bars within the open stone tracery.
+    box(x+dx+.10,3.60,z-d*.035,.025,1.14,.035,shade);
+   }
+   box(x,4.49,z,1.25,.064,.11,trim);
+   box(x,3.51,z,1.53,.08,.38,trim);
+   box(x,5.55,z,.75,.42,.28,'#d4c19e');
+  }
+ }
+ // Slender roof cap and a continuous dark soffit support the covered walkway.
+ box(600,5.56,-13,13.85,.12,2.91,shade);
+}
+
 box(600,5.55,-13,13,.21,2.8,'#a99e87');for(let x of [593,597,603,607])cyl(x,5.7,-11.8,.18,.84,'#baa78b',8,.045)
 box(588,0,-9,7.9,7.8,10,'#917d69');for(let z=-12;z<-5;z+=2.1)for(let yy of [2,4.6])box(592,yy,z,.05,1.53,1.04,'#536268');
 for(let z of [-11,-8,-5]){box(588,7.8,z,1.2,2.3,1.25,'#795f51');box(588,10.08,z,1.4,.18,1.45,'#b09d80')}
@@ -2074,7 +2105,9 @@ for(let y of [.65,3.45,6.8])box(611,y,-4.66,7.14,.11,.19,'#c7b392');
 for(let x of [609,613]){box(x,8.05,-9,.78,1.45,.9,'#876850');box(x,9.50,-9,.98,.18,1.1,'#b9aa8c')}
 for(let k=0;k<38;k++){let x=594+(k*3.171)%12,z=-10+(k*2.39)%27;box(x,.069,z,.25+(k%5)*.23,.01,.06,k%3?'#93b3a5':'#426e71')}
 // A stationary educational punt: flat bottom and flared bow. Seated viewpoint starts just behind its bow.
-box(600,.012,-20.7,13,.025,4.5,'#558d8b');for(let x of [591,609])tree(x,-20,1.5);
+box(600,.012,-20.7,13,.025,4.5,'#558d8b');
+box(600,.010,-29,13,.024,13.4,'#568b89');
+for(let x of [591,609])for(let z of [-20,-28,-34]){tree(x,z,1.5);box(x,.01,z,3.6,.1,6.3,'#8c9b70')}
 const puntCx=600,puntZ=6.3;
 box(puntCx,.14,puntZ,1.7,.20,4.4,'#886544');
 box(puntCx,.34,puntZ,1.46,.08,4.0,'#c5a776');
@@ -2641,6 +2674,11 @@ if(currentScene==='speedys'&&cultureFocus&&compactLayout&&openingTurn<.30&&openi
   if(sign[2]>1.5)y=Math.min(y,project(sign)[1]-27);
  }
 }
+// The optional river tour shares the usual punt geometry; keep its existing
+// Bridge of Sighs task clear of the tool row in short landscape only.
+if(compactLayout&&!isPortrait()&&H<360&&currentScene==='camriver'&&isAtOpeningPose()&&!activeGuideFrame&&p.id==='camriver'){
+ x=W*.77;y=H*.56;
+}
 // Preserve the river and college facades, with the two existing task markers separated.
 if(camFocus&&compactLayout){
  const portrait=isPortrait();
@@ -2895,7 +2933,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:c===190
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===600&&currentScene==='punting'){const onBank=x>=607.36&&x<=613.45&&z>=-3.10&&z<=21.0,onLanding=x>=601.84&&x<607.36&&z>=17.32&&z<=21.0;if(!onBank&&!onLanding)return false;}if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600){
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===600&&currentScene==='punting'){const onBank=x>=607.36&&x<=613.45&&z>=-3.10&&z<=21.0,onLanding=x>=601.84&&x<607.36&&z>=17.32&&z<=21.0;if(!onBank&&!onLanding)return false;}if(c===600&&currentScene==='camriver'&&(Math.abs(x-600)>.52||z<-4.3||z>8.35))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600){
  const r=Math.hypot(x-c,z);if(r>9.05||r<2.09)return false;
  for(let i=0;i<8;i++){const a=i*Math.PI/4,dx=x-c-5.35*Math.cos(a),dz=z-5.35*Math.sin(a),u=dx*Math.cos(a)+dz*Math.sin(a),v=-dx*Math.sin(a)+dz*Math.cos(a);if(Math.abs(u)<1.30&&Math.abs(v)<.94)return false;}
  }if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
@@ -2906,6 +2944,10 @@ if(Math.round(cam.x/100)*100===1900){
  // Blend the panoramic viewing eye into walking height, not an instant drop;
  // if a safe boundary rejects motion, the viewpoint must remain stable.
  if(Math.hypot(cam.x-ox,cam.z-oz)>.0001){const u=clamp((cam.z-17.5)/5.2,0,1),pan=u*u*(3-2*u),target=lerp(eye,3.65,pan)+Math.sin(last*.010)*.018;cam.y=lerp(cam.y,target,1-Math.exp(-dt*7));dirty=true;}
+}else if(Math.round(cam.x/100)*100===600&&currentScene==='camriver'){
+ // Keep the established low seated river-observation eye while using the
+ // direction controls; the edge of the authored observation lane is stable.
+ if(Math.hypot(cam.x-ox,cam.z-oz)>.0001){cam.y=1.58+Math.sin(last*.010)*.008;dirty=true;}
 }else if(Math.round(cam.x/100)*100===600&&currentScene==='punting'){
  if(Math.hypot(cam.x-ox,cam.z-oz)>.0001){const deck=cam.x<607.36?.32:.08;cam.y=lerp(cam.y,eye+deck+Math.sin(last*.010)*.018,1-Math.exp(-dt*7));dirty=true;}
 }else{cam.y=eye+Math.sin(last*.010)*.018;dirty=true}}
