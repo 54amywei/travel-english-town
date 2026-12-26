@@ -1179,7 +1179,7 @@ person(1902,11.5,'#3d665f','#c8a077','traveller');npc('hiking',1902,11.5,'Coast 
 spot('hiking',1900,4.8,-7,'🌊','Seven Sisters','白崖与海峡');spot('chalk',1895,5.0,-8,'','chalk cliffs','白垩岩',true);spot('channel',1905,1.0,0,'','English Channel','英吉利海峡',true);spot('path',1896,2.08,11.2,'','footpath','步道',true);
 
 // York city micro-scene: Shambles Market and distant Gothic Minster skyline.
-district(2000,'#aaa493');cobbles(2000,-13,17,40,['#b5aa98','#a99e8d','#c5baa9','#918f83']);
+district(2000,'#aaa493');cobbles(2000,-13,22,40,['#b5aa98','#a99e8d','#c5baa9','#918f83']);
 const minsterStone='#b9b3a3',minsterTrim='#d4cbb7',minsterShade='#938d82';
 // The Minster is an original architectural interpretation, not an exact survey.
 box(2000,0,-18,16.8,7.5,10,minsterStone);roof(2000,7.5,-18,16.9,10.4,3.7,'#66675e');
@@ -1210,7 +1210,16 @@ for(let side of [-1,1])for(let j=0;j<3;j++){
  for(let dx of [-2.32,2.32])for(let dz of [-1.12,1.12])box(x+dx,0,z+dz,.14,2.85,.15,'#665541');
  roof(x,2.83,z,4.95,2.63,.87,col);
  for(let k=0;k<8;k++){let xx=x-2.1+k*.60;box(xx,2.72,z+1.36,.40,.25,.07,k%2?'#d4be90':col);}
- for(let k=0;k<3;k++){let xx=x-1.55+k*1.50;box(xx,.92,z+.36,1.05,.30,.70,'#9d7d4d');for(let m=0;m<5;m++){let mx=xx-.35+(m%3)*.34;ball(mx,1.27,z+.20+Math.floor(m/3)*.29,.12,['#a46346','#b4a16a','#65834f'][j]);}}
+ // Soft baked contact colours and striped canvas on the forward and rear pitches.
+ face([[x-2.45,.035,z-1.35],[x+2.45,.035,z-1.35],[x+2.45,.035,z+1.39],[x-2.45,.035,z+1.39]],'#8a7e6d');
+ for(let k=0;k<8;k++){let l=x-2.475+k*4.95/8,r=l+4.95/8;if(k%2===0){face([[l,2.837,z+1.315],[r,2.837,z+1.315],[r,3.710,z],[l,3.710,z]],'#d4be90');face([[l,2.837,z-1.315],[r,2.837,z-1.315],[r,3.710,z],[l,3.710,z]],'#c6af87');}}
+ // The three existing traders sell different goods, not identical balls in baskets.
+ for(let k=0;k<3;k++){
+  const xx=x-1.55+k*1.50;
+  if(j===0){for(let m=0;m<3;m++){const gx=xx-.30+m*.30,gz=z+.23+(m%2)*.34,hh=.23+.08*(m%2),cc=['#a5674d','#a3b19d','#d5c39a'][m];box(gx,.93,gz,.25,hh,.27,cc);box(gx,.93+hh,gz,.27,.035,.29,'#e4d7b6');box(gx,.93+hh+.036,gz,.048,.013,.30,'#7b5440');box(gx,.93+hh+.036,gz,.26,.013,.042,'#7b5440');}}
+  else if(j===1){for(let m=0;m<3;m++){const gx=xx-.32+m*.32,gz=z+.25+(m%2)*.32,cc=['#d8c7a8','#d7e0cb','#99aaa4'][m];cyl(gx,.93,gz,.13,.035,'#8e8065',8,.13);cyl(gx,.965,gz,.082,.20,cc,8,.105);cyl(gx,1.168,gz,.079,.012,'#71503b',8);box(gx+.112,1.03,gz,.066,.095,.045,cc);}}
+  else{box(xx,.93,z+.36,1.05,.18,.70,'#896943');for(let m=0;m<5;m++){let gx=xx-.35+(m%3)*.34,gz=z+.20+Math.floor(m/3)*.29;ball(gx,1.20,gz,.12,['#a96244','#b6a15e','#66834f'][(k+m)%3]);box(gx,1.30,gz,.025,.065,.03,'#536840');}}
+ }
  plaque(x,2.32,z+1.40,3.75,.36,'#344b40',j===0?'LOCAL GIFTS':j===1?'TEA & COFFEE':'FRESH PRODUCE',.21);
  for(let k=0;k<8;k++){let xx=x-2.1+k*.6;ball(xx,2.53,z+1.43,.055,'#f3d49a');festiveLights.push([xx,2.53,z+1.43]);}
 }
@@ -2540,7 +2549,7 @@ if(yorkFocus&&compactLayout){
  if(currentScene==='yorkmarket'){
   if(p.english==='York Minster'){x=W*.5;y=H*(portrait?.34:.36);}
   if(p.id==='yorkmarket'&&p.npc){x=W*(portrait?.76:.73);y=H*(portrait?.49:.58);}
-  if(p.english==='Shambles Market'){x=W*(portrait?.23:.30);y=H*(portrait?.50:.57);}
+  if(p.english==='Shambles Market'){x=W*(portrait?.23:H<360?.33:.30);y=H*(portrait?.50:H<360?.57:.57);}
  }
  if(currentScene==='restaurant'){
   if(p.id==='restaurant'&&!p.npc){x=W*(portrait?.24:.32);y=H*(portrait?.37:.40);}

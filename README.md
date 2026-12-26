@@ -461,3 +461,7 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 - Original canopy underside, warm trim and lights, framed ticket window, sidewalk and carriageway. Existing ticket-office learning and formal theatre lesson are unchanged.
 - Ticket booth collision and landscape box office label corrected.
 - Architecture reference: https://historicengland.org.uk/listing/the-list/list-entry/1236175 (study model, not a venue or street survey).
+
+## V10.121 · York market stalls
+- Extend the original cobbled approach through the walking area; differentiate existing gift, tea and produce stalls with original canvas, merchandise and static contact shading. Restore the existing market wayfinding hotspot at short landscape heights. No new routes or tasks.
+- Market context: https://visityork.org/history-of-york-market (original interpretation, not a site survey).
