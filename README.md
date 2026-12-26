@@ -470,3 +470,7 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 - Refine the existing generic shopfront with an original green cross, neutral window display, glazed door and paving. Preserve existing help/pharmacy content, not a real pharmacy or medical product offer.
 - Prevent walking through the pharmacist while preserving the doorway and both lesson hotspots.
 - Context: https://www.nhs.uk/nhs-services/pharmacies/how-pharmacies-can-help/
+
+## V10.123 · Bloomsbury Square furniture
+- Refine the four park benches, planter rims and metal bins as original models and restore their physical footprints; open walkways remain accessible.
+- Preserve the existing Museum entry on narrow portrait and short landscape screens. Context: https://www.camden.gov.uk/our-historical-parks (study scene, not a surveyed square).

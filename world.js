@@ -192,7 +192,18 @@ box(14,0,6,7.8,3.25,5.5,'#326760');roof(14,3.25,6,8.3,6,.65,'#42595c');box(14,0,
 // public square fountain, foliage, street furniture
 cyl(0,0,0,2.55,.24,'#c1baa6',22);cyl(0,.24,0,2.42,.37,'#b4b1a0',22);cyl(0,.61,0,2.12,.04,'#6ea6ad',20);cyl(0,.66,0,.68,1.3,'#b6b4a4',16,.3);cyl(0,1.78,0,1.08,.18,'#d1c9b7',20);cyl(0,1.97,0,.93,.045,'#79afbb',20);cyl(0,2.03,0,.18,.5,'#afd3d0',10);
 obstacles.push([-2.5,2.5,-2.5,2.5]);for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-19,-2],[19,-2],[-14,13],[14,13]])tree(x,z,.9);
-for(let [x,z] of [[-5,-5],[5,-5],[-6,6],[6,6],[-11,12],[11,12]])lamp(x,z);bench(-5,4);bench(5,4);bench(-7,-4);bench(7,-4);
+for(let [x,z] of [[-5,-5],[5,-5],[-6,6],[6,6],[-11,12],[11,12]])lamp(x,z);
+for(const [x,z] of [[-5,4],[5,4],[-7,-4],[7,-4]]){
+ // Original timber slats with cast-metal side frames; match the footprint.
+ for(let i=0;i<5;i++)box(x,.55,z-.258+i*.129,2.8,.10,.113,i%2?'#b48e62':'#c49a6a');
+ for(let i=0;i<4;i++)box(x,.90+i*.17,z-.31,2.8,.14,.12,i%2?'#b48e62':'#c49a6a');
+ for(let dx of [-1.24,1.24]){
+  box(x+dx,0,z,.12,.56,.53,'#34443c');box(x+dx,.60,z-.02,.11,.30,.09,'#364b40');
+  box(x+dx,.88,z-.04,.13,.08,.52,'#364b40');box(x+dx,.56,z-.32,.085,.91,.09,'#364b40');
+ }
+ obstacles.push([x-1.4,x+1.4,z-.38,z+.325]);
+}
+
 // Red telephone box
 box(-6,0,9,1.28,2.82,1.28,'#b52c2d');box(-6,2.76,9,1.36,.36,1.36,'#d3453a');for(let y=.72;y<2.3;y+=.46){box(-6-.3,y,9.65,.46,.36,.03,'#7fadb0');box(-6+.3,y,9.65,.46,.36,.03,'#7fadb0')}obstacles.push([-6.8,-5.2,8.3,9.8]);
 // double-decker London bus
@@ -293,8 +304,8 @@ box(10.36,.61,-8.22,.15,.08,.025,'#c4ae7e');
 // street name, traffic bollards, bins, flower planters
 box(5.2,0,-6.5,.11,2.85,.11,'#40514b');plaque(5.2,2.41,-6.5,1.8,.42,'#f0e6d2','GREAT RUSSELL ST',.14,'#334842');
 for(let x=-17;x<=17;x+=5){for(let z of [13.8]){cyl(x,0,z,.11,.92,'#42564d',10,.09);ball(x,.96,z,.13,'#42564d');}}
-for(let [x,z] of [[-8,11],[8,11],[-8,-5],[8,-5]]){cyl(x,0,z,.27,.79,'#3e574e',12);cyl(x,.79,z,.33,.12,'#34483d',12);box(x,.64,z+.27,.25,.10,.06,'#27382f');}
-for(let [x,z] of [[-3.7,5],[3.7,5],[-3.7,-4],[3.7,-4]]){box(x,0,z,1.65,.48,.75,'#b0a58b');for(let j=0;j<5;j++){ball(x-.64+j*.32,.62,z,.24,'#637e4e');ball(x-.64+j*.32,.85,z,.09,j%2?'#ddb56e':'#bf7d83');}}
+for(let [x,z] of [[-8,11],[8,11],[-8,-5],[8,-5]]){cyl(x,0,z,.27,.79,'#3e574e',12);cyl(x,.79,z,.33,.12,'#34483d',12);box(x,.64,z+.27,.25,.10,.06,'#27382f');for(let k=0;k<12;k++){const a=k*Math.PI/6;cyl(x+.265*Math.cos(a),.10,z+.265*Math.sin(a),.018,.64,'#55675b',6);}obstacles.push([x-.33,x+.33,z-.33,z+.33]);}
+for(let [x,z] of [[-3.7,5],[3.7,5],[-3.7,-4],[3.7,-4]]){box(x,0,z,1.65,.48,.75,'#b0a58b');box(x,.43,z,1.65,.07,.75,'#c7bba1');box(x,.50,z,1.49,.012,.59,'#766c54');for(let j=0;j<5;j++){ball(x-.64+j*.32,.62,z,.24,'#637e4e');for(let k=0;k<4;k++){const a=k*Math.PI/2;ball(x-.64+j*.32+.075*Math.cos(a),.83,z+.075*Math.sin(a),.055,j%2?'#ddb56e':'#bf7d83');}ball(x-.64+j*.32,.84,z,.043,'#dfb358');}obstacles.push([x-.825,x+.825,z-.375,z+.375]);}
 plaque(-6,2.51,9.69,1.1,.23,'#e4ccaf','TELEPHONE',.14,'#542b29');
 for(let dx of [-.64,.64]){box(-6+dx,0,9,.08,2.78,1.31,'#8a252b');for(let k=0;k<3;k++)box(-6+dx,.75+k*.52,9,.04,.39,.87,'#8eaeaf');}
 box(-6,0,9.71,1.12,.23,.10,'#8d2928');
@@ -2394,6 +2405,7 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
  // In the square opening view keep the Museum task just above its physical lettering.
 if(compactLayout&&currentScene===null&&openingTurn<.30&&openingDistance<5&&p.id==='museum'&&p.english==='Museum'){
  const sign=view([0,6.07,-13.37]);if(sign[2]>1.5)y=Math.min(y,project(sign)[1]-(H<510?45:74));
+ if((isPortrait()&&W<385)||(!isPortrait()&&H<360))y=Math.max(y,H*.32);
 }
 // The original fountain word fits after the sign moves. In tight landscape
 // keep it below the background guide's face; in taller views shift it slightly left.
