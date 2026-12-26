@@ -620,18 +620,55 @@ plaque(-24,2.17,7.87,4.38,.40,'#324e4c','CAR HIRE · PICK UP',.22);
 person(-25.1,9.4,'#435c71','#c69670','station');
 spot('rental',-24,2.6,8.1,'🚗','Car hire','租车交接');
 npc('rental',-25.1,9.4,'Hire staff','租车工作人员 · 对话');
-// Rounded vehicle forms, windscreen and tyres; no real brand or registration.
+// Original unbranded parked compact car, with a tapered body and sloping glazing.
 const hireCarX=-23.0,hireCarZ=10.15;
 shadow(hireCarX,hireCarZ,1.12,2.15);
-box(hireCarX,.36,hireCarZ,1.68,.56,3.45,'#526f78');
-box(hireCarX,.92,hireCarZ-.26,1.53,.62,1.87,'#72949d');
-box(hireCarX,1.54,hireCarZ-.30,1.52,.09,1.71,'#496772');
-for(let d of [-1,1]){box(hireCarX+d*.77,1.04,hireCarZ-.26,.045,.43,1.47,'#b4cbd0');for(let z of [hireCarZ-1.12,hireCarZ+1.10]){ellipsoid(hireCarX+d*.75,.36,z,.23,.37,.37,'#29343a',12,6);ellipsoid(hireCarX+d*.85,.36,z,.13,.19,.19,'#9babab',10,5)}}
-box(hireCarX,1.03,hireCarZ+.68,1.36,.45,.05,'#b5d0d2');
-box(hireCarX,1.03,hireCarZ-1.23,1.34,.40,.05,'#b5d0d2');
-for(let d of [-1,1]){box(hireCarX+d*.56,.65,hireCarZ+1.74,.34,.18,.035,'#f2e7bd');box(hireCarX+d*.55,.66,hireCarZ-1.74,.32,.17,.045,'#a7504e')}
-box(hireCarX,.59,hireCarZ+1.75,.65,.16,.045,'#d1d3bd');
-obstacles.push([-26.4,-21.6,6.1,8.2],[-23.95,-22.05,8.38,11.94]);
+{
+ const X=hireCarX,Z=hireCarZ,body='#587b83',trim='#3d5159',glass='#708f9b',hilite='#a5c3c8';
+ const pt=(x,y,z)=>[X+x,y,Z+z];
+ // Chamfered cross sections: lower sills, rounded shoulders, hood and tail.
+ const ring=(z,w,bot,top)=>[[ -w*.86,bot],[-w,bot+.15],[-w,top-.17],[-w*.84,top],[w*.84,top],[w,top-.17],[w,bot+.15],[w*.86,bot]].map(([x,y])=>pt(x,y,z));
+ const rings=[ring(-1.72,.71,.27,.72),ring(-1.43,.83,.27,.87),ring(-.86,.86,.25,.93),ring(.69,.86,.25,.90),ring(1.43,.80,.27,.78),ring(1.72,.67,.30,.68)];
+ for(let i=0;i<rings.length-1;i++)for(let j=0;j<8;j++){
+  let k=(j+1)%8;face([rings[i][j],rings[i+1][j],rings[i+1][k],rings[i][k]],[trim,body,'#6b939c','#779ba4',body,'#647f86',trim,'#39494f'][j]);
+ }
+ face(rings[0].slice().reverse(),body);face(rings.at(-1),body);
+ // Pillars and sloping windscreen; roof is lower and narrower than body.
+ const frontBottom=1.02,frontTop=.33,backBottom=-1.19,backTop=-.85;
+ const fl=pt(-.72,.89,frontBottom),fr=pt(.72,.89,frontBottom),fu=pt(.59,1.49,frontTop),fv=pt(-.59,1.49,frontTop);
+ const bl=pt(-.70,.91,backBottom),br=pt(.70,.91,backBottom),bu=pt(.59,1.49,backTop),bv=pt(-.59,1.49,backTop);
+ face([fl,fr,fu,fv],glass);face([br,bl,bv,bu],'#607d88');
+ face([fv,fu,bu,bv],'#42636e');
+ for(const d of [-1,1]){
+  const q=(y,z)=>pt(d*(.74-(y-.9)*.20),y,z);
+  face([q(.91,frontBottom),q(.91,backBottom),q(1.49,backTop),q(1.49,frontTop)],glass);
+  ribbon(q(.92,frontBottom),q(1.49,frontTop),.055,trim);
+  ribbon(q(.92,backBottom),q(1.49,backTop),.055,trim);
+  ribbon(q(.92,-.23),q(1.49,-.23),.075,trim);
+  ribbon(q(.92,backBottom),q(.92,frontBottom),.055,hilite);
+  ribbon(q(1.49,backTop),q(1.49,frontTop),.055,hilite);
+  // Glazing highlight, doors and mirrors.
+  ribbon(q(1.30,-.69),q(1.30,.10),.023,hilite);
+  box(X+d*.88,.69,Z-.24,.020,.20,.035,'#3d5259');
+  box(X+d*.88,.75,Z+.27,.03,.045,.16,'#c1c7bc');
+  box(X+d*.82,.98,Z+.57,.11,.08,.15,trim);
+  ellipsoid(X+d*.89,1.02,Z+.60,.15,.09,.15,body,10,5);
+  for(let z of [Z-1.10,Z+1.10]){
+   ellipsoid(X+d*.76,.35,z,.24,.35,.35,'#263136',14,7);
+   ellipsoid(X+d*.89,.35,z,.09,.21,.21,'#a9b3b2',12,6);
+   ellipsoid(X+d*.96,.35,z,.035,.075,.075,'#4d5f62',10,5);
+  }
+  box(X+d*.46,.59,Z+1.74,.34,.11,.035,'#e6e5cd');
+  box(X+d*.48,.60,Z-1.74,.32,.12,.045,'#9f4d49');
+ }
+ ribbon(fl,fv,.045,trim);ribbon(fr,fu,.045,trim);ribbon(fv,fu,.055,hilite);ribbon(fl,fr,.055,trim);
+ box(X,.41,Z+1.72,.94,.13,.06,'#334449');
+ for(let x=-.37;x<=.37;x+=.15)box(X+x,.42,Z+1.76,.02,.1,.025,'#82918b');
+ box(X,.29,Z+1.73,1.22,.075,.06,'#4b6269');
+ box(X,.63,Z+1.76,.48,.10,.025,'#e3e2cc');
+}
+obstacles.push([-26.4,-21.6,6.1,8.2],[-23.96,-22.04,8.38,11.94],[-25.44,-24.76,9.06,9.74]);
+shadow(-25.1,9.4,.38,.28);
 npc('cafe',-11.5,-8.0,'Barista','咖啡师 · 对话','☕');
 npc('hotel',11.4,-8.4,'Receptionist','酒店前台 · 对话');
 npc('transport',102,1,'Tube staff','地铁站务员 · 对话','🚇');
@@ -2724,8 +2761,9 @@ if(stationFocus&&compactLayout){
 if(serviceFocus&&compactLayout){
  const portrait=isPortrait();
  if(currentScene==='rental'||currentScene==='emergency'){
-  if(p.id===currentScene&&!p.npc){x=W*(portrait?(currentScene==='rental'?.76:.25):.66);y=H*(portrait?.33:currentScene==='rental'?.35:.49);}
-  if(p.id===currentScene&&p.npc){x=W*(portrait?(currentScene==='rental'?.25:.76):.34);y=H*(currentScene==='rental'?(portrait?.39:H<510?.36:.37):portrait?.45:.55);}
+  const rentalShort=currentScene==='rental'&&!portrait&&H<360&&!activeGuideFrame&&isAtOpeningPose();
+  if(p.id===currentScene&&!p.npc){x=W*(portrait?(currentScene==='rental'?.76:.25):rentalShort?.76:.66);y=H*(portrait?.33:rentalShort?.51:currentScene==='rental'?.35:.49);}
+  if(p.id===currentScene&&p.npc){x=W*(portrait?(currentScene==='rental'?.25:.76):rentalShort?.42:.34);y=H*(currentScene==='rental'?(portrait?.39:rentalShort?.48:H<510?.36:.37):portrait?.45:.55);}
  }
  if(currentScene==='christmas'){
   const tall=portrait||(W<651&&H>=510);

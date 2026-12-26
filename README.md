@@ -508,3 +508,6 @@ Original panelled door, small-pane shop windows, timber shelf and brace details 
 
 ### V10.132 Bridge of Sighs
 Replace solid window slabs by original open Gothic tracery, narrow bars, stone jambs and covered gallery framing. Source: St John’s College https://www.joh.cam.ac.uk/about-us/our-history/the-bridge-of-sighs. Extend the existing river view and retain a seated eye and bounded river observation route. Restore the existing bridge task marker on short landscape. Not a surveyed replica; other routes remain unchanged.
+
+### V10.133 Car hire pickup scene
+Refine the existing generic parked car with tapered chamfered body, sloping glazing, mirrors, tyres and wheel hubs, and front details. Original unbranded parked model, not an actual car or driving simulation. Maintain car footprint and prevent passing through hire staff; keep both rental task markers on short landscape. Reference for relevance of tyres and windscreen to pickup: https://www.enterprise.co.uk/en/car-hire/car-and-van-hire-costs-explained.html . All lesson tasks and stamps unchanged.
