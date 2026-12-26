@@ -550,6 +550,16 @@ spot('rail',710,3.2,-3.35,'✨','Magic platform','魔法行李打卡');
 spot('luggage',710,1.8,-3,'','luggage trolley','行李推车',true);
 // Festive York: warm windows, peaked chalets, garland, strings and light points.
 const festiveLights=[];
+// The New Year default keeps standard streets clear of Christmas-only props.
+// Mark the original geometry and light overlays in-place: no changes to face
+// indices, collisions, lessons, or the dedicated Christmas/Windsor experiences.
+function memoryLayer(build){
+ const f=faces.length,l=festiveLights.length,g=signs.length;
+ build();
+ for(let i=f;i<faces.length;i++)faces[i].holidayOnly=true;
+ for(let i=l;i<festiveLights.length;i++)festiveLights[i].holidayOnly=true;
+ for(let i=g;i<signs.length;i++)signs[i].holidayOnly=true;
+}
 for(let k=-2;k<=2;k++)for(let j=0;j<3;j++){let x=800+k*7+j*1.6-1.6;box(x,3.51,-4.44,.76,.92,.04,'#c6a56a')}
 for(let j=0;j<=20;j++){let x=790+j;let y=5.3+.45*Math.cos((x-800)/10*Math.PI);ball(x,y,1.85,.075,j%3===0?'#b75b44':'#f4d18a');festiveLights.push([x,y,1.85])}
 for(let j=0;j<7;j++){let x=797.1+j*.83;box(x,1.02,2.7,.38,.31,.31,j%2?'#b34144':'#bdaa68');}
@@ -834,7 +844,7 @@ for(let x of [1294,1306]){cyl(x,1.15,-6.5,.38,.75,'#374e55',12,.23);cyl(x,1.90,-
 for(let x of [1294,1300,1306]){box(x,4.5,-6.0,.35,.62,.36,'#d2ac66');roof(x,5.12,-6,.55,.55,.22,'#5b4435')}
 frontSign(1300,5.79,-9.6,'THE SHOP THAT MUST NOT BE NAMED',.36,'#ecce8a');
 for(let j=0;j<10;j++){let x=1291+j*2;ball(x,5.20,-9.05,.13,'#ffcd7b');festiveLights.push([x,5.20,-9.05]);}
-for(let x of [1292.5,1307.5]){for(let j=0;j<6;j++){let a=j*Math.PI/3;ball(x+.38*Math.cos(a),3.85+.38*Math.sin(a),-8.98,.21,'#41664e');}ball(x,3.46,-8.89,.15,'#b63c43');}
+memoryLayer(()=>{for(let x of [1292.5,1307.5]){for(let j=0;j<6;j++){let a=j*Math.PI/3;ball(x+.38*Math.cos(a),3.85+.38*Math.sin(a),-8.98,.21,'#41664e');}ball(x,3.46,-8.89,.15,'#b63c43');}});
 person(1303,-1.0,'#7b5148','#d1a075','shop');npc('shopping',1303,-1,'Shop staff','选择与付款');
 spot('shopping',1300,2.5,-0.8,'🪄','Choose your wand','魔杖商店');spot('notebook',1295,2.7,-8.3,'','spell notebook','魔法笔记本',true);
 spot('scarf',1306,2.7,-8.3,'','scarf','围巾',true);
@@ -869,11 +879,11 @@ for(const d of [-1,1]){
 box(1500,0,-15,6.4,7,1.4,'#a09279');gothicWindow(1500,.4,-14.2,3.25,5.4,'#c7b699','#566259');
 for(let z of [-7,1,9]){for(let x of [1497.9,1502.1]){box(x,3.18,z,.29,.10,.11,'#48433b');box(x,2.8,z,.31,.38,.28,'#e7bc65');roof(x,3.18,z,.45,.45,.18,'#514639')}}
 // Winter study edition: overhead warm fairy lights, wreaths and evergreen garlands.
-for(let z of [-8,-1,6]){
+memoryLayer(()=>{for(let z of [-8,-1,6]){
  for(let j=0;j<17;j++){let x=1498.25+j*.22,y=4.55-.30*Math.sin(j/16*Math.PI);ball(x,y,z,.055,j%4===0?'#c34c48':'#ffdb91');festiveLights.push([x,y,z]);}
  for(const d of [-1,1]){let xx=1500+d*1.97;for(let j=0;j<8;j++){let a=j*Math.PI/4;ball(xx,2.3+.32*Math.sin(a),z+.32*Math.cos(a),.18,'#3f654c');}ball(xx-d*.09,2.0,z,.12,'#c34c48');}
 }
-plaque(1500,5.7,-13.99,4.9,.48,'#243e39','CHRISTMAS IN YORK',.25);
+plaque(1500,5.7,-13.99,4.9,.48,'#243e39','CHRISTMAS IN YORK',.25);});
 spot('christmas',1500,3.5,-7,'🎄','Christmas lantern trail','圣诞魔法彩蛋');
 // Reference-derived details: the York photograph shows overhung timber frames and narrow old brick walls.
 for(let z of [-11,-5,1,7]){for(const d of [-1,1]){
@@ -1135,7 +1145,7 @@ obstacles.push([1994.3,1997.7,10.9,11.2]);
 box(1996,0,11,0.16,3.1,.18,'#574b38');box(1996,1.65,11.0,3.4,1.85,.15,'#423e35');box(1996,1.78,11.10,3.1,1.57,.04,'#d6cbb0');
 frontSign(1996,3.02,11.20,'SHAMBLES MARKET',.22,'#2b4439');frontSign(1996,2.68,11.18,'YORK MINSTER  ↑',.17,'#594b37');frontSign(1996,2.28,11.18,'YOU ARE HERE',.16,'#594b37');
 for(let x of [1988,2012])lamp(x,11.4);
-for(let j=0;j<24;j++){let x=1993+j*.6,y=4.8-.5*Math.sin(j/23*Math.PI);ball(x,y,5.2,.068,j%4===0?'#be5e4d':'#f4d493');festiveLights.push([x,y,5.2]);}
+memoryLayer(()=>{for(let j=0;j<24;j++){let x=1993+j*.6,y=4.8-.5*Math.sin(j/23*Math.PI);ball(x,y,5.2,.068,j%4===0?'#be5e4d':'#f4d493');festiveLights.push([x,y,5.2]);}});
 person(2002,8.0,'#435f51','#c6a483','local');npc('yorkmarket',2002,8.0,'Market guide','问路和地标');
 
 // Independent travel bookshop interior. Original geometry; not a copy of any shop or film set.
@@ -1334,6 +1344,7 @@ function holidayString(x,z,y,w){
 }
 function giftPair(x,z){box(x,0,z,.48,.48,.46,'#913e42');box(x,.49,z,.5,.05,.48,'#b34f53');box(x,.03,z+.235,.065,.51,.03,'#dfc895');box(x+.58,0,z+.10,.39,.34,.35,'#cba261');box(x+.58,0,z+.282,.06,.36,.03,'#963e43')}
 function winterTree(x,z,h=2.6){cyl(x,0,z,.12,.35,'#786044',10);for(let j=0;j<5;j++){let t=j/5,r=(.96-t*.72)*h/2.6;cyl(x,.25+j*.43*h/2.6,z,r,.67*h/2.6,'#456c51',16,.10);for(let k=0;k<4;k++){let a=k*1.57+j*.7;ball(x+r*.85*Math.cos(a),.52+j*.43*h/2.6,z+r*.85*Math.sin(a),.065,k%2?'#c4a85f':'#b74e4b');}}ball(x,h+.13,z,.11,'#e7c37b')}
+memoryLayer(()=>{
 wreath(-13,2.91,-11.10,.42);wreath(13,2.91,-11.10,.42);holidayString(-13,-10.97,3.08,6.6);holidayString(13,-10.97,3.08,6.6);winterTree(4.7,-2.8,2.6);giftPair(5.4,-2.1);
 wreath(100,3.8,-13.25);holidayString(100,-13.23,4.4,13);
 wreath(200,3.05,-5.10);holidayString(200,-4.9,4.3,6.8);giftPair(197.1,1.4);
@@ -1355,6 +1366,7 @@ holidayString(1809,-3.5,3.69,7.4);
 holidayString(1812,-4.1,5.3,6.0);
 giftPair(1895.4,11.4);wreath(1896,2.27,11.33,.23);
 winterTree(2000,9.7,2.5);giftPair(2000.7,9.6);
+});
 // Contextual word buttons invite a short seasonal conversation without claiming actual decorations.
 spot('fc1',1790.7,3.1,-6.93,'','Merry Christmas!','圣诞快乐',true);
 spot('fc2',1100,2.36,-10.04,'','Happy Christmas!','圣诞祝福',true);
@@ -2109,24 +2121,30 @@ function createGPU(){
  const grouped=new Map(),mesh=new Map(),rowanSet=new Set(guideMeshFaces);
  for(let f of [...faces,...guideMeshFaces]){if(f.v.length<3)continue;const group=astraOld?.has(f)?ASTRA_OLD_GROUP:rowanSet.has(f)?99999:100*Math.round(f.v.reduce((sum,q)=>sum+q[0],0)/f.v.length/100);if(!grouped.has(group))grouped.set(group,[]);grouped.get(group).push(f)}
  const groupLatency=[];
- function meshFor(group){
-  if(mesh.has(group)){const val=mesh.get(group);mesh.delete(group);mesh.set(group,val);return val}
+ const memoryDistricts=new Set([...grouped].filter(([,list])=>list.some(f=>f.holidayOnly)).map(([group])=>group));
+ function meshFor(group,showMemory=false){
+  // Same district batches and LRU cap, with at most one cached edition of a
+  // district. Rebuild only upon an explicit change of edition, not every frame.
+  const edition=showMemory&&memoryDistricts.has(group);
+  const otherKey=edition?group:group+1000000, key=edition?group+1000000:group;
+  if(memoryDistricts.has(group)&&mesh.has(otherKey)){for(const part of mesh.get(otherKey))gl.deleteBuffer(part.buffer);mesh.delete(otherKey)}
+  if(mesh.has(key)){const val=mesh.get(key);mesh.delete(key);mesh.set(key,val);return val}
   const t0=performance.now(),arrays=[[],[]];
-  for(let f of grouped.get(group)||[]){let v=f.v,c=color(f.c),target=arrays[c[3]<.99?1:0],u=v[1].map((x,i)=>x-v[0][i]),w=v[2].map((x,i)=>x-v[0][i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],m=Math.hypot(...n)||1;n=n.map(x=>x/m);let mat=f.rowanPart||(f.noTexture?0:(f.materialOverride??materialFor(group===ASTRA_OLD_GROUP?900:group,v,n,c)));for(let i=1;i<v.length-1;i++)for(let k of [0,i,i+1])target.push(...v[k],...(f.vertexColours?.[k]||c),...(f.normals?.[k]||n),mat)}
-  const pack=arrays.map(a=>{let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{buffer,count:a.length/11}});mesh.set(group,pack);groupLatency.push(Math.round(performance.now()-t0));if(groupLatency.length>12)groupLatency.shift();
+  for(let f of grouped.get(group)||[]){if(f.holidayOnly&&!showMemory)continue;let v=f.v,c=color(f.c),target=arrays[c[3]<.99?1:0],u=v[1].map((x,i)=>x-v[0][i]),w=v[2].map((x,i)=>x-v[0][i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],m=Math.hypot(...n)||1;n=n.map(x=>x/m);let mat=f.rowanPart||(f.noTexture?0:(f.materialOverride??materialFor(group===ASTRA_OLD_GROUP?900:group,v,n,c)));for(let i=1;i<v.length-1;i++)for(let k of [0,i,i+1])target.push(...v[k],...(f.vertexColours?.[k]||c),...(f.normals?.[k]||n),mat)}
+  const pack=arrays.map(a=>{let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{buffer,count:a.length/11}});mesh.set(key,pack);groupLatency.push(Math.round(performance.now()-t0));if(groupLatency.length>12)groupLatency.shift();
   const cap=isPortrait()?5:8;
-  while(mesh.size>cap){let key=[...mesh.keys()].find(k=>k!==99999&&k!==group);if(key===undefined)break;for(let m of mesh.get(key))gl.deleteBuffer(m.buffer);mesh.delete(key)}
+  while(mesh.size>cap){let evict=[...mesh.keys()].find(k=>k!==99999&&k!==key);if(evict===undefined)break;for(let m of mesh.get(evict))gl.deleteBuffer(m.buffer);mesh.delete(evict)}
   return pack
  }
  function draw(m){if(!m?.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);for(let [n,size,off] of [['pos',3,0],['colour',4,12],['normal',3,28],['material',1,40]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,44,off)}gl.drawArrays(gl.TRIANGLES,0,m.count)}
  surface.addEventListener('webglcontextlost',()=>activateFallback(surface));
- return {surface,disposeAssets(){astra?.dispose()},get stats(){return {resident:mesh.size,districts:grouped.size,groupBuildMs:groupLatency.slice()}},render(){if(surface.width!==canvas.width||surface.height!==canvas.height){surface.width=canvas.width;surface.height=canvas.height}gl.viewport(0,0,surface.width,surface.height);
+ return {surface,disposeAssets(){astra?.dispose()},get stats(){return {resident:mesh.size,districts:grouped.size,groupBuildMs:groupLatency.slice(),memoryEdition:mesh.has(Math.round(cam.x/100)*100+1000000)}},render(){if(surface.width!==canvas.width||surface.height!==canvas.height){surface.width=canvas.width;surface.height=canvas.height}gl.viewport(0,0,surface.width,surface.height);
  const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));const dusk=(cam.x>1275&&cam.x<1450)||cam.x>1475&&cam.x<1550||cam.x>1975&&cam.x<2025;surface.style.background=dusk?'linear-gradient(#33485c,#a1afb4 70%,#b3aca1)':festive?'linear-gradient(#384963, #c4cdce 75%, #d3d0bf)':'linear-gradient(#80b4d2,#e8ece2 73%,#dad4bd)';
  gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  gl.uniform3f(uni.eye,cam.x,cam.y,cam.z);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0);gl.uniform4f(uni.rowanAnim,0,1,0,0);gl.uniform4f(uni.direction,Math.cos(cam.yaw),Math.sin(cam.yaw),Math.cos(cam.pitch),Math.sin(cam.pitch));
  gl.uniform2f(uni.focal,2*F/W,2*F/H);gl.uniform3f(uni.mist,festive?.66:.79,festive?.71:.85,festive?.77:.86);
  const district=Math.round(cam.x/100)*100,ready=astra?.sync(district,district===900?astraClockPixels():0,!!clockObservation);
- const m=meshFor(district);gl.depthMask(true);gl.disable(gl.BLEND);draw(m?.[0]);
+ const m=meshFor(district,holidayWeather());gl.depthMask(true);gl.disable(gl.BLEND);draw(m?.[0]);
  if(astra){const old=mesh.get(ASTRA_OLD_GROUP);if(district===900&&!ready)draw(meshFor(ASTRA_OLD_GROUP)?.[0]);else if(old){for(const part of old)gl.deleteBuffer(part.buffer);mesh.delete(ASTRA_OLD_GROUP)}
   if(ready)astra.draw(cam,[2*F/W,2*F/H],[festive?.66:.79,festive?.71:.85,festive?.77:.86]);
  }if(guidePose){gl.uniform3f(uni.offset,...guideTranslation(guidePose));gl.uniform4f(uni.rowan,guideGait,guideSwing,guideHeading,1);gl.uniform4f(uni.rowanAnim,...rowanIdle());draw(meshFor(99999)?.[0]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw(m?.[1]);if(guidePose){gl.uniform3f(uni.offset,guidePose.x,0,guidePose.z);gl.uniform4f(uni.rowan,0,0,guideHeading,1);gl.uniform4f(uni.rowanAnim,0,1,0,0);draw(meshFor(99999)?.[1]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.depthMask(true);}
@@ -2158,11 +2176,12 @@ function cpuNearby(){
 function render(repaintGeometry=true){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(gpu&&repaintGeometry){try{gpu.render()}catch(e){console.warn('WebGL renderer fallback',e.message);activateFallback(gpu.surface)}}if(!gpu){let sky=ctx.createLinearGradient(0,0,0,H);const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));sky.addColorStop(0,festive?'#384c70':'#83aac1');sky.addColorStop(.66,festive?'#bcc4c7':'#e1e7df');sky.addColorStop(1,festive?'#c9c9c2':'#c7c6b7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 ctx.fillStyle='#fff9';for(let i=0;i<7;i++){let xx=((i*193+80-(cam.yaw*W*.24))%(W+280)+W+280)%(W+280)-140,yy=30+(i%3)*45;ctx.beginPath();ctx.ellipse(xx,yy,65,14,0,0,7);ctx.ellipse(xx+30,yy-8,42,19,0,0,7);ctx.fill()}
 cpuNearby();const near=f=>f.v.some(p=>Math.abs(p[0]-cam.x)<45);
-const floor=cpuGround.filter(near);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
-const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...cpuAbove.filter(near),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
+const visible=f=>near(f)&&(!f.holidayOnly||holidayWeather());
+const floor=cpuGround.filter(visible);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
+const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...cpuAbove.filter(visible),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
 for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
-for(let s of signs){if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
-if(started){for(let i=0;i<festiveLights.length;i++){if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if(holidayWeather()&&!reducedMotion.matches&&[0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
+for(let s of signs){if(s.holidayOnly&&!holidayWeather())continue;if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
+if(started){for(let i=0;i<festiveLights.length;i++){if(festiveLights[i].holidayOnly&&!holidayWeather())continue;if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if(holidayWeather()&&!reducedMotion.matches&&[0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
 if(started&&currentScene==='hiking'&&!reducedMotion.matches){ctx.save();for(let i=0;i<12;i++){let xx=((i*131.7+last*.032*(i%3+1))%(W+80))-40,yy=H*(.22+(i%7)*.074);ctx.strokeStyle='rgba(229,247,245,'+(.12+(i%3)*.055)+')';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+17,yy+Math.sin(last*.002+i)*3,xx+35,yy-.8);ctx.stroke()}ctx.restore()}
 renderMarkers();}
  // Recalculate hotspots independently of 3D geometry when a stationary

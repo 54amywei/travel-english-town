@@ -440,3 +440,6 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 ## V10.115 · Seven Sisters inland walk
 - Extend the illustrative inland grassland and connect the existing footpath to a gently curved path. All four common mobile/landscape opening cameras can move immediately, with a smooth transition from panorama eye height to normal walking height. Existing conservative cliff and lateral bounds retained.
 - Explicit educational model, not real navigation, guaranteed fencing, or live conditions. Retain official safety links, existing lessons and unique 26 stamps.
+
+## V10.116 · New Year streets and preserved Christmas memories
+- Ordinary scenes default to everyday architecture without seasonal wreaths, wrapped gifts or holiday-only strings; the existing memory toggle restores the original decor, words and snow. Dedicated York Christmas and Windsor learning scenes retain their seasonal setting. Both WebGL and Canvas use the same visibility rule; district meshes retain a capped cache. No new stamps, data, media, or external assets.
