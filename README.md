@@ -379,3 +379,7 @@ Stop simulated sea ambience on the shared stop path, stop it and pause (not eras
 ## V10.102 · Keep the Big Ben dial visible while looking around
 
 - Preserve the original opening position of the Big Ben vocabulary label. Reposition it only if a manual pan or zoom puts it over the projected clock face, respecting nearby controls and Rowan. No change to the model or course.
+
+## V10.103 · Sync dialogue lines to actual media time
+
+- Keep the original recordings and cue timestamps. Follow the media clock at visible playback frames for full-dialogue highlighting, with timeupdate fallback, cancel when stopped, finished, hidden, or switched to another activity.

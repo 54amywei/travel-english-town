@@ -284,7 +284,7 @@ function state(){syncHomeStart();syncRouteMarks();document.querySelector('#progr
 // A single HTMLAudioElement plays a bundled British English MP3 directly on the user's tap.
 // iOS doesn't need to wait for device TTS voices, and a full-dialogue recording avoids chained autoplay.
 const lessonAudio=document.querySelector('#lessonAudio');
-let audioMode='ready',audioIndex=-1,lastUtterance=null,audioWatchdog=null;
+let audioMode='ready',audioIndex=-1,lastUtterance=null,audioWatchdog=null,demoCueFrame=0;
 const audioCatalog=()=>window.recordedAudio||{clips:{},demos:{}};
 const packPromises={};let clipBlob=null;
 function loadAudioPack(id){if(!id)return Promise.resolve();if(packPromises[id])return packPromises[id];return packPromises[id]=new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src='assets/audio-packs/'+id+'.js'+(id==='transport'?'?v=1040':'');tag.onload=()=>resolve();tag.onerror=()=>{delete packPromises[id];tag.remove();reject(Error('audio pack unavailable'))};document.head.append(tag)})}
@@ -301,7 +301,7 @@ function primeAudio(id){
 }
 
 function audioState(message){audioMode=message;const el=document.querySelector('#audioStatus');if(el)el.textContent=message;const receiptAudio=document.querySelector('#receiptAudio');if(receiptAudio)receiptAudio.textContent=message;const breakfastAudio=document.querySelector('#breakfastAudio');if(breakfastAudio)breakfastAudio.textContent=message;window.onDeviceAudioState?.(message);window.onGuideAudioState?.(message);}
-function stopClip(){if(audioWatchdog)clearTimeout(audioWatchdog);audioWatchdog=null;lessonAudio.onended=null;lessonAudio.onerror=null;lessonAudio.ontimeupdate=null;lessonAudio.pause();try{lessonAudio.currentTime=0}catch{}if(clipBlob){lessonAudio.removeAttribute('src');delete lessonAudio.dataset.asset;URL.revokeObjectURL(clipBlob);clipBlob=null;}}
+function stopClip(){if(demoCueFrame){cancelAnimationFrame(demoCueFrame);demoCueFrame=0;}if(audioWatchdog)clearTimeout(audioWatchdog);audioWatchdog=null;lessonAudio.onended=null;lessonAudio.onerror=null;lessonAudio.ontimeupdate=null;lessonAudio.pause();try{lessonAudio.currentTime=0}catch{}if(clipBlob){lessonAudio.removeAttribute('src');delete lessonAudio.dataset.asset;URL.revokeObjectURL(clipBlob);clipBlob=null;}}
 function clipPath(text){const clips=audioCatalog().clips;return clips[text]||clips[text.trim()]||clips[text.trim().replace(/[.!?]$/,'')]}
 // When a playback surface has its own live status, avoid a second, stale toast.
 function audioNotice(message){if(!document.querySelector('#audioStatus'))notify(message);}
@@ -322,11 +322,20 @@ function playFile(file,rate,onend,onerror,times){
    audioState('内置音频已就绪 · 请点击播放');audioNotice('音频已就绪，请点击播放');
   }).catch(()=>{if(requestToken!==audioToken)return;clearTimeout(audioWatchdog);audioWatchdog=null;audioState('音频加载失败 · 请检查网络并重试');audioNotice('音频加载失败，请重试')});return;
  }const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));clipBlob=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));lessonAudio.src=clipBlob;lessonAudio.dataset.asset=file;lessonAudio.playbackRate=rate;lessonAudio.preservesPitch=true;lessonAudio.webkitPreservesPitch=true;
- if(times){audioIndex=-1;lessonAudio.ontimeupdate=()=>{let i=-1;for(let j=0;j<times.length;j++)if(lessonAudio.currentTime+.07>=times[j])i=j;if(i!==audioIndex){audioIndex=i;document.querySelectorAll('.dialogue-line').forEach((e,j)=>e.classList.toggle('playing',j===i));}}}
- let token=audioToken,settled=false;const fail=()=>{if(settled||token!==audioToken)return;settled=true;clearTimeout(audioWatchdog);stopClip();audioState('音频未播放 · 请再次点击播放，检查媒体音量或 Safari。');onerror?.();};
+ let beginDemoCues=null;
+ if(times){
+  audioIndex=-1;
+  const update=()=>{if(requestToken!==audioToken||document.hidden||lessonAudio.paused||lessonAudio.dataset.asset!==file)return;let i=-1;for(let j=0;j<times.length;j++)if(lessonAudio.currentTime>=times[j])i=j;if(i!==audioIndex){audioIndex=i;body.querySelectorAll('.dialogue-line').forEach((e,j)=>e.classList.toggle('playing',j===i));}};
+  const tick=()=>{demoCueFrame=0;if(requestToken!==audioToken||document.hidden||lessonAudio.paused||lessonAudio.ended||lessonAudio.dataset.asset!==file)return;update();demoCueFrame=requestAnimationFrame(tick)};
+  beginDemoCues=()=>{if(demoCueFrame)cancelAnimationFrame(demoCueFrame);tick()};
+  // Media-time events are a fallback; sample the same media clock per
+  // visible playback frame instead of advancing a separate wall-clock timer.
+  lessonAudio.ontimeupdate=update;
+ }
+ let token=audioToken,settled=false;const fail=()=>{if(settled||token!==audioToken)return;settled=true;clearTimeout(audioWatchdog);stopClip();body.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));audioState('音频未播放 · 请再次点击播放，检查媒体音量或 Safari。');onerror?.();};
  lessonAudio.onerror=()=>{if(lessonAudio.error)fail();};
- lessonAudio.onended=()=>{if(settled||token!==audioToken||!lessonAudio.ended)return;settled=true;clearTimeout(audioWatchdog);audioState('播放完成 · 内置英式音频');onend?.();};
- const promise=lessonAudio.play();if(promise?.then)promise.then(()=>{if(token===audioToken&&!settled){audioState('正在播放 · 内置英式音频');clearTimeout(audioWatchdog);}}).catch(fail);
+ lessonAudio.onended=()=>{if(settled||token!==audioToken||!lessonAudio.ended)return;settled=true;if(demoCueFrame){cancelAnimationFrame(demoCueFrame);demoCueFrame=0;}clearTimeout(audioWatchdog);audioState('播放完成 · 内置英式音频');onend?.();};
+ const promise=lessonAudio.play();if(promise?.then)promise.then(()=>{if(token===audioToken&&!settled){audioState('正在播放 · 内置英式音频');clearTimeout(audioWatchdog);beginDemoCues?.();}}).catch(fail);
  audioWatchdog=setTimeout(()=>{if(lessonAudio.paused&&lessonAudio.currentTime===0)fail()},4500);
 }
 function speak(text,rate=.92,onend){
