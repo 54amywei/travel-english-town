@@ -499,3 +499,6 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 
 ### V10.129 optional lesson audio status
 Guard asynchronous pack status by the initiating request and lesson element. Late results cannot affect another optional or formal lesson. Existing playback, assets, 26 stamps and certificate are unchanged.
+
+### V10.130 King’s College study desk
+Mount the original Turing study board to supported furniture, refine the existing numbered tiles and prevent walking through the guide. Preserve the existing task marker in short landscape. Historical reference: https://turingarchive.kings.cam.ac.uk/about-alan-turing (Turing entered King’s in 1931). The desk is fictional learning furniture. No changes to formal stamps.

@@ -2148,10 +2148,24 @@ district(2600,'#91a078');cobbles(2600,-2,18,21,['#b8ac92','#c8bda1','#a9a08d']);
  }
 }
 for(let x of [2586,2614]){tree(x,1,1.3);bench(x,4)}
-obstacles.push([2595.5,2600.5,6.48,8.13]);box(2598,.04,7.3,4.9,.99,1.58,'#725944');box(2598,1.03,7.3,5.1,.13,1.72,'#bd9b6b');
-plaque(2598,1.42,6.68,4.3,1.6,'#385b59','ALAN TURING · 1931',.25,'#fff0ce');
-frontSign(2598,1.72,6.78,'KING’S COLLEGE · STUDY',.18,'#ecdfb6');
-for(let i=0;i<5;i++){box(2596.6+i*.7,1.17,7.92,.55,.12,.58,i===4?'#bd8249':'#637e76');frontSign(2596.6+i*.7,1.31,8.24,i===4?'GOAL':String(i+1),.14,'#f6e6c5')}
+// Original learning furniture: mount the study board to the desk instead of
+// floating it above the counter. The actual archive is not an outdoor exhibit.
+obstacles.push([2595.45,2600.55,6.42,8.18],[2600.60,2601.40,8.70,9.50]);
+box(2598,.04,7.3,4.9,.99,1.58,'#725944');
+box(2598,1.03,7.3,5.1,.13,1.72,'#bd9b6b');
+box(2598,.20,8.09,4.68,.74,.08,'#856a4c');
+for(let x of [2596.1,2599.9])box(x,.06,8.12,.15,.92,.16,'#b39771');
+for(let x of [2596.57,2599.43])box(x,1.16,6.78,.13,.83,.17,'#8e714f');
+box(2598,1.66,6.78,3.25,1.26,.13,'#987951');
+box(2598,1.75,6.86,3.04,1.08,.07,'#385b59');
+frontSign(2598,2.48,6.92,'ALAN TURING · 1931',.20,'#fff0ce');
+frontSign(2598,2.05,6.92,'KING’S COLLEGE · STUDY',.145,'#ecdfb6');
+for(let i=0;i<5;i++){
+ const x=2596.6+i*.7,col=i===4?'#bd8249':'#637e76';
+ box(x,1.16,7.85,.60,.035,.66,'#674c37');
+ box(x,1.195,7.85,.55,.12,.58,col);
+ frontSign(x,1.30,8.17,i===4?'GOAL':String(i+1),.14,'#f6e6c5');
+}
 person(2601,9.1,'#47635c','#d2a575','teacher');
 spot('camturing',2598,4.8,6.9,'🎓','King’s College','图灵与计算思维');
 for(let a of [[-.66,3.24,3.63],[.58,3.52,3.69],[-.17,3.82,3.60],[.98,3.13,3.55]]){ball(1207+a[0],a[1],a[2],.16,'#b43c35');jointTube([1207+a[0],a[1]+.12,a[2]],[1207+a[0]+.04,a[1]+.24,a[2]-.03],.018,.014,'#694b33',6)}
@@ -2600,7 +2614,7 @@ if(camFocus&&compactLayout){
   if(p.id==='punt'){x=W*(portrait?.24:H<360?.43:.44);y=H*(portrait?.59:H<360?.65:.70);}
   if(p.id==='pole'){x=W*(portrait?.25:H<360?.58:.25);y=H*(portrait?.30:H<360?.285:.66);}
  }
- if(currentScene==='camturing'&&p.id==='camturing'){x=W*(portrait?.72:.73);y=H*(portrait?.24:.24);}
+ if(currentScene==='camturing'&&p.id==='camturing'){x=W*(portrait?.72:.59);y=H*(portrait?.24:H<360?.49:.36);}
  if(currentScene==='cambridgecollege'){
   if(p.id==='cambridgecollege'&&!p.npc){x=W*(portrait?.25:.24);y=H*(portrait?(W<385?.36:.28):.49);}
   if(p.id==='cambridgecollege'&&p.npc){x=W*(portrait?.76:.77);y=H*(portrait?.49:.37);}
