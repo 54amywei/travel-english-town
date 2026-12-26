@@ -2,7 +2,7 @@
 // Portable local-only progress. Self-reported study data, not a server-verified record.
 const backupVersion='earth-online-progress-1';
 function safeDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?s:null}
-function backupPayload(){refreshPassportStorage();refreshProfileStorage();return {format:backupVersion,course:'uk-travel-english',stamps:allMissions.filter(id=>saved[id]===true).map(id=>({id,date:safeDate(stampDates[id])||new Date().toISOString().slice(0,10)})),checkins:['landmarks','towerbridge'].filter(id=>localProfile.checkins.includes(id))}}
+function backupPayload(){refreshPassportStorage();refreshProfileStorage();return {format:backupVersion,course:'uk-travel-english',stamps:allMissions.filter(id=>saved[id]===true).map(id=>({id,date:safeDate(stampDates[id])||localStudyDate()})),checkins:['landmarks','towerbridge'].filter(id=>localProfile.checkins.includes(id))}}
 function validateProgress(raw){
  if(!raw||raw.format!==backupVersion||raw.course!=='uk-travel-english'||!Array.isArray(raw.stamps)||raw.stamps.length>26||!Array.isArray(raw.checkins)||raw.checkins.length>2)throw Error('不是此课程支持的进度备份');
  const topKeys=Object.keys(raw);if(topKeys.some(k=>!['format','course','stamps','checkins'].includes(k)))throw Error('备份包含未知字段，已拒绝导入');

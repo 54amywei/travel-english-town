@@ -478,3 +478,7 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 ## V10.124 · York tavern frontage
 - Mount the floating existing menu to the shopfront, uncover the waiter, refine the existing timber seating and table settings, extend cobbles into the opening viewpoint.
 - Prevent walking through the waiter while preserving the existing seat, table and doorway collision and both learning hotspots. Context: https://visityork.org/business-directory/the-black-swan-inn-restaurant (original study scene, not a venue reconstruction).
+
+## V10.125 · Study journal calendar dates
+- Date new stamps using the learner's device calendar day instead of UTC; the backup fallback for legacy undated stamps follows the same rule. Keep existing dates and strict imported-date validation unchanged.
+- Validate last landmark chapter, 25/26 lock → 26/26 certificate, reload, replay and local-day rollover in positive/negative timezone fixtures.

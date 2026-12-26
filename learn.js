@@ -237,7 +237,9 @@ function syncHomeStart(){
 }
 function startFromHome(){const target=homeTarget();if(target)launch(target);else{goTo('immigration');showPassport()}}
 
-function stampMission(id){if(!addPassportStamps([{id,date:new Date().toISOString().slice(0,10)}]))notify('浏览器未能保存进度，请在研学手册中备份。')}
+// Journal dates are calendar days in the learner's own device time zone.
+function localStudyDate(date=new Date()){const z=n=>String(n).padStart(2,'0');return String(date.getFullYear()).padStart(4,'0')+'-'+z(date.getMonth()+1)+'-'+z(date.getDate())}
+function stampMission(id){if(!addPassportStamps([{id,date:localStudyDate()}]))notify('浏览器未能保存进度，请在研学手册中备份。')}
 function stampCode(id){const map={immigration:'HEATHROW LHR',baggage:'LHR BAGGAGE',hotel:'HOTEL',transport:'TUBE',directions:'DETECTIVE',cafe:'CAFÉ',museum:'MUSEUM',gallery:'TURNER',rail:'RAIL',restaurant:'TAVERN',punting:'CAMBRIDGE',emergency:'HELP',landmarks:'BIG BEN',towerbridge:'TOWER BRIDGE',bakerplatform:'BAKER ST',speedys:'SPEEDY’S',readingroom:'READING ROOM',theatre:'WEST END',yorkalley:'THE SHAMBLES',shopping:'WAND SHOP',cambridgecollege:'TRINITY',airporttrain:'HEATHROW RAIL',christmas:'CHRISTMAS',rental:'CAR HIRE',hiking:'SEVEN SISTERS',yorkmarket:'YORK MINSTER'};return map[id]||id.toUpperCase()}
 function stampMark(id,done){const i=allMissions.indexOf(id);const klass=['ink-green','ink-red','ink-blue','ink-gold'][i%4];const date=stampDates[id]||'COMPLETE';return '<div class="visa-seal '+klass+' '+(done?'impressed':'empty-seal')+'"><span class="seal-top">'+stampCode(id)+'</span><span class="seal-icon">'+lessons[id].emoji+'</span><span class="seal-bottom">'+(done?'★ '+date+' ★':'AWAITING STAMP')+'</span></div>'}
 
