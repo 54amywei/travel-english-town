@@ -360,3 +360,6 @@ Match the three existing passport-control desks and five solid support columns t
 ## V10.97 · Audio lifecycle
 
 Stop simulated sea ambience on the shared stop path, stop it and pause (not erase) completed recording playback on backgrounding, and suppress obsolete AudioContext resume failures. Explicit tap to play again.
+
+## V10.98 · Direction controls
+- Keyboard and assistive-technology activation of the existing direction buttons now takes one bounded, collision-checked step; normal held pointer movement is unchanged.

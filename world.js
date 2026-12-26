@@ -2146,6 +2146,14 @@ document.querySelectorAll('[data-move]').forEach(el=>{
  const k=el.dataset.move;
  el.addEventListener('pointerdown',e=>{if(movementBlocked()||e.button!==0)return;e.preventDefault();dest=null;padPointers.set(e.pointerId,el);moving.add(k);el.classList.add('pressed');try{el.setPointerCapture(e.pointerId)}catch{stopPad(e)}});
  el.addEventListener('pointerup',stopPad);el.addEventListener('pointercancel',stopPad);el.addEventListener('lostpointercapture',stopPad);
+ // A keyboard or assistive-technology click has no pointer hold to drive a
+ // frame. Give it one bounded step via the existing movement/collision path;
+ // real pointer clicks already moved while held and must not add another step.
+ el.addEventListener('click',e=>{
+  if(e.detail!==0||movementBlocked()||moving.size||keys.size)return;
+  dest=null;moving.add(k);
+  try{move(.085)}finally{moving.delete(k)}
+ });
 });
 // Also handle release outside the original target if a browser loses capture.
 window.addEventListener('pointerup',e=>{endPointer(e);stopPad(e)});
