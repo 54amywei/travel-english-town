@@ -1060,9 +1060,32 @@ for(let x=1884;x<1917;x+=.42){
 for(let x=1884;x<1916.8;x+=.48){const z=coastEdge(x)+.39,zz=coastEdge(x+.48)+.39;face([[x,.071,z],[x+.48,.071,zz],[x+.48,.071,zz+.16],[x,.071,z+.16]],'#c5ddda');}
 for(let j=0;j<75;j++){let x=1884.2+(j*2.813)%32,z=coastEdge(x)+.08,h=ridge(x),y=.25+(j*.631)%(h-.4);face([[x,y,z],[x+.09,y+.06,z+.04],[x+.16,y+.17,z+.04],[x+.03,y+.11,z+.02]],j%3===0?'#bfc2b9':'#fff8e9');}
 for(let j=0;j<22;j++){let x=1885+(j*4.13)%31,z=coastEdge(x)+.62;box(x,.05,z,.58,.18,.38,j%2?'#ccc4ad':'#dfd9bd',j*.23);}
-face([[1877,.02,6],[1923,.02,6],[1923,.02,22],[1877,.02,22]],'#9aa56e');
-for(let x=1877;x<1923;x+=1.15){for(let z=6.5;z<21;z+=1.1){if(z>10&&z<13)continue;const k=Math.round((x+z)*7)%4;face([[x,.031,z],[x+1.12,.034,z],[x+1.06,.032,z+1.07],[x,.031,z+1.09]],['#8ca16a','#95a770','#81975f','#a1ab72'][k]);}}
+face([[1877,.02,6],[1923,.02,6],[1923,.02,25],[1877,.02,25]],'#9aa56e');
+for(let x=1877;x<1923;x+=1.15){for(let z=6.5;z<24.8;z+=1.1){if(z>10&&z<13)continue;const k=Math.round((x+z)*7)%4;face([[x,.031,z],[x+1.12,.034,z],[x+1.06,.032,z+1.07],[x,.031,z+1.09]],['#8ca16a','#95a770','#81975f','#a1ab72'][k]);}}
 for(let x=1881;x<1919;x+=1.4)box(x,.049,12,1.36,.014,2.05,'#b9b18a');
+// The opening is a broad inland observation area, not a real route map.
+// Continue the chalk-grass floor past the widest authored camera and connect
+// the existing path to a meandering, lightly worn return trail.
+{
+ const pathX=z=>1900+.70*Math.sin((z-12)*.34)-.28*Math.sin(z*.67);
+ for(let z=12.7;z<24.8;z+=.55){const Z=Math.min(24.85,z+.55),x=pathX(z),X=pathX(Z),r=.86+.11*Math.sin(z*1.7),R=.86+.11*Math.sin(Z*1.7);
+  face([[x-r-.18,.042,z],[x-r,.048,z],[X-R,.048,Z],[X-R-.18,.042,Z]],'#a4a57a');
+  face([[x-r,.049,z],[x+r,.049,z],[X+R,.049,Z],[X-R,.049,Z]],['#bfb28c','#c1b58f','#b9ad86'][Math.floor(z*7)%3]);
+  face([[x+r,.048,z],[x+r+.18,.042,z],[X+R+.18,.042,Z],[X+R,.048,Z]],'#a4a57a');
+ }
+ for(let j=0;j<95;j++){let z=21+(j*1.733)%3.8,x=1880+(j*6.713)%40;if(Math.abs(x-pathX(z))<1.22)continue;
+  let h=.12+(j%5)*.025;face([[x,.035,z],[x+.08,.035,z+.035],[x+.04,h,z-.04]],['#77925c','#b7b479','#83966b'][j%3]);
+ }
+}
+// Continue the existing illustrative inland railing to the accessible sides.
+// This is a visual safety cue only; the official park has no guaranteed fence.
+for(let x of [1881,1883.4,1885.8,1888.2,1912.4,1914.8,1917.2,1919]){
+ box(x,0,8.2,.12,.97,.12,'#716953');box(x,0,8.2,.19,.15,.19,'#8a8060');
+}
+for(let x of [1884.25,1915.75]){
+ box(x,.78,8.2,7.5,.08,.08,'#5c6649');box(x,.39,8.2,7.5,.06,.06,'#627052');
+}
+
 for(let x=1889;x<1912;x+=2.4){box(x,0,8.2,.12,.97,.12,'#716953');box(x,0,8.2,.19,.15,.19,'#8a8060');}
 box(1900,.78,8.2,23,.08,.08,'#5c6649');box(1900,.39,8.2,23,.06,.06,'#627052');
 for(let j=0;j<160;j++){let x=1879+(j*7.37)%42,z=6.2+(j*3.57)%15;if(z>10.3&&z<13.4)continue;let h=.13+(j%5)*.029;face([[x,0,z],[x+.10,0,z+.04],[x+.06,h,z-.02]],j%2?'#718850':'#b1aa69');}
@@ -2541,14 +2564,20 @@ function setQuality(mode){cancelBenchmark();qualityMode=['auto','smooth','qualit
 function benchmark(){return new Promise(resolve=>{if(frameProbe||document.hidden){resolve(null);return}frameProbe={start:performance.now(),count:0,total:0,resolve};dirty=true})}
 function performanceStats(){return {mode:qualityMode,renderer:gpu?'WebGL':'Canvas fallback',pixelRatio:Number(dpr.toFixed(2)),resolution:canvas.width+'×'+canvas.height,mesh:gpu?.stats??null,renderMs:renderSamples.length?Math.round(renderSamples.reduce((a,b)=>a+b,0)/renderSamples.length*10)/10:null}}
 new ResizeObserver(resize).observe(canvas);resize();
-function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:21;
+function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:c===1900?24.0:21;
  // Some deliberately wide opening cameras are beyond the ordinary walking limit.
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
- const entering=[600,1900,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
+ const entering=[600,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
  if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
-if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
+if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;const ox=cam.x,oz=cam.z;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;
+const eye=isPortrait()?2.05:2.35;
+if(Math.round(cam.x/100)*100===1900){
+ // Blend the panoramic viewing eye into walking height, not an instant drop;
+ // if a safe boundary rejects motion, the viewpoint must remain stable.
+ if(Math.hypot(cam.x-ox,cam.z-oz)>.0001){const u=clamp((cam.z-17.5)/5.2,0,1),pan=u*u*(3-2*u),target=lerp(eye,3.65,pan)+Math.sin(last*.010)*.018;cam.y=lerp(cam.y,target,1-Math.exp(-dt*7));dirty=true;}
+}else{cam.y=eye+Math.sin(last*.010)*.018;dirty=true}}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function animate(t){if(document.hidden){cancelBenchmark();autoIdleSince=null;last=t;requestAnimationFrame(animate);return;}
  const movement=!!dest||moving.size>0||keys.size>0||guideWalking||pointers.size>0;

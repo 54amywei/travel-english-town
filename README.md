@@ -436,3 +436,7 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 ## V10.114 · York magic-shop interior
 - Existing shopping room gets oak ceiling beams, warm static floor-board colouring, leaded windows, side infill and lamps; existing shop staff, display, questions, receipt and real-photo reference remain intact.
 - Shelf and room collision, plus a return marker to the existing Shambles lesson. Original educational interpretation, not an actual shop floorplan. All unique stamps, archive replay and payment training remain local.
+
+## V10.115 · Seven Sisters inland walk
+- Extend the illustrative inland grassland and connect the existing footpath to a gently curved path. All four common mobile/landscape opening cameras can move immediately, with a smooth transition from panorama eye height to normal walking height. Existing conservative cliff and lateral bounds retained.
+- Explicit educational model, not real navigation, guaranteed fencing, or live conditions. Retain official safety links, existing lessons and unique 26 stamps.
