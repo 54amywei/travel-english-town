@@ -371,3 +371,7 @@ Stop simulated sea ambience on the shared stop path, stop it and pause (not eras
 ## V10.100 · Pause device and speaking-lab recording playback when hidden
 
 - Pause the separate diagnostics/Rowan/speaking-lab audio element on page hide, retain its local blob, and allow the learner to resume manually.
+
+## V10.101 · Preserve solid props in the textbook and York tavern walks
+
+- Apply precise walking boundaries to the existing Westminster textbook display and two York outdoor tables and benches. Leave the river boundary, clear aisles, scene art and all 26 lessons unchanged.

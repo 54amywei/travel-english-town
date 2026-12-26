@@ -361,7 +361,7 @@ person(402.45,-5.2,'#633d59','#e3be88','gallery');frontSign(400,6.05,-12.27,'THE
 // York, Shambles-inspired timbering, wand shop, tavern & tables.
 district(500,'#b8a084');for(let i=-2;i<=2;i++){let x=500+i*7;building(x,-8,6.6,6.5,7.6,'#dfc8a4',i===0?'#773e39':'#40574e','#e9d9bd','#57574f');for(let yy=3;yy<7;yy+=2){box(x,yy,-4.52,6.65,.16,.14,'#694735');for(let dx of [-2.7,-1.4,0,1.4,2.7])box(x+dx,yy,-4.42,.16,1.83,.11,'#614733');for(let d of [-1,1])face([[x+d*2.7,yy,-4.29],[x+d*.18,yy+1.9,-4.29],[x+d*.30,yy+1.9,-4.29],[x+d*2.84,yy,-4.29]],'#634737')}}
 frontSign(500,2.43,-4.26,'THE SHAMBLES TAVERN',.26);frontSign(507,2.43,-4.26,'WAND & BOOKS',.33);plaque(493,3.02,-4.23,5.3,.4,'#f2e0b8','YORK',.28,'#423a31');
-for(let x of [498,502]){cyl(x,0,0,.11,.87,'#73523c');cyl(x,.88,0,.74,.1,'#b5895b',12);cyl(x,.99,0,.26,.06,'#e8dec9');ball(x,1.12,0,.18,'#ac7544');bench(x,1.4)}
+for(let x of [498,502]){cyl(x,0,0,.11,.87,'#73523c');cyl(x,.88,0,.74,.1,'#b5895b',12);cyl(x,.99,0,.26,.06,'#e8dec9');ball(x,1.12,0,.18,'#ac7544');bench(x,1.4);obstacles.push([x-1.4,x+1.4,1.025,1.725])}
 lamp(495,3);person(502,-1,'#386052','#ca976e','waiter');spot('restaurant',500,3.0,-3.8,'🍽️','York tavern','约克魔法小巷用餐');spot('wand',507,3.1,-3.8,'','wand','魔杖',true);
 // Cambridge river, college silhouette and punt with pole.
 district(600,'#88a36c');box(600,.01,-1,13,.025,37,'#558d8b');for(let z=-17;z<=17;z+=2.5)box(600+(z%3)*1.3,.045,z,3.8,.009,.075,'#96b4a0');
@@ -482,6 +482,8 @@ box(913,1.82,-2.7,22,.43,3.5,'#81928b');box(913,2.25,-.97,22,.42,.15,'#a9b9a6');
 for(let x of [909,917]){box(x,2.25,-2.7,2.9,1.27,1.35,'#bb3339');for(let dx of [-.9,0,.9])box(x+dx,2.86,-1.99,.65,.48,.05,'#9ab3bd')}
 // South-bank textbook stand, viewpoint and photo moment
 box(900,.15,9.3,3.8,.86,1.7,'#756052');box(900,1.01,9.3,3.96,.12,1.8,'#b49b77');box(900,.99,9.3,1.18,.09,.85,'#e8e3ce',-.09);box(900,1.11,9.35,.6,.09,.69,'#8cafba',-.09);
+// Collision footprint of the original textbook stand (widest top board).
+obstacles.push([898.02,901.98,8.4,10.2]);
 person(896,8,'#587a8a','#dcae81','traveller');lamp(893,6.8);tree(910,11,1);tree(884,12,.95);
 spot('landmarks',900,3.1,8.9,'📖','Textbook to the World','课本里的大本钟');spot('bigben',900,14.2,-10.6,'','Big Ben','大本钟',true);spot('bridge',916,3,-.9,'','Westminster Bridge','威斯敏斯特桥',true);spot('thames',905,1.35,3.8,'','River Thames','泰晤士河',true);
 
@@ -2062,7 +2064,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:21;
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,1900,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
