@@ -398,7 +398,22 @@ person(402.45,-5.2,'#633d59','#e3be88','gallery');frontSign(400,6.05,-12.27,'THE
 // York, Shambles-inspired timbering, wand shop, tavern & tables.
 district(500,'#b8a084');for(let i=-2;i<=2;i++){let x=500+i*7;building(x,-8,6.6,6.5,7.6,'#dfc8a4',i===0?'#773e39':'#40574e','#e9d9bd','#57574f');for(let yy=3;yy<7;yy+=2){box(x,yy,-4.52,6.65,.16,.14,'#694735');for(let dx of [-2.7,-1.4,0,1.4,2.7])box(x+dx,yy,-4.42,.16,1.83,.11,'#614733');for(let d of [-1,1])face([[x+d*2.7,yy,-4.29],[x+d*.18,yy+1.9,-4.29],[x+d*.30,yy+1.9,-4.29],[x+d*2.84,yy,-4.29]],'#634737')}}
 frontSign(500,2.43,-4.26,'THE SHAMBLES TAVERN',.26);frontSign(507,2.43,-4.26,'WAND & BOOKS',.33);plaque(493,3.02,-4.23,5.3,.4,'#f2e0b8','YORK',.28,'#423a31');
-for(let x of [498,502]){cyl(x,0,0,.11,.87,'#73523c');cyl(x,.88,0,.74,.1,'#b5895b',12);cyl(x,.99,0,.26,.06,'#e8dec9');ball(x,1.12,0,.18,'#ac7544');bench(x,1.4);obstacles.push([x-1.4,x+1.4,1.025,1.725])}
+for(let x of [498,502]){
+ // Existing two tables: bevelled wood edge and original settings, not a new lesson.
+ cyl(x,0,0,.30,.08,'#6c5340',12,.24);cyl(x,.08,0,.10,.79,'#73523c',12);
+ cyl(x,.87,0,.74,.055,'#9a7048',20,.72);cyl(x,.925,0,.72,.055,'#b99161',20);
+ cyl(x-.19,.985,-.10,.24,.026,'#272f2a',16);cyl(x-.19,1.011,-.10,.21,.034,'#e8dec9',16);
+ ball(x-.19,1.09,-.10,.15,'#b57d4b');cyl(x+.33,.99,-.08,.10,.035,'#e0cda4',12);cyl(x+.33,1.025,-.08,.075,.16,'#e9ddc4',12,.095);cyl(x+.33,1.185,-.08,.071,.012,'#795b42',12);
+ box(x+.21,.983,.26,.27,.02,.30,'#d1be9e',-.22);box(x+.26,1.006,.28,.032,.015,.29,'#a6aca5');
+ // Lower, correctly oriented slat-backed seating faces the table, leaving the central route open.
+ for(let j=0;j<5;j++)box(x,.55,1.4-.258+j*.129,2.8,.10,.113,j%2?'#b48e62':'#be9567');
+ for(let j=0;j<3;j++)box(x,.83+j*.15,1.71,2.8,.13,.12,'#9e714e');
+ for(let dx of [-1.22,1.22]){box(x+dx,0,1.4,.13,.55,.59,'#405047');box(x+dx,.55,1.70,.09,.72,.09,'#405047');}
+ obstacles.push([x-1.4,x+1.4,1.025,1.78]);
+}
+// The waiting staff has a narrow physical footprint, not an invisible barrier across the aisle.
+obstacles.push([501.66,502.34,-1.25,-.77]);
+
 lamp(495,3);person(502,-1,'#386052','#ca976e','waiter');spot('restaurant',500,3.0,-3.8,'🍽️','York tavern','约克魔法小巷用餐');spot('wand',507,3.1,-3.8,'','wand','魔杖',true);
 // Cambridge river, college silhouette and punt with pole.
 district(600,'#88a36c');box(600,.01,-1,13,.025,37,'#558d8b');for(let z=-17;z<=17;z+=2.5)box(600+(z%3)*1.3,.045,z,3.8,.009,.075,'#96b4a0');
@@ -595,7 +610,7 @@ npc('landmarks',896,8,'Traveller','旅伴 · 对话','📷');
 
 // Pocket-world depth: pavement blocks, kerbs, alley returns and handmade seasonal props.
 function cobbles(cx,z0,z1,w=25,c=['#c8bca3','#c0b39c','#d9ccb3','#b8ae99']){for(let z=z0;z<z1;z+=.95){const iz=Math.round(z*10);for(let ix=-Math.floor(w/2);ix<Math.floor(w/2);ix++){let x=cx+ix+.43*(Math.round(z/.95)&1);if(Math.abs(x-cx)>w/2)continue;let t=Math.abs(ix*17+iz*31)%c.length;face([[x,.025,z],[x+.93,.025,z],[x+.93,.025,z+.87],[x,.025,z+.87]],c[t]);}}}
-cobbles(200,-4,7,29);cobbles(500,-3,12,32);cobbles(800,-4,14,32,['#b6b0a2','#c3bba8','#ded8c2','#c2c3b9']);
+cobbles(200,-4,7,29);cobbles(500,-3,15,32);cobbles(800,-4,14,32,['#b6b0a2','#c3bba8','#ded8c2','#c2c3b9']);
 for(let [cx,zz] of [[200,7],[500,10],[800,11]]){for(let x=cx-18;x<cx+18;x+=1.45)box(x,.03,zz,1.4,.12,.27,'#b4a99a');}
 // 221B gets Victorian doorway detailing and brick depth on the foreground.
 for(let x=196;x<=204;x+=.6)for(let y=3.1;y<7.5;y+=.37){box(x,y,-5.44,.55,.025,.025,'#96775e')}
@@ -910,7 +925,10 @@ memoryLayer(()=>{for(let x of [1292.5,1307.5]){for(let j=0;j<6;j++){let a=j*Math
 person(1303,-1.0,'#7b5148','#d1a075','shop');npc('shopping',1303,-1,'Shop staff','选择与付款');
 spot('shopping',1300,2.5,-0.8,'🪄','Choose your wand','魔杖商店');spot('notebook',1295,2.7,-8.3,'','spell notebook','魔法笔记本',true);
 spot('scarf',1306,2.7,-8.3,'','scarf','围巾',true);
-plaque(500,1.65,1.8,3.4,.8,'#775334','FISH & CHIPS  ·  PIE',.21);spot('shopping',507,3.7,-3.8,'🪄','Wand shop','进入魔杖店');
+// Mount the former floating menu on the original shopfront, where it belongs.
+plaque(498.43,1.10,-4.10,1.85,.52,'#775334','FISH & CHIPS  ·  PIE',.105);
+for(let x of [497.1,502.9]){box(x,2.20,-4.19,.16,.32,.18,'#4c3a30');box(x,2.23,-4.06,.12,.22,.09,'#e4c58c');roof(x,2.55,-4.13,.24,.25,.12,'#544237');}
+spot('shopping',507,3.7,-3.8,'🪄','Wand shop','进入魔杖店');
 // London West End theatre: angled corner, dark curved marquee, rows of art-deco windows.
 district(1400,'#8e918e');
 // Original Shaftesbury Avenue-inspired paved frontage and roadway; no real road-layout claim.

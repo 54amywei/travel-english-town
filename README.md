@@ -474,3 +474,7 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 ## V10.123 · Bloomsbury Square furniture
 - Refine the four park benches, planter rims and metal bins as original models and restore their physical footprints; open walkways remain accessible.
 - Preserve the existing Museum entry on narrow portrait and short landscape screens. Context: https://www.camden.gov.uk/our-historical-parks (study scene, not a surveyed square).
+
+## V10.124 · York tavern frontage
+- Mount the floating existing menu to the shopfront, uncover the waiter, refine the existing timber seating and table settings, extend cobbles into the opening viewpoint.
+- Prevent walking through the waiter while preserving the existing seat, table and doorway collision and both learning hotspots. Context: https://visityork.org/business-directory/the-black-swan-inn-restaurant (original study scene, not a venue reconstruction).
