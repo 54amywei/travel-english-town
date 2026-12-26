@@ -709,3 +709,15 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 @media(max-width:390px){#world #intro.journey-home .home-utility button,#world #intro.journey-home .home-utility .wish-entry{font-size:11px;padding-inline:3px;gap:3px}}
 
 #world.coastal-focus .hotspot.windsor-short-card{width:132px;min-width:132px;max-width:132px;min-height:44px;padding:5px 7px;font-size:11px;line-height:1.12;justify-content:center;text-align:center;white-space:normal}#world.coastal-focus .hotspot.windsor-short-card>span:first-child{display:none}#world.coastal-focus .hotspot.windsor-short-card .mini{font-size:10px;line-height:1.1}
+
+/* Big Ben: one clearly marked fixed-model observation, never a walking camera. */
+#clockObservationBar{position:absolute;z-index:12;left:50%;bottom:calc(var(--rail-height, 110px) + 14px);transform:translateX(-50%);width:min(92%,520px);background:#102545f2;color:#fff;border:1px solid #dec285;border-radius:14px;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 26px #0003}
+#clockObservationBar[hidden],#clockObserve[hidden]{display:none!important}
+#clockObservationBar div{flex:1 1 100%;min-width:0}
+#clockObservationBar b,#clockObservationBar small{display:block}
+#clockObservationBar small{color:#fff2c5;font-size:13px;margin-top:4px}
+#clockObservationBar button{min-height:44px;flex:1 1 130px;margin:0}
+.clock-observing #sceneTools,.clock-observing .controls,.clock-observing #guideLaunch,.clock-observing #gesture,.clock-observing #labels{visibility:hidden;pointer-events:none}
+@media(max-height:510px){#clockObservationBar{left:auto;right:calc(var(--safe-right, 0px) + 8px);top:70px;bottom:auto;transform:none;width:min(220px,35%);gap:4px;padding:6px}#clockObservationBar button{flex-basis:85px}#clockObservationBar b{font-size:12px}}
+
+#clockNextFace{background:#f8ecd0;color:#183a4a}#clockReturn{color:#fff;border-color:#d9bd75}

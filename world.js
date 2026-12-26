@@ -1,7 +1,7 @@
 "use strict";
 const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'), lab=document.querySelector('#labels');
 let W=0,H=0,F=0,dpr=1, last=0, dirty=true, markerDirty=true, zoom=1, currentScene=null; const pointers=new Map(); let pinchDistance=0;
-const cam={x:0,y:2.6,z:19,yaw:0,pitch:.035}; let dest=null,drag=null,started=false,openingPose=null;
+const cam={x:0,y:2.6,z:19,yaw:0,pitch:.035}; let dest=null,drag=null,started=false,openingPose=null,clockObservation=null;
 const faces=[], signs=[], obstacles=[], points=[], moving=new Set(), keys=new Set();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const shade=(hex,k)=>{let rgb;if(hex.startsWith('rgb'))rgb=(hex.match(/[\d.]+/g)||['128','128','128']).slice(0,3).map(Number);else{const h=hex.replace('#','');let c=parseInt(h,16);rgb=[c>>16&255,c>>8&255,c&255]}return 'rgb('+rgb.map(n=>clamp(Math.round(n*k),0,255)).join(',')+')'};
@@ -448,7 +448,8 @@ box(900,.02,9,47,.14,9,'#d1c9b5');box(900,.16,5.2,46.8,.68,.42,'#a6a29a');for(le
 box(890,0,-13.5,18,6.8,5.5,'#bca276');box(890,6.8,-13.5,18.3,.22,5.7,'#d9c59b');
 for(let xx=881.5;xx<900;xx+=1.22){for(let yy of [1.15,3.6,5.4]){box(xx,yy,-10.7,.56,1.32,.09,'#626e6a');box(xx,yy,-10.56,.065,1.36,.10,'#d9c39b');box(xx,yy+1.35,-10.52,.85,.13,.12,'#d3b98b')}box(xx,0,-10.48,.13,6.8,.2,'#c9b182')}
 for(let xx of [882,888,894,899]){box(xx,0,-12.7,1.55,8.9,1.85,'#b99d74');for(let yy of [2,4.6,7])box(xx,yy,-11.72,1.72,.18,.14,'#d4b984');roof(xx,8.9,-12.7,1.95,2.05,1.2,'#72786c');cyl(xx,10,-12.7,.07,.9,'#a68c63',6,.02)}
-// Elizabeth Tower: stepped tower, carved vertical details, recognisable clock face.
+// Elizabeth Tower: retained as exact Canvas/loading fallback.
+const ASTRA_OLD_START=faces.length;
 box(900,0,-13.6,4.1,12,4.1,'#bd9f6d');
 for(let y of [1,3.8,6.7,9.5,11.8]){box(900,y,-13.6,4.3,.22,4.3,'#d3b580');for(let x of [898.4,899.5,900.5,901.6])box(x,y+.3,-11.49,.19,1.7,.09,'#5f665f')}
 for(let x of [898.05,901.95])box(x,.1,-11.38,.32,11.7,.32,'#d1b784');
@@ -472,9 +473,12 @@ box(900,15.45,-13.6,4.9,.27,4.9,'#ae986b');roof(900,15.7,-13.6,4.6,4.6,3.35,'#55
  }
  for(let y of [11.62,14.97,15.22])box(900,y,-11.21,4.25,.10,.28,'#cfb77e');
  for(let d of [-1,1]){box(900+d*1.40,12.15,-10.94,.12,3.03,.16,'#ad925d');for(let k=0;k<6;k++)box(900+d*1.38,12.35+k*.44,-10.82,.22,.12,.12,'#c7ad74')}
+ const ASTRA_OLD_END=faces.length;
  for(let x=881.7;x<=898.8;x+=1.2){box(x,6.68,-10.49,.38,.50,.36,'#c5ae81');cyl(x,7.14,-10.49,.12,.48,'#d1bd93',6,.035)}
  for(let x=882.1;x<899;x+=2.4){for(let y of [1.2,3.6,5.4]){ribbon([x-.25,y+1.1,-10.48],[x,y+1.4,-10.48],.065,'#d2bb8b');ribbon([x,y+1.4,-10.48],[x+.25,y+1.1,-10.48],.065,'#d2bb8b');}}
+const ASTRA_PLAQUE_START=faces.length, ASTRA_PLAQUE_SIGN=signs.length;
 plaque(900,4,-10.5,4.6,.62,'#4a584f','ELIZABETH TOWER',.23);
+const ASTRA_PLAQUE_END=faces.length;
 // Westminster Bridge: stone piers, green arches, walkways, lamps and traffic.
 for(let x of [905,910,915,920]){box(x,0,-2.75,.7,1.4,3.4,'#b0afa3');}
 for(let xx=905;xx<=920;xx+=.55){let t=((xx-905)%5)/5;let a=Math.sin(t*Math.PI)*.8;box(xx,1.22-a,-2.7,.61,.6+a,2.3,'#668772')}
@@ -1546,7 +1550,7 @@ function applyGuideView(v,immediate){
  else dest=v.d;
  setZoom(v.zoom);dirty=true;
 }
-window.rowanCamera=(id,point,initial=false)=>{
+window.rowanCamera=(id,point,initial=false)=>{if(clockObservation)exitClockObservation(false);
  const v=guideView(point),enter=initial||currentScene!==id;
  if(enter){window.goTo(id);guidePose={...v.goal};}
  activeGuideFrame=point.mobileFrame?{...v,id,point}:null;
@@ -1571,6 +1575,21 @@ const rankedHotspots=points.map((p,i)=>[p,i]).sort((a,b)=>(a[0].isWord?3:a[0].np
 const groundFaces=faces.filter(f=>f.v.every(p=>p[1]<.03)).sort((a,b)=>a.v[0][1]-b.v[0][1]);const aboveFaces=faces.filter(f=>!f.v.every(p=>p[1]<.03));
 function view(p){let dx=p[0]-cam.x,dy=p[1]-cam.y,dz=p[2]-cam.z, co=Math.cos(cam.yaw),si=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),dep=si*dx-co*dz;return [co*dx+si*dz,cp*dy+sp*dep,cp*dep-sp*dy]}
 function project(v){return [W/2+F*v[0]/v[2],H*.53-F*v[1]/v[2]]}
+function astraReady(){return !!gpu&&!!window.astraBigBenQA?.lod}
+const ASTRA_CLOCK_Y=55*.209375,ASTRA_CLOCK_R=3.5*.209375,ASTRA_CLOCK_Z=-13.6,ASTRA_CLOCK_FACE=6.159*.209375;
+function astraClockRects(){
+ const r=ASTRA_CLOCK_R,y=ASTRA_CLOCK_Y,rects=[];
+ for(const [nx,nz] of [[0,1],[1,0],[0,-1],[-1,0]]){
+  const x=900+nx*ASTRA_CLOCK_FACE,z=ASTRA_CLOCK_Z+nz*ASTRA_CLOCK_FACE;
+  if((cam.x-x)*nx+(cam.z-z)*nz<=0)continue;
+  const vs=[[-r,-r],[r,-r],[-r,r],[r,r]].map(([a,b])=>view([x+nz*a,y+b,z-nx*a]));
+  if(!vs.every(v=>v[2]>1.5))continue;
+  const q=vs.map(project),box=[Math.min(...q.map(x=>x[0])),Math.min(...q.map(x=>x[1])),Math.max(...q.map(x=>x[0])),Math.max(...q.map(x=>x[1]))];
+  if(box[2]>0&&box[0]<W&&box[3]>0&&box[1]<H)rects.push(box)
+ }
+ return rects;
+}
+function astraClockPixels(){return Math.max(0,...astraClockRects().map(r=>Math.max(r[2]-r[0],r[3]-r[1])))}
 function clip(v){let out=[];for(let i=0;i<v.length;i++){let a=v[i],b=v[(i+1)%v.length],ia=a[2]>.22,ib=b[2]>.22;if(ia)out.push(a);if(ia!==ib){let k=(.22-a[2])/(b[2]-a[2]);out.push([lerp(a[0],b[0],k),lerp(a[1],b[1],k),.22])}}return out}
 function polygon(v,c,stroke){if(v.length<3)return;let q=v.map(project);let xmin=Math.min(...q.map(p=>p[0])),xmax=Math.max(...q.map(p=>p[0])),ymin=Math.min(...q.map(p=>p[1])),ymax=Math.max(...q.map(p=>p[1]));if(xmax<0||xmin>W||ymax<0||ymin>H)return;ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=c;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.6;ctx.stroke()}}
 // GPU depth-buffered geometry renderer; retain CPU perspective fallback.
@@ -1644,13 +1663,15 @@ function createGPU(){
   return 0;
  }
  // Build only the current district's mesh instead of uploading all 26 districts at launch.
+ const astra=window.createAstraBigBen?.(gl,program,()=>{dirty=true});
+ const ASTRA_OLD_GROUP=900001,astraOld=astra?new Set([...faces.slice(ASTRA_OLD_START,ASTRA_OLD_END),...faces.slice(ASTRA_PLAQUE_START,ASTRA_PLAQUE_END)]):null;
  const grouped=new Map(),mesh=new Map(),rowanSet=new Set(guideMeshFaces);
- for(let f of [...faces,...guideMeshFaces]){if(f.v.length<3)continue;const group=rowanSet.has(f)?99999:100*Math.round(f.v.reduce((sum,q)=>sum+q[0],0)/f.v.length/100);if(!grouped.has(group))grouped.set(group,[]);grouped.get(group).push(f)}
+ for(let f of [...faces,...guideMeshFaces]){if(f.v.length<3)continue;const group=astraOld?.has(f)?ASTRA_OLD_GROUP:rowanSet.has(f)?99999:100*Math.round(f.v.reduce((sum,q)=>sum+q[0],0)/f.v.length/100);if(!grouped.has(group))grouped.set(group,[]);grouped.get(group).push(f)}
  const groupLatency=[];
  function meshFor(group){
   if(mesh.has(group)){const val=mesh.get(group);mesh.delete(group);mesh.set(group,val);return val}
   const t0=performance.now(),arrays=[[],[]];
-  for(let f of grouped.get(group)||[]){let v=f.v,c=color(f.c),target=arrays[c[3]<.99?1:0],u=v[1].map((x,i)=>x-v[0][i]),w=v[2].map((x,i)=>x-v[0][i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],m=Math.hypot(...n)||1;n=n.map(x=>x/m);let mat=f.rowanPart||(f.noTexture?0:materialFor(group,v,n,c));for(let i=1;i<v.length-1;i++)for(let k of [0,i,i+1])target.push(...v[k],...c,...(f.normals?.[k]||n),mat)}
+  for(let f of grouped.get(group)||[]){let v=f.v,c=color(f.c),target=arrays[c[3]<.99?1:0],u=v[1].map((x,i)=>x-v[0][i]),w=v[2].map((x,i)=>x-v[0][i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],m=Math.hypot(...n)||1;n=n.map(x=>x/m);let mat=f.rowanPart||(f.noTexture?0:materialFor(group===ASTRA_OLD_GROUP?900:group,v,n,c));for(let i=1;i<v.length-1;i++)for(let k of [0,i,i+1])target.push(...v[k],...c,...(f.normals?.[k]||n),mat)}
   const pack=arrays.map(a=>{let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{buffer,count:a.length/11}});mesh.set(group,pack);groupLatency.push(Math.round(performance.now()-t0));if(groupLatency.length>12)groupLatency.shift();
   const cap=isPortrait()?5:8;
   while(mesh.size>cap){let key=[...mesh.keys()].find(k=>k!==99999&&k!==group);if(key===undefined)break;for(let m of mesh.get(key))gl.deleteBuffer(m.buffer);mesh.delete(key)}
@@ -1658,12 +1679,16 @@ function createGPU(){
  }
  function draw(m){if(!m?.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);for(let [n,size,off] of [['pos',3,0],['colour',4,12],['normal',3,28],['material',1,40]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,44,off)}gl.drawArrays(gl.TRIANGLES,0,m.count)}
  surface.addEventListener('webglcontextlost',()=>activateFallback(surface));
- return {surface,get stats(){return {resident:mesh.size,districts:grouped.size,groupBuildMs:groupLatency.slice()}},render(){if(surface.width!==canvas.width||surface.height!==canvas.height){surface.width=canvas.width;surface.height=canvas.height}gl.viewport(0,0,surface.width,surface.height);
+ return {surface,disposeAssets(){astra?.dispose()},get stats(){return {resident:mesh.size,districts:grouped.size,groupBuildMs:groupLatency.slice()}},render(){if(surface.width!==canvas.width||surface.height!==canvas.height){surface.width=canvas.width;surface.height=canvas.height}gl.viewport(0,0,surface.width,surface.height);
  const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));const dusk=(cam.x>1275&&cam.x<1450)||cam.x>1475&&cam.x<1550||cam.x>1975&&cam.x<2025;surface.style.background=dusk?'linear-gradient(#33485c,#a1afb4 70%,#b3aca1)':festive?'linear-gradient(#384963, #c4cdce 75%, #d3d0bf)':'linear-gradient(#80b4d2,#e8ece2 73%,#dad4bd)';
  gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  gl.uniform3f(uni.eye,cam.x,cam.y,cam.z);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0);gl.uniform4f(uni.rowanAnim,0,1,0,0);gl.uniform4f(uni.direction,Math.cos(cam.yaw),Math.sin(cam.yaw),Math.cos(cam.pitch),Math.sin(cam.pitch));
  gl.uniform2f(uni.focal,2*F/W,2*F/H);gl.uniform3f(uni.mist,festive?.66:.79,festive?.71:.85,festive?.77:.86);
- const m=meshFor(Math.round(cam.x/100)*100);gl.depthMask(true);gl.disable(gl.BLEND);draw(m?.[0]);if(guidePose){gl.uniform3f(uni.offset,...guideTranslation(guidePose));gl.uniform4f(uni.rowan,guideGait,guideSwing,guideHeading,1);gl.uniform4f(uni.rowanAnim,...rowanIdle());draw(meshFor(99999)?.[0]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw(m?.[1]);if(guidePose){gl.uniform3f(uni.offset,guidePose.x,0,guidePose.z);gl.uniform4f(uni.rowan,0,0,guideHeading,1);gl.uniform4f(uni.rowanAnim,0,1,0,0);draw(meshFor(99999)?.[1]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.depthMask(true);}
+ const district=Math.round(cam.x/100)*100,ready=astra?.sync(district,astraClockPixels(),!!clockObservation);
+ const m=meshFor(district);gl.depthMask(true);gl.disable(gl.BLEND);draw(m?.[0]);
+ if(astra){const old=mesh.get(ASTRA_OLD_GROUP);if(district===900&&!ready)draw(meshFor(ASTRA_OLD_GROUP)?.[0]);else if(old){for(const part of old)gl.deleteBuffer(part.buffer);mesh.delete(ASTRA_OLD_GROUP)}
+  if(ready)astra.draw(cam,[2*F/W,2*F/H],[festive?.66:.79,festive?.71:.85,festive?.77:.86]);
+ }if(guidePose){gl.uniform3f(uni.offset,...guideTranslation(guidePose));gl.uniform4f(uni.rowan,guideGait,guideSwing,guideHeading,1);gl.uniform4f(uni.rowanAnim,...rowanIdle());draw(meshFor(99999)?.[0]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw(m?.[1]);if(guidePose){gl.uniform3f(uni.offset,guidePose.x,0,guidePose.z);gl.uniform4f(uni.rowan,0,0,guideHeading,1);gl.uniform4f(uni.rowanAnim,0,1,0,0);draw(meshFor(99999)?.[1]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.depthMask(true);}
  };
  }catch(e){surface.remove();console.warn('WebGL fallback',e.message);return null}
 }
@@ -1672,7 +1697,7 @@ let gpu=createGPU();
 // lost context. A mixed-renderer benchmark is discarded rather than mislabelled.
 function activateFallback(surface){
  surface.remove();if(gpu?.surface!==surface)return;
- gpu=null;dirty=true;renderSamples=[];slowFrames=0;
+ gpu.disposeAssets?.();gpu=null;if(clockObservation)exitClockObservation(false);document.querySelector("#clockObserve").hidden=true;dirty=true;renderSamples=[];slowFrames=0;
  cancelBenchmark();
  window.dispatchEvent(new Event('earth-renderer-change'));
 }
@@ -1695,7 +1720,7 @@ cpuNearby();const near=f=>f.v.some(p=>Math.abs(p[0]-cam.x)<45);
 const floor=cpuGround.filter(near);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
 const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...cpuAbove.filter(near),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
 for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
-for(let s of signs){if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
+for(let s of signs){if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
 if(started){for(let i=0;i<festiveLights.length;i++){if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if(holidayWeather()&&!reducedMotion.matches&&[0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
 if(started&&currentScene==='hiking'&&!reducedMotion.matches){ctx.save();for(let i=0;i<12;i++){let xx=((i*131.7+last*.032*(i%3+1))%(W+80))-40,yy=H*(.22+(i%7)*.074);ctx.strokeStyle='rgba(229,247,245,'+(.12+(i%3)*.055)+')';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+17,yy+Math.sin(last*.002+i)*3,xx+35,yy-.8);ctx.stroke()}ctx.restore()}
 renderMarkers();}
@@ -1708,7 +1733,15 @@ function holidayWeather(){return memoryWords.checked||currentScene==='christmas'
 memoryWords.addEventListener('change',()=>{dirty=true});
 function renderMarkers(){
 markerDirty=false;
-// Protect compact-layout controls from overlapping 3D markers. Rectangles are read once
+ const bar=document.querySelector('#clockObservationBar');
+ if(clockObservation){for(const el of hotspotEls)el.style.display='none';
+  const state=window.astraBigBenQA,lod=state?.lod,detail=document.querySelector('#clockObservationStatus');
+  const text=lod==='mid'?'精细模型 · It’s ten past ten.（固定 10:10）':state?.error?'精细档暂未加载 · 保留可用模型':lod==='far'?'正在加载精细钟面…':'正在加载大本钟模型…';
+  if(detail.textContent!==text)detail.textContent=text;
+  if(state?.error&&!lod&&state.phase==='fallback')queueMicrotask(()=>{if(clockObservation&&window.astraBigBenQA?.phase==='fallback'&&!window.astraBigBenQA?.lod){exitClockObservation(false);window.notify?.('精细模型暂时无法加载，已返回河畔。')}});
+  return;
+ }
+ // Protect compact-layout controls from overlapping 3D markers. Rectangles are read once
 // per update before marker style writes; navigation remains available even if a marker is hidden.
 const compactLayout=W<651||(H<510&&W<951);
 const blocked=[];if(started&&compactLayout){const base=canvas.getBoundingClientRect();for(const el of document.querySelectorAll('.topbar,.dpad,.compass,#sceneTools,#guideLaunch,#guideCard,#places')){if(el.hidden||getComputedStyle(el).visibility==='hidden')continue;const r=el.getBoundingClientRect();if(r.width>0&&r.height>0)blocked.push([r.left-base.left,r.top-base.top,r.right-base.left,r.bottom-base.top]);}}
@@ -2039,8 +2072,9 @@ if(!pictureFocus&&guidePose&&p.english==='Big Ben'&&currentScene==='landmarks'){
 // authored opening shot. Relocate its word only when it covers the dial.
 if(currentScene==='landmarks'&&p.id==='bigben'&&p.isWord&&x>=30&&x<=W-30&&y>=50&&y<=H-60){
  const vs=[[898.84,12.52,-10.85],[901.16,12.52,-10.85],[898.84,14.84,-10.85],[901.16,14.84,-10.85]].map(view);
- if(vs.every(v=>v[2]>1.5)){
-  const xy=vs.map(project),dial=[Math.min(...xy.map(q=>q[0])),Math.min(...xy.map(q=>q[1])),Math.max(...xy.map(q=>q[0])),Math.max(...xy.map(q=>q[1]))];
+ const rects=astraReady()?astraClockRects():vs.every(v=>v[2]>1.5)?[(()=>{const xy=vs.map(project);return [Math.min(...xy.map(q=>q[0])),Math.min(...xy.map(q=>q[1])),Math.max(...xy.map(q=>q[0])),Math.max(...xy.map(q=>q[1]))]})()]:[];
+ if(rects.length){
+  const dial=[Math.min(...rects.map(r=>r[0])),Math.min(...rects.map(r=>r[1])),Math.max(...rects.map(r=>r[2])),Math.max(...rects.map(r=>r[3]))];
   const hw=focused?68:58,hh=focused?24:22;
   const intersects=(r,xx,yy,pad)=>xx+hw>r[0]-pad&&xx-hw<r[2]+pad&&yy+hh>r[1]-pad&&yy-hh<r[3]+pad;
   if(dial[2]>0&&dial[0]<W&&dial[3]>0&&dial[1]<H&&intersects(dial,x,y,5)){
@@ -2071,7 +2105,7 @@ function resize(){let b=canvas.getBoundingClientRect(),oldW=W,oldH=H,oldDpr=dpr;
  // A real change to the layout's opening framing adapts only an untouched opening camera.
  // A short narrow window (e.g. keyboard/toolbars) and manual walks/zoom keep the learner's view.
  if(started&&currentScene&&oldW>0&&Math.abs(W-oldW)>100)clearManualInput();
- if(atGuide&&activeGuideFrame.mode!==guideFrameMode()){
+ if(clockObservation&&oldW>0&&(oldW!==W||oldH!==H)){setClockFace(clockObservation.side)}else if(atGuide&&activeGuideFrame.mode!==guideFrameMode()){
   const {id,point}=activeGuideFrame,v=guideView(point);activeGuideFrame={...v,id,point};applyGuideView(v,true);
  }else if(atOpening&&openingPose.mode!==frameMode()&&(isPortrait()||W>=650||(W>=510&&H>=510&&W!==oldW))){
   // A real width change into a medium, tall viewport is a wide opening,
@@ -2123,7 +2157,7 @@ function setZoom(value){zoom=clamp(value,.72,1.65);lens()}
 function separation(){const p=[...pointers.values()];return p.length>=2?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0}
 const padPointers=new Map();
 const movementPanels='#intro,#lesson,#mapPanel,#photoOverlay,#profileOverlay,#deviceOverlay';
-function movementBlocked(){return !started||document.hidden||Boolean(document.querySelector(movementPanels.split(',').map(q=>q+':not([hidden])').join(',')))}
+function movementBlocked(){return !!clockObservation||!started||document.hidden||Boolean(document.querySelector(movementPanels.split(',').map(q=>q+':not([hidden])').join(',')))}
 function releaseCapture(el,id){try{if(el.hasPointerCapture(id))el.releasePointerCapture(id)}catch{}}
 function clearManualInput(){
  const sceneIds=[...pointers.keys()],padIds=[...padPointers.entries()];
@@ -2192,7 +2226,7 @@ window.addEventListener('pointercancel',e=>{endPointer(e);stopPad(e)});
 const targets={nottingbook:[2700,5.8,0],camriver:[600,7.4,0],camturing:[2600,30,0],camnewton:[1207,7.1,0],poetscorner:[2500,12.7,0],poetsausten:[2490,7.1,0],poetsshakespeare:[2510,7.1,0],artchair:[2390,5.3,0],artsun:[2400,5.3,0],artmonet:[2410,5.3,0],magicplatform:[2300,8.4,0],windsor:[2200,20,0],nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1817,19.0,0],yorkalley:[1500,12,0],readingroom:[1600,8.3,0],speedys:[1700,11,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1201.2,16,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,21,0],gallery:[400,6.2,0],rail:[702,18,0],punting:[608,16,0],museum:[300,19.8,0],cafe:[-13,2.1,0],hotel:[13,2.0,0],transport:[100,13.8,0],airport:[1794,12.5,0],emergency:[22.5,5.2,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-23.25,20.8,0],hiking:[1900,18.5,0],directions:[200,13.5,0],help:[20,0,0]};
 const mobileViews={rental:[-23.25,20.8,0,.015,2.25],emergency:[22.5,5.2,0,-.06,2.15],cafe:[-13,2.1,0,-.07,2.05],museum:[300,19.8,0,-.065,2.3],hotel:[13,2.0,0,-.075,2.05],transport:[101.5,19.5,0,-.055,2.05],directions:[200,13.5,0,-.055,2.1],nottingbook:[2700,5.8,0,.05,2.05],punting:[602.5,23,0,.015,2.35],camriver:[600,7.4,0,.02,1.58],camturing:[2600,30,0,.035,2.35],camnewton:[1207,10.6,0,.015,2.25],poetscorner:[2500,12.7,0,-.12,2.65],poetsausten:[2490,7.1,0,.06,2.55],poetsshakespeare:[2510,7.1,0,.06,2.55],artchair:[2390,5.3,0,.035,2.45],artsun:[2400,5.3,0,.035,2.45],artmonet:[2410,6.3,0,.035,2.45],magicplatform:[2301,12.6,0,.025,2.05],windsor:[2202.5,25,0,-.11,3.25],nottinghill:[2099,21,0,-.10,2.3],yorkmarket:[2000,21.5,0,-.09,2.35],hiking:[1900,22.7,0,.17,3.65],shopping:[1300.8,8.8,0,.04,2.15],christmas:[800,20.5,0,-.02,2.45],restaurant:[500,14,0,-.03,2.35],yorkalley:[1500,10,0,.065,2.05],gallery:[400,5.0,0,.012,2.15],bakerplatform:[1102,18,0,.025,2.20],speedys:[1700,11,0,-.07,2.05],rail:[702,20,0,-.035,2.15],immigration:[1794,11.5,0,.04,2.05],baggage:[1809,14.8,0,.07,2.05],airporttrain:[1817,19,0,.025,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1202.5,21,0,-.07,2.20],theatre:[1402,20,0,-.10,2.15],readingroom:[1600,8.3,0,-.07,2.4]};
 function framing(id){let p=targets[id]||[0,18,0];if(!isPortrait()&&W<951&&H<510){if(id==='rental')return [-23.25,20.8,0,.015,2.35];if(id==='emergency')return [22.5,5.2,0,-.04,2.35];if(id==='christmas')return [800,19,0,-.03,2.45];if(id==='gallery')return [400,6.2,0,-.015,2.15];if(id==='rail')return [702,19,0,-.04,2.35];if(id==='theatre')return [1402,19,0,-.10,2.35];if(id==='magicplatform')return [2301,12.6,0,.02,2.35];if(id==='hiking')return [1900,23,0,.12,3.65];if(id==='nottinghill')return [2100,20,0,-.08,2.3];if(id==='windsor')return [2202.5,25,0,-.12,3.25];if(id==='punting')return [602.5,19,0,.025,2.35];if(id==='cambridgecollege')return [1201.5,15,0,.02,2.35];if(id==='landmarks')return [900,20,0,-.20,2.35];if(id==='towerbridge')return [1000,21,0,-.18,2.5];}return (isPortrait()||['camriver','camturing','camnewton'].includes(id))&&mobileViews[id]?mobileViews[id]:[...p,.02,2.35]}
-function sceneTools(id){document.querySelector('#world').classList.toggle('coastal-focus',['hiking','nottinghill','nottingbook','windsor'].includes(id));document.querySelector('#world').classList.toggle('station-focus',['rail','theatre','magicplatform','bakerplatform','rental','emergency','christmas'].includes(id));document.querySelector('#world').classList.toggle('airport-focus',['immigration','baggage','airporttrain'].includes(id));document.querySelector('#world').classList.toggle('town-focus',['hotel','transport','directions','cafe','speedys','museum','readingroom'].includes(id));const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#magicReturn').hidden=id!=='magicplatform';document.querySelector('#artReturn').hidden=!['artchair','artsun','artmonet'].includes(id);document.querySelector('#bookReturn').hidden=id!=='nottingbook';document.querySelector('#camReturn').hidden=!['camriver','camturing','camnewton'].includes(id);document.querySelector('#camMove').hidden=id!=='camriver';document.querySelector('#poetsReturn').hidden=!['poetscorner','poetsausten','poetsshakespeare'].includes(id);document.querySelector('#sceneTools').hidden=!started;}
+function sceneTools(id){document.querySelector('#clockObserve').hidden=id!=='landmarks'||!gpu||!window.astraBigBenQA;document.querySelector('#world').classList.toggle('coastal-focus',['hiking','nottinghill','nottingbook','windsor'].includes(id));document.querySelector('#world').classList.toggle('station-focus',['rail','theatre','magicplatform','bakerplatform','rental','emergency','christmas'].includes(id));document.querySelector('#world').classList.toggle('airport-focus',['immigration','baggage','airporttrain'].includes(id));document.querySelector('#world').classList.toggle('town-focus',['hotel','transport','directions','cafe','speedys','museum','readingroom'].includes(id));const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#magicReturn').hidden=id!=='magicplatform';document.querySelector('#artReturn').hidden=!['artchair','artsun','artmonet'].includes(id);document.querySelector('#bookReturn').hidden=id!=='nottingbook';document.querySelector('#camReturn').hidden=!['camriver','camturing','camnewton'].includes(id);document.querySelector('#camMove').hidden=id!=='camriver';document.querySelector('#poetsReturn').hidden=!['poetscorner','poetsausten','poetsshakespeare'].includes(id);document.querySelector('#sceneTools').hidden=!started;}
 // Keep the destination rail aligned with the actual 3D place, not the open lesson.
 function sceneRailId(){return ({nottingbook:'nottinghill',artsun:'artchair',artmonet:'artchair',poetsausten:'poetscorner',poetsshakespeare:'poetscorner',camturing:'camriver',camnewton:'camriver',airport:'immigration',help:'emergency'})[currentScene]||currentScene;}
 window.syncSceneRail=(reveal=false)=>{
@@ -2254,9 +2288,15 @@ window.closeRouteMap=(restoreFocus=false)=>{
  const map=document.querySelector('#mapPanel'),button=document.querySelector('#map');if(!map||map.hidden)return;
  map.hidden=true;window.syncModalFocus();button.setAttribute('aria-expanded','false');if(restoreFocus)button.focus({preventScroll:true});
 };
-window.goTo=(id)=>{clearManualInput();if(!started)begin();currentScene=id;const p=framing(id);rememberOpeningPose(id,p);setZoom(openingPose.zoom);if(Math.abs(cam.x-p[0])>50||isPortrait()||['immigration','baggage','airporttrain'].includes(id)){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottingbook'?'Notting Hill · Travel Books':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':id==='magicplatform'?'King’s Cross · 9¾ 站台':id==='camriver'?'River Cam · Bridge of Sighs':id==='camturing'?'King’s College · Alan Turing':id==='camnewton'?'Trinity College · Newton':id==='poetscorner'?'Westminster Abbey · 诗人角':id==='poetsausten'?'Poets’ Corner · 简·奥斯汀':id==='poetsshakespeare'?'Poets’ Corner · 莎士比亚与文学':id==='artchair'?'National Gallery · 梵高椅子':id==='artsun'?'National Gallery · 向日葵':id==='artmonet'?'National Gallery · 莫奈睡莲池':window.lessons?.[id]?.en)||'Bloomsbury Square';window.closeRouteMap();sceneTools(id);window.syncSceneRail(true);dirty=true};
+window.goTo=(id)=>{if(clockObservation)exitClockObservation(false);clearManualInput();if(!started)begin();currentScene=id;const p=framing(id);rememberOpeningPose(id,p);setZoom(openingPose.zoom);if(Math.abs(cam.x-p[0])>50||isPortrait()||['immigration','baggage','airporttrain'].includes(id)){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottingbook'?'Notting Hill · Travel Books':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':id==='magicplatform'?'King’s Cross · 9¾ 站台':id==='camriver'?'River Cam · Bridge of Sighs':id==='camturing'?'King’s College · Alan Turing':id==='camnewton'?'Trinity College · Newton':id==='poetscorner'?'Westminster Abbey · 诗人角':id==='poetsausten'?'Poets’ Corner · 简·奥斯汀':id==='poetsshakespeare'?'Poets’ Corner · 莎士比亚与文学':id==='artchair'?'National Gallery · 梵高椅子':id==='artsun'?'National Gallery · 向日葵':id==='artmonet'?'National Gallery · 莫奈睡莲池':window.lessons?.[id]?.en)||'Bloomsbury Square';window.closeRouteMap();sceneTools(id);window.syncSceneRail(true);dirty=true};
 window.magicApproach=()=>{if(currentScene!=='magicplatform')window.goTo('magicplatform');setZoom(1);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=2300;cam.z=4.8;cam.y=1.83;cam.yaw=0;cam.pitch=.035;dest=null;dirty=true;}else{dest={x:2300,z:4.8,yaw:0,pitch:.035,eye:1.83};dirty=true;}};
 document.querySelector('#bookReturn').onclick=()=>window.openLesson('nottingbook');
+function setClockFace(side){if(!clockObservation)return;clockObservation.side=(side+4)%4;const a=clockObservation.side*Math.PI/2;const d=isPortrait()?6.1:5.8;Object.assign(cam,{x:900+d*Math.sin(a),y:ASTRA_CLOCK_Y,z:ASTRA_CLOCK_Z+d*Math.cos(a),yaw:-a,pitch:isPortrait()?.125:.015});dest=null;setZoom(1.03);dirty=true;}
+function exitClockObservation(returnLesson=false){if(!clockObservation)return;const prev=clockObservation;clockObservation=null;clearManualInput();Object.assign(cam,prev.cam);dest=null;setZoom(prev.zoom);document.querySelector('#world').classList.remove('clock-observing');document.querySelector('#clockObservationBar').hidden=true;dirty=true;if(returnLesson&&prev.fromLesson&&currentScene==='landmarks')window.openLesson('landmarks');else document.querySelector('#clockObserve').focus({preventScroll:true});}
+window.openClockObservation=(fromLesson=false)=>{if(currentScene!=='landmarks'||!gpu||!window.astraBigBenQA){window.notify?.('当前设备使用兼容模式；仍可完成读钟任务。');return false;}if(clockObservation){exitClockObservation(true);return true}clearManualInput();clockObservation={cam:{...cam},zoom,fromLesson,side:0};document.querySelector('#world').classList.add('clock-observing');document.querySelector('#clockObservationBar').hidden=false;document.querySelector('#clockObservationStatus').textContent='正在加载精细钟面…';setClockFace(0);document.querySelector('#clockReturn').focus({preventScroll:true});return true;};
+document.querySelector('#clockObserve').onclick=()=>window.openClockObservation();
+document.querySelector('#clockReturn').onclick=()=>exitClockObservation(true);
+document.querySelector('#clockNextFace').onclick=()=>setClockFace((clockObservation?.side??0)+1);
 document.querySelector('#camReturn').onclick=()=>window.openLesson(currentScene);
 document.querySelector('#camMove').onclick=()=>{if(currentScene!=='camriver')return;setZoom(1);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=600;cam.z=-3.3;cam.y=1.58;cam.yaw=0;cam.pitch=-.18;dest=null;}else dest={x:600,z:-3.3,yaw:0,pitch:-.18,eye:1.58};dirty=true;};
 document.querySelector('#poetsReturn').onclick=()=>window.openLesson(currentScene);document.querySelector('#artReturn').onclick=()=>window.openLesson(currentScene);document.querySelector('#magicReturn').onclick=()=>window.openLesson('magicplatform');
@@ -2266,6 +2306,6 @@ document.querySelector('#livePhoto').onclick=()=>{let info=window.photoInfo?.[cu
 document.querySelector('#closePhoto').onclick=()=>{document.querySelector('#photoOverlay').hidden=true;window.syncModalFocus();document.querySelector('#livePhoto').focus()};
 document.querySelector('#photoToLesson').onclick=()=>{document.querySelector('#photoOverlay').hidden=true;window.syncModalFocus();if(currentScene)window.openLesson(currentScene)};
 
-document.querySelector('#reset').onclick=()=>{clearManualInput();if(!started)begin();currentScene=null;window.closeRouteMap();window.syncSceneRail();document.querySelector('#places').scrollTo({left:0,behavior:'instant'});setZoom(1);sceneTools(null);const square={x:0,z:18,yaw:0,pitch:.035,eye:2.15};if(Math.abs(cam.x)>50){cam.x=square.x;cam.z=square.z;cam.yaw=square.yaw;cam.pitch=square.pitch;cam.y=square.eye;dest=null;}else dest=square;document.querySelector('#locName').textContent='Bloomsbury Square';dirty=true};
+document.querySelector('#reset').onclick=()=>{if(clockObservation)exitClockObservation(false);clearManualInput();if(!started)begin();currentScene=null;window.closeRouteMap();window.syncSceneRail();document.querySelector('#places').scrollTo({left:0,behavior:'instant'});setZoom(1);sceneTools(null);const square={x:0,z:18,yaw:0,pitch:.035,eye:2.15};if(Math.abs(cam.x)>50){cam.x=square.x;cam.z=square.z;cam.yaw=square.yaw;cam.pitch=square.pitch;cam.y=square.eye;dest=null;}else dest=square;document.querySelector('#locName').textContent='Bloomsbury Square';dirty=true};
 document.querySelector('#map').onclick=()=>{let m=document.querySelector('#mapPanel');if(!m.hidden){window.closeRouteMap(true);return;}m.hidden=false;window.syncModalFocus();document.querySelector('#map').setAttribute('aria-expanded','true');document.querySelector('#closeMap').focus({preventScroll:true});};document.querySelector('#closeMap').onclick=()=>window.closeRouteMap(true);
-window.worldDebug={cam,faces,points,render,goTo:window.goTo,get rowan(){return guidePose?{...guidePose,walking:guideWalking}:null},get renderer(){return gpu?'WebGL (depth-buffered)':'Canvas perspective fallback'},stats:performanceStats,benchmark,cancelBenchmark,setQuality};
+window.worldDebug={cam,faces,points,render,goTo:window.goTo,astraClockRects,astraClockPixels,get rowan(){return guidePose?{...guidePose,walking:guideWalking}:null},get renderer(){return gpu?'WebGL (depth-buffered)':'Canvas perspective fallback'},stats:performanceStats,benchmark,cancelBenchmark,setQuality};

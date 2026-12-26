@@ -389,3 +389,7 @@ Stop simulated sea ambience on the shared stop path, stop it and pause (not eras
 A new responsive, travel-photo-led landing page, Rowan guide and four familiar destination tiles. Christmas lessons and commemorative stamps remain accessible as seasonal memories; the 26-stamp completion gate and the existing anonymous feedback/wish flows are unchanged. Existing photos and audio are retained.
 
 The final release gate also guards an asynchronous replay status callback when the learner leaves the page, retaining the recording and preventing a stale playing label.
+
+## V10.105 · Astra Big Ben
+
+The original Elizabeth Tower educational placeholder is retained as a loading and Canvas fallback. The original Blender-generated 96 m tower is integrated as a 306 KB distance LOD and a 1.08 MB close-reading LOD in the existing WebGL context; no external model/texture fetch. The fixed 10:10 observation camera shows all four faces, supports returning to the same riverbank pose, and remains separate from the abstract time quiz. No new stamp or learning record.
