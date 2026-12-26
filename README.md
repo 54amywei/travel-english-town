@@ -413,3 +413,8 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 
 - Encloses the original National Gallery-inspired relief learning room with a light-panel ceiling, rear wall and decorated return door, rather than an open sky. No change to the three reliefs or lesson content.
 - Adds a return marker to the existing National Gallery lesson and keeps walking within walls. All 26 stamp rules remain unchanged.
+
+## V10.110 · Poets’ Corner vaulted interior
+
+- Closes the original literary learning room with a curved Gothic-inspired ceiling, supporting ribs, extended stone sides and rear doorway. Existing three learning stops and memorial plaques stay unchanged; this is an interpretive environment, not a measured replica.
+- Keeps walking inside the room and away from clustered pillars and preserves the existing continue-task control.

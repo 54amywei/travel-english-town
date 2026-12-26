@@ -1427,7 +1427,9 @@ obstacles.push([2383,2417,-7.1,-5.45],[2382.5,2383.75,-6.4,13],[2416.25,2417.5,-
 district(2500,'#b3a48c');
 const poX=2500,poWall=-7.5;
 box(poX,0,poWall-.4,34,15,.78,'#c0b69f');
-box(2483,0,2,.72,14,20,'#b6aa91');box(2517,0,2,.72,14,20,'#b6aa91');
+box(2483,0,4.1,.72,14,24.2,'#b6aa91');box(2517,0,4.1,.72,14,24.2,'#b6aa91');
+// Close the interpretive Gothic room with a continuous opaque rear wall.
+box(poX,0,16,34.8,14.7,.8,'#b9ad96');
 for(let z=-7;z<19;z+=1.0)for(let i=0;i<30;i++){let x=2485+i;face([[x,.025,z],[x+.96,.025,z],[x+.96,.025,z+.96],[x,.025,z+.96]],(i+Math.round(z))%2?'#a39882':'#c6bba5');}
 for(let y=.65;y<14;y+=.6){box(poX,y,poWall+.015,34,.026,.035,'#a59b86');for(let i=0;i<22;i++){let x=2484.5+i*1.5+(Math.round(y*10)%2)*.75;if(x<2516)box(x,y,poWall+.025,.025,.56,.03,'#a99f89');}}
 for(let y of [.16,.85,4.9,10.35,13.05])box(poX,y,poWall+.14,34,.16,.28,'#d7ceba');
@@ -1444,7 +1446,53 @@ for(let x of [2485,2495,2505,2515]){poPillar(x,poWall+.62,7.2);}
 for(let x of [2484,2516])for(let z of [-.4,7.1,14.4])poPillar(x,z,8.2);
 for(let x of [2485,2495,2505])poArch(x,x+10,7.24,12.6,poWall+.57,.22);
 for(let z of [-.4,7.1,14.4])poArch(2484,2516,8.25,14.25,z,.22);
-box(poX,14.5,2,34,.34,20,'#ddd4be');
+// The original vault ribs now meet an opaque curved ceiling. The profile
+// follows their authored arches; it is an original study, not a survey of the Abbey.
+const poVaultZ=[-8.15,-.4,7.1,14.4,16.42],poVaultH=u=>8.43+6*Math.pow(Math.sin(Math.PI*u),.78);
+for(let j=0;j<poVaultZ.length-1;j++){
+ const a=poVaultZ[j],b=poVaultZ[j+1];
+ for(let i=0;i<24;i++){
+  const u=i/24,v=(i+1)/24,x=2484+32*u,X=2484+32*v,yy=poVaultH(u),YY=poVaultH(v);
+  const c=shade('#c8bea7',.92+.09*Math.sin(Math.PI*(u+v)/2)+(j%2?.015:0));
+  face([[x,yy,a],[x,yy,b],[X,YY,b],[X,YY,a]],c);
+ }
+ // Close the narrow springing ledges between the curved vault and side walls.
+ for(const [x,X] of [[2482.55,2484],[2516,2517.45]])face([[x,8.43,a],[x,8.43,b],[X,8.43,b],[X,8.43,a]],'#c0b49d');
+}
+// Slender longitudinal ridge and curved diagonal ribs form the visual rhythm
+// between transverse arches; no extra textures or light pass.
+for(let j=0;j<poVaultZ.length-1;j++){
+ const a=poVaultZ[j],b=poVaultZ[j+1];
+ jointTube([2500,14.25,a],[2500,14.25,b],.12,.12,'#d8cdb3',8);
+ if(j===3)continue;
+ for(const [za,zb] of [[a,b],[b,a]]){
+  for(let i=0;i<12;i++){
+   const u=i/12,v=(i+1)/12;
+   jointTube([2484+32*u,poVaultH(u)-.20,za+(zb-za)*u],[2484+32*v,poVaultH(v)-.20,za+(zb-za)*v],.11,.11,'#d8cdb3',6);
+  }
+ }
+ ellipsoid(2500,14.02,(a+b)/2,.32,.20,.32,'#b39c73',12,6);
+}
+// Rear wall: an original carved arched timber doorway and restrained stone panels.
+for(const y of [.16,.85,4.9,7.94])box(poX,y,15.48,34,.16,.26,'#d7ceba');
+for(const x of [2487,2494,2506,2513]){
+ box(x,1.1,15.44,5.18,5.5,.25,'#a99c85');
+ box(x,1.32,15.29,4.86,5.06,.13,'#c5b9a1');
+}
+for(const x of [2497.3,2502.7]){
+ box(x,0,15.38,.55,5.8,.72,'#d6cbb4');box(x,0,15.1,.83,.22,.74,'#bcaf96');
+}
+box(poX,.12,15.30,5.0,5.8,.24,'#695645');
+for(const x of [2498.78,2501.22]){
+ box(x,.16,15.15,2.25,5.64,.18,'#80634c');
+ for(const y of [.55,3.12]){box(x,y,15.02,1.83,2.24,.11,'#b19a72');box(x,y+.14,14.95,1.57,1.97,.06,'#6f5642');}
+}
+for(const x of [2499.8,2500.2])box(x,2.58,14.84,.11,.25,.09,'#c6a46a');
+for(let i=0;i<24;i++){
+ const u=i/24,v=(i+1)/24;const h=t=>5.72+2.05*Math.sin(Math.PI*t)**.73;
+ jointTube([2497.3+5.4*u,h(u),15.23],[2497.3+5.4*v,h(v),15.23],.25,.25,'#e0d5bc',9);
+}
+frontSign(poX,6.38,15.11,'LITERARY WALK',.36,'#5b5143');
 function poWindow(x,z,w=5.1,h=6.7){
  const y=5.25;
  gothicWindow(x,y,z,w,h,'#dfd5bf','#425766');
@@ -1487,7 +1535,10 @@ plaque(poX,4.65,poWall+.45,8.6,.45,'#46514b','WESTMINSTER · LITERARY WALK',.22,
 spot('poetscorner',2500,4.8,poWall+.72,'⛪','Poets’ Corner','文学研学');
 spot('poetsausten',2490,4.65,poWall+.74,'📚','Jane Austen','简·奥斯汀');
 spot('poetsshakespeare',2510,4.65,poWall+.74,'✍️','Shakespeare','莎士比亚');
-obstacles.push([2483,2517,-8.2,-6.9],[2482.5,2483.8,-7.5,12.5],[2516.2,2517.5,-7.5,12.5],[2489.12,2490.88,-4.1,-2.8],[2509.12,2510.88,-4.1,-2.8],[2492.5,2495.5,2.15,3.25],[2504.5,2507.5,2.15,3.25]);
+obstacles.push([2483,2517,-8.2,-6.9],[2482.5,2483.8,-7.5,16.42],[2516.2,2517.5,-7.5,16.42],[2489.12,2490.88,-4.1,-2.8],[2509.12,2510.88,-4.1,-2.8],[2492.5,2495.5,2.15,3.25],[2504.5,2507.5,2.15,3.25]);
+
+for(const x of [2484,2516])for(const z of [-.4,7.1,14.4])obstacles.push([x-.82,x+.82,z-.82,z+.82]);
+for(const x of [2485,2495,2505,2515])obstacles.push([x-.76,x+.76,poWall-.14,poWall+1.38]);
 
 // V10.13 Cambridge field study: river view, original Gothic chapel model, separate Trinity viewpoint.
 // Covered bridge's stone arch and open window bays are illustrative geometry based on St John's history.
@@ -2287,7 +2338,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:21;
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,1900,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
