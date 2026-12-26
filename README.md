@@ -418,3 +418,8 @@ Seal the original shop ceiling gap in all directions, correctly attach the penda
 
 - Closes the original literary learning room with a curved Gothic-inspired ceiling, supporting ribs, extended stone sides and rear doorway. Existing three learning stops and memorial plaques stay unchanged; this is an interpretive environment, not a measured replica.
 - Keeps walking inside the room and away from clustered pillars and preserves the existing continue-task control.
+
+## V10.111 · King’s Cross station concourse
+
+- Adds an original steel-ribbed station canopy, side and rear wall panels, filtered daylight and overhead luminaires to the existing photo-prop scene. Preserves the brick wall, luggage and existing optional English mission, not a mapped replica.
+- Restricts walking within the rendered concourse; preserves the same three-step photo mission and 840×1000 PNG postcard.

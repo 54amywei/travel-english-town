@@ -1282,6 +1282,55 @@ obstacles.push([2194.6,2205.4,-18.5,-6.5],[2205.5,2218.6,-7.3,.5],[2180,2195,-9.
 // King's Cross fictional platform photo opportunity: original model, no film artwork.
 district(2300,'#b4b1a8');cobbles(2300,-4,21,31,['#c0bdb3','#b7b4a8','#cac6ba','#bdb9ae']);
 const kpX=2300,kpZ=-4.0;
+// Original station concourse context around the stationary photo prop. The
+// steel-ribbed canopy and warm brick are interpretive, not a mapped station.
+const kpLeft=2286,kpRight=2314,kpRear=19.3,kpFront=-4.7;
+box(kpLeft,0,7.32,.65,10.1,24.1,'#917b66');box(kpRight,0,7.32,.65,10.1,24.1,'#917b66');
+box(kpX,0,kpRear,28.8,12.95,.65,'#8d7b67');
+box(kpX,7.5,-4.46,28.8,5.5,.52,'#a7937a');
+const kpRoof=(u)=>9.58+3.15*Math.sin(Math.PI*u)**.88;
+const kpZs=[kpFront,-.6,4.4,9.4,14.4,19.65];
+for(let j=0;j<kpZs.length-1;j++){
+ const a=kpZs[j],b=kpZs[j+1];
+ for(let i=0;i<20;i++){
+  const u=i/20,v=(i+1)/20,x=2285.66+28.68*u,X=2285.66+28.68*v,y=kpRoof(u),Y=kpRoof(v);
+  // Opaque panes emulate filtered daylight; no outside image or reflected asset.
+  face([[x,y,a],[x,y,b],[X,Y,b],[X,Y,a]],['#c2d1cc','#b9c9c7','#d3dbd1'][(i+j)%3]);
+ }
+}
+for(const z of kpZs){
+ for(let i=0;i<20;i++){const u=i/20,v=(i+1)/20;jointTube([2285.66+28.68*u,kpRoof(u)-.14,z],[2285.66+28.68*v,kpRoof(v)-.14,z],.105,.105,'#e4ded1',6);}
+}
+for(let i=0;i<=10;i++){
+ const u=i/10,x=2285.66+28.68*u,y=kpRoof(u)-.13;
+ jointTube([x,y,kpFront],[x,y,19.65],.055,.055,'#929c93',6);
+}
+for(const x of [kpLeft+.37,kpRight-.37]){
+ for(const y of [.14,1.0,4.9,8.6,9.42])box(x,y,7.32,.27,.15,24.1,'#b8a68c');
+ for(const z of [-2,3,8,13,17.4]){
+  box(x,.20,z,.42,8.7,.42,'#bba68d');box(x,8.45,z,.57,.24,.64,'#d6c6ad');
+  box(x,5.45,z,.12,2.45,3.24,'#6c7e7d');
+  box(x+(x<kpX?.10:-.10),5.59,z,.05,2.14,2.99,'#9bb3b1');
+  for(let i=-1;i<=1;i++)box(x+(x<kpX?.16:-.16),5.59,z+i*.79,.09,2.14,.048,'#d0c9b6');
+  box(x+(x<kpX?.15:-.15),6.61,z,.08,.068,2.99,'#d0c9b6');
+ }
+}
+for(const x of [2290,2300,2310]){
+ // Warm indirect linear luminaires lie just beneath the roof, never above signage.
+ const yd=kpRoof((x-2285.66)/28.68)-.70;
+ for(const z of [2,11]){
+  box(x,yd,z,.42,.15,3.8,'#6a7d79');
+  face([[x-.15,yd-.005,z-1.75],[x-.15,yd-.005,z+1.75],[x+.15,yd-.005,z+1.75],[x+.15,yd-.005,z-1.75]],'#f8e5b2');
+ }
+ // Rear wall: framed smoked-glass panels and brass station-style lower rail.
+ box(x,1.01,18.91,7.8,6.46,.22,'#5d6e69');
+ box(x,1.21,18.74,7.34,6.07,.12,'#92aaa6');
+ for(const dx of [-2.45,0,2.45])box(x+dx,1.13,18.61,.10,6.30,.14,'#c7bca8');
+ for(const y of [1.12,3.91,7.31])box(x,y,18.61,7.56,.12,.13,'#c7bca8');
+}
+box(kpX,7.75,18.88,12.1,.67,.30,'#344951');
+frontSign(kpX,8.07,18.66,'KING’S CROSS · CONCOURSE',.38,'#f4dca8');
+
 box(kpX,0,kpZ-.3,28,7.6,.62,'#845e46');
 for(let row=0;row<24;row++){
  let y=.13+row*.31;
@@ -2338,7 +2387,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:21;
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,1900,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
