@@ -398,3 +398,8 @@ The original Elizabeth Tower educational placeholder is retained as a loading an
 ## V10.106 · York folklore clue
 
 Optional 3D historical-cultural clue in York Magical Alley: find a horseshoe, identify the object and distinguish a historical folk belief from a prediction. The original 3D prop is illustrative rather than a specific York artifact. Includes a non-WebGL observation option, a short English phrase, and an [English Heritage source](https://www.english-heritage.org.uk/visit/inspire-me/historical-ways-to-protect-against-evil-spirits). No new formal lesson, stamp, certificate condition, personal data, or payment. Existing 26-stamp progression is unchanged.
+
+
+## V10.107 · Travel bookshop enclosure
+
+Repair the missing interior-facing front wall of the original Notting Hill teaching bookshop; the player can no longer walk off the authored floor or circumvent the walls. The original book-choice, price and checkout simulation, 26-stamp progress and existing return route are unchanged. A second exit marker identifies the new physical shop doorway from inside. No new external imagery or real transactions.

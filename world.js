@@ -965,6 +965,54 @@ box(2700,5.25,-.20,13.0,.20,13.45,'#d3be9f');
 for(let z of [-5.2,-2.6,0,2.6,5.2])box(2700,4.94,z,13,.28,.22,'#8c6b4e');
 box(2693.6,0,-.25,.25,4.8,13,'#d8c9aa');
 box(2706.4,0,-.25,.25,4.8,13,'#d8c9aa');
+
+// The original room was open to the featureless world behind the entry camera.
+// Finish its interior-facing shopfront and keep the existing book/return tasks.
+{
+ const z=6.58,wood='#3a5142',bead='#a48a62',wall='#d9c7ab',glass=['#75949a','#8ca6a7','#6a888d'];
+ for(const x of [2693.6,2706.4])box(x,0,6.35,.25,4.8,.47,wall);
+ box(2700,4.10,z,12.8,1.17,.26,wall);
+ box(2700,4.03,z-.18,12.9,.13,.16,bead);
+ box(2700,4.91,z-.17,12.9,.16,.25,'#8b7051');
+ // Front windows: inset coloured glazing, frame, sill and painted wainscot.
+ for(const x of [2696.46,2703.54]){
+  box(x,0,z,5.21,1.06,.26,wood);
+  box(x,1.06,z-.16,5.34,.16,.33,'#b69b73');
+  box(x,1.22,z,5.21,2.76,.22,'#334b45');
+  for(let col=0;col<4;col++)for(let row=0;row<2;row++){
+   const X=x-1.88+col*1.255,Y=1.38+row*1.26;
+   box(X,Y,z-.142,1.15,1.16,.045,glass[(col+row)%glass.length]);
+   // Narrow, softly coloured glass accents; no claim of live mirror reflection.
+   face([[X-.51,Y+.18,z-.168],[X-.39,Y+.18,z-.168],[X+.44,Y+1.12,z-.168],[X+.31,Y+1.12,z-.168]],'#9cb8b8');
+  }
+  for(const dx of [-2.54,-1.28,0,1.28,2.54])box(x+dx,1.15,z-.18,.075,2.84,.15,wood);
+  box(x,2.48,z-.18,5.21,.08,.15,wood);
+  for(let j=0;j<4;j++){
+   const xx=x-1.88+j*1.255;
+   box(xx,.15,z-.164,1.13,.65,.09,'#506452');
+   box(xx,.23,z-.22,.94,.49,.04,'#3f5848');
+  }
+  box(x,.04,z-.19,5.38,.085,.18,'#a08462');
+ }
+ // Closed double doors, with individual stiles, panel relief, bevel-like trims and brass handles.
+ box(2700,0,z,1.9,4.06,.27,'#283f38');
+ for(const x of [2699.54,2700.46]){
+  box(x,.08,z-.17,.86,3.04,.12,wood);
+  box(x,.27,z-.25,.66,.62,.065,'#607667');box(x,.34,z-.292,.50,.46,.036,'#344d40');
+  box(x,1.02,z-.245,.66,1.91,.055,'#adc1be');
+  for(const y of [1.12,2.08])box(x,y,z-.286,.56,.84,.025,y>2?'#8ca6a7':'#6e8e92');
+  box(x,1.04,z-.305,.06,1.90,.045,wood);box(x,1.98,z-.30,.70,.075,.05,wood);
+  box(x-.03,.96,z-.32,.10,.16,.055,'#bda06c');ball(x-.03,1.37,z-.35,.045,'#d1b575');
+ }
+ for(const x of [2699.06,2700.94])box(x,0,z-.20,.16,4.02,.20,'#ac9369');
+ box(2700,3.12,z-.22,1.95,.14,.23,bead);
+ box(2700,3.33,z-.19,1.55,.47,.18,'#314a40');
+ frontSign(2700,3.59,z-.32,'EXIT',.27,'#f3e2b7');
+ // A real threshold, not a walkable balcony outside the authored space.
+ box(2700,.135,5.87,1.68,.045,.73,'#705b45');
+ for(let i=0;i<9;i++)box(2699.28+i*.18,.18,5.87,.028,.012,.66,'#9b7e57');
+}
+
 const bookCols=['#47615b','#b88a44','#8e4d46','#687e9b','#d3b78a','#775e80','#4b626d'];
 function nhShelf(x,z,w){
  box(x,.10,z,w,3.65,.38,'#604332');
@@ -995,6 +1043,7 @@ for(let x of [2697,2703]){cyl(x,3.67,-1.5,.025,.8,'#554c3c',8);box(x,3.50,-1.5,.
 obstacles.push([2697.15,2702.85,-2.70,-.25],[2693.5,2696.6,1.50,2.9],[2693.2,2694.0,-6.9,6.5],[2706.0,2706.8,-6.9,6.5],[2693.2,2706.8,-7.0,-5.9]);
 spot('nottingbook',2700,4.9,-.55,'📚','Travel bookshop','选书与付款');
 spot('nottinghill',2704,2.5,3.90,'🎶','Portobello Road','返回街区');
+spot('nottinghill',2700,2.72,6.24,'','Exit to Portobello Road','从书店返回街区');
 
 // Notting Hill: original, illustrative London streetscape, no reproduction of private residential address.
 district(2100,'#bbb4a5');
@@ -1833,6 +1882,7 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
  return Number(b[0].id===currentScene)-Number(a[0].id===currentScene)||(yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus?Number(a[0].npc===true)-Number(b[0].npc===true):0)
  }):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];
  if(p.id==='folklore-horseshoe'&&(currentScene!=='yorkalley'||Math.hypot(p.x-cam.x,p.z-cam.z)>6.8)){el.style.display='none';return;}
+ if(currentScene==='nottingbook'&&p.english==='Portobello Road'&&p.x===2704&&Math.cos(cam.yaw)<-.35){el.style.display='none';return;}
  if(!memoryWords.checked&&archiveWords.has(p.id)){el.style.display='none';return;}
  el.classList.toggle("airport-word-compact",ordinaryAirport&&H<300&&p.id==="fc1");const windsorShort=coastalFocus&&compactLayout&&!isPortrait()&&H<300&&currentScene==="windsor"&&!activeGuideFrame&&isAtOpeningPose()&&["Windsor Castle","Christmas Broadcast","St George’s Chapel"].includes(p.english);el.classList.toggle("windsor-short-card",windsorShort);if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);
  if(p.id==='folklore-horseshoe'){y+=Math.max(52,Math.min(84,F*.43/v[2]+26));}
@@ -2144,7 +2194,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:21;
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,1900,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600&&Math.hypot(x-c,z)>9.05)return false;if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;cam.y=(isPortrait()?2.05:2.35)+Math.sin(last*.010)*.018;dirty=true}
 let lastFestive=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
