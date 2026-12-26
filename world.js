@@ -958,20 +958,60 @@ person(2002,8.0,'#435f51','#c6a483','local');npc('yorkmarket',2002,8.0,'Market g
 
 // Independent travel bookshop interior. Original geometry; not a copy of any shop or film set.
 district(2700,'#a58c72');
-box(2700,0,0,13.0,.08,13.8,'#b78f65');
-for(let i=-6;i<=6;i++) for(let j=-6;j<=6;j++)box(2700+i,.08,j,.96,.025,.96,(i+j)%2?'#b28b64':'#c29d75');
-box(2700,0,-6.8,13,5.3,.28,'#728275');
+// Staggered boards with static warm light / contact-colour approximation.
+// Per-vertex colours are prepared once, not a dynamic shadow or path-traced GI pass.
+box(2700,0,0,13.0,.08,13.8,'#8b6748');
+{
+ const xMin=2693.5,xMax=2706.5,zMin=-6.9,zMax=6.9,rows=27,step=(xMax-xMin)/rows;
+ const furniture=[[2697.15,2702.85,-2.70,-.25],[2693.5,2696.6,1.50,2.9],[2693.6,2706.4,-6.8,-5.72]];
+ const dBox=(x,z,r)=>Math.hypot(Math.max(r[0]-x,0,x-r[1]),Math.max(r[2]-z,0,z-r[3]));
+ function light(x,z,base){
+  const warm=Math.min(1.15,[2697,2703].reduce((sum,lx)=>sum+Math.exp(-((x-lx)**2+(z+1.5)**2)/15),0));
+  const contact=Math.max(...furniture.map(r=>Math.exp(-(dBox(x,z,r)**2)/.48)));
+  const edge=Math.exp(-(Math.min(x-xMin,xMax-x,z-zMin,zMax-z)**2)/.65);
+  const k=1-.13*contact-.07*edge;
+  return [Math.min(255,base[0]*k+warm*18),Math.min(255,base[1]*k+warm*10),Math.min(255,base[2]*k+warm*2)].map(v=>v/255).concat(1);
+ }
+ for(let row=0;row<rows;row++){
+  let n=0,z=zMin,offset=(row%4)*.63;
+  while(z<zMax-.001){
+   const width=n===0?(offset||2.65):2.15+((row*11+n*7)%3)*.41;
+   const end=Math.min(zMax,z+width),a=xMin+row*step+.009,b=xMin+(row+1)*step-.009,lo=z+.010,hi=end-.010;
+   const vary=((row*17+n*11)%9)-4,base=[178+vary*2.1,139+vary*1.8,100+vary*1.4];
+   if(hi>lo){const parts=Math.ceil((hi-lo)/.65);for(let j=0;j<parts;j++){
+    const t=lerp(lo,hi,j/parts),u=lerp(lo,hi,(j+1)/parts),v=[[a,.105,u],[b,.105,u],[b,.105,t],[a,.105,t]];
+    const vc=v.map(q=>light(q[0],q[2],base));
+    const rgb=[0,1,2].map(k=>Math.round(vc.reduce((tot,c)=>tot+c[k],0)/4*255));
+    face(v,'rgb('+rgb.join(',')+')');const f=faces[faces.length-1];f.vertexColours=vc;f.materialOverride=4;
+   }}
+   z=end;n++;
+  }
+ }
+}
+box(2700,0,-6.8,13,5.45,.28,'#728275');
+// Inward ceiling surface: box() normally omits the underside.
 box(2700,5.25,-.20,13.0,.20,13.45,'#d3be9f');
-for(let z of [-5.2,-2.6,0,2.6,5.2])box(2700,4.94,z,13,.28,.22,'#8c6b4e');
-box(2693.6,0,-.25,.25,4.8,13,'#d8c9aa');
-box(2706.4,0,-.25,.25,4.8,13,'#d8c9aa');
+face([[2693.48,5.25,-6.94],[2706.52,5.25,-6.94],[2706.52,5.25,6.72],[2693.48,5.25,6.72]],'#d9cbb0');
+for(let z of [-5.2,-2.6,0,2.6,5.2])box(2700,4.94,z,13,.31,.22,'#8c6b4e');
+box(2693.6,0,-.25,.25,5.45,13,'#d8c9aa');
+box(2706.4,0,-.25,.25,5.45,13,'#d8c9aa');
+// Cornice and skirting join the room planes without shifting the walkable envelope.
+for(let x of [2693.78,2706.22]){
+ box(x,5.02,-.15,.20,.18,13.40,'#a88a66');
+ box(x,5.18,-.15,.27,.07,13.40,'#e1ccb0');
+ box(x,.105,-.15,.11,.15,13.40,'#8f7053');
+}
+box(2700,5.02,-6.62,12.75,.18,.18,'#a58c70');
+box(2700,5.18,-6.62,12.75,.07,.24,'#d9cbb5');
 
 // The original room was open to the featureless world behind the entry camera.
 // Finish its interior-facing shopfront and keep the existing book/return tasks.
 {
  const z=6.58,wood='#3a5142',bead='#a48a62',wall='#d9c7ab',glass=['#75949a','#8ca6a7','#6a888d'];
- for(const x of [2693.6,2706.4])box(x,0,6.35,.25,4.8,.47,wall);
- box(2700,4.10,z,12.8,1.17,.26,wall);
+ // An uninterrupted backing plane behind the illustrative opaque shop glazing.
+ box(2700,0,z+.17,13.1,5.45,.12,wall);
+ for(const x of [2693.6,2706.4])box(x,0,6.35,.25,5.45,.47,wall);
+ box(2700,4.10,z,12.8,1.36,.26,wall);
  box(2700,4.03,z-.18,12.9,.13,.16,bead);
  box(2700,4.91,z-.17,12.9,.16,.25,'#8b7051');
  // Front windows: inset coloured glazing, frame, sill and painted wainscot.
@@ -1029,6 +1069,14 @@ plaque(2700,4.12,-6.60,6.2,.65,'#264f4b','TRAVEL BOOKS',.37,'#f1d6a0');
 // Central display: three generic books with original covers and shelf labels.
 box(2700,.12,-1.5,5.4,.95,2.2,'#8c6448');
 box(2700,1.09,-1.5,5.62,.14,2.3,'#d7b68b');
+// Recessed display-table joinery is within the existing collider.
+box(2700,.13,-.396,5.32,.105,.032,'#664934');
+for(let x of [2698.28,2700,2701.72]){
+ box(x,.30,-.385,1.57,.52,.043,'#73553e');
+ box(x,.36,-.357,1.42,.39,.031,'#a07953');
+ box(x,.75,-.337,.12,.036,.035,'#c4a16c');
+}
+
 for(let i=0;i<3;i++){
  const x=2698.4+i*1.6,c=['#346451','#9b634c','#426d89'][i];
  box(x,1.24,-1.48,1.18,.18,1.44,'#f3e3c2');
@@ -1039,7 +1087,14 @@ for(let i=0;i<3;i++){
 box(2695.3,.12,2.2,2.4,.92,1.1,'#5f4c3d');box(2695.3,1.04,2.2,2.55,.13,1.26,'#c5a67d');
 box(2695.7,1.17,2.13,.47,.28,.38,'#3c4648');box(2695.7,1.45,2.14,.45,.16,.36,'#78948d');
 person(2695.3,1.05,'#426357','#c6a483','local');
-for(let x of [2697,2703]){cyl(x,3.67,-1.5,.025,.8,'#554c3c',8);box(x,3.50,-1.5,.52,.25,.52,'#f2d29a');}
+// Ceiling-mounted period-inspired brass pendants, with a real connection to the roof.
+for(let x of [2697,2703]){
+ const z=-1.5;
+ cyl(x,5.16,z,.16,.09,'#71583a',16);cyl(x,3.83,z,.032,1.36,'#5b4938',10);
+ cyl(x,3.50,z,.37,.36,'#b49450',20,.14);cyl(x,3.46,z,.385,.055,'#c7a86a',20);
+ const disc=[];for(let k=0;k<20;k++){const a=k*2*Math.PI/20;disc.push([x+.35*Math.cos(a),3.50,z+.35*Math.sin(a)])}
+ face(disc,'#f0d5a0');ball(x,3.47,z,.105,'#f5dfa8');
+}
 obstacles.push([2697.15,2702.85,-2.70,-.25],[2693.5,2696.6,1.50,2.9],[2693.2,2694.0,-6.9,6.5],[2706.0,2706.8,-6.9,6.5],[2693.2,2706.8,-7.0,-5.9]);
 spot('nottingbook',2700,4.9,-.55,'📚','Travel bookshop','选书与付款');
 spot('nottinghill',2704,2.5,3.90,'🎶','Portobello Road','返回街区');
@@ -1688,7 +1743,8 @@ function createGPU(){
  void main(){float f=clamp((depth-24.)/58.,0.,.74);vec3 p=floor(worldPoint*vec3(25.,31.,27.));float n=fract(sin(dot(p,vec3(12.9898,78.233,39.425)))*43758.5453);float grain=(n-.5)*.055*clamp((45.-depth)/32.,0.,1.);
  float tone=0.;
  if(mat>.5){vec2 uv;
-  if(mat>2.5&&mat<3.5)uv=worldPoint.xz*.70;
+  if(mat>3.5&&abs(surfaceNormal.y)>.8)uv=worldPoint.zx*vec2(.22,1.90);
+  else if(mat>2.5&&mat<3.5)uv=worldPoint.xz*.70;
   else uv=vec2(abs(surfaceNormal.x)>abs(surfaceNormal.z)?worldPoint.z:worldPoint.x,worldPoint.y)*vec2(.65,.82);
   vec2 tile=vec2(mod(floor(mat-.5),2.),floor(floor(mat-.5)/2.));
   vec2 tc=tile*.5+vec2(.002)+fract(uv)*.496;
@@ -1737,7 +1793,7 @@ function createGPU(){
  function meshFor(group){
   if(mesh.has(group)){const val=mesh.get(group);mesh.delete(group);mesh.set(group,val);return val}
   const t0=performance.now(),arrays=[[],[]];
-  for(let f of grouped.get(group)||[]){let v=f.v,c=color(f.c),target=arrays[c[3]<.99?1:0],u=v[1].map((x,i)=>x-v[0][i]),w=v[2].map((x,i)=>x-v[0][i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],m=Math.hypot(...n)||1;n=n.map(x=>x/m);let mat=f.rowanPart||(f.noTexture?0:materialFor(group===ASTRA_OLD_GROUP?900:group,v,n,c));for(let i=1;i<v.length-1;i++)for(let k of [0,i,i+1])target.push(...v[k],...c,...(f.normals?.[k]||n),mat)}
+  for(let f of grouped.get(group)||[]){let v=f.v,c=color(f.c),target=arrays[c[3]<.99?1:0],u=v[1].map((x,i)=>x-v[0][i]),w=v[2].map((x,i)=>x-v[0][i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],m=Math.hypot(...n)||1;n=n.map(x=>x/m);let mat=f.rowanPart||(f.noTexture?0:(f.materialOverride??materialFor(group===ASTRA_OLD_GROUP?900:group,v,n,c)));for(let i=1;i<v.length-1;i++)for(let k of [0,i,i+1])target.push(...v[k],...(f.vertexColours?.[k]||c),...(f.normals?.[k]||n),mat)}
   const pack=arrays.map(a=>{let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{buffer,count:a.length/11}});mesh.set(group,pack);groupLatency.push(Math.round(performance.now()-t0));if(groupLatency.length>12)groupLatency.shift();
   const cap=isPortrait()?5:8;
   while(mesh.size>cap){let key=[...mesh.keys()].find(k=>k!==99999&&k!==group);if(key===undefined)break;for(let m of mesh.get(key))gl.deleteBuffer(m.buffer);mesh.delete(key)}

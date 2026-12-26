@@ -403,3 +403,8 @@ Optional 3D historical-cultural clue in York Magical Alley: find a horseshoe, id
 ## V10.107 · Travel bookshop enclosure
 
 Repair the missing interior-facing front wall of the original Notting Hill teaching bookshop; the player can no longer walk off the authored floor or circumvent the walls. The original book-choice, price and checkout simulation, 26-stamp progress and existing return route are unchanged. A second exit marker identifies the new physical shop doorway from inside. No new external imagery or real transactions.
+
+
+## V10.108 · Bookshop ceiling and static warm floor shading
+
+Seal the original shop ceiling gap in all directions, correctly attach the pendant lamps, add wood trim and joinery, and replace the square tiles with staggered directional wood planks. The floor uses a static per-vertex warm light and contact-colour approximation, not physically traced GI or real-time lighting; the same native WebGL stride and draw batching are retained, with average colour for Canvas fallback. Existing room boundaries, door, lessons, and 26 stamps are unchanged.
