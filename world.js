@@ -228,7 +228,48 @@ box(14,0,6,7.8,3.25,5.5,'#326760');roof(14,3.25,6,8.3,6,.65,'#42595c');box(14,0,
   for(let k=0;k<12;k++){let t=k/12,u=(k+1)/12;face([at(t,-.018),at(u,-.018),at(u,.018),at(t,.018)],k%2?'#b8d6da':'#a6cbd0')}
  }
 }
-for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-19,-2],[19,-2],[-14,13],[14,13]])tree(x,z,.9);
+// Garden-square trees: keep the eight teaching-space positions and footprints.
+// A branching silhouette and uneven leaf masses rather than one faceted ball.
+// Only the central hub uses this detail; procedural mesh, no photo textures.
+function squareTree(x,z,scale=.9){
+ const s=scale,point=(a,b,c)=>[x+a*s,b*s,z+c*s];
+ const seed=(v)=>{const q=Math.sin(v*12.9898+x*.73+z*.53)*43758.5453;return q-Math.floor(q)};
+ const bark='#78634a',dark='#594a39',leaf=['#587a43','#64864c','#74934f','#496d3d','#7d9c5c'];
+ cyl(x,0,z,.55*s,.15*s,'#b2a586',16);
+ const trunk=[point(0,.12,0),point(.04,1.05,-.02),point(-.06,1.93,.025),point(.08,2.76,.09)];
+ for(let j=0;j<3;j++)jointTube(trunk[j],trunk[j+1],(.172-j*.045)*s,(.137-j*.041)*s,j===0?dark:bark,8);
+ // Roots and limbs rise naturally from the original stone planting ring.
+ for(let i=0;i<4;i++){let a=i*Math.PI*.5+.32;let p=point(.35*Math.cos(a),.15,.35*Math.sin(a));jointTube(point(0,.34,0),p,.078*s,.032*s,bark,6);}
+ function cluster(cx,cy,cz,rx,ry,rz,k){
+  // Low-poly irregular lobes with smooth normals and per-vertex leafy colour;
+  // tapering top/bottom caps avoid the large planar faces of the old crowns.
+  const n=9,rings=5,rows=[];let c0=leaf[k%leaf.length];
+  for(let j=0;j<=rings;j++){
+   const th=-Math.PI/2+j*Math.PI/rings;let row=[];
+   for(let i=0;i<n;i++){let a=i*2*Math.PI/n+.16*j,rad=Math.cos(th)*(1+.10*(seed(k*93+j*11+i)-.5)),u=rad*Math.cos(a),v=Math.sin(th),w=rad*Math.sin(a);
+    let norm=[u/rx,v/ry,w/rz],mag=Math.hypot(...norm)||1;norm=norm.map(t=>t/mag);
+    let vv=point(cx+u*rx,cy+v*ry,cz+w*rz),c=shade(c0,.82+.23*(v*.5+.5)+.045*Math.sin(i*2*Math.PI/n+k*.63));let rgb=c.match(/\d+/g).map(Number).map(q=>q/255);
+    row.push({v:vv,n:norm,c:rgb.concat(1)});
+   }rows.push(row);
+  }
+  for(let j=0;j<rings;j++)for(let i=0;i<n;i++){
+   let ii=(i+1)%n,a=rows[j][i],b=rows[j][ii],c=rows[j+1][ii],d=rows[j+1][i],vs=j===0?[a,c,d]:j===rings-1?[a,b,c]:[a,b,c,d];
+   face(vs.map(t=>t.v),c0);let f=faces[faces.length-1];f.normals=vs.map(t=>t.n);f.vertexColours=vs.map(t=>t.c);f.materialOverride=5;
+  }
+ }
+ // Five overlapping sprays of foliage supported by clearly visible branches.
+ for(let i=0;i<5;i++){let a=i*2.399+.4+seed(i)*.30,rad=.68+.19*seed(i+7),cx=Math.cos(a)*rad,cz=Math.sin(a)*rad,cy=2.95+.29*seed(i+13);
+  let fork=point(cx*.45,2.43,cz*.45),tip=point(cx*.91,cy+.06,cz*.91);
+  jointTube(point(.02,1.66+.19*(i%3),.015),fork,.076*s,.043*s,dark,7);jointTube(fork,tip,.045*s,.02*s,bark,7);
+  cluster(cx,cy,cz,.78+.13*seed(i+19),.76+.13*seed(i+23),.72+.16*seed(i+31),i);
+  // The outward smaller cluster breaks the repetitive silhouette.
+  cluster(cx*1.35,cy-.12,cz*1.35,.48,.47,.49,i+3);
+ }
+ cluster(.05,3.54,.04,.86,.75,.83,2);
+ // No change to the walkable garden paths; only the existing tree trunk blocks feet.
+ obstacles.push([x-.19*s,x+.19*s,z-.19*s,z+.19*s]);
+}
+for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-19,-2],[19,-2],[-14,13],[14,13]])squareTree(x,z,.9);
 // Cast-iron street furniture inspired by historic London lantern construction,
 // not a reconstruction of a specific listed lamp. Only the six square lamps.
 function squareLantern(x,z){
@@ -3199,7 +3240,13 @@ vec3 southDowns(){
  #endif
  float f=clamp((depth-24.)/58.,0.,.74);vec3 p=floor(worldPoint*vec3(25.,31.,27.));float n=fract(sin(dot(p,vec3(12.9898,78.233,39.425)))*43758.5453);float grain=(n-.5)*.055*clamp((45.-depth)/32.,0.,1.);
  float tone=0.;
- if(mat>.5){vec2 uv;
+ if(mat>4.5&&mat<5.5){
+  vec2 q=vec2(worldPoint.x+worldPoint.z*.68,worldPoint.y+worldPoint.z*.31)*13.;
+  vec2 cell=floor(q),uv=fract(q)-.5;float h=fract(sin(dot(cell,vec2(41.231,27.819)))*17329.31);
+  float angle=h*6.28318,c=cos(angle),ss=sin(angle);vec2 p=vec2(uv.x*c-uv.y*ss,uv.x*ss+uv.y*c);
+  float leaf=1.-smoothstep(.19,.45,length(p*vec2(1.72,.79)));
+  float detail=1.-smoothstep(10.,29.,depth);tone=(leaf*(.07+h*.11)-.045)*detail;
+ }else if(mat>.5){vec2 uv;
   if(mat>3.5&&abs(surfaceNormal.y)>.8)uv=worldPoint.zx*vec2(.22,1.90);
   else if(mat>2.5&&mat<3.5)uv=worldPoint.xz*.70;
   else uv=vec2(abs(surfaceNormal.x)>abs(surfaceNormal.z)?worldPoint.z:worldPoint.x,worldPoint.y)*vec2(.65,.82);

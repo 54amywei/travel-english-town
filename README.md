@@ -1,3 +1,7 @@
+## V10.158 · London square garden
+
+The existing educational hub's eight trees gain individually branching trunks, roots, uneven rounded leaf clusters and subtle vertex colour. The stone planting rings and all learning anchors remain; only the existing trunk has a small obstacle footprint. Inspired by the tree-filled public gardens of [Historic England: Bloomsbury Square](https://historicengland.org.uk/listing/the-list/list-entry/1000210) and [Camden Council's park descriptions](https://www.camden.gov.uk/our-historical-parks), not a survey of the actual square. No new assets, audio, lessons, or stamps.
+
 ## V10.157 · Trinity Great Gate
 
 Original Gemini architectural model (mobile and optional explicit high-detail LOD) and native WebGL integration: masonry, Gothic turrets, Tudor door, stylized founder statue, pointed heraldic shields, visible Newton apples and garden plaque. The statue depicts the traditional chair-leg folklore, not a claim about its current accessories; a gilded sceptre was installed in 2023 for a commemorative event. References: [Historic England NHLE 1106371](https://historicengland.org.uk/listing/the-list/list-entry/1106371), [Trinity College history of the chair leg](https://www.trin.cam.ac.uk/news/trinity-recreates-birthday-banner-to-mark-alumnus-king-charles-iiis-75th-birthday/), and [Ray’s Garden](https://www.trin.cam.ac.uk/news/john-rays-garden-reimagined/). Original simplified scene remains as fallback; closed-gate collision boundaries and existing learning anchors retained. No photos or third-party textures.
