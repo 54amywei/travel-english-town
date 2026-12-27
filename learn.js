@@ -450,11 +450,15 @@ function openYorkFolklore(accessible=false){
 window.openWord=(p)=>{
  if(p.id==='folklore-horseshoe'){openYorkFolklore(false);return;}
  stopAudio();clearRecord();current=null;showLessonSheet();
- // Preserve display casing; prefer the exact existing lowercase recording when available.
- const lower=p.english.toLowerCase(),audioText=clipPath(p.english)?p.english:clipPath(lower)?lower:p.english;
+ // The short gate marker is "tap in"; the existing original bilingual vocabulary
+ // and pre-recorded audio are the paired "tap in / tap out" term. Show the exact
+ // spoken phrase on opening the sheet rather than playing a mismatched recording.
+ const gatePair=p.id==='tap'&&p.english==='tap in';
+ const displayText=gatePair?'tap in / tap out':p.english,displayZh=gatePair?'刷卡进站／出站':p.zh;
+ const lower=displayText.toLowerCase(),audioText=clipPath(displayText)?displayText:clipPath(lower)?lower:displayText;
  const file=clipPath(audioText),pack=audioCatalog().packed?.[file],hasRecorded=Boolean(file);
- document.querySelector('#lessonTag').textContent='街区词汇 · STREET WORD';document.querySelector('#lessonTitle').textContent=p.english;
- body.innerHTML='<div class="bubble">'+p.zh+'</div><div class="speakrow"><button class="primary" id="wordAudio">'+(hasRecorded?'🔊 听英式发音':'🔊 设备朗读')+'</button><button class="secondary" id="wordSlow">慢速听</button></div><p id="audioStatus" class="audio-status" role="status" aria-live="polite"></p><p class="muted">'+(hasRecorded?'内置英式词汇音频。跟读一次，再回到街上探索。':'此词暂无内置录音，设备朗读优先英式语音，实际发音取决于设备。也可直接阅读和跟读。')+'</p><button class="primary" id="wordClose">继续漫游</button>';
+ document.querySelector('#lessonTag').textContent='街区词汇 · STREET WORD';document.querySelector('#lessonTitle').textContent=displayText;
+ body.innerHTML='<div class="bubble">'+displayZh+'</div><div class="speakrow"><button class="primary" id="wordAudio">'+(hasRecorded?'🔊 听英式发音':'🔊 设备朗读')+'</button><button class="secondary" id="wordSlow">慢速听</button></div><p id="audioStatus" class="audio-status" role="status" aria-live="polite"></p><p class="muted">'+(hasRecorded?'内置英式词汇音频。跟读一次，再回到街上探索。':'此词暂无内置录音，设备朗读优先英式语音，实际发音取决于设备。也可直接阅读和跟读。')+'</p><button class="primary" id="wordClose">继续漫游</button>';
  const normal=body.querySelector('#wordAudio'),slow=body.querySelector('#wordSlow'),status=body.querySelector('#audioStatus');
  const active=()=>normal.isConnected&&!lesson.hidden&&body.contains(status);
  function ready(){if(active()){normal.disabled=false;slow.disabled=false;normal.textContent='🔊 听英式发音';audioState('内置英式音频已就绪 · 点击播放');}}

@@ -569,15 +569,81 @@ function wallArt(x,y,z,w,h,colors){box(x,y,z,w+.23,h+.23,.14,'#b2884a');box(x,y+
 function roundel(x,y,z,t){box(x,y-.32,z,2.85,.56,.15,'#273b66');frontSign(x,y-.02,z+.11,t,.22);cyl(x,y+.25,z,.39,.08,'#bd3336',20)}
 // Tube: ticket gate, tiled platform, route board, red and cream train.
 district(100,'#a8a99f');box(100,0,-14,31,6.6,.45,'#e2dfd2');
-box(100,6.6,-3,31,.24,24,'#d4d0c1');
-for(let x=86;x<=114;x+=4){box(x,6.4,-3,.16,.20,24,'#6a6861');box(x,6.30,-3,1.0,.07,.27,'#f7eacd');}
-for(let dx of [-14.8,14.8]){box(100+dx,0,-3,.36,6.6,24,'#c6c2b5');box(100+dx,3.65,-3,.12,.32,23.5,'#95714d')}
+// Enclose the authored opening view too: the previous shallow ceiling ended at z9,
+// before the mobile camera at z19.5, exposing the outdoor sky above an underground hall.
+box(100,6.6,3.2,31,.24,36.4,'#d4d0c1');
+for(let x=86;x<=114;x+=4){
+ box(x,6.4,3.2,.16,.20,36.4,'#777973');
+ for(let z of [-8,-1,6,13,19]){
+  box(x,6.30,z,1.18,.065,.27,'#f7eacd');
+ }
+}
+for(let dx of [-14.8,14.8]){box(100+dx,0,3.2,.36,6.6,36.4,'#c6c2b5');box(100+dx,3.65,3.2,.12,.32,35.9,'#95714d')}
+box(100,0,21.43,30,.6+6.04,.24,'#c6c2b5');box(100,3.65,21.27,29.6,.32,.08,'#95714d');
+for(let x=86;x<=114;x+=2.8)box(x,0,21.25,.04,6.50,.045,'#b6b7ad');
 
 for(let y=.5;y<5.5;y+=.55)box(100,y,-13.7,30,.025,.08,'#b7b7a9');
 for(let x=85;x<=115;x+=2)box(x,0,-13.67,.025,5.5,.03,'#bfc0b4');
 box(100,3.8,-13.6,30,.5,.1,'#95714d');frontSign(100,5.9,-13.45,'OXFORD CIRCUS · BAKERLOO LINE',.44,'#263b43');
-box(100,0,-8,30,.13,3.5,'#898c87');box(100,.14,-6.3,30,.055,.25,'#e9bf35');box(100,-.01,-10,30,.08,.3,'#303b40');
-for(let x=88;x<=112;x+=6){box(x,.25,-10.1,5.8,3.1,2.3,'#e8e4d7');box(x,.25,-8.9,5.8,.78,.1,'#b63837');for(let dx of [-1.9,0,1.9])box(x+dx,1.55,-8.85,1.42,1.25,.08,'#536c78')}
+// Separate the training passenger floor from the track. Safety stripe and
+// simplified tactile blocks teach the visual boundary without replicating an actual layout.
+box(100,-.10,7.48,30,.23,27.5,'#b4b5aa');
+box(100,-.10,-8.7,30,.10,4.7,'#62686a');
+box(100,.135,-6.25,30,.025,.25,'#dfb940');
+for(let x=85.25;x<114.8;x+=.50){
+ face([[x,.137,-5.98],[x+.46,.137,-5.98],[x+.46,.137,-5.67],[x,.137,-5.67]],'#999e93');
+ for(let u of [.10,.24,.38])for(let z of [-5.91,-5.78]){
+  const a=x+u,q=.035;face([[a-q,.140,z],[a,.140,z-q],[a+q,.140,z],[a,.140,z+q]],'#c0c1b0');
+ }
+}
+box(100,.14,-6.10,30,.025,.045,'#e5ddc1');
+box(100,-.005,-10.0,30,.08,.20,'#343d43');
+// Original partial static 1972-stock-inspired study train: red paired doors,
+// ivory/silver side and navy sill, curved shoulder/roof. No exact signage or
+// real service identity. The geometry is five visible representative sections.
+{
+ const Z=-10.1,front=Z+1.16,white='#e2ded3',blue='#344e6d',red='#b74743',redDark='#993b38',glass='#536f7a';
+ const profile=[[-.92,.25],[-1.14,.47],[-1.16,.9],[-1.16,2.35],[-1.04,2.76],[-.79,3.05],[-.42,3.22],[0,3.28],[.42,3.22],[.79,3.05],[1.04,2.76],[1.16,2.35],[1.16,.9],[1.14,.47],[.92,.25]];
+ const q=(x,p)=>[x,p[1],Z+p[0]];
+ const pane=(x,y,w,h,z,c)=>{const r=.08;return [[x-w/2+r,y],[x+w/2-r,y],[x+w/2,y+r],[x+w/2,y+h-r],[x+w/2-r,y+h],[x-w/2+r,y+h],[x-w/2,y+h-r],[x-w/2,y+r]].map(([a,b])=>[a,b,z]);};
+ const quad=(x0,x1,y0,y1,z,c)=>face([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],c);
+ for(let x=88;x<=112;x+=6){
+  const a=x-2.88,b=x+2.88;
+  for(let i=0;i<profile.length;i++){const j=(i+1)%profile.length;
+   const c=i===0||i===1||i===12||i===13?blue:i>=4&&i<=9?'#a6b0af':white;
+   // Segment only the visible face bands beneath the windows and doors.
+   // Canvas painter sorting now compares matching surface centres, not a whole carriage.
+   const cuts=i>=9&&i<=13?[a,x-2.785,x-.935,x,x+.935,x+2.785,b]:[a,b];
+   for(let k=0;k<cuts.length-1;k++)face([q(cuts[k],profile[i]),q(cuts[k+1],profile[i]),q(cuts[k+1],profile[j]),q(cuts[k],profile[j])],c)
+  }
+  face(profile.map(v=>q(a,v)).reverse(),redDark);face(profile.map(v=>q(b,v)),redDark);
+  // Front-only raised visual seals and closed static doors are readable at walking distance.
+  for(const [u,v] of [[a+.08,x-.935],[x-.935,x],[x,x+.935],[x+.935,b-.08]]){
+   quad(u,v,.5,.9,front+.006,blue);quad(u,v,.905,.98,front+.009,'#9da8a8');
+  }
+  for(let dx of [-1.86,1.86]){
+   const xc=x+dx;
+   face(pane(xc,1.42,1.42,1.02,front+.015,'#303f47'),'#303f47');
+   face(pane(xc,1.49,1.28,.88,front+.020,glass),glass);
+   quad(xc-.52,xc+.52,2.25,2.30,front+.025,'#9bb0ad');
+  }
+  // Twin sliding leaves, no moving train or way to board this study-only platform.
+  for(let sign of [-1,1]){
+   const xc=x+sign*.4675;
+   quad(xc-.4675,xc+.4675,.46,2.35,front+.020,'#713330');
+   quad(xc-.43,xc+.43,.50,2.35,front+.025,sign<0?red:redDark);
+   face([[xc-.43,2.35,front+.025],[xc+.43,2.35,front+.025],[xc+.43,2.76,Z+1.055],[xc-.43,2.76,Z+1.055]],red);
+   face([[xc-.43,2.76,Z+1.055],[xc+.43,2.76,Z+1.055],[xc+.37,3.02,Z+.82],[xc-.37,3.02,Z+.82]],redDark);
+   face(pane(xc,1.57,.62,.83,front+.032,'#2c424c'),'#2c424c');
+   face(pane(xc,1.64,.48,.70,front+.038,glass),glass);
+   quad(xc-.18,xc+.18,2.215,2.255,front+.042,'#9caca9');
+  }
+  quad(x-.023,x+.023,.51,2.35,front+.045,'#593b39');
+  quad(x-.92,x+.92,.47,.54,front+.045,'#a6afac');
+  // Simplified inter-section dark bellows and base separation.
+  if(x<112){box(b+.12,.26,Z,.20,2.64,1.86,'#313e47');box(b+.12,.24,Z,.32,.10,1.3,'#444e56')}
+ }
+}
 for(let x=96;x<=104;x+=2){box(x,0,5,1.1,1.35,1.35,'#7d9290');box(x,1.37,5,.8,.12,.65,'#273e45');box(x,1.49,5,.32,.04,.28,'#81ad74')}
 box(100,0,-4.5,.12,3.20,.12,'#6b6b64');
 box(100,3,-4.5,6.3,1.28,.16,'#20374e');
@@ -4763,7 +4829,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:c===190
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===0&&Math.hypot(x,z)<2.79)return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===600&&currentScene==='punting'){const onBank=x>=607.36&&x<=613.45&&z>=-3.10&&z<=21.0,onLanding=x>=601.84&&x<607.36&&z>=17.32&&z<=21.0;if(!onBank&&!onLanding)return false;}if(c===600&&currentScene==='camriver'&&(Math.abs(x-600)>.52||z<-4.3||z>8.35))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600){
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===0&&Math.hypot(x,z)<2.79)return false;/* Tube study platform: never walk past the yellow safety strip or through side walls. */if(c===100&&(x<85.62||x>114.38||z<-6.04||z>21.10))return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===600&&currentScene==='punting'){const onBank=x>=607.36&&x<=613.45&&z>=-3.10&&z<=21.0,onLanding=x>=601.84&&x<607.36&&z>=17.32&&z<=21.0;if(!onBank&&!onLanding)return false;}if(c===600&&currentScene==='camriver'&&(Math.abs(x-600)>.52||z<-4.3||z>8.35))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600){
  const r=Math.hypot(x-c,z);if(r>9.05||r<2.09)return false;
  for(let i=0;i<8;i++){const a=i*Math.PI/4,dx=x-c-5.35*Math.cos(a),dz=z-5.35*Math.sin(a),u=dx*Math.cos(a)+dz*Math.sin(a),v=-dx*Math.sin(a)+dz*Math.cos(a);if(Math.abs(u)<1.30&&Math.abs(v)<.94)return false;
   // Chair back and seat extend tangent to the desk, without widening the

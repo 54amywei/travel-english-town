@@ -646,3 +646,8 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 - Original terminal-neutral study desks rebuilt from chamfered shell, inset blue fascia, satin surfaces, low side panels, generic office kit and numbered practice desks; queues have weighted bases and distinct retractable heads. Existing arrival learning hotspots, collision extents and other airport lessons remain unchanged. No real terminal configuration, live assignments, external media or personal data.
 - Reference for the staffed passport-control context: https://www.heathrow.com/arrivals/immigration-and-passports and https://www.heathrow.com/at-the-airport/travelling-with-children.
+
+## V10.169 · Bakerloo study platform
+
+- Original partial Tube train with curved roof, inset window seals, closed red paired doors and navy sill, an enclosed opening camera and distinct yellow/tactile platform edge. Correct walking past the study-platform line and through side walls; existing learning points and all other districts retained. No real station or service recreation, new assets, logos or external dependencies. The short gate marker opens the pre-existing paired "tap in / tap out" vocabulary and original matching British audio for both rates, rather than an unavailable standalone system voice.
+- Context: TfL Bakerloo history https://content.tfl.gov.uk/research-guide-31-a-brief-history-of-the-bakerloo-line.pdf and historical platform safety reference https://content.tfl.gov.uk/health-safety-environment-report-2015.pdf#page=20.
