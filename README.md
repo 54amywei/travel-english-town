@@ -1,3 +1,7 @@
+## V10.153 · King’s Cross intercity carriage detail
+
+原创静态、无品牌城际车厢：圆弧银灰车顶、深色窗框与玻璃高光、闭合车门、车厢字母、转向架与车轮。仍为压缩比例的研学场景，未模拟真实车次、发车或开关门。参考 [LNER 城际列车特征及乘车服务](https://next.lner.co.uk/our-trains/) 与 [LNER 车厢示意及车门说明](https://www.lner.co.uk/globalassets/_page-structure/azuma-content/azuma-seat-maps_pdf.pdf)。已有课内对话、车站安全区域和发车屏不变。
+
 ## V10.152 · Earth Online · 世界探索与研学定位
 
 统一首页、英国26站、研学手册、引导、许愿池、新西兰筹备和美西预告的展示语言，英文品牌 Earth Online；强调实用英语、独立出行规划、文化与自然探索。公开界面中文不再使用“旅行”一词，不变更既有任务、场景、素材、印章、证书门槛或本机数据。

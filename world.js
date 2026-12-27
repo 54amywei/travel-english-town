@@ -722,13 +722,60 @@ for(let d of [-1,1])box(700+d*4.08,0,-9,.24,2.15,.25,'#546365');
 box(700,2,-9,9.02,2.40,.22,'#475858');box(700,2.10,-8.85,8.8,2.20,.045,'#213744');
 frontSign(700,3.87,-8.80,'YORK     DIRECT',.31,'#f4c96c');frontSign(700,3.28,-8.80,'CAMBRIDGE     DIRECT',.28,'#f4c96c');frontSign(700,2.66,-8.80,'CHECK PLATFORM DISPLAY',.20,'#f2f1e6');
 frontSign(700,2.30,-8.80,'STUDY BOARD',.13,'#b7c7c5');
-// Passenger coaches are deliberately generic. Carriage roof, windows, doors, dark underframe.
-for(let x=692;x<709;x+=5){
- box(x,.16,-12.1,4.82,.28,2.02,'#4e5c62');box(x,.45,-12.1,4.82,3.15,2.0,'#c4cbd0');
- box(x,3.59,-12.1,4.82,.34,1.88,'#82939b');box(x,3.92,-12.1,4.74,.10,1.58,'#a2afb5');
- box(x,.47,-11.055,4.8,.21,.05,'#bd9a4e');box(x,1.42,-11.035,4.72,1.40,.04,'#617d86');
- for(let dx of [-1.45,0,1.45]){box(x+dx,1.63,-11.006,1.16,1.12,.035,'#b9d0d4');box(x+dx,2.19,-10.974,1.05,.025,.027,'#d1e2e1');}
- for(let dx of [-2.02,2.02]){box(x+dx,.50,-10.99,.055,2.98,.035,'#51666c');box(x+dx+.13,1.10,-10.96,.075,.23,.026,'#d8d8d0');}
+// Original compressed intercity teaching carriages; no operator livery or exact unit identification.
+// The softly curved roof, contrast door surrounds, window seals and bogies give the platform a readable human scale.
+{
+ const cz=-12.1,front=-11.085;
+ function coachPane(x,y,w,h,z,r,col){
+  face([[x-w/2+r,y,z],[x+w/2-r,y,z],[x+w/2,y+r,z],[x+w/2,y+h-r,z],[x+w/2-r,y+h,z],[x-w/2+r,y+h,z],[x-w/2,y+h-r,z],[x-w/2,y+r,z]],col);
+ }
+ function coachWheel(x,z,r){
+  const v=[],u=[];
+  for(let i=0;i<12;i++){let t=i*Math.PI/6;v.push([x+r*Math.cos(t),.27+r*Math.sin(t),z]);u.push([x+r*Math.cos(t),.27+r*Math.sin(t),z-.14]);}
+  for(let i=0;i<12;i++)face([v[i],v[(i+1)%12],u[(i+1)%12],u[i]],i%3?'#32393e':'#41484b');
+  face(v,'#303a3e');face(v.map(([X,Y,Z])=>[x+(X-x)*.64,.27+(Y-.27)*.64,Z+.009]),'#707b7d');
+  face(v.map(([X,Y,Z])=>[x+(X-x)*.24,.27+(Y-.27)*.24,Z+.017]),'#404e52');
+ }
+ for(let i=0;i<4;i++){
+  let x=692+5*i;
+  box(x,.18,cz,4.68,.39,1.9,'#4a585e');
+  for(let d of [-1,1]){
+   box(x+d*1.31,.10,cz,.94,.39,1.64,'#37454a');
+   for(let q of [-.25,.25])coachWheel(x+d*1.31+q,-11.20,.255);
+   box(x+d*1.31,.18,-11.14,.91,.15,.14,'#657075');
+  }
+  box(x,.52,cz,4.82,2.78,2.0,'#c5cbd0');
+  // Rounded silver roof cross-section, capped at each coach end.
+  const arc=[[-1,3.28],[-.94,3.48],[-.77,3.69],[-.43,3.83],[0,3.88],[.43,3.83],[.77,3.69],[.94,3.48],[1,3.28]];
+  for(let j=0;j<arc.length-1;j++){
+   let [z,y]=arc[j],[Z,Y]=arc[j+1],col=['#78878d','#91a0a6','#a2aeb2','#b9c4c7','#c1cccc','#aab8bc','#95a4a9','#87969b'][j];
+   face([[x-2.41,y,cz+z],[x+2.41,y,cz+z],[x+2.41,Y,cz+Z],[x-2.41,Y,cz+Z]],col);
+  }
+  for(let d of [-1,1])face(arc.map(([z,y])=>[x+d*2.41,y,cz+z]),'#89989d');
+  box(x,.53,front-.015,4.74,.16,.035,'#667c83');
+  box(x,.72,front-.012,4.72,.14,.038,'#af8753');
+  box(x,1.50,front-.014,4.72,1.30,.037,'#486772');
+  box(x,2.86,front-.012,4.72,.047,.037,'#e1e6df');
+  for(let dx of [-1.04,0,1.04]){
+   coachPane(x+dx,1.57,.98,1.14,front+.018,.115,'#263b44');
+   coachPane(x+dx,1.66,.82,.96,front+.032,.095,'#557d89');
+   coachPane(x+dx,1.70,.72,.20,front+.044,.03,'#789299');
+   face([[x+dx-.34,2.53,front+.050],[x+dx+.31,2.53,front+.050],[x+dx+.09,2.41,front+.050],[x+dx-.36,2.41,front+.050]],'#a8babd');
+   box(x+dx,1.65,front+.045,.76,.034,.024,'#c0c6c2');
+  }
+  for(let dx of [-1.96,1.96]){
+   coachPane(x+dx,.62,.72,2.48,front+.046,.10,'#344a50');
+   coachPane(x+dx,.68,.61,2.36,front+.057,.08,'#b68d50');
+   coachPane(x+dx,1.73,.47,.83,front+.069,.078,'#284851');
+   coachPane(x+dx,1.81,.35,.64,front+.082,.058,'#7d9ba1');
+   box(x+dx+.39,1.34,front+.066,.11,.19,.04,'#283e46');box(x+dx+.39,1.42,front+.096,.042,.065,.02,'#d1dcba');
+   box(x+dx,.53,front+.085,.67,.06,.11,'#a6b0ae');
+  }
+  // Small fictional coach letter, closed doors and passenger-side join trim.
+  coachPane(x-.55,1.13,.43,.24,front+.060,.033,'#243a43');
+  frontSign(x-.55,1.25,front+.081,String.fromCharCode(65+i),.16,'#f5ead3');
+  if(i<3){box(x+2.5,.56,cz,.18,2.85,1.58,'#39484b');for(let j=0;j<2;j++)box(x+2.45+j*.1,.62,-11.275,.045,2.69,.07,'#59696c');}
+ }
 }
 box(700,.007,-10.25,29.0,.05,.24,'#e2c46d');
 // Long floor joints emphasize depth; accessible training passenger area stops before the platform line.
