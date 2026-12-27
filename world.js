@@ -1273,7 +1273,7 @@ box(588,0,-9,7.9,7.8,10,'#917d69');for(let z=-12;z<-5;z+=2.1)for(let yy of [2,4.
 for(let z of [-11,-8,-5]){box(588,7.8,z,1.2,2.3,1.25,'#795f51');box(588,10.08,z,1.4,.18,1.45,'#b09d80')}
 spot('camriver',600,6.2,-11,'🏰','Bridge of Sighs','叹息桥 · 康河探索');spot('cambridgecollege',588,4.6,-4,'🍎','College walk','学院与苹果树');
 // Trinity Great Gate / apple tree as separate walkable educational model.
-district(1200,'#8c9e74');cobbles(1200,-5,13,20,['#c1b39a','#d1c4a9','#b6a88f']);
+district(1200,'#8c9e74');cobbles(1200,-5,13,20,['#c1b39a','#d1c4a9','#b6a88f']);const TRINITY_OLD_START=faces.length;
 // Original interpretive east elevation: Historic England NHLE 1106371 and 1125499.
 // Great Gate has three storeys, ashlar east wall, heraldic carving and a statue niche above the arch.
 // No photographic textures or heraldic copies; the scale and simplified carved figure are educational.
@@ -1400,7 +1400,10 @@ box(1207,.075,1.7,4.2,.038,4.6,'#7c9469');for(let x of [1204.9,1209.1])box(x,.10
  obstacles.push([xl-.05,xr+.05,zb-.05,zf+.05]);
 }
 for(let x of [1205.68,1208.32])box(x,.12,3.21,.09,1.20,.09,'#6e664f');
-plaque(1207,1.12,3.2,3.3,.61,'#3b5e42','NEWTON’S APPLE TREE',.20);
+const TRINITY_PLAQUE_SIGN=signs.length;plaque(1207,1.12,3.2,3.3,.61,'#3b5e42','NEWTON’S APPLE TREE',.20);
+const TRINITY_OLD_END=faces.length;
+// Closed facade and projecting turret safety footprint, same for both renderers.
+obstacles.push([1188.7,1211.3,-13.75,-7.15],[1196.04,1198.10,-7.20,-5.06],[1201.90,1203.96,-7.20,-5.06]);
 person(1204.15,4.45,'#80604b','#d7a879','teacher');npc('cambridgecollege',1204.15,4.45,'College guide','学院导览');obstacles.push([1203.68,1204.63,4.15,4.78]);
 spot('cambridgecollege',1200,3.65,-6.6,'🎓','Great Gate','剑桥学院');spot('apple-tree',1207,3.1,2,'','apple tree','苹果树',true);
 // York magic shop and immersive timber-lined interior
@@ -3274,11 +3277,13 @@ vec3 southDowns(){
  }
  // Build only the current district's mesh instead of uploading all 26 districts at launch.
  const astra=window.createAstraBigBen?.(gl,program,()=>{dirty=true});
+ const trinity=window.createTrinityGate?.(gl,program,()=>{dirty=true});
+ const TRINITY_OLD_GROUP=1200001,trinityOld=trinity?new Set(faces.slice(TRINITY_OLD_START,TRINITY_OLD_END)):null;
  const ASTRA_OLD_GROUP=900001,astraOld=astra?new Set([...faces.slice(ASTRA_OLD_START,ASTRA_OLD_END),...faces.slice(ASTRA_PLAQUE_START,ASTRA_PLAQUE_END)]):null;
  const grouped=new Map(),mesh=new Map(),rowanSet=new Set(guideMeshFaces);
  for(let i=CHANNEL_START;i<CHANNEL_END;i++)faces[i].coastCanvas=true;
  for(let i=CHANNEL_TUFTS;i<CHANNEL_TUFT_END;i++)faces[i].coastCanvas=true;
- for(let f of [...faces,...guideMeshFaces]){if(f.v.length<3)continue;const group=astraOld?.has(f)?ASTRA_OLD_GROUP:rowanSet.has(f)?99999:100*Math.round(f.v.reduce((sum,q)=>sum+q[0],0)/f.v.length/100);if(!grouped.has(group))grouped.set(group,[]);grouped.get(group).push(f)}
+ for(let f of [...faces,...guideMeshFaces]){if(f.v.length<3)continue;const group=astraOld?.has(f)?ASTRA_OLD_GROUP:trinityOld?.has(f)?TRINITY_OLD_GROUP:rowanSet.has(f)?99999:100*Math.round(f.v.reduce((sum,q)=>sum+q[0],0)/f.v.length/100);if(!grouped.has(group))grouped.set(group,[]);grouped.get(group).push(f)}
  const groupLatency=[];
  const memoryDistricts=new Set([...grouped].filter(([,list])=>list.some(f=>f.holidayOnly)).map(([group])=>group));
  function meshFor(group,showMemory=false){
@@ -3296,7 +3301,7 @@ vec3 southDowns(){
   if(mesh.has(key)){const val=mesh.get(key);mesh.delete(key);mesh.set(key,val);return val}
   const t0=performance.now(),arrays=[[],[]];
   const base=grouped.get(group)||[],list=group===1900&&shoreProgram?base.filter(f=>!f.coastCanvas).concat(coastMesh(shoreFine)):base;
-  for(let f of list){if(f.holidayOnly&&!showMemory)continue;let v=f.v,c=color(f.c),target=arrays[c[3]<.99?1:0],u=v[1].map((x,i)=>x-v[0][i]),w=v[2].map((x,i)=>x-v[0][i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],m=Math.hypot(...n)||1;n=n.map(x=>x/m);let mat=f.rowanPart||(f.noTexture?0:(f.materialOverride??materialFor(group===ASTRA_OLD_GROUP?900:group,v,n,c)));for(let i=1;i<v.length-1;i++)for(let k of [0,i,i+1])target.push(...v[k],...(f.vertexColours?.[k]||c),...(f.normals?.[k]||n),mat)}
+  for(let f of list){if(f.holidayOnly&&!showMemory)continue;let v=f.v,c=color(f.c),target=arrays[c[3]<.99?1:0],u=v[1].map((x,i)=>x-v[0][i]),w=v[2].map((x,i)=>x-v[0][i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],m=Math.hypot(...n)||1;n=n.map(x=>x/m);let mat=f.rowanPart||(f.noTexture?0:(f.materialOverride??materialFor(group===ASTRA_OLD_GROUP?900:group===TRINITY_OLD_GROUP?1200:group,v,n,c)));for(let i=1;i<v.length-1;i++)for(let k of [0,i,i+1])target.push(...v[k],...(f.vertexColours?.[k]||c),...(f.normals?.[k]||n),mat)}
   const pack=arrays.map(a=>{let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{buffer,count:a.length/11}});mesh.set(key,pack);groupLatency.push(Math.round(performance.now()-t0));if(groupLatency.length>12)groupLatency.shift();
   const cap=isPortrait()?5:8;
   while(mesh.size>cap){let evict=[...mesh.keys()].find(k=>k!==99999&&k!==key);if(evict===undefined)break;for(let m of mesh.get(evict))gl.deleteBuffer(m.buffer);mesh.delete(evict)}
@@ -3304,16 +3309,18 @@ vec3 southDowns(){
  }
  function draw(m){if(!m?.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);for(let [n,size,off] of [['pos',3,0],['colour',4,12],['normal',3,28],['material',1,40]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,44,off)}gl.drawArrays(gl.TRIANGLES,0,m.count)}
  surface.addEventListener('webglcontextlost',()=>activateFallback(surface));
- return {surface,disposeAssets(){astra?.dispose();if(shoreTex)gl.deleteTexture(shoreTex);if(shoreProgram)gl.deleteProgram(shoreProgram)},get stats(){return {coast:shoreProgram&&mesh.has(1900)?(shoreFine?"fine":"lean"):null,resident:mesh.size,districts:grouped.size,groupBuildMs:groupLatency.slice(),memoryEdition:mesh.has(Math.round(cam.x/100)*100+1000000)}},render(){if(surface.width!==canvas.width||surface.height!==canvas.height){surface.width=canvas.width;surface.height=canvas.height}gl.viewport(0,0,surface.width,surface.height);
+ return {surface,disposeAssets(){astra?.dispose();trinity?.dispose();if(shoreTex)gl.deleteTexture(shoreTex);if(shoreProgram)gl.deleteProgram(shoreProgram)},get stats(){return {coast:shoreProgram&&mesh.has(1900)?(shoreFine?"fine":"lean"):null,resident:mesh.size,districts:grouped.size,groupBuildMs:groupLatency.slice(),memoryEdition:mesh.has(Math.round(cam.x/100)*100+1000000)}},render(){if(surface.width!==canvas.width||surface.height!==canvas.height){surface.width=canvas.width;surface.height=canvas.height}gl.viewport(0,0,surface.width,surface.height);
  const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));const dusk=(cam.x>1275&&cam.x<1450)||cam.x>1475&&cam.x<1550||cam.x>1975&&cam.x<2025;surface.style.background=dusk?'linear-gradient(#33485c,#a1afb4 70%,#b3aca1)':festive?'linear-gradient(#384963, #c4cdce 75%, #d3d0bf)':'linear-gradient(#80b4d2,#e8ece2 73%,#dad4bd)';
  gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);selectShore(Math.round(cam.x/100)===19);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  gl.uniform3f(uni.eye,cam.x,cam.y,cam.z);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0);gl.uniform4f(uni.rowanAnim,0,1,0,0);gl.uniform4f(uni.direction,Math.cos(cam.yaw),Math.sin(cam.yaw),Math.cos(cam.pitch),Math.sin(cam.pitch));
  gl.uniform2f(uni.focal,2*F/W,2*F/H);gl.uniform3f(uni.mist,festive?.66:.79,festive?.71:.85,festive?.77:.86);
- const district=Math.round(cam.x/100)*100,ready=astra?.sync(district,district===900?astraClockPixels():0,!!clockObservation);
+ const district=Math.round(cam.x/100)*100,ready=astra?.sync(district,district===900?astraClockPixels():0,!!clockObservation),trinityReady=trinity?.sync(district,qualityMode);
  const m=meshFor(district,holidayWeather());gl.depthMask(true);gl.disable(gl.BLEND);draw(m?.[0]);
  if(astra){const old=mesh.get(ASTRA_OLD_GROUP);if(district===900&&!ready)draw(meshFor(ASTRA_OLD_GROUP)?.[0]);else if(old){for(const part of old)gl.deleteBuffer(part.buffer);mesh.delete(ASTRA_OLD_GROUP)}
   if(ready)astra.draw(cam,[2*F/W,2*F/H],[festive?.66:.79,festive?.71:.85,festive?.77:.86]);
- }if(guidePose){gl.uniform3f(uni.offset,...guideTranslation(guidePose));gl.uniform4f(uni.rowan,guideGait,guideSwing,guideHeading,1);gl.uniform4f(uni.rowanAnim,...rowanIdle());draw(meshFor(99999)?.[0]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw(m?.[1]);if(guidePose){gl.uniform3f(uni.offset,guidePose.x,0,guidePose.z);gl.uniform4f(uni.rowan,0,0,guideHeading,1);gl.uniform4f(uni.rowanAnim,0,1,0,0);draw(meshFor(99999)?.[1]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.depthMask(true);}
+ }if(trinity){const old=mesh.get(TRINITY_OLD_GROUP);if(district===1200&&!trinityReady)draw(meshFor(TRINITY_OLD_GROUP)?.[0]);else if(old){for(const part of old)gl.deleteBuffer(part.buffer);mesh.delete(TRINITY_OLD_GROUP)}
+ if(trinityReady)trinity.draw(cam,[2*F/W,2*F/H],[festive?.66:.79,festive?.71:.85,festive?.77:.86]);}
+ if(guidePose){gl.uniform3f(uni.offset,...guideTranslation(guidePose));gl.uniform4f(uni.rowan,guideGait,guideSwing,guideHeading,1);gl.uniform4f(uni.rowanAnim,...rowanIdle());draw(meshFor(99999)?.[0]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw(m?.[1]);if(guidePose){gl.uniform3f(uni.offset,guidePose.x,0,guidePose.z);gl.uniform4f(uni.rowan,0,0,guideHeading,1);gl.uniform4f(uni.rowanAnim,0,1,0,0);draw(meshFor(99999)?.[1]);gl.uniform3f(uni.offset,0,0,0);gl.uniform4f(uni.rowan,0,0,0,0)}gl.depthMask(true);}
  };
  }catch(e){surface.remove();console.warn('WebGL fallback',e.message);return null}
 }
@@ -3346,7 +3353,7 @@ const visible=f=>near(f)&&(!f.holidayOnly||holidayWeather());
 const floor=cpuGround.filter(visible);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
 const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...cpuAbove.filter(visible),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
 for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
-for(let s of signs){if(s.holidayOnly&&!holidayWeather())continue;if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
+for(let s of signs){if(s.holidayOnly&&!holidayWeather())continue;if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(gpu&&window.trinityAssetQA?.lod&&s===signs[TRINITY_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
 if(started){for(let i=0;i<festiveLights.length;i++){if(festiveLights[i].holidayOnly&&!holidayWeather())continue;if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if(holidayWeather()&&!reducedMotion.matches&&[0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
 if(started&&currentScene==='hiking'&&!reducedMotion.matches){ctx.save();for(let i=0;i<12;i++){let xx=((i*131.7+last*.032*(i%3+1))%(W+80))-40,yy=H*(.22+(i%7)*.074);ctx.strokeStyle='rgba(229,247,245,'+(.12+(i%3)*.055)+')';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+17,yy+Math.sin(last*.002+i)*3,xx+35,yy-.8);ctx.stroke()}ctx.restore()}
 renderMarkers();}

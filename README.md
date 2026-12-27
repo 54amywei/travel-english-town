@@ -1,3 +1,7 @@
+## V10.157 · Trinity Great Gate
+
+Original Gemini architectural model (mobile and optional explicit high-detail LOD) and native WebGL integration: masonry, Gothic turrets, Tudor door, stylized founder statue, pointed heraldic shields, visible Newton apples and garden plaque. The statue depicts the traditional chair-leg folklore, not a claim about its current accessories; a gilded sceptre was installed in 2023 for a commemorative event. References: [Historic England NHLE 1106371](https://historicengland.org.uk/listing/the-list/list-entry/1106371), [Trinity College history of the chair leg](https://www.trin.cam.ac.uk/news/trinity-recreates-birthday-banner-to-mark-alumnus-king-charles-iiis-75th-birthday/), and [Ray’s Garden](https://www.trin.cam.ac.uk/news/john-rays-garden-reimagined/). Original simplified scene remains as fallback; closed-gate collision boundaries and existing learning anchors retained. No photos or third-party textures.
+
 ## V10.156 · Rowan companion
 
 Brief English hello and idle guidance with existing original fox artwork and a gentle optional 3D cameo at safe authored viewpoints. Real guide buttons retain their action; speech only plays after a user taps the small English prompt. No automatic route, camera, quiz or stamp. Reduced-motion, background, modal and collision guards; see [W3C animation guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions) and [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API).
