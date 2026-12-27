@@ -520,3 +520,6 @@ Refine the original red telephone kiosk with recessed window margins, eight cros
 
 ### V10.136 London hotel entrance
 - Refined original wheeled luggage with panel seams, corner guards and four wheels. Prevent walking through the receptionist, luggage and canopy supports while preserving the central approach and existing hotel lesson.
+
+### V10.137 New Zealand journey preview
+- Adds a compact upcoming NZ route entry and original standalone preview with North/South Island learning themes, three starter phrases and official travel links. UK 26 stations, progress, certificate, lesson engine, assets and 3D geometry unchanged.
