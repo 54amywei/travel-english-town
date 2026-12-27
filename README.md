@@ -636,3 +636,8 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 - Original interpretive Perpendicular Gothic chapel with broader curved pointed windows, stone tracery, muted decorative glazing, stepped buttresses, pinnacles and parapet, stone joints, a dressed gate and proportionate mounted courtyard plaques. Existing learning anchors and collision unchanged. Correct long desktop Windsor labels without changing tested short-screen marker placement. This is not a measured reconstruction or a reconstruction of royal interiors. No new media or dependencies.
 - References: https://www.rct.uk/visit/windsor-castle/highlights-of-windsor-castle and https://www.stgeorges-windsor.org/news/maurice-and-shelagh-bond-memorial-lecture-2025/ and https://www.stgeorges-windsor.org/image_of_the_month/the-architects-regret/
+
+## V10.167 · New Zealand study atlas
+
+- Existing North and South Island route preview is now an original interactive schematic atlas with eight educational stops, each an observation prompt and optional English reference. It is not a geographic map, actual route, booking or visa decision; New Zealand 3D scenes remain planned. Independent existing arrival and farm-shop simulations and UK 26-stamp certificate remain unchanged. No personal input, storage, analytics, new media or external scripts.
+- References: official destination pages from Tourism New Zealand and Department of Conservation, and MPI declaration guidance; linked next to each selected stop.

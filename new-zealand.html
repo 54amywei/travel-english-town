@@ -7,8 +7,117 @@
 @media(max-width:380px){.arrival{padding:14px}.stage{padding:10px}.hero .jump{font-size:13px}}
 
 .market .stall{width:100%;height:auto;border-radius:13px;background:#e6e0ce;display:block;margin:12px 0}.market .marketgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.marketgrid button{background:#f8f5eb;border:1px solid #ccd6c3;border-radius:12px;padding:11px 9px;min-height:64px;color:#183b3a;text-align:left;font:inherit;cursor:pointer;overflow-wrap:anywhere}.marketgrid button[aria-pressed=true]{background:#e5efe3;border:2px solid #47816c}.marketgrid button strong,.marketgrid button small{display:block}.market .qty{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #d9e1d5;border-radius:12px;padding:8px;margin:10px 0}.qty button{width:48px;min-height:48px;border:1px solid #b8cac0;border-radius:10px;background:#fff;color:#183b3a;font-size:23px;cursor:pointer}.qty button:disabled{color:#8c9890;background:#e5e8e3}.market .qty output{font-size:19px;font-weight:750}.market .quote{background:#e4ece3;border-radius:13px;padding:12px;margin:10px 0}.market .subtle{min-height:44px;width:100%;border:1px solid #b8cac0;border-radius:10px;background:#fff;color:#225e51;font:inherit;font-weight:750;margin-top:8px;cursor:pointer}.market .quote strong{display:block}.market .quote b{color:#153f43}.hero .jump.secondary{background:#fff5df;color:#183b3a;margin-left:4px}.market .qa-note{color:#62746e;font-size:12px}.market button:focus-visible{outline:3px solid #b58132;outline-offset:2px}
-</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10152" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
-<header class="hero"><span class="tag">全新研学 · 筹备中</span><div class="eyebrow">AOTEAROA · NEW ZEALAND</div><h1>探索新西兰，<br>发现世界的另一面</h1><p>从行前英语与独立规划，到发现地热、冰川和星空。跟着 Rowan 一点点探索新西兰。</p><a class="jump" href="#arrival">先练习入境 · 3个行前挑战 ↓</a><a class="jump secondary" href="#market">逛本地小店 ↓</a><svg viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#9cbec1" d="M0 150 160 44 224 95 322 28 400 113 480 37 590 104 650 25 800 149V200H0Z"/><path fill="#e7e6d2" d="m160 44 64 51-50-9-21 18-20-19-37 3zm162-16 78 85-52-34-28 17-26-35-32 13zm158 9 110 67-83-34-18 20-29-32-31 17zm170-12 150 124-89-60-20 17-35-36-30 11Z"/><path fill="#486c69" d="M0 136 125 118 226 153 343 136 458 152 562 113 689 132 800 123V200H0Z"/><path fill="#6ea8ac" d="M0 174Q160 156 305 178T580 164T800 175V200H0Z"/><path stroke="#d2ded0" stroke-width="2" fill="none" opacity=".65" d="M80 182h173m65 7h164m106-9h162"/></svg></header>
+
+/* A two-island learning atlas: the route is schematic, never a road map. */
+.atlas{margin:20px 0 18px;padding:18px;border:1px solid #cbd9ca;border-radius:24px;background:#fffdf7;box-shadow:0 5px 18px #163c3510;scroll-margin-top:14px}
+.atlas .kicker{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#2b7667;font-weight:850}
+.atlas h2{margin:4px 0 7px;font-size:25px}.atlas-intro{font-size:13px;color:#536e6a;margin:0 0 12px}
+.atlas-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.87fr);gap:14px;align-items:stretch}
+.atlas-floor{min-width:0;display:flex;flex-direction:column;gap:7px}
+.atlas-map{position:relative;aspect-ratio:360/340;width:100%;background:#d2e5e5;border-radius:15px;overflow:hidden;isolation:isolate}
+.atlas-map>svg{display:block;width:100%;height:100%}
+.atlas-map .pin{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;min-width:44px;min-height:44px;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;background:transparent;border:0;color:#fffdf7;font:800 12px system-ui;z-index:2;cursor:pointer}
+.atlas-map .pin>span{width:29px;height:29px;background:#225f54;border:2px solid #fffdf7;box-shadow:0 2px 9px #173f4340;border-radius:50%;display:grid;place-items:center;transition:background .15s,transform .15s}
+.atlas-map .pin[aria-pressed=true]>span{background:#e6bc70;color:#213e38;border-color:#fff2bc;outline:2px solid #9a7846;transform:scale(1.08)}
+.atlas-map .pin:focus-visible{outline:2px solid #997445;outline-offset:-2px;border-radius:12px;z-index:4}
+.atlas-map .pin[aria-pressed=true]{z-index:3}
+.atlas-legend{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center;font-size:11px;line-height:1.35;color:#617873}
+.atlas-legend b{font-size:11px;color:#305d54}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#28665b;vertical-align:middle;margin-right:3px}
+.atlas-maplink{font-weight:750;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;align-self:flex-start;font-size:13px}
+.atlas-card{min-width:0;padding:14px 14px 12px;border:1px solid #d4ddd0;border-radius:15px;background:#f3f5ec;display:flex;flex-direction:column;gap:5px;scroll-margin-top:16px}
+.atlas-card .atlas-scene{display:block;width:100%;height:auto;aspect-ratio:2.9/1;border-radius:10px;overflow:hidden;background:#d2e4df}
+.atlas-card .atlas-eyebrow{font-size:10px;letter-spacing:.09em;color:#59786e;font-weight:820;margin-top:4px}
+.atlas-card h3{font:bold 21px/1.25 Georgia,"Songti SC",serif;margin:0;color:#183b3a}
+.atlas-card .atlas-topic{font-size:12px;color:#31675c;font-weight:850;margin:0}
+.atlas-card .atlas-observe{font-size:13px;line-height:1.5;margin:3px 0 1px;color:#3a5550}
+.atlas-card .atlas-prompt{padding:9px 10px;background:#fffef6;border-left:3px solid #d8a95f;border-radius:7px;font-size:13px;margin:3px 0}
+.atlas-card details{padding:5px 0 0}.atlas-card summary{min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:750;color:#245d52;cursor:pointer}
+.atlas-card summary::before{content:"＋";font-size:16px;display:inline-block;margin-right:6px;color:#8e773d}
+.atlas-card details[open] summary::before{content:"−"}
+.atlas-card .atlas-en{font:bold 18px/1.45 Georgia,serif;color:#204b42;margin:0 0 3px}.atlas-card .atlas-cn{font-size:12px;color:#49655c;margin:0 0 5px}
+.atlas-card .atlas-source,.atlas-card .atlas-practice{font-size:12px;font-weight:750;min-height:44px;display:flex;align-items:center;color:#245d52;text-decoration:none;text-decoration:underline;text-underline-offset:3px}
+.atlas-card .atlas-practice[hidden]{display:none}
+.atlas-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;padding-top:5px}
+.atlas-nav button,.atlas-lists button{border:1px solid #c9d9c9;background:#fffdf6;color:#24483e;min-height:44px;border-radius:10px;padding:7px 9px;font:700 12px/1.3 system-ui;text-align:center;cursor:pointer}
+.atlas-nav button:disabled{opacity:.46;cursor:default}.atlas-nav button:not(:disabled):hover{background:#ead7a8}
+.atlas-lists{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.atlas-lists .island-list{min-width:0;padding:11px;border-radius:13px;background:#e9eee4;border:1px solid #ccd8c7}
+.atlas-lists .island-list.south{background:#e7eff0;border-color:#c4d5d6}
+.atlas-lists h4{font-size:12px;margin:0 0 6px;color:#2c5d55;line-height:1.35}
+.atlas-lists button{display:flex;align-items:center;justify-content:flex-start;width:100%;gap:7px;text-align:left;margin-top:5px;padding:6px 7px}
+.atlas-lists button .num{background:#d7e4d9;color:#285b4f;display:grid;place-items:center;flex:none;width:21px;height:21px;font-size:11px;border-radius:50%}
+.atlas-lists button .text{min-width:0;font-weight:750;overflow-wrap:anywhere}.atlas-lists button small{display:block;font-size:10px;font-weight:500;color:#5c766e}
+.atlas-lists button[aria-pressed=true]{border-color:#b89a59;background:#f3e5ba;color:#3a4b33;box-shadow:inset 0 0 0 1px #b89a59}
+.atlas-lists button[aria-pressed=true] .num{background:#d5b568;color:#233d36}
+.atlas .atlas-note{font-size:11px;color:#536e6a;line-height:1.45;margin-top:10px}
+.hero .hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:7px 8px;margin:9px 0 0}.hero .hero-links .jump{margin:0;font-size:13px}
+.hero .hero-links .jump.secondary{background:#e1ebe0;color:#244b43}
+.hero .hero-links a:last-child{background:transparent;border:1px solid #9fbbb2;color:#f9f2dd}
+@media(max-width:620px){.atlas-grid{grid-template-columns:minmax(0,1fr);gap:10px}.atlas{padding:14px}.atlas-card{padding:13px}.atlas-card .atlas-scene{aspect-ratio:3.35/1}.atlas-lists{gap:6px}.atlas-lists .island-list{padding:7px}.atlas-maplink{min-height:44px}}
+@media(max-width:350px){.atlas{padding:10px}.atlas-lists{grid-template-columns:1fr}.atlas-map .pin>span{width:27px;height:27px}.atlas-card h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.atlas-map .pin>span{transition:none}}
+
+</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10167" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
+<header class="hero"><span class="tag">全新研学 · 筹备中</span><div class="eyebrow">AOTEAROA · NEW ZEALAND</div><h1>探索新西兰，<br>发现世界的另一面</h1><p>从行前英语与独立规划，到发现地热、冰川和星空。跟着 Rowan 一点点探索新西兰。</p><div class="hero-links"><a class="jump" href="#route-atlas">双岛研学图鉴 ↓</a><a class="jump secondary" href="#arrival">入境练习 ↓</a><a class="jump" href="#market">逛本地小店 ↓</a></div><svg viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#9cbec1" d="M0 150 160 44 224 95 322 28 400 113 480 37 590 104 650 25 800 149V200H0Z"/><path fill="#e7e6d2" d="m160 44 64 51-50-9-21 18-20-19-37 3zm162-16 78 85-52-34-28 17-26-35-32 13zm158 9 110 67-83-34-18 20-29-32-31 17zm170-12 150 124-89-60-20 17-35-36-30 11Z"/><path fill="#486c69" d="M0 136 125 118 226 153 343 136 458 152 562 113 689 132 800 123V200H0Z"/><path fill="#6ea8ac" d="M0 174Q160 156 305 178T580 164T800 175V200H0Z"/><path stroke="#d2ded0" stroke-width="2" fill="none" opacity=".65" d="M80 182h173m65 7h164m106-9h162"/></svg></header>
+
+<section class="atlas" id="route-atlas" aria-labelledby="atlas-title">
+<div class="kicker">2027 / ROUTE PREVIEW</div>
+<h2 id="atlas-title">一条路线，两座岛屿</h2>
+<p class="atlas-intro">点选地图或地名，了解八个研学目的地的观察主题和一句实用英语。为未来启程做准备。</p>
+<div class="atlas-grid">
+<div class="atlas-floor"><div class="atlas-map" role="group" aria-label="双岛研学示意地图，八个可探索站点">
+<svg viewBox="0 0 360 340" aria-hidden="true" focusable="false">
+
+<defs>
+<linearGradient id="atlasWater" x2="0" y2="1"><stop stop-color="#e4eeeb"/><stop offset="1" stop-color="#bad9d9"/></linearGradient>
+<linearGradient id="atlasNorth" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a5ba88"/><stop offset="1" stop-color="#789e83"/></linearGradient>
+<linearGradient id="atlasSouth" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#81a0a1"/><stop offset="1" stop-color="#587f80"/></linearGradient>
+<path id="northOutline" d="M225 17l19 14 11-5 20 12 15 25-15 11 3 13 18 14 16 24-7 17 2 15-20 24-21 24-17-13-4-20-22 1-16-12-14-13-4-18 11-18 15-9 18-25-4-18-18-14-4-12z"/>
+<path id="southOutline" d="M180 191l20 2 24 22-1 16-15 13-14 17-19 6-20 12-13 14-25 10-21 12-32 2-18-9-3-12 14-17 23-31 15-13 13-20 22-11 21-9z"/>
+<clipPath id="northClip"><use href="#northOutline"/></clipPath><clipPath id="southClip"><use href="#southOutline"/></clipPath>
+<pattern id="atlasSea" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M3 15q3-3 6 0t6 0m8-11h9" fill="none" stroke="#fcfff7" opacity=".28" stroke-width=".8" stroke-linecap="round"/></pattern>
+<symbol id="scene-flight" viewBox="0 0 300 105"><rect width="300" height="105" fill="#cfe3df"/><circle cx="243" cy="21" r="14" fill="#f7deb0"/><path d="M0 67L48 38 94 58 140 26 192 61 233 43 300 73V105H0Z" fill="#87a6a0"/><path d="M0 82h300v23H0z" fill="#568b89"/><path d="M58 79h185M105 90h81" stroke="#a4c4bf" stroke-width="2" stroke-linecap="round"/><path d="M86 36l60 7 36-22 13 3-17 25 45 9 3 7-52-4-17 13-13-1 7-15-59-5z" fill="#fef7e4" stroke="#7d9b93" stroke-width="1.2" transform="rotate(-7 154 48)"/></symbol>
+<symbol id="scene-cave" viewBox="0 0 300 105"><rect width="300" height="105" fill="#18323c"/><path d="M0 0H300V32L238 21 201 37 167 16 132 40 98 20 61 43 32 27 0 47Z" fill="#445b60"/><path d="M0 89L61 73 112 80 169 69 218 77 300 66V105H0Z" fill="#386e75"/><path d="M20 92q35-7 70 0t75 0m31-4h62" fill="none" stroke="#94caca" stroke-width="2" opacity=".75"/><g fill="#dbf4c8"><circle cx="75" cy="35" r="2"/><circle cx="112" cy="27" r="1.4"/><circle cx="150" cy="39" r="2.2"/><circle cx="183" cy="32" r="1.5"/><circle cx="210" cy="44" r="2.3"/><circle cx="237" cy="29" r="1.4"/><circle cx="43" cy="49" r="2"/><circle cx="130" cy="49" r="1.1"/><circle cx="260" cy="46" r="1.6"/></g></symbol>
+<symbol id="scene-field" viewBox="0 0 300 105"><rect width="300" height="105" fill="#dce5cc"/><circle cx="240" cy="20" r="13" fill="#f5dca0"/><path d="M0 58Q65 10 145 49T300 44V105H0Z" fill="#95b486"/><path d="M0 73Q92 33 173 67T300 59V105H0Z" fill="#709878"/><path d="M104 105Q110 65 167 60Q136 75 152 105Z" fill="#d9bf8b"/><g stroke="#4d705b" stroke-width="2" fill="none"><path d="M28 72v-14m7 15v-13m9 14v-12m-16 8 16 1m2-2 45 6m104-4 59-8m-45 9v-17m12 15v-17m12 14v-16"/></g></symbol>
+<symbol id="scene-thermal" viewBox="0 0 300 105"><rect width="300" height="105" fill="#dce9de"/><path d="M0 64L56 37 113 61 164 30 239 69 300 54V105H0Z" fill="#a3b0a0"/><ellipse cx="155" cy="83" rx="127" ry="19" fill="#92967d"/><ellipse cx="155" cy="81" rx="100" ry="13" fill="#79b4a8"/><path d="M130 74Q116 52 132 40T129 9M157 71Q174 53 158 39T159 12M179 72Q189 60 179 49" stroke="#fffdf4" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></symbol>
+<symbol id="scene-garden" viewBox="0 0 300 105"><rect width="300" height="105" fill="#e4e8cf"/><path d="M0 73Q82 57 130 74T300 58V105H0Z" fill="#9db58d"/><path d="M80 105Q160 70 204 105Z" fill="#d8c3a0"/><g stroke="#6a7f58" stroke-width="3"><path d="M47 78V41m207 43V38m-26 40V53"/></g><g fill="#7b9b70"><circle cx="45" cy="36" r="24"/><circle cx="65" cy="44" r="16"/><circle cx="248" cy="29" r="24"/><circle cx="272" cy="42" r="17"/><circle cx="225" cy="47" r="16"/></g><path d="M100 77h84m-72 0v12m60-12v12" stroke="#776750" stroke-width="4" stroke-linecap="round"/><path d="M110 66h63v6h-63z" fill="#af8c63"/></symbol>
+<symbol id="scene-stars" viewBox="0 0 300 105"><rect width="300" height="105" fill="#263a52"/><g fill="#efddad"><circle cx="38" cy="14" r="1.8"/><circle cx="77" cy="31" r="1.2"/><circle cx="114" cy="12" r="1.5"/><circle cx="161" cy="27" r="2"/><circle cx="194" cy="11" r="1.5"/><circle cx="246" cy="35" r="1.9"/><circle cx="280" cy="18" r="1.2"/><path d="M223 9v13m-6-6h12" stroke="#efddad" stroke-width="1.8"/></g><path d="M0 71L52 40 88 58 135 29 176 64 230 44 300 75V105H0Z" fill="#5c7890"/><path d="M0 81Q80 72 145 82T300 79V105H0Z" fill="#4b828a"/><path d="M73 90h91m-20 7h97" stroke="#93c2c2" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="scene-alpine" viewBox="0 0 300 105"><rect width="300" height="105" fill="#d2e4e3"/><path d="M0 70L60 21 91 56 154 7 224 70 259 30 300 68V105H0Z" fill="#819a9e"/><path d="M60 21l31 35-28-14-13 6-12-9zm94-14 70 63-54-29-15 5-10-15-27 16zm105 23 41 38-39-18-12 5-10-6z" fill="#f6f4e2"/><path d="M0 81L70 65 124 82 178 71 234 79 300 68V105H0Z" fill="#6c887f"/><path d="M110 105Q144 80 186 85L207 105Z" fill="#8bbfc0"/></symbol>
+<symbol id="scene-lake" viewBox="0 0 300 105"><rect width="300" height="105" fill="#dce9df"/><path d="M0 72L53 32 96 60 151 19 205 69 244 42 300 69V105H0Z" fill="#7a9c9a"/><path d="M151 19l54 50-32-23-22 5-10-13-20 8z" fill="#f7f5e5"/><path d="M0 82Q80 73 145 84T300 77V105H0Z" fill="#6da4a7"/><path d="M28 92h120m40 5h76" stroke="#c7e1d8" stroke-width="1.7" stroke-linecap="round"/><path d="M55 70v-31m-10 13 10-17 12 4m-17 17 5-6 9 3" stroke="#6b7256" stroke-width="2" fill="none"/></symbol>
+</defs>
+<rect width="360" height="340" fill="url(#atlasWater)"/><rect width="360" height="340" fill="url(#atlasSea)"/>
+<g stroke="#f6fbf4" stroke-width="1" opacity=".55"><path d="M0 70H360M0 136H360M0 202H360M0 268H360" stroke-dasharray="2 8"/><path d="M72 0V340M144 0V340M216 0V340M288 0V340" stroke-dasharray="2 8"/></g>
+<use href="#northOutline" fill="url(#atlasNorth)" stroke="#698b7c" stroke-width="1.3"/><use href="#southOutline" fill="url(#atlasSouth)" stroke="#5c8583" stroke-width="1.3"/>
+<g clip-path="url(#northClip)" fill="none" stroke="#e0e5b2" opacity=".36" stroke-width="1.1">
+<path d="M190 48q29-27 57-5t55 9m-108 19q25-26 55-2t57 14m-121 8q25-23 51 2t72 13m-110 15q44-13 51 9t60 5m-108 10q21-13 39 7t44 3m-72 18q32-8 51 23"/>
+</g><g clip-path="url(#southClip)" fill="none" stroke="#d4efdf" opacity=".40" stroke-width="1.1">
+<path d="M25 302q39-32 67-55t86-49m-131 110q39-23 65-48t89-50m-134 104q48-26 80-50t73-38m-93 78q32-26 60-43t39-30"/>
+</g>
+<g fill="#c0d3bd" opacity=".9"><path d="M125 218l8 12 7-5 9 16h-36z"/><path d="M91 254l11-18 9 15 8-8 9 15z"/><path d="M245 112l8-11 7 8 9 9z"/><path d="M270 154l8-15 7 10 8-4 7 13z"/></g>
+<g stroke="#fff8dc" stroke-width="2.8" stroke-linecap="round" fill="none" stroke-dasharray="5 5"><path d="M247 63Q226 92 208 126L275 126L283 189"/><path d="M205 230L140 269L109 207Q85 248 71 291"/></g>
+<path d="M278 199Q249 212 225 207" fill="none" stroke="#597c7c" stroke-width="1.1" stroke-dasharray="2 5"/>
+<g font-family="Georgia,serif" fill="#32555c">
+<text x="18" y="32" font-size="12" letter-spacing="1.4" font-weight="700">AOTEAROA</text><text x="18" y="46" font-size="9" letter-spacing="1.5">STUDY ATLAS</text>
+<text x="188" y="44" font-size="11" font-weight="700">北岛</text><text x="167" y="55" font-size="7.4" letter-spacing=".3">NORTH</text>
+<text x="239" y="270" font-size="12" font-weight="700">南岛</text><text x="238" y="282" font-size="7.4" letter-spacing=".3">SOUTH</text>
+<text x="16" y="188" font-size="9" fill="#507b7b" transform="rotate(-8 16 188)">TASMAN SEA</text>
+<text x="273" y="242" font-size="8.5" fill="#507b7b" transform="rotate(17 273 242)">PACIFIC</text>
+</g><g transform="translate(23 297)" fill="#456b69"><path d="M0 24V0l-5 10h10z"/><text x="-3" y="-3" font-size="8">N</text></g>
+<path d="M130 320q5-4 8 0l-5 5z" fill="#73958e"/>
+</svg><button class="pin" type="button" data-atlas-stop="0" aria-label="探索 奥克兰 Auckland" aria-pressed="true" style="--x:68.6111%;--y:18.5294%"><span aria-hidden="true">01</span></button><button class="pin" type="button" data-atlas-stop="1" aria-label="探索 怀托摩 Waitomo" aria-pressed="false" style="--x:57.7778%;--y:37.0588%"><span aria-hidden="true">02</span></button><button class="pin" type="button" data-atlas-stop="2" aria-label="探索 玛塔玛塔 Matamata" aria-pressed="false" style="--x:76.3889%;--y:37.0588%"><span aria-hidden="true">03</span></button><button class="pin" type="button" data-atlas-stop="3" aria-label="探索 罗托鲁瓦 Rotorua" aria-pressed="false" style="--x:78.6111%;--y:55.5882%"><span aria-hidden="true">04</span></button><button class="pin" type="button" data-atlas-stop="4" aria-label="探索 基督城 Christchurch" aria-pressed="false" style="--x:56.9444%;--y:67.6471%"><span aria-hidden="true">05</span></button><button class="pin" type="button" data-atlas-stop="5" aria-label="探索 特卡波 Lake Tekapo" aria-pressed="false" style="--x:38.8889%;--y:79.1176%"><span aria-hidden="true">06</span></button><button class="pin" type="button" data-atlas-stop="6" aria-label="探索 奥拉基／库克山 Aoraki / Mount Cook" aria-pressed="false" style="--x:30.2778%;--y:60.8824%"><span aria-hidden="true">07</span></button><button class="pin" type="button" data-atlas-stop="7" aria-label="探索 瓦纳卡、皇后镇 Wānaka &amp; Queenstown" aria-pressed="false" style="--x:19.7222%;--y:85.5882%"><span aria-hidden="true">08</span></button></div>
+<div class="atlas-legend"><span><i class="legend-dot"></i> 01–08 研学站点</span><b>位置为示意，不作导航</b></div><a class="atlas-maplink" href="#atlasCard">查看所选站点 ↓</a></div>
+<article id="atlasCard" class="atlas-card" aria-labelledby="atlasStop"><svg class="atlas-scene" viewBox="0 0 300 105" role="img" aria-label="原创目的地主题插画"><use id="atlasScene" href="#scene-flight"/></svg>
+<div id="atlasSelection" class="atlas-eyebrow" role="status" aria-live="polite">01 / 08 · NORTH ISLAND · 筹备中</div>
+<h3 id="atlasStop">奥克兰 · Auckland</h3><p id="atlasTopic" class="atlas-topic">航空与入境</p><p id="atlasObserve" class="atlas-observe">机场入境：学习主动申报、听懂询问，开启真实英语沟通。</p>
+<div class="atlas-prompt"><b>TRY SAYING IT · 先开口</b><p id="atlasPrompt">假设入境官问你带了什么户外装备，请试着主动说明。</p></div>
+<details id="atlasHint"><summary>查看英语参考句</summary><p id="atlasEn" class="atlas-en" lang="en">I have some hiking boots to declare.</p><p id="atlasCn" class="atlas-cn">我有登山鞋需要申报。</p></details>
+<a class="atlas-source" id="atlasSource" href='https://www.mpi.govt.nz/bring-send-to-nz/bringing-and-posting-items-to-nz/how-to-declare-items-when-arriving-in-nz' rel="noopener noreferrer" target="_blank">MPI 申报指南 ↗</a>
+<a class="atlas-practice" id="atlasPractice" href="#arrival">开始奥克兰入境练习 ↓</a>
+<div class="atlas-nav" aria-label="切换研学站点"><button type="button" id="atlasPrev" disabled>← 上一站</button><button type="button" id="atlasNext">下一站 →</button></div></article></div>
+<div class="atlas-lists"><section class="island-list "><h4>北岛 · NORTH ISLAND</h4><button type="button" data-atlas-stop="0" aria-pressed="true" aria-label="选择 奥克兰 Auckland"><span class="num" aria-hidden="true">01</span><span class="text">奥克兰<small>航空与入境</small></span></button><button type="button" data-atlas-stop="1" aria-pressed="false" aria-label="选择 怀托摩 Waitomo"><span class="num" aria-hidden="true">02</span><span class="text">怀托摩<small>洞穴与萤火虫</small></span></button><button type="button" data-atlas-stop="2" aria-pressed="false" aria-label="选择 玛塔玛塔 Matamata"><span class="num" aria-hidden="true">03</span><span class="text">玛塔玛塔<small>文学与电影地理</small></span></button><button type="button" data-atlas-stop="3" aria-pressed="false" aria-label="选择 罗托鲁瓦 Rotorua"><span class="num" aria-hidden="true">04</span><span class="text">罗托鲁瓦<small>地热与 Māori 文化</small></span></button></section><section class="island-list south"><h4>南岛 · SOUTH ISLAND</h4><button type="button" data-atlas-stop="4" aria-pressed="false" aria-label="选择 基督城 Christchurch"><span class="num" aria-hidden="true">05</span><span class="text">基督城<small>城市与植物园</small></span></button><button type="button" data-atlas-stop="5" aria-pressed="false" aria-label="选择 特卡波 Lake Tekapo"><span class="num" aria-hidden="true">06</span><span class="text">特卡波<small>湖泊与星空</small></span></button><button type="button" data-atlas-stop="6" aria-pressed="false" aria-label="选择 奥拉基／库克山 Aoraki / Mount Cook"><span class="num" aria-hidden="true">07</span><span class="text">奥拉基／库克山<small>高山、冰川与徒步</small></span></button><button type="button" data-atlas-stop="7" aria-pressed="false" aria-label="选择 瓦纳卡、皇后镇 Wānaka &amp; Queenstown"><span class="num" aria-hidden="true">08</span><span class="text">瓦纳卡、皇后镇<small>山湖与实用英语</small></span></button></section></div>
+<noscript><p class="atlas-note">路线清单仍可阅读，开启 JavaScript 后可点击切换英语参考句。</p></noscript>
+<p class="atlas-note">原创示意图，非实际地理比例、道路与航班。3D 场景筹备中；可先使用已有入境与小店练习。此处不收集个人信息，不计入英国正式印章。</p></section>
+
 <section class="arrival" id="arrival" aria-labelledby="arrival-title">
 <div class="kicker">FIRST STEPS / AUCKLAND</div><h2 id="arrival-title">第一站：奥克兰入境</h2>
 <p class="intro">从飞机下来，先用英语保护这片土地。试着替一位虚构游客做三个决定。</p>
@@ -35,14 +144,13 @@
 <div class="quote" id="marketQuote" hidden aria-live="polite"><small>SHOPKEEPER · 店主</small><p id="marketReply" class="en"></p><strong id="marketTotal"></strong><p class="intro">最后试着回答：No bag, thanks.（谢谢，不用袋子。）</p></div>
 <button id="marketReset" class="subtle" type="button">重新选择 · 再练一次</button>
 <p class="quiz-note">原创生活英语角色扮演（非真实店铺）。自主开口，不评分、不录音、不上传、不计入英国正式印章。</p></section>
-<h2>一条路线，两座岛屿</h2><p class="intro">以下是未来的研学路线，不是实际航班或地理比例图。3D 场景将逐步开放。</p>
-<div class="route"><article class="island"><b>北岛 · North Island</b><div class="stops"><p>奥克兰 · 航空与入境</p><p>怀托摩 · 萤火虫洞</p><p>玛塔玛塔 · 文学与电影地理</p><p>罗托鲁瓦 · 地热、毛利文化</p></div></article><article class="island south"><b>南岛 · South Island</b><div class="stops"><p>基督城 · 城市与植物园</p><p>特卡波 · 湖泊与星空</p><p>库克山 · 冰川与徒步</p><p>瓦纳卡、皇后镇 · 山湖与实用英语</p></div></article></div>
+
 <h2>先读三句，准备启程</h2><p class="intro">行前预习，不计入英国正式印章。</p>
 <article class="lesson"><strong>01 · 新西兰入境</strong><p class="en">I have some hiking boots to declare.</p><div>我有登山鞋需要申报。</div></article>
 <article class="lesson"><strong>02 · 问徒步路线</strong><p class="en">Could you tell me where this trail starts?</p><div>请问这条步道从哪里开始？</div></article>
 <article class="lesson"><strong>03 · 看天气与开放状态</strong><p class="en">Is the track open today?</p><div>这条步道今天开放吗？</div></article>
 <h2>行前资料</h2><div class="srcs"><a href="https://www.immigration.govt.nz/visas/visitor-visa/" rel="noopener">签证 · Immigration NZ ↗</a><a href="https://www.customs.govt.nz/travel-to-and-from-new-zealand/travel-by-air/on-your-arrival" rel="noopener">入境 · NZ Customs ↗</a><a href="https://www.newzealand.com/int/trips-and-driving-itineraries/" rel="noopener">旅游局 · 官方路线 ↗</a><a href="https://www.doc.govt.nz/hooker-valley-track/" rel="noopener">自然保护部 · 步道 ↗</a></div>
-<a class="uk" href="index.html?v=10152">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
+<a class="uk" href="index.html?v=10167">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
 (() => {
 'use strict';
 const questions=[
@@ -83,4 +191,29 @@ $('marketPak').onclick=()=>{chosen=0;qty=1;render()};$('marketApple').onclick=()
 $('marketReveal').onclick=()=>{const total=(items[chosen].price*qty/100).toFixed(2);
 $('marketReply').textContent=(chosen===0?'Yes, we call it pak choy here. ':'Of course. ')+'That’ll be '+total+' dollars. Would you like a bag?';
 $('marketTotal').textContent='模拟合计 · NZ$'+total;$('marketQuote').hidden=false;$('marketReveal').textContent='✓ 已显示店主回答';};render();})();
-</script></body></html>
+</script>
+<script>
+(()=>{'use strict';
+ const atlas=document.getElementById('route-atlas'),$=id=>document.getElementById(id);
+ const entries=[{"en":"Auckland","cn":"奥克兰","topic":"航空与入境","island":"north","observe":"机场入境：学习主动申报、听懂询问，开启真实英语沟通。","prompt":"假设入境官问你带了什么户外装备，请试着主动说明。","phrase":"I have some hiking boots to declare.","translation":"我有登山鞋需要申报。","url":"https://www.mpi.govt.nz/bring-send-to-nz/bringing-and-posting-items-to-nz/how-to-declare-items-when-arriving-in-nz","source":"MPI 申报指南","scene":"flight"},{"en":"Waitomo","cn":"怀托摩","topic":"洞穴与萤火虫","island":"north","observe":"学习石灰岩洞穴与萤火虫的生物发光现象，比较洞穴和夜空的光。","prompt":"如果跟着讲解员走进洞穴，你会怎么问发光的原因？","phrase":"Why do glowworms glow?","translation":"萤火虫为什么会发光？","url":"https://www.newzealand.com/int/waitomo-caves/","source":"新西兰旅游局 · 洞穴","scene":"cave"},{"en":"Matamata","cn":"玛塔玛塔","topic":"文学与电影地理","island":"north","observe":"从怀卡托的真实田园地貌，理解文学想象如何转化为拍摄场景。","prompt":"看到熟悉的取景地，试着请导览员确认。","phrase":"Was this scene filmed here?","translation":"这一幕是在这里拍摄的吗？","url":"https://www.newzealand.com/int/matamata/","source":"新西兰旅游局 · 玛塔玛塔","scene":"field"},{"en":"Rotorua","cn":"罗托鲁瓦","topic":"地热与 Māori 文化","island":"north","observe":"观察喷泉、蒸汽和地热景观，尊重毛利社区的文化和接待礼仪。","prompt":"进入文化场所前，先礼貌确认拍照是否允许。","phrase":"May I take a photo here?","translation":"请问我可以在这里拍照吗？","url":"https://www.newzealand.com/int/rotorua/","source":"新西兰旅游局 · 罗托鲁瓦","scene":"thermal"},{"en":"Christchurch","cn":"基督城","topic":"城市与植物园","island":"south","observe":"以城市绿地、植物园和河流为线索，学习方位词和自然词汇。","prompt":"假设你在城市中央，问一问植物园入口从哪里走。","phrase":"Which way is the entrance to the Botanic Gardens?","translation":"植物园的入口怎么走？","url":"https://www.newzealand.com/int/feature/south-island-alpine-lakes-itinerary/","source":"新西兰旅游局 · 南岛高山湖泊","scene":"garden"},{"en":"Lake Tekapo","cn":"特卡波","topic":"湖泊与星空","island":"south","observe":"从湖水颜色到暗夜星空，认识地理与天文观察的联系。实际星空视天气而定。","prompt":"到达暗夜观星地点，先问今晚能不能看到星星。","phrase":"Can we see the stars tonight?","translation":"今晚能看到星星吗？","url":"https://www.newzealand.com/int/lake-tekapo/","source":"新西兰旅游局 · 特卡波","scene":"stars"},{"en":"Aoraki / Mount Cook","cn":"奥拉基／库克山","topic":"高山、冰川与徒步","island":"south","observe":"理解冰川地貌，出发前通过 DOC 核实步道关闭、天气与安全提示。","prompt":"问工作人员步道当天是否开放，不凭地图判断。","phrase":"Is the track open today?","translation":"这条步道今天开放吗？","url":"https://www.doc.govt.nz/hooker-valley-track/","source":"DOC · 胡克谷步道","scene":"alpine"},{"en":"Wānaka & Queenstown","cn":"瓦纳卡、皇后镇","topic":"山湖与实用英语","island":"south","observe":"比较山湖与湖畔聚落，用英文询问步道、方向及日常生活。","prompt":"想在湖边散步，试着询问最近的湖畔步道。","phrase":"Where is the lakeside walking track?","translation":"湖畔步道在哪里？","url":"https://www.newzealand.com/int/lake-wanaka/","source":"新西兰旅游局 · 瓦纳卡","scene":"lake"}];
+ let selected=0;
+ function setStop(n,fromList=false){
+  if(!Number.isInteger(n)||n<0||n>=entries.length)return;
+  const t=entries[n];selected=n;
+  atlas.querySelectorAll('[data-atlas-stop]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.atlasStop)===n)));
+  $('atlasSelection').textContent=String(n+1).padStart(2,'0')+' / 08 · '+(t.island==='north'?'NORTH ISLAND':'SOUTH ISLAND')+' · 筹备中';
+  $('atlasStop').textContent=t.cn+' · '+t.en;$('atlasTopic').textContent=t.topic;
+  $('atlasObserve').textContent=t.observe;$('atlasPrompt').textContent=t.prompt;
+  $('atlasEn').textContent=t.phrase;$('atlasCn').textContent=t.translation;
+  $('atlasSource').href=t.url;$('atlasSource').textContent=t.source+' ↗';
+  $('atlasScene').setAttribute('href','#scene-'+t.scene);
+  $('atlasHint').open=false;$('atlasPractice').hidden=n!==0;
+  $('atlasPrev').disabled=n===0;$('atlasNext').disabled=n===entries.length-1;
+  if(fromList&&window.matchMedia('(max-width:620px)').matches)$('atlasCard').scrollIntoView({block:'nearest',behavior:'auto'});
+ }
+ atlas.querySelectorAll('[data-atlas-stop]').forEach(b=>b.addEventListener('click',()=>setStop(Number(b.dataset.atlasStop),!!b.closest('.atlas-lists'))));
+ $('atlasPrev').addEventListener('click',()=>setStop(selected-1));$('atlasNext').addEventListener('click',()=>setStop(selected+1));
+ setStop(0);
+})();
+</script>
+</body></html>
