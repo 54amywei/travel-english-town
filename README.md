@@ -536,3 +536,6 @@ Refine the original red telephone kiosk with recessed window margins, eight cros
 
 ### V10.141 optional discovery postcard
 - Original fountain word hotspot gains a voluntary sentence and creative souvenir card from the current 3D view; no extra official stamp, no automatic speech scoring, no separate personal-data storage.
+
+### V10.142 observation-first postcard
+The optional fountain postcard starts with a blank labelled field, visible word bank and expandable sentence starters. Learners can write their own observations; no automatic writing score, new stamp or storage. Preview before saving; return and reframe if needed. Design references: [British Council scaffolding](https://www.teachingenglish.org.uk/training/professional-development-toolkit/how-adapt-resources-your-learners) and [MDN textarea](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea).
