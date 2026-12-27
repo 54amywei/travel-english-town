@@ -511,3 +511,6 @@ Replace solid window slabs by original open Gothic tracery, narrow bars, stone j
 
 ### V10.133 Car hire pickup scene
 Refine the existing generic parked car with tapered chamfered body, sloping glazing, mirrors, tyres and wheel hubs, and front details. Original unbranded parked model, not an actual car or driving simulation. Maintain car footprint and prevent passing through hire staff; keep both rental task markers on short landscape. Reference for relevance of tyres and windscreen to pickup: https://www.enterprise.co.uk/en/car-hire/car-and-van-hire-costs-explained.html . All lesson tasks and stamps unchanged.
+
+### V10.134 Bloomsbury café terrace
+Refine original café furniture (canvas parasols, metal bases, timber slats) and stop walking through tabletops, chairs, menu board and staff, while leaving the central pedestrian approach clear. General streetscape reference: Camden Council https://www.camden.gov.uk/en/pavement-licensing . No real café replica or new learning content.

@@ -208,8 +208,38 @@ for(const [x,z] of [[-5,4],[5,4],[-7,-4],[7,-4]]){
 box(-6,0,9,1.28,2.82,1.28,'#b52c2d');box(-6,2.76,9,1.36,.36,1.36,'#d3453a');for(let y=.72;y<2.3;y+=.46){box(-6-.3,y,9.65,.46,.36,.03,'#7fadb0');box(-6+.3,y,9.65,.46,.36,.03,'#7fadb0')}obstacles.push([-6.8,-5.2,8.3,9.8]);
 // double-decker London bus
 box(-12,.47,16,5.9,2.95,2.15,'#bc3236');box(-12,1.79,16,6.04,.12,2.22,'#a42f30');for(let x=-14.35;x<-9.5;x+=.84){for(let y of [.98,2.22])box(x,y,17.1,.65,.78,.04,'#799ca1')}box(-8.97,.85,16, .06,.92,1.8,'#7c9c9b');for(let x of [-14,-10]){box(x,0,16,.85,.65,2.28,'#384441');box(x,.15,17.15,.44,.42,.14,'#949e97')}frontSign(-12,3.27,17.14,'24 · WESTMINSTER',.22);obstacles.push([-15.2,-8.8,14.5,17.4]);
-// cafe terrace
-for(let x of [-15.4,-10.8]){cyl(x,0,-8.7,.075,.97,'#364e49');cyl(x,.94,-8.7,.68,.11,'#bf9867',12);cyl(x,1.05,-8.7,.07,1.58,'#7a6044');cyl(x,2.63,-8.7,1.05,.4,'#d9ba85',10,.12);for(let d of [-1,1]){box(x+d*.98,.45,-8.7,.55,.12,.55,'#8c674b');box(x+d*.98,0,-8.7,.12,.46,.12,'#405045');}}
+// Café terrace: original canvas parasols, timber bistro seats and cast-metal tables.
+for(const x of [-15.4,-10.8]){
+ const z=-8.7;
+ shadow(x,z,.76,.78);
+ cyl(x,.02,z,.40,.08,'#454943',16,.32);cyl(x,.10,z,.08,.80,'#424a43',12);
+ for(const d of [-1,1]){box(x,.03,z+d*.25,.07,.08,.46,'#37413c');box(x+d*.25,.03,z,.46,.08,.07,'#37413c')}
+ cyl(x,.86,z,.58,.10,'#92714e',24,.66);cyl(x,.95,z,.66,.08,'#c9aa7a',24);
+ cyl(x,1.03,z,.046,1.92,'#66543d',12);
+ const N=10;
+ for(let k=0;k<N;k++){
+  const a=k*2*Math.PI/N,b=(k+1)*2*Math.PI/N,edge=t=>[x+1.06*Math.cos(t),2.59,z+1.06*Math.sin(t)];
+  const middle=t=>[x+.54*Math.cos(t),2.81,z+.54*Math.sin(t)];
+  face([edge(a),edge(b),middle(b),middle(a)],k%2?'#b6a474':'#d8c79b');
+  face([middle(a),middle(b),[x,2.96,z]],k%2?'#c2ae7e':'#e7d6a8');
+  const e1=edge(a),e2=edge(b);face([e1,e2,[e2[0],2.49,e2[2]],[e1[0],2.49,e1[2]]],'#8c774e');
+  ribbon(edge(a),middle(a),.016,'#84724e');ribbon(middle(a),[x,2.96,z],.015,'#84724e');
+ }
+ cyl(x,2.94,z,.055,.085,'#9a865d',12);
+ // Chairs face the existing table. Four legs, timber slats and slim arms.
+ for(const d of [-1,1]){
+  const cx=x+d*.98;
+  for(const dx of [-.23,.23])for(const dz of [-.23,.23])box(cx+dx,.02,z+dz,.045,.46,.045,'#34413b');
+  for(let i=0;i<5;i++)box(cx-.24+i*.12,.44,z,.10,.065,.56,i%2?'#a78157':'#bd996c');
+  for(const dz of [-.22,.22])box(cx+d*.25,.5,z+dz,.046,.61,.046,'#34413b');
+  for(let j=0;j<4;j++)box(cx+d*.25,.69+j*.105,z,.062,.085,.50,j%2?'#92704d':'#ae8c63');
+  obstacles.push([cx-.30,cx+.30,z-.29,z+.29]);shadow(cx,z,.31,.33);
+ }
+ obstacles.push([x-.66,x+.66,z-.66,z+.66]);
+}
+// Leave the central café doorway and pavement approach clear.
+obstacles.push([-11.84,-11.16,-8.26,-7.74],[-16.36,-15.64,-8.29,-7.75]);
+shadow(-11.5,-8,.38,.27);
 person(-11.5,-8.0,'#648574','#d9a878','barista');person(2,-8.5,'#475e82','#bc8c60','museum');person(10,11,'#a14a47','#e5b97d','traveller');person(-3,10,'#6a8990','#e6b991','local');friendlyStaff(11.4,-8.4,'#344b63','#b68156','hotel');
 // Big Ben silhouette beyond town
 box(17,0,-35,3.9,15,3.9,'#aa8e67');for(let y=1;y<15;y+=2.8){box(17,y,-32.98,3.7,.22,.1,'#d2bc92');for(let x of [15.65,16.55,17.45,18.35])box(x,y+.25,-32.98,.37,1.32,.08,'#625e51')};box(17,15,-35,4.3,3.9,4.1,'#bca37a');box(17,16.1,-32.91,2.35,2.35,.08,'#ede3be');frontSign(17,17.22,-32.80,'◷',1.8,'#3c5048');roof(17,18.9,-35,4.5,4.5,3.8,'#61645c');cyl(17,22.7,-35,.18,1.55,'#a49164',6,.01);
@@ -233,7 +263,7 @@ for(let x=-6.4;x<=6.5;x+=1.6){
 for(let xx=-6.6;xx<7;xx+=.62)box(xx,6.39,-13.43,.30,.17,.18,'#f1e5cd');
 // cafe terrace: coffee cups, table settings, upholstered chairs, menu board and striped awning
 for(let x of [-15.4,-10.8]){
- for(let d of [-1,1]){cyl(x+d*.27,1.05,-8.58,.115,.018,'#ece4d1',12);cyl(x+d*.27,1.07,-8.58,.074,.13,'#f2e7cc',10,.088);cyl(x+d*.27,1.202,-8.58,.075,.006,'#87603d',10);box(x+d*.98,.6,-9,.50,.55,.13,'#8c6851');}
+ for(let d of [-1,1]){cyl(x+d*.27,1.035,-8.58,.115,.018,'#ece4d1',12);cyl(x+d*.27,1.055,-8.58,.074,.13,'#f2e7cc',10,.088);cyl(x+d*.27,1.187,-8.58,.075,.006,'#87603d',10);}
 }
 for(let i=0;i<9;i++){let x=-16.45+i*.83;face([[x,2.97,-11.02],[x+.83,2.97,-11.02],[x+.83,2.63,-9.28],[x,2.63,-9.28]],i%2?'#eddbba':'#637c5a');box(x+.41,2.45,-9.29,.81,.18,.06,i%2?'#eddbba':'#637c5a');}
 box(-16,0,-8.02,.72,.065,.54,'#6a5845');box(-16,.06,-8.02,.65,1.02,.11,'#594836');plaque(-16,.27,-7.94,.53,.69,'#293e35','MENU',.13);
@@ -2698,6 +2728,11 @@ if(cultureFocus&&compactLayout&&p.isWord&&Math.abs(cam.yaw)<.33&&!isPortrait()){
  if(currentScene==='readingroom'&&['bookshelf','dome'].includes(p.id)){x=p.id==='bookshelf'?W*.34:W*.56;y=H*.60;}
  if(currentScene==='speedys'&&['menu','fc5'].includes(p.id)){x=p.id==='menu'?W*.34:W*.56;y=H*.60;}
  if(currentScene==='cafe'&&p.id==='menu'){x=W*.34;y=H*.60;}
+}
+// Preserve existing task, barista and menu click targets in a short landscape opening.
+if(currentScene==='cafe'&&cultureFocus&&compactLayout&&!isPortrait()&&H<360&&!activeGuideFrame&&isAtOpeningPose()){
+ if(p.id==='cafe'){x=W*(p.npc?.42:.76);y=H*(p.npc?.46:.47);}
+ if(p.id==='menu'){x=W*.57;y=H*.65;}
 }
 // Speedy's existing opening tasks must not cover the actual café worker or awning sign.
 if(currentScene==='speedys'&&cultureFocus&&compactLayout&&openingTurn<.30&&openingDistance<5){
