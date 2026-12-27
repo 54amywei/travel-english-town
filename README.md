@@ -1,3 +1,7 @@
+## V10.155 · Seven Sisters chalk coast
+
+Refined original coastline with a layered chalk profile, continuous grass and shingle paths, clouded sky and sea shader. Built on Gemini’s geometry research, adapted by Astra to existing WebGL scenes; the low-detail fallback, inland safety barriers, vocabulary, collision and stamp rules are retained. Reference: [Seven Sisters Country Park](https://www.sevensisters.org.uk/nature/habitats-and-landscape/maritime-cliffs/) and [cliff safety](https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/). Illustrative scene, not a surveyed coastal route. Short landscape chalk vocabulary anchor moved clear of other controls.
+
 ## V10.154 · London café tableware
 
 原创杯碟、杯足、内唇、弧形镂空杯把、咖啡奶泡与茶、茶匙、饼干小盘和餐巾。参考 [UK Tea & Infusions Association 的杯碟茶饮搭配](https://tea.co.uk/news/article/lets-celebrate-the-great-british-tea-break-on-national-tea-day) 与 [Specialty Coffee Association 的陶瓷杯碟材料及形态参考](https://new.sca.coffee/entries/notneutral)，仅使用原创几何，保持原有教学、碰撞和学习入口。
