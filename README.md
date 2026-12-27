@@ -539,3 +539,6 @@ Refine the original red telephone kiosk with recessed window margins, eight cros
 
 ### V10.142 observation-first postcard
 The optional fountain postcard starts with a blank labelled field, visible word bank and expandable sentence starters. Learners can write their own observations; no automatic writing score, new stamp or storage. Preview before saving; return and reframe if needed. Design references: [British Council scaffolding](https://www.teachingenglish.org.uk/training/professional-development-toolkit/how-adapt-resources-your-learners) and [MDN textarea](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea).
+
+### V10.143 New Zealand farm-shop practice
+A fictional local food shop with original SVG, NZ pak choy/bok choy names, two products and quantity choices (1–4), optional English prompts, simulated shopkeeper response and integer-cent totals. No real prices, order, payment, recording or storage. UK lessons and stamps remain independent. Sources: [Vegetables NZ](https://www.vegetables.co.nz/vegetable-a-z/vegetables-a-z/asian-greens) and [British Council shopping role play](https://www.teachingenglish.org.uk/teaching-resources/teaching-secondary/activities/intermediate-b1/shopping-role-play).
