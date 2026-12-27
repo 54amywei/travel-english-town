@@ -619,3 +619,9 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 ## V10.163 · Personal study footprint
 
 - The existing optional growth card now generates a private-by-default, anonymous shareable PNG based on actual recorded formal stamps, with all-time landmark check-ins and completed ten-minute reading timers. Annual view only includes stamps with valid recorded dates; unknown-date stamps and undated lifetime metrics are excluded. No upload, no identity, no new formal stamp and no certificate change. User-initiated local-data deletion now also covers the reading timer record. Legacy v1 backups are still importable; when an older undated stamp is present, the new backup uses v2 with null rather than inventing a calendar date.
+
+## V10.164 · West End evening theatre
+
+- Original, interpretive theatre frontage with curved four-storey glass and steel, evening canopy, textured pavement, foyer and ticket booth. Based on Historic England entry 1236175, not a measured recreation; existing names, learning anchors and collision footprint are unchanged.
+- Astra R3 geometry retained, with generated static material lookup atlases replacing per-pixel decorative and ground light calculations. Theatre GPU buffers/textures are released on leaving, restored on re-entry; shader failure retains the original scene. Existing marquee text is protected from compact-screen marker overlap. No new photo, audio, external library or network asset.
+- Reference: https://historicengland.org.uk/listing/the-list/list-entry/1236175?section=official-list-entry and https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices
