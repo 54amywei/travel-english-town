@@ -3215,16 +3215,36 @@ box(600,.012,-20.7,13,.025,4.5,'#558d8b');
 box(600,.010,-29,13,.024,13.4,'#568b89');
 // Replace only these six decorative, distant bank trees with lighter rounded
 // crowns and exposed trunks. Keep the original positions and bank pads.
+// Cam-only foliage primitive: genuine triangular polar caps and analytic
+// unit normals. The shared ellipsoid/Rowan geometry is intentionally untouched.
+// Avoid normalizing a zero-area fan triangle at the collapsed latitude ring.
+function camCanopy(x,y,z,rx,ry,rz,c,n=8,rings=4,uniformColour=false){
+ const rows=[];
+ for(let k=0;k<=rings;k++){
+  const t=-Math.PI/2+k*Math.PI/rings,rad=(k===0||k===rings)?0:Math.cos(t),sy=(k===0?-1:k===rings?1:Math.sin(t));
+  rows.push(Array.from({length:n},(_,i)=>{
+   const a=2*Math.PI*i/n,dx=rad*Math.cos(a),dz=rad*Math.sin(a);
+   const v=[x+rx*dx,y+ry*sy,z+rz*dz],q=[dx/rx,sy/ry,dz/rz],m=Math.hypot(...q);
+   return {v,n:q.map(a=>a/m)};
+  }));
+ }
+ for(let k=0;k<rings;k++)for(let i=0;i<n;i++){
+  const j=(i+1)%n,a=rows[k][i],b=rows[k][j],d=rows[k+1][i],e=rows[k+1][j];
+  // One real triangle per polar sector; ordinary rings keep the original quad.
+  const verts=k===0?[a,e,d]:k===rings-1?[a,b,e]:[a,b,e,d];
+  const color=uniformColour?c:shade(c,.89+.11*Math.cos(i*2*Math.PI/n-.7)+.08*k/rings);
+  face(verts.map(t=>t.v),color);
+  const f=faces[faces.length-1];f.normals=verts.map(t=>t.n);f.materialOverride=0;f.camCrown=true;
+ }
+}
 function camGroveTree(x,z,k){
  const h=3.9*k;
  cyl(x,.12,z,.13*k,2.48*k,'#705f48',8,.074*k);
  jointTube([x,1.66*k,z],[x-.56*k,2.77*k,z+.12*k],.069*k,.026*k,'#6d6149',6);
  jointTube([x,1.85*k,z],[x+.58*k,2.87*k,z-.16*k],.060*k,.022*k,'#6d6149',6);
- rowanSmooth=true;
- ellipsoid(x-.51*k,h*.83,z+.19*k,1.20*k,1.19*k,.99*k,'#5c784d',9,4);
- ellipsoid(x+.56*k,h*.88,z-.18*k,1.17*k,1.34*k,1.02*k,'#718756',9,4);
- ellipsoid(x+.12*k,h*.99,z+.10*k,1.10*k,.98*k,1.06*k,'#819760',8,4);
- rowanSmooth=false;
+ camCanopy(x-.51*k,h*.83,z+.19*k,1.20*k,1.19*k,.99*k,'#5c784d',9,4,true);
+ camCanopy(x+.56*k,h*.88,z-.18*k,1.17*k,1.34*k,1.02*k,'#718756',9,4,true);
+ camCanopy(x+.12*k,h*.99,z+.10*k,1.10*k,.98*k,1.06*k,'#819760',8,4,true);
 }
 for(let x of [591,609])for(let z of [-20,-28,-34]){camGroveTree(x,z,1.35);box(x,.01,z,3.6,.1,6.3,'#8c9b70')}
 // Original static river colour study: softened green reflection beside the
@@ -3270,8 +3290,8 @@ for(let x of [591,609])for(let z of [-20,-28,-34]){camGroveTree(x,z,1.35);box(x,
  for(const [x,z,k] of [[591.5,-38,1.05],[609,-39,.9],[593,-42,.9],[611.5,-45,.85],[595.3,-48,1.02],[598.7,-53,.86],[601.5,-57,.98]]){
   const h=4.4*k;
   cyl(x,.12,z,.105*k,h*.62,'#665f48',7,.075*k);
-  ellipsoid(x-.37*k,h*.68,z+.17*k,1.67*k,1.30*k,1.24*k,'#5a7351',8,4);
-  ellipsoid(x+.64*k,h*.79,z-.29*k,1.44*k,1.42*k,1.32*k,'#72865c',8,4);
+  camCanopy(x-.37*k,h*.68,z+.17*k,1.67*k,1.30*k,1.24*k,'#5a7351',8,4);
+  camCanopy(x+.64*k,h*.79,z-.29*k,1.44*k,1.42*k,1.32*k,'#72865c',8,4);
  }
 }
 const puntCx=600,puntZ=6.3;

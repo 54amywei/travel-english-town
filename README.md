@@ -667,3 +667,8 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 - Original river-facing dressed windows, stone sills and masonry tones on the teaching college wings, a static tinted river surface with subdued ripples, distant illustrative river bend and sculpted tree canopy silhouettes. The six distant existing trees are replaced with fewer faces; wider portrait seated viewpoint keeps the bridge and banks visible. The bridge structure, close observation control, bounded river lane, formal and optional Cambridge tasks, audio and 26-stamp gate remain unchanged. No external imagery, model imports, live reflection pass or claim of a measured river route.
 - Architectural context: https://www.joh.cam.ac.uk/about-us/our-history/the-bridge-of-sighs and https://historicengland.org.uk/listing/the-list/list-entry/1326664 .
+
+## V10.173 · Cambridge canopy lighting
+
+- Local Cambridge foliage uses genuine polar cap triangles and explicit finite unit normals rather than degenerate ellipsoid cap quads. This removes the unnatural black underside patches visible from the existing Bridge of Sighs viewpoints. Tree positions, crown bounds, landscape and scene controls remain unchanged; the shared ellipsoid helper and Rowan model are untouched. No additional media or change to teaching or progress.
+- Technical context: GLSL ES vector normalization https://registry.khronos.org/OpenGL/specs/es/3.2/GLSL_ES_Specification_3.20.html .
