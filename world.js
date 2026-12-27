@@ -888,10 +888,44 @@ for(let t of [993,1007]){
   for(let dx of [-1.93,1.93]){box(t+dx,1.9,-3.08,.18,10.1,.27,'#c4b29b');box(t+dx,11.5,-4.4,.85,2.1,1.0,'#b3a38c');roof(t+dx,13.6,-4.4,1,1.2,1.9,'#525e60');cyl(t+dx,15.5,-4.4,.07,.55,'#b79a69',6,.01)}
   box(t,12.0,-5,4.2,.22,3.8,'#c8baa3');roof(t,12.22,-5,3.4,3.6,2.9,'#5c6667');cyl(t,15.12,-5,.1,.6,'#c0a26e',7,.02)
 }
-box(1000,9.55,-5,10.6,.75,1.9,'#7c9aa7');for(let x=995;x<=1005;x+=.8){box(x,10.31,-4.03,.055,.66,.06,'#b9cdca');ribbon([x,10.33,-4.0],[x+.75,10.88,-4.0],.06,'#adc4c5');ribbon([x,10.88,-4],[x+.75,10.33,-4],.06,'#adc4c5')}
-box(1000,2.18,-5,46,.42,3,'#8398a1');box(1000,2.60,-3.46,45,.55,.10,'#a5b5b4');
-for(let side of [-1,1]){let tower=1000+side*7;let prev=[tower,11.0,-3.34];for(let i=1;i<=20;i++){let t=i/20,x=tower+side*t*15,y=2.8+8.1*Math.pow(1-t,1.75),pt=[x,y,-3.34];ribbon(prev,pt,.15,'#a7becc');ribbon([x,y,-3.34],[x,2.7,-3.34],.055,'#b4c6d1');prev=pt}}
-for(let x=978;x<1023;x+=3){box(x,1.96,-3.45,2.8,.14,.13,'#516d81')}
+// Tower Bridge's blue riveted steel links and high-level walkways, original
+// geometry at diorama scale. Two parallel truss faces preserve the span silhouette.
+const bridgeBlue='#427b9b',bridgeLight='#a7c7d6',bridgeDark='#315469';
+box(1000,9.55,-5,10.6,.75,1.9,bridgeBlue);
+for(let z of [-4.02,-5.98]){
+ box(1000,9.58,z,10.60,.12,.10,bridgeLight);
+ box(1000,10.82,z,10.60,.12,.10,bridgeBlue);
+ box(1000,10.31,z,10.60,.07,.075,bridgeLight);
+ for(let i=0;i<=13;i++){
+  let x=994.8+i*.8;
+  box(x,10.27,z,.085,.58,.09,bridgeBlue);
+  if(i<13){
+   ribbon([x,10.30,z+.02],[x+.8,10.82,z+.02],.075,bridgeBlue);
+   ribbon([x,10.82,z+.025],[x+.8,10.30,z+.025],.075,bridgeLight);
+   for(let dx of [.08,.72])box(x+dx,9.79,z+.055,.044,.044,.04,bridgeDark);
+  }
+ }
+}
+box(1000,2.18,-5,46,.42,3,'#798a92');
+for(let z of [-3.46,-6.54]){
+ box(1000,2.60,z,45,.12,.10,bridgeBlue);
+ box(1000,3.10,z,45,.075,.08,bridgeLight);
+ for(let x=978;x<1023;x+=.76)box(x,2.68,z,.05,.43,.065,bridgeBlue);
+ box(1000,2.19,z,45,.12,.12,bridgeBlue);
+}
+box(1000,2.603,-5,.045,.013,2.82,'#454a51'); // closed bascule meeting seam
+for(let side of [-1,1])for(let z of [-3.34,-6.66]){
+ let tower=1000+side*7,prev=[tower,11.0,z];
+ for(let i=1;i<=20;i++){
+  let t=i/20,x=tower+side*t*15,y=2.8+8.1*Math.pow(1-t,1.75),pt=[x,y,z];
+  ribbon(prev,pt,.23,bridgeBlue);
+  ribbon([prev[0],prev[1]-.21,z+.029],[x,y-.21,z+.029],.12,bridgeLight);
+  ribbon([x,y-.125,z],[x,2.7,z],.062,bridgeBlue);
+  if(i%2===0)box(x,y-.17,z+.045,.16,.18,.07,bridgeDark);
+  prev=pt;
+ }
+}
+for(let x=978;x<1023;x+=3)box(x,1.96,-3.45,2.8,.14,.13,bridgeDark);
 for(let xx of [980,986,1015,1021]){box(xx,0,-12,4,4.5+(xx%4)*.8,4,'#918b85');for(let y=1;y<4;y+=.9)box(xx,y,-9.97,3.7,.30,.03,'#6b858d')}
 box(1008,.09,2.4,4.9,.38,1.5,'#e2d6b6',.08);box(1008,.48,2.45,3.4,.65,1.2,'#dbd9c8',.08);
 person(997,10.8,'#3d6979','#c29670','traveller');npc('towerbridge',997,10.8,'River guide','泰晤士河向导');

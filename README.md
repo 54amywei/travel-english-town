@@ -545,3 +545,7 @@ A fictional local food shop with original SVG, NZ pak choy/bok choy names, two p
 
 ### V10.144 London square street lighting
 Six original static cast-iron-inspired lanterns gain moulded bases, tapering/fluted shafts, faceted glazing, fine mullions and a curved cap. Small collision boxes match actual cast bases. No copied historical designs or textures, new route/stamp, animation, lights or external asset. Historic type inspiration: [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1433513).
+
+### V10.145 Tower Bridge steelwork details
+- Refined the existing Tower Bridge scene with original blue parallel suspension links, riveted cross-braced walkway details, bridge deck rails and a closed bascule seam. No new scenes, stamps, external assets or dynamic lights.
+- Reference: official Tower Bridge engineering and architectural articles, https://www.towerbridge.org.uk/stories/what-type-of-bridge-is-tower-bridge and https://www.towerbridge.org.uk/stories/the-architectural-style-of-tower-bridge. This is an interpretive diorama, not a surveyed model.
