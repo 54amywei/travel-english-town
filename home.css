@@ -236,3 +236,16 @@ html[data-boot=loading] .uk-home #bootStatus {position:absolute;z-index:2;bottom
  .trip-kicker {font-size:12px}
  .trip-station {font-size:11px;line-height:1.35}
 }
+
+/* Rowan's home illustration: brief natural motion, no layout shifts. */
+.rowan-eyes{transform-box:fill-box;transform-origin:center}
+.rowan-tail{transform-box:fill-box;transform-origin:90% 68%}
+#homeGuide[data-rowan-state="hello"] .rowan-head,#homeGuide[data-rowan-state="idle"] .rowan-head{animation:rowan-companion-head 1.8s ease-in-out 1 both}
+#homeGuide[data-rowan-state="hello"] .rowan-eyes,#homeGuide[data-rowan-state="idle"] .rowan-eyes{animation:rowan-companion-blink 3.5s ease-in-out 1 both}
+#homeGuide[data-rowan-state="hello"] .rowan-tail,#homeGuide[data-rowan-state="idle"] .rowan-tail{animation:rowan-companion-tail 2s ease-in-out 2 both}
+#homeGuide[data-rowan-state="react"] .rowan-head{animation:rowan-companion-nod .65s ease-in-out 1 both}
+@keyframes rowan-companion-head{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}62%{transform:rotate(2deg)}}
+@keyframes rowan-companion-blink{0%,24%,35%,64%,75%,100%{transform:scaleY(1)}29%,69%{transform:scaleY(.12)}}
+@keyframes rowan-companion-tail{0%,100%{transform:rotate(0)}30%{transform:rotate(6deg)}68%{transform:rotate(-4deg)}}
+@keyframes rowan-companion-nod{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#homeGuide .rowan-head,#homeGuide .rowan-eyes,#homeGuide .rowan-tail{animation:none!important;transform:none!important}}

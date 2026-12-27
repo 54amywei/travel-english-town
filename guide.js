@@ -52,7 +52,8 @@ function focusGuidePrompt(){const title=card.querySelector('.guide-content h3');
 function closeGuideByUser(){leaveGuide();guideButton.focus({preventScroll:true});}
 function chooseTour(id){if(!tours[id])return;leaveGuide();closeLesson();sceneForGuide=id;route=id;step=0;solved=false;wrong=false;heard=false;card.hidden=false;document.body.classList.add('guided');window.rowanCamera(id,tours[id].stops[0],true);renderGuide();updateGuideEntry();focusGuidePrompt();}
 function showTourPicker(){if(current&&tours[current]){chooseTour(current);return;}card.hidden=false;delete card.dataset.framing;document.body.classList.add('guided');card.innerHTML='<div class="guide-header"><div class="guide-identity"><small>CHOOSE A MINI TOUR</small><b>Rowan · 罗文</b></div><button data-guide-close aria-label="关闭向导菜单">×</button></div><p>选择七段精彩导览；全部26个章仍需逐场完成。</p>'+itinerary.map(id=>[id,tours[id]]).map(([id,t])=>'<button class="guide-pick" data-guide-route="'+id+'">'+t.tag+' · '+t.name+' <span>→</span></button>').join('');card.querySelector('[data-guide-close]').onclick=closeGuideByUser;card.querySelectorAll('[data-guide-route]').forEach(b=>b.onclick=()=>chooseTour(b.dataset.guideRoute));updateGuideEntry();focusLearningPart(card,'.guide-pick',true);}
-const faceIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 29 9 4 30 20 34 20 55 4 49 29" fill="#bd7445" stroke="#71442e" stroke-width="1.5"/><path d="M15 23 13 9 25 21M49 23 51 9 39 21" fill="#e8bba3"/><path d="M8 32Q8 18 32 19Q56 18 56 32Q54 47 32 55Q10 47 8 32Z" fill="#bd7445"/><path d="M10 38Q18 30 32 42Q46 30 54 38Q48 50 32 55Q16 50 10 38Z" fill="#f5e5c8"/><circle cx="22" cy="31" r="3" fill="#39322a"/><circle cx="42" cy="31" r="3" fill="#39322a"/><path d="M26 43Q32 40 38 43L32 48Z" fill="#493730"/><path d="M19 56Q32 62 45 56L47 62H17Z" fill="#355a4c"/></svg>';
+const faceIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 29 9 4 30 20 34 20 55 4 49 29" fill="#bd7445" stroke="#71442e" stroke-width="1.5"/><path d="M15 23 13 9 25 21M49 23 51 9 39 21" fill="#e8bba3"/><path d="M8 32Q8 18 32 19Q56 18 56 32Q54 47 32 55Q10 47 8 32Z" fill="#bd7445"/><path d="M10 38Q18 30 32 42Q46 30 54 38Q48 50 32 55Q16 50 10 38Z" fill="#f5e5c8"/><g class="rowan-eyes"><circle cx="22" cy="31" r="3" fill="#39322a"/><circle cx="42" cy="31" r="3" fill="#39322a"/></g><path d="M26 43Q32 40 38 43L32 48Z" fill="#493730"/><path d="M19 56Q32 62 45 56L47 62H17Z" fill="#355a4c"/></svg>';
+guideButton.innerHTML='<span class="rowan-mini-face">'+faceIcon+'</span><span>Rowan 向导</span>';
 function renderGuide(){
  guideAudioToken=null;guideAudioLabel='';
  card.dataset.framing=['hiking','immigration'].includes(route)?route:'';
@@ -121,3 +122,123 @@ window.onGuideAudioState=msg=>{
  if(/^正在播放/.test(msg)){status.textContent=guideAudioLabel||msg;return;}
  if(/音频正在加载|正在加载所选音频|音频仍在加载|内置音频已就绪|音频文件未就绪|此句音频暂不可用|音频加载失败|音频未播放|系统语音未播放|系统朗读不可用/.test(msg))status.textContent=msg;
 };
+
+// Rowan companion: gentle, non-modal, local-only feedback. The original
+// launch buttons remain the only navigation actions. Speaking is click-only.
+(()=>{
+ const intro=document.querySelector('#intro'),world=document.querySelector('#world'),hero=intro.querySelector('.trip-hero');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const idleMs=14000,cooldownMs=50000,pulseMs=4400;
+ let timer=0,hideTimer=0,reactTimer=0,lastAction=performance.now(),lastShow={home:-Infinity,scene:-Infinity},shown=0,voiceRequests=0,voiceToken=null,welcomed=false,active=null,lastSurface=null;
+ function makePrompt(id,parent){
+  const b=document.createElement('button');b.id=id;b.type='button';b.className='rowan-companion-prompt';b.hidden=true;b.lang='en-GB';
+  b.innerHTML='<span class="rowan-companion-words"></span><span aria-hidden="true">🔊</span>';parent.append(b);
+  b.addEventListener('click',e=>{
+   e.stopPropagation();
+   if(b!==active||!available(surface())||recButton||!lessonAudio.paused||speechSynthesisBusy())return;
+   lastAction=performance.now();voiceRequests++;stopAudio();voiceToken=audioToken;
+   speak(b.dataset.phrase,.92,()=>{if(voiceToken===audioToken)voiceToken=null});
+   // A voice request is the user's gesture, never a promise that device audio played.
+   if(hideTimer)clearTimeout(hideTimer);
+   hideTimer=setTimeout(()=>finish(false),pulseMs);
+  });
+  b.addEventListener('blur',()=>{if(active===b&&b.dataset.expired==='yes'){finish(false);arm()}});
+  return b;
+ }
+ const homePrompt=makePrompt('homeRowanSpeech',hero),scenePrompt=makePrompt('sceneRowanSpeech',world);
+ const speechSynthesisBusy=()=>('speechSynthesis' in window)&&speechSynthesis.speaking;
+ function surface(){return intro.hidden?'scene':'home'}
+ function available(which){
+  if(document.hidden||document.documentElement.dataset.boot!=='ready'||!card.hidden||route||guidePausedForMap||!lesson.hidden||!guideMap.hidden||recButton||!lessonAudio.paused||speechSynthesisBusy())return false;
+  if(['profileOverlay','deviceOverlay','photoOverlay'].some(id=>!document.getElementById(id)?.hidden))return false;
+  if(which==='home')return !intro.hidden&&!homeGuide.disabled&&homeGuide.getClientRects().length>0;
+  return !guideButton.hidden&&guideButton.getClientRects().length>0&&window.rowanCanIdle?.()===true;
+ }
+ function clearMotion(){
+  delete homeGuide.dataset.rowanState;delete guideButton.dataset.rowanState;
+  window.rowanAmbient?.(false);
+ }
+ function finish(cancelVoice=true,force=false){
+  clearTimeout(hideTimer);hideTimer=0;clearMotion();
+  if(cancelVoice&&voiceToken!==null&&voiceToken===audioToken)stopAudio();
+  if(cancelVoice)voiceToken=null;
+  if(active){
+   if(!force&&!cancelVoice&&document.activeElement===active){active.dataset.expired='yes';return}
+   active.hidden=true;delete active.dataset.expired;active=null;
+  }
+ }
+ function overlap(a,b,margin=3){return a.left<b.right+margin&&a.right>b.left-margin&&a.top<b.bottom+margin&&a.bottom>b.top-margin}
+ function place(which,b,anchor){
+  const parent=which==='home'?hero:world,r=parent.getBoundingClientRect(),a=anchor.getBoundingClientRect();
+  const exclude=which==='home'?[...hero.querySelectorAll('.trip-copy,.trip-pin')]:[...world.querySelectorAll('.topbar,.dpad,.compass,#sceneTools,#places,#guideCard,#labels .hotspot,#gesture')];
+  const rects=exclude.filter(e=>!e.hidden&&e.getClientRects().length&&getComputedStyle(e).visibility==='visible').map(e=>e.getBoundingClientRect());
+  if(which==='home')b.style.maxWidth=Math.max(80,Math.floor(a.width+7))+'px';
+  const bw=b.offsetWidth,bh=b.offsetHeight;
+  const spots=which==='home'?[[a.right-bw,a.top-bh-5],[a.right-bw,a.top-bh-2],[a.right-bw,a.top-bh-17],[a.left-bw-5,a.top+6]]:[[a.right+6,a.top+(a.height-bh)/2],[a.right+6,a.top+6],[a.left,a.bottom+6]];
+  for(const [x,y] of spots){
+   const box={left:x,right:x+bw,top:y,bottom:y+bh};
+   if(box.left<r.left+4||box.right>r.right-4||box.top<r.top+4||box.bottom>r.bottom-4||rects.some(el=>overlap(box,el)))continue;
+   b.style.left=(x-r.left)+'px';b.style.top=(y-r.top)+'px';return true;
+  }
+  return false;
+ }
+ function show(welcome=false){
+  const which=surface();if(!available(which))return false;
+  finish(true,true);
+  const anchor=which==='home'?homeGuide:guideButton,b=which==='home'?homePrompt:scenePrompt;
+  // Reuse exact existing English recordings; never require system TTS.
+  const phrase=which==='home'?'Welcome to London!':'Hello! Can I help you?';
+  const target=which==='home'?homeGuide:guideButton;
+  if(!motion.matches)anchor.dataset.rowanState=welcome?'hello':'idle';
+  b.dataset.phrase=phrase;b.querySelector('.rowan-companion-words').textContent=phrase;b.setAttribute('aria-label','听 Rowan 说 '+phrase);
+  b.hidden=false;
+  if(!place(which,b,anchor)){b.hidden=true;return false}
+  prefetchLine(phrase);
+  active=b;lastShow[which]=performance.now();shown++;lastSurface=which;
+  if(which==='scene'&&!motion.matches)window.rowanAmbient?.(true);
+  // Target is a real, already actionable control; no click, focus or camera manipulation.
+  target.dataset.rowanState=motion.matches?'still':welcome?'hello':'idle';
+  hideTimer=setTimeout(()=>{finish(false);arm()},pulseMs);
+  return true;
+ }
+ function arm(welcome=false){
+  clearTimeout(timer);timer=0;
+  if(!available(surface())||(active&&document.activeElement===active))return;
+  welcome=welcome||(!welcomed&&surface()==='home');
+  const now=performance.now(),delay=welcome?700:Math.max(100,idleMs-(now-lastAction),cooldownMs-(now-lastShow[surface()]));
+  timer=setTimeout(()=>{
+   timer=0;if(!available(surface()))return;
+   if(welcome)welcomed=true;
+   if(!show(welcome)){lastAction=performance.now();arm();return}
+  },delay);
+ }
+ function onActivity(e){
+  const t=e.target;if(t instanceof Element&&t.closest('.rowan-companion-prompt'))return;
+  const target=t instanceof Element?t.closest('#homeGuide,#guideLaunch,#start'):null,was=available(surface());
+  if(was&&surface()==='home'&&['pointerdown','keydown','click','touchstart','wheel'].includes(e.type))welcomed=true;
+  lastAction=performance.now();finish(true,true);
+  if(target&&was&&!motion.matches){
+   const a=surface()==='home'?homeGuide:guideButton;
+   a.dataset.rowanState='react';clearTimeout(reactTimer);
+   reactTimer=setTimeout(()=>{if(a.dataset.rowanState==='react')delete a.dataset.rowanState},650);
+  }
+  arm();
+ }
+ function onContext(){
+  const which=surface();
+  if(!available(which)){clearTimeout(timer);timer=0;finish(true,true);lastAction=performance.now();lastSurface=which;return}
+  if(which!==lastSurface){finish(true,true);lastSurface=which;lastAction=performance.now();}
+  if(!welcomed&&which==='home'){arm(true);return}
+  if(!active)arm();
+ }
+ for(const ev of ['pointerdown','keydown','wheel','scroll','click','touchstart'])document.addEventListener(ev,onActivity,{capture:true,passive:true});
+ document.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch'&&e.pressure>0)onActivity(e)},{capture:true,passive:true});
+ document.addEventListener('visibilitychange',onContext);
+ window.addEventListener('resize',()=>{if(active){finish(true,true);lastAction=performance.now()}arm()},{passive:true});
+ motion.addEventListener?.('change',()=>{finish(true,true);lastAction=performance.now();arm()});
+ new MutationObserver(onContext).observe(document.documentElement,{attributes:true,attributeFilter:['data-boot']});
+ const ob=new MutationObserver(onContext);for(const e of [intro,lesson,guideMap,card,guideButton,document.querySelector('#profileOverlay'),document.querySelector('#deviceOverlay'),document.querySelector('#photoOverlay')].filter(Boolean))ob.observe(e,{attributes:true,attributeFilter:['hidden']});
+ // Read-only QA signal, no user identifiers, persistence or analytics.
+ window.rowanCompanionStatus=()=>({active:active?.id??null,phrase:active?.dataset.phrase??null,shown,voiceRequests,surface:surface(),motion:!motion.matches,ambient:window.worldDebug?.rowan?.ambient===true,available:available(surface())});
+ onContext();
+})();

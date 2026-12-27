@@ -1,3 +1,7 @@
+## V10.156 · Rowan companion
+
+Brief English hello and idle guidance with existing original fox artwork and a gentle optional 3D cameo at safe authored viewpoints. Real guide buttons retain their action; speech only plays after a user taps the small English prompt. No automatic route, camera, quiz or stamp. Reduced-motion, background, modal and collision guards; see [W3C animation guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions) and [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API).
+
 ## V10.155 · Seven Sisters chalk coast
 
 Refined original coastline with a layered chalk profile, continuous grass and shingle paths, clouded sky and sea shader. Built on Gemini’s geometry research, adapted by Astra to existing WebGL scenes; the low-detail fallback, inland safety barriers, vocabulary, collision and stamp rules are retained. Reference: [Seven Sisters Country Park](https://www.sevensisters.org.uk/nature/habitats-and-landscape/maritime-cliffs/) and [cliff safety](https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/). Illustrative scene, not a surveyed coastal route. Short landscape chalk vocabulary anchor moved clear of other controls.

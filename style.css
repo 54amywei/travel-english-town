@@ -726,3 +726,16 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 
 /* Preserve the original rail task/word markers in very short landscape. */
 #world .hotspot.rail-short-card{width:130px;min-width:130px;max-width:130px;min-height:44px;padding:5px 6px;font-size:11px;line-height:1.1;justify-content:center;text-align:center;white-space:normal}#world .hotspot.rail-short-card>span:first-child{display:none}#world .hotspot.rail-short-card .mini{font-size:10px;line-height:1.1}
+
+/* The prompt only appears in an unobstructed place next to the real guide button. */
+#guideLaunch{display:inline-flex;align-items:center;gap:5px}
+.rowan-mini-face{display:inline-flex;width:23px;height:23px;flex:none;align-items:center;justify-content:center}
+.rowan-mini-face svg{width:100%;height:100%;display:block;transform-origin:center}
+#guideLaunch[data-rowan-state="hello"] .rowan-mini-face svg,#guideLaunch[data-rowan-state="idle"] .rowan-mini-face svg{animation:rowan-companion-head 1.8s ease-in-out 1 both}
+#guideLaunch[data-rowan-state="hello"] .rowan-eyes,#guideLaunch[data-rowan-state="idle"] .rowan-eyes{animation:rowan-companion-blink 3.5s ease-in-out 1 both}
+#guideLaunch[data-rowan-state="react"] .rowan-mini-face{animation:rowan-companion-nod .65s ease-in-out 1 both}
+button.rowan-companion-prompt{position:absolute;z-index:8;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:max-content;min-width:44px;max-width:150px;max-inline-size:150px;padding:7px 11px;line-height:1.18;border-radius:14px;background:#fff8e5;color:#234c41;border:1px solid #d0ac68;box-shadow:0 3px 9px #11393024;font-size:12px;font-weight:700;text-align:left;white-space:normal;overflow-wrap:normal}
+button.rowan-companion-prompt[hidden]{display:none!important}
+button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-offset:2px}
+.rowan-companion-words{min-width:0}
+@media(prefers-reduced-motion:reduce){#guideLaunch .rowan-mini-face,#guideLaunch .rowan-mini-face svg,#guideLaunch .rowan-eyes{animation:none!important;transform:none!important}}

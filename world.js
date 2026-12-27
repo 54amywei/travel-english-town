@@ -2810,6 +2810,7 @@ const hotspotEls=points.map(p=>{let el=document.createElement('button');el.class
 // ROWAN: original field-guide fox, reusable independent 3D mesh.
 // Forest wool, amber fur, linen scarf and study journal; no licensed character assets.
 let guidePose=null, guideGoal=null, guideWalking=false,guideHeading=0,guideGait=0,guideSwing=0,activeGuideFrame=null;
+let ambientRowan=false;
 let guideMeshFaces;
 function makeRowan(){
  const start=faces.length;makingNPC=true;rowanSmooth=true;
@@ -2863,7 +2864,7 @@ function makeRowan(){
  rowanSmooth=false;makingNPC=false;guideMeshFaces=faces.splice(start);
 }
 makeRowan();
-function rowanIdle(){let t=last/1000;const speaking=!!window.rowanSpeaking,blink=(t%4.8);return [Math.sin(t*1.9)*.095+guideSwing*Math.sin(guideGait)*.08,blink<.15?Math.max(.10,Math.abs(blink-.075)/.075):1,speaking?Math.sin(t*4)*.9:0,Math.sin(t*2.2)]}
+function rowanIdle(){if(reducedMotion.matches)return [0,1,0,0];let t=last/1000;const speaking=!!window.rowanSpeaking,blink=(t%4.8);return [Math.sin(t*1.9)*.095+guideSwing*Math.sin(guideGait)*.08,blink<.15?Math.max(.10,Math.abs(blink-.075)/.075):1,speaking?Math.sin(t*4)*.9:0,Math.sin(t*2.2)]}
 function guideTranslation(pose){return [pose.x,guideSwing*.026*Math.abs(Math.sin(guideGait)),pose.z]}
 function guideFrameMode(){return W<650?'portrait':W<951&&H<510?'landscape':'wide'}
 function guideView(point){
@@ -2885,13 +2886,32 @@ function applyGuideView(v,immediate){
  else dest=v.d;
  setZoom(v.zoom);dirty=true;
 }
-window.rowanCamera=(id,point,initial=false)=>{if(clockObservation)exitClockObservation(false);
+window.rowanCamera=(id,point,initial=false)=>{if(ambientRowan)window.rowanHide();if(clockObservation)exitClockObservation(false);
  const v=guideView(point),enter=initial||currentScene!==id;
  if(enter){window.goTo(id);guidePose={...v.goal};}
  activeGuideFrame=point.mobileFrame?{...v,id,point}:null;
  applyGuideView(v,enter||matchMedia('(prefers-reduced-motion: reduce)').matches);
 };
-window.rowanHide=()=>{const visible=!!guidePose;guidePose=null;guideGoal=null;guideWalking=false;activeGuideFrame=null;if(visible)dirty=true;else markerDirty=true};
+window.rowanHide=()=>{ambientRowan=false;const visible=!!guidePose;guidePose=null;guideGoal=null;guideWalking=false;activeGuideFrame=null;if(visible)dirty=true;else markerDirty=true};
+// A brief, independent 3D cameo; never moves the learner's camera or starts a lesson.
+window.rowanAmbient=(show)=>{
+ if(!show){if(ambientRowan)window.rowanHide();return false;}
+ if(ambientRowan)return true;
+ if(guidePose||!started||movementBlocked()||reducedMotion.matches||!isAtOpeningPose()||dest||moving.size||keys.size||pointers.size||!['hiking','landmarks','immigration'].includes(currentScene))return false;
+ const sin=Math.sin(cam.yaw),cos=Math.cos(cam.yaw);
+ const point=(side,forward)=>({x:cam.x+cos*side+sin*forward,z:cam.z+sin*side-cos*forward});
+ const safe=p=>[-.38,0,.38].every(dx=>[-.38,0,.38].every(dz=>canWalk(p.x+dx,p.z+dz)));
+ for(const side of [-1,1]){
+  const distance=currentScene==='hiking'?7.65:4.95;const from=point(side*1.5,distance+.70),to=point(side*1.15,distance);
+  if(!Array.from({length:7},(_,i)=>({x:lerp(from.x,to.x,i/6),z:lerp(from.z,to.z,i/6)})).every(safe))continue;
+  const box=[view([to.x-.60,0,to.z]),view([to.x+.60,2.02,to.z])];
+  if(box.some(v=>v[2]<=.22))continue;
+  const q=box.map(project);if(q.some(v=>v[0]<W*.12||v[0]>W*.88||v[1]<H*.20||v[1]>H*.82))continue;
+  guidePose=from;guideGoal=to;guideHeading=Math.atan2(to.x-from.x,to.z-from.z);guideGait=0;guideSwing=0;ambientRowan=true;dirty=true;return true;
+ }
+ return false;
+};
+window.rowanCanIdle=()=>started&&!movementBlocked()&&!dest&&!keys.size&&!moving.size&&!pointers.size&&(!guideWalking||ambientRowan);
 function moveRowan(dt){if(!guidePose||!guideGoal)return;
  const dx=guideGoal.x-guidePose.x,dz=guideGoal.z-guidePose.z,d=Math.hypot(dx,dz);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2903,6 +2923,7 @@ function moveRowan(dt){if(!guidePose||!guideGoal)return;
 }
 function guideVertex(p,part){let [x,y,z]=p;
  if(part<0&&part>=-4){let pivot=part>=-2?.64:1.14;let a=Math.sin(guideGait)*guideSwing*(part===-1||part===-4?.44:-.44);let q=y-pivot;y=pivot+q*Math.cos(a)-z*Math.sin(a);z=q*Math.sin(a)+z*Math.cos(a);}
+ const anim=rowanIdle();if(part===-5){const a=anim[0],px=x+.27,pz=z+.16;x=Math.cos(a)*px+Math.sin(a)*pz-.27;z=-Math.sin(a)*px+Math.cos(a)*pz-.16;}if(part===-6)y=1.585+(y-1.585)*anim[1];y+=anim[3]*.008*clamp((y-.6)/.9,0,1);
  let co=Math.cos(guideHeading),si=Math.sin(guideHeading);return [x*co+z*si,y,z*co-x*si]
 }
 
@@ -3973,7 +3994,7 @@ window.closeRouteMap=(restoreFocus=false)=>{
  const map=document.querySelector('#mapPanel'),button=document.querySelector('#map');if(!map||map.hidden)return;
  map.hidden=true;window.syncModalFocus();button.setAttribute('aria-expanded','false');if(restoreFocus)button.focus({preventScroll:true});
 };
-window.goTo=(id)=>{if(clockObservation)exitClockObservation(false);clearManualInput();if(!started)begin();currentScene=id;const p=framing(id);rememberOpeningPose(id,p);setZoom(openingPose.zoom);if(Math.abs(cam.x-p[0])>50||isPortrait()||['immigration','baggage','airporttrain'].includes(id)){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottingbook'?'Notting Hill · Travel Books':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':id==='magicplatform'?'King’s Cross · 9¾ 站台':id==='camriver'?'River Cam · Bridge of Sighs':id==='camturing'?'King’s College · Alan Turing':id==='camnewton'?'Trinity College · Newton':id==='poetscorner'?'Westminster Abbey · 诗人角':id==='poetsausten'?'Poets’ Corner · 简·奥斯汀':id==='poetsshakespeare'?'Poets’ Corner · 莎士比亚与文学':id==='artchair'?'National Gallery · 梵高椅子':id==='artsun'?'National Gallery · 向日葵':id==='artmonet'?'National Gallery · 莫奈睡莲池':window.lessons?.[id]?.en)||'Bloomsbury Square';window.closeRouteMap();sceneTools(id);window.syncSceneRail(true);dirty=true};
+window.goTo=(id)=>{if(ambientRowan)window.rowanHide();if(clockObservation)exitClockObservation(false);clearManualInput();if(!started)begin();currentScene=id;const p=framing(id);rememberOpeningPose(id,p);setZoom(openingPose.zoom);if(Math.abs(cam.x-p[0])>50||isPortrait()||['immigration','baggage','airporttrain'].includes(id)){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='nottingbook'?'Notting Hill · Travel Books':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':id==='magicplatform'?'King’s Cross · 9¾ 站台':id==='camriver'?'River Cam · Bridge of Sighs':id==='camturing'?'King’s College · Alan Turing':id==='camnewton'?'Trinity College · Newton':id==='poetscorner'?'Westminster Abbey · 诗人角':id==='poetsausten'?'Poets’ Corner · 简·奥斯汀':id==='poetsshakespeare'?'Poets’ Corner · 莎士比亚与文学':id==='artchair'?'National Gallery · 梵高椅子':id==='artsun'?'National Gallery · 向日葵':id==='artmonet'?'National Gallery · 莫奈睡莲池':window.lessons?.[id]?.en)||'Bloomsbury Square';window.closeRouteMap();sceneTools(id);window.syncSceneRail(true);dirty=true};
 window.magicApproach=()=>{if(currentScene!=='magicplatform')window.goTo('magicplatform');setZoom(1);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=2300;cam.z=4.8;cam.y=1.83;cam.yaw=0;cam.pitch=.035;dest=null;dirty=true;}else{dest={x:2300,z:4.8,yaw:0,pitch:.035,eye:1.83};dirty=true;}};
 document.querySelector('#bookReturn').onclick=()=>window.openLesson('nottingbook');
 function setClockFace(side){if(!clockObservation)return;clockObservation.side=(side+4)%4;const a=clockObservation.side*Math.PI/2;const d=isPortrait()?6.1:5.8;Object.assign(cam,{x:900+d*Math.sin(a),y:ASTRA_CLOCK_Y,z:ASTRA_CLOCK_Z+d*Math.cos(a),yaw:-a,pitch:isPortrait()?.125:.015});dest=null;setZoom(1.03);dirty=true;}
@@ -3994,4 +4015,4 @@ document.querySelector('#photoToLesson').onclick=()=>{document.querySelector('#p
 document.querySelector('#reset').onclick=()=>{if(clockObservation)exitClockObservation(false);clearManualInput();if(!started)begin();currentScene=null;window.closeRouteMap();window.syncSceneRail();document.querySelector('#places').scrollTo({left:0,behavior:'instant'});setZoom(1);sceneTools(null);const square={x:0,z:18,yaw:0,pitch:.035,eye:2.15};if(Math.abs(cam.x)>50){cam.x=square.x;cam.z=square.z;cam.yaw=square.yaw;cam.pitch=square.pitch;cam.y=square.eye;dest=null;}else dest=square;document.querySelector('#locName').textContent='Bloomsbury Square';dirty=true};
 document.querySelector('#map').onclick=()=>{let m=document.querySelector('#mapPanel');if(!m.hidden){window.closeRouteMap(true);return;}m.hidden=false;window.syncModalFocus();document.querySelector('#map').setAttribute('aria-expanded','true');document.querySelector('#closeMap').focus({preventScroll:true});};document.querySelector('#closeMap').onclick=()=>window.closeRouteMap(true);
 window.seekYorkFolklore=()=>{if(currentScene!=='yorkalley')window.goTo('yorkalley');clearManualInput();dest=null;Object.assign(cam,{x:1499.60,y:2.15,z:10.7,yaw:.50,pitch:-.12});setZoom(1);dirty=true;};
-window.worldDebug={cam,faces,points,render,goTo:window.goTo,astraClockRects,astraClockPixels,get rowan(){return guidePose?{...guidePose,walking:guideWalking}:null},get renderer(){return gpu?'WebGL (depth-buffered)':'Canvas perspective fallback'},stats:performanceStats,benchmark,cancelBenchmark,setQuality};
+window.worldDebug={cam,faces,points,render,goTo:window.goTo,astraClockRects,astraClockPixels,get rowan(){return guidePose?{...guidePose,walking:guideWalking,ambient:ambientRowan}:null},get renderer(){return gpu?'WebGL (depth-buffered)':'Canvas perspective fallback'},stats:performanceStats,benchmark,cancelBenchmark,setQuality};
