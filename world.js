@@ -357,7 +357,7 @@ box(13,.018,-10.32,2.15,.075,1.18,'#795448');
 box(13,.094,-10.32,1.91,.018,.96,'#a17d57');
 box(13,.10,-10.29,1.68,.012,.75,'#7e5741');
 for(let i=0;i<5;i++)box(12.32+i*.34,.114,-10.29,.013,.006,.68,'#bd9964');
-// Warm lanterns and genuine luggage silhouette (unchanged walking/interaction bounds).
+// Warm lanterns and luggage silhouette.
 for(let dx of [-1,1]){
  const x=13+dx*1.25;
  box(x,1.84,-11.08,.26,.43,.19,'#6d6147');
@@ -365,14 +365,29 @@ for(let dx of [-1,1]){
  box(x,2.20,-10.99,.32,.08,.23,'#584e39');
  box(x,1.89,-10.89,.025,.30,.025,hotelBrass);
 }
-box(10.36,.1,-8.44,.54,.72,.32,'#5f524b');
-for(let dx of [-.16,.16]){
- box(10.36+dx,.17,-8.25,.055,.61,.033,'#ad8c5e');
- box(10.36+dx,.82,-8.44,.045,.24,.045,'#b4b6a8');
- ball(10.36+dx,.085,-8.44,.085,'#293331')
+// Articulated period-inspired wheeled luggage: framed leather, corner guards,
+// central seam and extended handle, with physical footprints away from the door.
+const lx=10.36,lz=-8.44;
+box(lx,.11,lz,.54,.70,.34,'#6d5240');
+box(lx,.15,lz+.178,.48,.62,.032,'#896a4b');
+box(lx,.15,lz-.178,.48,.62,.032,'#76583f');
+for(const dx of [-.25,.25]){
+ box(lx+dx,.12,lz,.036,.68,.36,'#4f3a30');
+ for(const dz of [-.18,.18])for(const y of [.13,.72])box(lx+dx*.92,y,lz+dz,.082,.075,.035,'#a28a61');
 }
-box(10.36,1.04,-8.44,.36,.045,.06,'#50443f');
-box(10.36,.61,-8.22,.15,.08,.025,'#c4ae7e');
+for(const dx of [-.16,.16]){
+ box(lx+dx,.16,lz+.198,.047,.61,.032,'#a7875a');
+ box(lx+dx,.55,lz+.219,.075,.066,.022,'#c3a77b');
+ box(lx+dx,.81,lz,.043,.25,.043,'#b4b6a8');
+ for(const dz of [-.12,.12])ball(lx+dx,.085,lz+dz,.078,'#293331');
+}
+box(lx,.805,lz,.53,.027,.345,'#4f3b30');
+box(lx,1.04,lz,.36,.055,.065,'#50443f');
+box(lx,.61,lz+.209,.12,.075,.026,'#d6bd93');
+shadow(lx,lz,.34,.23);shadow(11.4,-8.4,.38,.27);
+// Receptionist and luggage should stop the visitor, not block the central entrance.
+obstacles.push([11.06,11.74,-8.68,-8.12],[10.06,10.66,-8.66,-8.22]);
+for(const x of [11.22,14.78])obstacles.push([x-.08,x+.08,-10.02,-9.86]);
 // street name, traffic bollards, bins, flower planters
 box(5.2,0,-6.5,.11,2.85,.11,'#40514b');plaque(5.2,2.41,-6.5,1.8,.42,'#f0e6d2','GREAT RUSSELL ST',.14,'#334842');
 for(let x=-17;x<=17;x+=5){for(let z of [13.8]){cyl(x,0,z,.11,.92,'#42564d',10,.09);ball(x,.96,z,.13,'#42564d');}}
