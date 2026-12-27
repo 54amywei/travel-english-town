@@ -598,3 +598,7 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 ### V10.151 Heathrow baggage reclaim detail
 - Original static, rounded inclined baggage conveyor with separately modeled rubber slats, brushed-metal side panels, kick plate and five unbranded cases with handles, wheels and blank tags. Retains the practice belt sign, existing vocabulary and baggage lesson, conservative collision footprint and luggage trolley. No live allocation, actual terminal reconstruction or simulated pickup claim.
 - Official references: [Heathrow baggage reclaim](https://www.heathrow.com/arrivals/baggage-reclaim), [Heathrow lost baggage](https://www.heathrow.com/at-the-airport/security-and-baggage/Lost-baggage) and [BEUMER generic reclaim carousel design](https://www.beumergroup.com/products-systems/baggage-handling-technology/crisclaim-baggage-carousels/). No imported textures or models.
+
+
+## V10.159 · Rowan’s reading corner
+- The Round Reading Room has an optional ten-minute visible-page timer. Start, pause, resume or end on demand. Background, page departure, collapse or a suspended timer pause the session; leaving the lesson removes the timer. No extra formal stamp or external audio/asset. The existing Rowan illustration is reused; only the count of completed timer sessions is stored locally, not verified reading activity or personal data. Design reference: [MDN Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API).

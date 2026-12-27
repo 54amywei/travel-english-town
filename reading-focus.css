@@ -1,0 +1,24 @@
+/* Optional reading-room corner, inherits existing lesson button styles. */
+.rowan-focus{margin:12px 0;border:1px solid #c5b89a;border-radius:14px;background:#fff9e9;color:#263c43;overflow:hidden}
+.rowan-focus summary{cursor:pointer;min-height:44px;padding:10px 13px;line-height:1.4;list-style:none}
+.rowan-focus summary strong,.rowan-focus summary small,.rowan-focus .focus-kicker{display:block;overflow-wrap:anywhere}
+.rowan-focus .focus-kicker{font-size:10px;letter-spacing:.12em;color:#58634c}
+.rowan-focus summary strong{font-size:15px}
+.rowan-focus summary small,.rowan-focus .focus-note,.rowan-focus .focus-history{color:#4a5e56;font-size:12px}
+.rowan-focus .focus-content{padding:0 14px 12px;font-size:13px;line-height:1.6}
+.rowan-focus .focus-quote{color:#2b594d;font-weight:700;margin:4px 0}
+.rowan-focus .focus-clock{font-size:clamp(32px,9vw,48px);font-variant-numeric:tabular-nums;letter-spacing:.04em;text-align:center;color:#263c43}
+.rowan-focus .focus-actions{display:flex;flex-wrap:wrap;gap:8px}
+.rowan-focus .focus-actions button{flex:1 1 130px;min-height:44px}
+.rowan-focus .focus-actions button[hidden]{display:none}
+.rowan-focus .focus-status{min-height:2.8em;margin:8px 0;color:#2b594d}
+.rowan-focus .focus-history,.rowan-focus .focus-note{margin:4px 0}
+
+.rowan-focus summary::-webkit-details-marker{display:none}
+.rowan-focus .focus-head{display:flex;align-items:center;gap:11px}
+.rowan-focus .focus-avatar{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:50%;background:#e7ead7;overflow:hidden}
+.rowan-focus .focus-avatar[hidden]{display:none}
+.rowan-focus .focus-rowan{display:block;width:43px;height:43px}
+.rowan-focus .focus-title{flex:1;min-width:0}
+.rowan-focus .focus-chevron{width:9px;height:9px;flex:0 0 9px;border-right:2px solid #58634c;border-bottom:2px solid #58634c;transform:rotate(45deg);margin-right:4px}
+.rowan-focus[open] .focus-chevron{transform:rotate(225deg)}
