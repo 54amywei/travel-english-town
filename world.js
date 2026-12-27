@@ -844,7 +844,7 @@ obstacles.push([501.66,502.34,-1.25,-.77]);
 
 lamp(495,3);person(502,-1,'#386052','#ca976e','waiter');spot('restaurant',500,3.0,-3.8,'🍽️','York tavern','约克魔法小巷用餐');spot('wand',507,3.1,-3.8,'','wand','魔杖',true);
 // Cambridge river, college silhouette and punt with pole.
-district(600,'#88a36c');box(600,.01,-1,13,.025,37,'#558d8b');for(let z=-17;z<=17;z+=2.5)box(600+(z%3)*1.3,.045,z,3.8,.009,.075,'#96b4a0');
+district(600,'#88a36c');box(600,.01,-1,13,.025,37,'#558d8b');
 for(let x of [591.5,608.5])box(x,0,-15,6,1.2,3,'#b4a78b');for(let x of [592,608]){box(x,1.2,-15,6,7,4,'#bdac8a');roof(x,8.2,-15,6.3,4.4,2,'#6b6a57');for(let d of [-1,1]){box(x+d*1.3,3,-12.9,.75,2.15,.04,'#536a6b');cyl(x+d*2.5,8,-14.9,.2,1.9,'#a08e6a',8,.04)}}
 for(let x of [589,611])for(let z of [-10,0,10])tree(x,z,1.1);
 // Original Cambridge punt, informed by the flat-bottomed, long wooden hulls
@@ -1449,7 +1449,28 @@ for(let i=0;i<25;i++){let a=Math.PI*i/25,b=Math.PI*(i+1)/25;let ox=600,oy=.12;fo
 }
 
 box(600,5.55,-13,13,.21,2.8,'#a99e87');for(let x of [593,597,603,607])cyl(x,5.7,-11.8,.18,.84,'#baa78b',8,.045)
-box(588,0,-9,7.9,7.8,10,'#917d69');for(let z=-12;z<-5;z+=2.1)for(let yy of [2,4.6])box(592,yy,z,.05,1.53,1.04,'#536268');
+// River-facing college wing: warm brick and pale stone dressed openings.
+// Original interpretive details, no claim about the actual window count.
+box(588,0,-9,7.9,7.8,10,'#9b806a');
+for(const f of faces.slice(-5,-1))f.materialOverride=1;
+function camBankWindow(x,d,z,y,w,h,pointed){
+ const stone='#c8b799',light='#e1cbab',shadowTone='#4f5f60',glazing='#66878b';
+ const P=(u,v,o=.08)=>[x+d*o,y+v,z+u];
+ const loop=(W,H)=>pointed?[[-W/2,0],[W/2,0],[W/2,H*.63],[W*.33,H*.82],[0,H],[-W*.33,H*.82],[-W/2,H*.63]]:[[-W/2,0],[W/2,0],[W/2,H],[-W/2,H]];
+ const outer=loop(w+.20,h+.16),inside=loop(w-.025,h-.025);
+ face(outer.map(q=>P(q[0],q[1]-.08,.022)),stone);
+ face(inside.map(q=>P(q[0],q[1]+.015,.049)),shadowTone);
+ const glass=loop(w-.20,h-.19);
+ face(glass.map(q=>P(q[0],q[1]+.075,.062)),glazing);
+ // Pale mullion and transom, deep sill and short shadowed drip moulding.
+ box(x+d*.09,y+.055,z,.08,h-.10,.065,light);
+ box(x+d*.095,y+h*.49,z,.085,.065,w-.13,light);
+ box(x+d*.115,y-.145,z,.27,.12,w+.28,stone);
+ box(x+d*.16,y-.115,z,.32,.035,w+.30,light);
+ if(!pointed)box(x+d*.095,y+h+.035,z,.18,.11,w+.26,stone);
+}
+for(let z=-12.4;z<-5;z+=2.25)for(let yy of [1.65,4.35])camBankWindow(591.95,1,z,yy,1.16,1.80,yy>3);
+for(let y of [.44,3.75,7.42])box(592.02,y,-9,.20,.13,9.94,'#c2ad8c');
 for(let z of [-11,-8,-5]){box(588,7.8,z,1.2,2.3,1.25,'#795f51');box(588,10.08,z,1.4,.18,1.45,'#b09d80')}
 spot('camriver',600,6.2,-11,'🏰','Bridge of Sighs','叹息桥 · 康河探索');spot('cambridgecollege',588,4.6,-4,'🍎','College walk','学院与苹果树');
 // Trinity Great Gate / apple tree as separate walkable educational model.
@@ -3178,15 +3199,81 @@ for(let x=593.6;x<607;x+=.85){box(x,5.74,-11.63,.43,.36,.24,'#c3b69d');box(x,5.6
 for(let x of [593.4,606.6]){box(x,0,-12.6,1.0,3.48,3.2,'#b6a68d');box(x,3.28,-12.6,1.17,.22,3.35,'#cec0a4')}
 // Low riverbank brick and greenery, stepped frontage on the right bank.
 for(let k=0;k<23;k++){const z=-16+k*1.42;for(let x of [593.12,606.88]){box(x,.02,z,.35,.27,1.34,k%3?'#817b60':'#9d9075');box(x,.29,z,.46,.10,1.4,'#a9a184')}}
-box(611,0,-9,7.1,7.3,8.4,'#96755e');roof(611,7.3,-9,7.5,8.8,1.6,'#635b51');
+box(611,0,-9,7.1,7.3,8.4,'#a28d72');
+for(const f of faces.slice(-5,-1))f.materialOverride=1;
+roof(611,7.3,-9,7.5,8.8,1.6,'#635b51');
+for(let z=-12.0;z<-5.5;z+=2.15)for(let yy of [1.35,3.85])camBankWindow(607.45,-1,z,yy,1.17,1.88,true);
+for(let y of [.50,3.42,6.88])box(607.39,y,-9,.21,.12,8.28,'#d0ba97');
+// Restrained corner quoins, high enough not to interfere with learning.
+for(let y=.8;y<6.9;y+=.49)box(607.39,y,-4.94,.14,.23,.44,'#c5b295');
 for(let x of [608.7,611,613.3]){for(let yy of [1.2,3.8]){gothicWindow(x,yy,-4.74,1.20,1.7,'#cfbe9d','#485c5c');box(x,yy-.12,-4.62,1.42,.12,.24,'#c2ad8c')}}
 for(let y of [.65,3.45,6.8])box(611,y,-4.66,7.14,.11,.19,'#c7b392');
 for(let x of [609,613]){box(x,8.05,-9,.78,1.45,.9,'#876850');box(x,9.50,-9,.98,.18,1.1,'#b9aa8c')}
-for(let k=0;k<38;k++){let x=594+(k*3.171)%12,z=-10+(k*2.39)%27;box(x,.069,z,.25+(k%5)*.23,.01,.06,k%3?'#93b3a5':'#426e71')}
+
 // A stationary educational punt: flat bottom and flared bow. Seated viewpoint starts just behind its bow.
 box(600,.012,-20.7,13,.025,4.5,'#558d8b');
 box(600,.010,-29,13,.024,13.4,'#568b89');
-for(let x of [591,609])for(let z of [-20,-28,-34]){tree(x,z,1.5);box(x,.01,z,3.6,.1,6.3,'#8c9b70')}
+// Replace only these six decorative, distant bank trees with lighter rounded
+// crowns and exposed trunks. Keep the original positions and bank pads.
+function camGroveTree(x,z,k){
+ const h=3.9*k;
+ cyl(x,.12,z,.13*k,2.48*k,'#705f48',8,.074*k);
+ jointTube([x,1.66*k,z],[x-.56*k,2.77*k,z+.12*k],.069*k,.026*k,'#6d6149',6);
+ jointTube([x,1.85*k,z],[x+.58*k,2.87*k,z-.16*k],.060*k,.022*k,'#6d6149',6);
+ rowanSmooth=true;
+ ellipsoid(x-.51*k,h*.83,z+.19*k,1.20*k,1.19*k,.99*k,'#5c784d',9,4);
+ ellipsoid(x+.56*k,h*.88,z-.18*k,1.17*k,1.34*k,1.02*k,'#718756',9,4);
+ ellipsoid(x+.12*k,h*.99,z+.10*k,1.10*k,.98*k,1.06*k,'#819760',8,4);
+ rowanSmooth=false;
+}
+for(let x of [591,609])for(let z of [-20,-28,-34]){camGroveTree(x,z,1.35);box(x,.01,z,3.6,.1,6.3,'#8c9b70')}
+// Original static river colour study: softened green reflection beside the
+// stone banks and cool sky tint down the central channel. No real-time
+// reflection pass, added textures, or geographic navigation claim.
+{
+ const x0=593.36,x1=606.64,z0=-35.5,z1=24.0,NX=6,NZ=17;
+ function tint(x,z){
+  const u=Math.abs(x-600)/6.64,edge=Math.pow(u,2.6);
+  const soft=.5+.5*Math.cos(z*.92+x*.71),under=Math.exp(-((z+12.7)**2)/14);
+  return [79+12*soft-13*edge-16*under,127+11*soft-14*edge-17*under,128+9*soft-25*edge-16*under].map(v=>Math.max(0,Math.min(255,v)));
+ }
+ for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){
+  const x=x0+(x1-x0)*i/NX,X=x0+(x1-x0)*(i+1)/NX,z=z0+(z1-z0)*j/NZ,Z=z0+(z1-z0)*(j+1)/NZ;
+  const pts=[[x,.082,Z],[X,.082,Z],[X,.082,z],[x,.082,z]],rgb=pts.map(q=>tint(q[0],q[2]));
+  face(pts,'rgb('+[0,1,2].map(k=>Math.round(rgb.reduce((n,a)=>n+a[k],0)/4)).join(',')+')');
+  const f=faces[faces.length-1];f.vertexColours=rgb.map(q=>q.map(v=>v/255).concat(1));f.materialOverride=0;
+ }
+ for(let i=0;i<44;i++){
+  let z=-34.8+(i*2.913)%58.2,x=594.25+(i*5.073)%11.5,w=.40+(i%7)*.24;
+  if(x-w/2<593.4||x+w/2>606.6)continue;
+  let c=i%5===0?'#99b3a6':i%3===0?'#507f7e':'#81a39a',y=.086;
+  face([[x-w/2,y,z],[x+w*.37,y,z-.020],[x+w/2,y,z+.022],[x-w*.32,y,z+.036]],c);
+ }
+ // A gently receding scenic bend, behind the original bridge. This is
+ // merely the distant study view; the interactive observation lane is unchanged.
+ const sections=[[-35.5,600],[-41.0,600.6],[-47.0,603.0],[-53.0,607.0],[-59.0,611.0]];
+ for(let i=0;i<sections.length-1;i++){
+  let [z,c]=sections[i],[Z,C]=sections[i+1];
+  face([[c-6.64,.082,z],[c+6.64,.082,z],[C+6.64,.082,Z],[C-6.64,.082,Z]],'#608c89');
+  for(let d of [-1,1]){
+   let a=c+d*6.64,b=C+d*6.64,A=c+d*18.5,B=C+d*15.8;
+   face([[a,.09,z],[A,.12,z],[B,.12,Z],[b,.09,Z]],'#81966b');
+   face([[a,.09,z],[b,.09,Z],[b+d*.55,.11,Z],[a+d*.55,.11,z]],'#637d56');
+   // A low, continuous distant hedge follows the dry bank, never the water.
+   let h=.58+(i%2)*.16,g=.62+((i+1)%2)*.17;
+   face([[a+d*.70,.11,z],[b+d*.70,.11,Z],[b+d*.70,g,Z],[a+d*.70,h,z]],'#607d55');
+   face([[a+d*.70,h,z],[b+d*.70,g,Z],[b+d*1.48,g-.08,Z],[a+d*1.48,h-.08,z]],'#7b9165');
+  }
+ }
+ // Low-cost distant trees, silhouettes interleave along the banks. Avoid
+ // blocking the water or recreating a particular historic garden.
+ for(const [x,z,k] of [[591.5,-38,1.05],[609,-39,.9],[593,-42,.9],[611.5,-45,.85],[595.3,-48,1.02],[598.7,-53,.86],[601.5,-57,.98]]){
+  const h=4.4*k;
+  cyl(x,.12,z,.105*k,h*.62,'#665f48',7,.075*k);
+  ellipsoid(x-.37*k,h*.68,z+.17*k,1.67*k,1.30*k,1.24*k,'#5a7351',8,4);
+  ellipsoid(x+.64*k,h*.79,z-.29*k,1.44*k,1.42*k,1.32*k,'#72865c',8,4);
+ }
+}
 const puntCx=600,puntZ=6.3;
 box(puntCx,.14,puntZ,1.7,.20,4.4,'#886544');
 box(puntCx,.34,puntZ,1.46,.08,4.0,'#c5a776');
@@ -4798,7 +4885,7 @@ function lens(){F=(isPortrait()?Math.min(H*.84,W*1.42):Math.min(H*.89,W*.90))*zo
 let qualityMode='auto',renderScale=1,renderSamples=[],frameProbe=null,slowFrames=0,frameCount=0,autoIdleSince=null;
 function cancelBenchmark(){if(!frameProbe)return false;const b=frameProbe;frameProbe=null;b.resolve(null);return true;}
 function frameMode(){return isPortrait()?'portrait':W<951&&H<510?'compact-landscape':'wide'}
-function defaultSceneZoom(id){return id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.78:id==='museum'&&!isPortrait()?1.24:!isPortrait()&&W<951&&H<510&&['landmarks','towerbridge'].includes(id)?.83:1}
+function defaultSceneZoom(id){return id==='camriver'&&isPortrait()?.84:id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.78:id==='museum'&&!isPortrait()?1.24:!isPortrait()&&W<951&&H<510&&['landmarks','towerbridge'].includes(id)?.83:1}
 function rememberOpeningPose(id,p){openingPose={id,mode:frameMode(),x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4],zoom:defaultSceneZoom(id)}}
 function isAtOpeningPose(){
  const p=openingPose;if(!p||p.id!==currentScene||Math.abs(zoom-p.zoom)>.001)return false;
