@@ -533,3 +533,6 @@ Refine the original red telephone kiosk with recessed window margins, eight cros
 
 ### V10.140 US West future destination
 - Reserve a compact US West textbook exploration entry and independent, explicitly upcoming preview. No new formal lessons, stamps or official trip claims. UK and NZ links and existing progress remain independent.
+
+### V10.141 optional discovery postcard
+- Original fountain word hotspot gains a voluntary sentence and creative souvenir card from the current 3D view; no extra official stamp, no automatic speech scoring, no separate personal-data storage.
