@@ -610,3 +610,8 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 ## V10.161 · National Gallery gilded frame
 - Original mineral-blue gallery palette and genuinely hollow, fluted gold frame with mitre accents and beaded slip around the existing abstract Turner study. Reference: [National Gallery’s frame catalogue](https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire/) and [Room 34](https://www.nationalgallery.org.uk/visiting/floorplans/level-2/room-34). Not a survey or reproduction; no reference imagery imported. Restored the existing painting word hotspot in safe compact-landscape positions without covering formal tasks or controls; independent art observation room and stamps unchanged.
+
+## V10.162 · York Minster west-front study
+
+- Refined the existing York study scene with original pointed arches, a Great West Window stone heart motif, recessed timber door and paired tower openings. Existing market route, anchors and progress remain intact. The model is interpretive, not a measured survey.
+- Architectural reference: https://yorkminster.org/discover/stories/story/creating-one-of-the-kingdoms-greatest-churches/

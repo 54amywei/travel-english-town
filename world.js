@@ -2010,24 +2010,55 @@ spot('hiking',1900,4.8,-7,'🌊','Seven Sisters','白崖与海峡');spot('chalk'
 
 // York city micro-scene: Shambles Market and distant Gothic Minster skyline.
 district(2000,'#aaa493');cobbles(2000,-13,22,40,['#b5aa98','#a99e8d','#c5baa9','#918f83']);
-const minsterStone='#b9b3a3',minsterTrim='#d4cbb7',minsterShade='#938d82';
-// The Minster is an original architectural interpretation, not an exact survey.
-box(2000,0,-18,16.8,7.5,10,minsterStone);roof(2000,7.5,-18,16.9,10.4,3.7,'#66675e');
-for(let x of [1993,2007]){
- box(x,0,-14,4.35,12.3,4.5,minsterStone);
- for(let y of [2.1,6.0,9.0,11.5])box(x,y,-14,4.57,.23,4.62,minsterTrim);
- for(let y of [3.1,7.9])gothicWindow(x,y,-11.70,2.05,3.8,minsterTrim,'#485657');
- for(let dx of [-1.65,1.65]){box(x+dx,0,-11.54,.30,11.8,.30,minsterShade);box(x+dx,1.2,-11.32,.46,.5,.35,minsterTrim);box(x+dx,11.9,-14,.45,1.6,.42,minsterStone);cyl(x+dx,13.5,-14,.25,1.2,minsterTrim,6,.02);}
- for(let dx of [-1.72,1.72])for(let zz of [-16,-12.0]){box(x+dx,11.9,zz,.6,.61,.62,minsterShade);cyl(x+dx,12.51,zz,.27,2.0,minsterStone,6,.07);cyl(x+dx,14.4,zz,.16,.75,minsterTrim,6,.02);}
- for(let dx=-1.6;dx<1.6;dx+=.46){box(x+dx,12.18,-11.84,.18,.47,.2,minsterTrim);box(x+dx,6.3,-11.54,.12,.47,.09,minsterShade);}
+const minsterStone='#c5bda8',minsterTrim='#e2d7bd',minsterShade='#a69a85';
+// Original west-front study: pointed arches and the Heart of Yorkshire's stone tracery.
+// Keep the existing city footprint, wayfinding, lessons and open walking aisle.
+{
+ const X=2000,Z=-11.47,stone=minsterStone,trim=minsterTrim,shadow='#817969',glass='#394b50',oak='#443a31';
+ function arch(cx,y,z,w,h,shade,fill,detail=true){
+  const shoulder=y+h*.62,half=w/2;
+  function curve(sign,d=0){let pts=[[cx+sign*(half+d),y-d,z],[cx+sign*(half+d),shoulder,z]];for(let j=1,n=w>=2.8?12:6;j<=n;j++){const t=j/n;pts.push([cx+sign*(half+d)*(1-Math.pow(t,1.65)),shoulder+(y+h+d-shoulder)*t,z]);}return pts}
+  const l=curve(-1),r=curve(1),outer=[...l,...r.slice(0,-1).reverse()];
+  const centre=[cx,y+h*.36,z];for(let j=0;j<outer.length;j++)face([centre,outer[j],outer[(j+1)%outer.length]],fill);
+  for(let side of [-1,1]){const i=curve(side),o=curve(side,.13);for(let j=0;j<i.length-1;j++){
+   const q=i[j],p=i[j+1],u=o[j],v=o[j+1];face([[q[0],q[1],z+.07],[p[0],p[1],z+.07],[v[0],v[1],z+.13],[u[0],u[1],z+.13]],shade);
+   if(w>=2.8)ribbon([q[0],q[1],z+.12],[p[0],p[1],z+.12],.065,shadow);
+   if(w>=2.8)face([[q[0],q[1],z],[p[0],p[1],z],[p[0],p[1],z+.07],[q[0],q[1],z+.07]],shadow);
+  }}
+  if(detail){for(let k=-1;k<=1;k++)box(cx+k*w*.24,y+.055,z+.09,.055,h*.61,.07,shade);for(let j=1;j<5;j++)box(cx,y+j*h*.12,z+.08,w*.94,.027,.025,'#726e63');}
+ }
+ box(X,0,-18,16.8,7.5,10,stone);roof(X,7.5,-18,16.9,10.4,3.7,'#696c65');
+ for(let x of [1993,2007]){
+  box(x,0,-14,4.35,12.3,4.5,stone);
+  for(let y of [2.1,6.0,9.0,11.5]){box(x,y,-14,4.57,.20,4.62,trim);box(x,y+.19,-14,4.46,.055,4.55,shadow);}
+  for(let y of [3.05,7.93]){arch(x-.60,y,-11.70,.85,3.35,trim,glass,false);arch(x+.60,y,-11.70,.85,3.35,trim,glass,false);for(let a=.32;a<2.10;a+=.26)box(x,y+a,-11.60,1.99,.072,.08,'#71695b');}
+  arch(x,.42,-11.68,1.95,2.55,trim,oak,false);
+  for(let dx of [-1.65,1.65]){box(x+dx,0,-11.54,.33,11.8,.48,minsterShade);box(x+dx,1.2,-11.32,.54,.5,.44,trim);box(x+dx,11.9,-14,.47,1.6,.42,stone);cyl(x+dx,13.5,-14,.25,1.2,trim,6,.02);}
+  for(let dx of [-1.72,1.72])for(let zz of [-16,-12.0]){box(x+dx,11.9,zz,.6,.61,.62,shadow);cyl(x+dx,12.51,zz,.27,2.0,stone,6,.07);cyl(x+dx,14.4,zz,.16,.75,trim,6,.02);}
+  for(let dx=-1.6;dx<1.6;dx+=.46){box(x+dx,12.18,-11.84,.18,.47,.2,trim);box(x+dx,6.3,-11.54,.12,.47,.09,shadow);}
+ }
+ box(X,0,-12.2,9.65,10.4,1.2,stone);face([[X-4.8,10.4,Z],[X+4.8,10.4,Z],[X,12.05,Z]],trim);
+ // Deep recessed door and nested stone mouldings.
+ arch(X,.48,Z+.02,3.50,3.55,trim,oak,false);arch(X,.51,Z+.23,2.85,3.03,'#cbbb9f',oak,false);
+ box(X,.55,Z+.35,.13,2.15,.10,shadow);for(let d of [-1,1]){for(let h of [.85,1.50]){box(X+d*.67,h,Z+.36,.89,.075,.08,'#77624a');}ball(X+d*.26,1.65,Z+.43,.06,'#b9a16b');}
+ box(X,4.13,Z+.18,8.95,.24,.36,shadow);box(X,4.36,Z+.18,9.05,.19,.36,trim);
+ // Great West Window: large pointed silhouette, colourful restrained glazed panels, real stonework heart.
+ arch(X,4.69,Z+.07,4.50,5.72,trim,'#3c5158',false);
+ for(let k=-3;k<=3;k++){
+  const u=X+k*.57;for(let row=0;row<5;row++){let y=4.77+row*.55;box(u,y,Z+.12,.48,.48,.035,['#405564','#646e71','#7c6c65','#53696c','#666779'][((k+3)*3+row*2)%5]);}
+  if(k<3)box(u+.285,4.75,Z+.19,.095,2.88,.115,trim);
+ }
+ for(let j=1;j<=5;j++)box(X,4.75+j*.55,Z+.20,4.06,.046,.07,'#9a907e');
+ function trace(points,width,col,z=Z+.26){for(let j=0;j<points.length-1;j++)ribbon([X+points[j][0],points[j][1],z],[X+points[j+1][0],points[j+1][1],z],width,col)}
+ const heart=[];for(let j=0;j<=48;j++){const t=j*2*Math.PI/48;heart.push([1.30*Math.pow(Math.sin(t),3),8.56+(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*.085]);}
+ trace(heart,.17,shadow);trace(heart,.103,trim,Z+.30);
+ for(let d of [-1,1]){trace([[d*2.02,7.51],[d*1.47,8.14],[d*1.36,8.7],[d*1.0,9.42],[0,10.23]],.13,trim);trace([[d*.57,7.48],[d*.45,7.81],[d*.34,7.94]],.11,trim);trace([[d*1.68,7.48],[d*1.55,8.10],[d*1.19,8.42]],.10,trim);}
+ // Flanking tall sculpted bays, buttresses and carved string course.
+ for(let d of [-1,1]){let x=X+3.76*d;arch(x,.75,Z+.05,1.13,2.8,trim,oak,false);arch(x,5.03,Z+.05,1.12,4.2,trim,glass,false);
+  for(let dx of [-.73,.73]){box(x+dx,.35,Z+.24,.21,9.78,.28,shadow);box(x+dx,.35,Z+.39,.13,9.78,.16,trim);box(x+dx,9.85,Z+.33,.33,.34,.33,trim);cyl(x+dx,10.15,Z+.33,.18,.8,trim,6,.015);}
+ }
+ for(let j=-8;j<=8;j++){const xx=X+j*.49;box(xx,4.40,Z+.42,.23,.11,.23,trim);}
 }
-box(2000,0,-12.2,9.65,8.7,1.2,minsterStone);
-face([[1995.2,8.7,-11.53],[2004.8,8.7,-11.53],[2000,11.1,-11.53]],minsterTrim);
-gothicWindow(2000,1.25,-11.37,3.75,5.9,minsterTrim,'#364849');
-for(let x of [1998.9,2000,2001.1])box(x,1.4,-11.28,.12,4.2,.12,minsterTrim);
-for(let y of [2.8,4.2])box(2000,y,-11.26,3.35,.10,.09,'#ac9d85');
-for(let d of [-1,1]){let x=2000+3.8*d;gothicWindow(x,2.8,-11.38,1.15,3.2,minsterTrim,'#48585a');box(x,0,-11.2,.18,8.1,.20,minsterShade);}
-for(let j=0;j<32;j++){let a=j*2*Math.PI/32,b=(j+1)*2*Math.PI/32,R=1.18,r=.98;face([[2000+R*Math.cos(a),8.0+R*Math.sin(a),-11.32],[2000+R*Math.cos(b),8.0+R*Math.sin(b),-11.32],[2000+r*Math.cos(b),8.0+r*Math.sin(b),-11.32],[2000+r*Math.cos(a),8.0+r*Math.sin(a),-11.32]],minsterTrim);ribbon([2000,8,-11.28],[2000+r*Math.cos(a),8+r*Math.sin(a),-11.28],.035,'#a89c86');}
 box(2000,0,-11.06,20,.22,1.25,'#9f9988');box(2000,.22,-11.28,19,.24,1.1,minsterTrim);
 for(let x of [1980,1986,2014,2020]){building(x,-13,6,6,6.6+(Math.abs(x)%4)*.55,'#92705f','#394b42','#d2c2a6','#525954');}
 for(let x of [1985,2014])tree(x,-6,.81);
