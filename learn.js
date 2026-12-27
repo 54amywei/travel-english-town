@@ -450,18 +450,29 @@ function openYorkFolklore(accessible=false){
 window.openWord=(p)=>{
  if(p.id==='folklore-horseshoe'){openYorkFolklore(false);return;}
  stopAudio();clearRecord();current=null;showLessonSheet();
- // The short gate marker is "tap in"; the existing original bilingual vocabulary
- // and pre-recorded audio are the paired "tap in / tap out" term. Show the exact
- // spoken phrase on opening the sheet rather than playing a mismatched recording.
- const gatePair=p.id==='tap'&&p.english==='tap in';
- const displayText=gatePair?'tap in / tap out':p.english,displayZh=gatePair?'刷卡进站／出站':p.zh;
+ // Existing scene markers stay unchanged. Where our recorded vocabulary is
+ // a core word or a contextual question, show the recording's exact spoken
+ // words and translation as the heading; retain the original marker visibly.
+ const paired={
+  'tap|tap in':['tap in / tap out','刷卡进站／出站',''],
+  'christmas|a magic wand':['wand','魔杖','核心词'],
+  'tower-bridge|high-level walkway':['walkway','步道、走道','核心词'],
+  'statue|detective statue':['Where is the Sherlock Holmes statue?','请问福尔摩斯雕像在哪里？','实用问句'],
+  'menu|sandwich menu':['Could I see the menu?','请问我可以看看菜单吗？','实用问句'],
+  'carousel|baggage carousel':['Where is the baggage carousel?','请问行李转盘在哪里？','实用问句'],
+  'chalk|chalk cliffs':['white chalk cliffs','白色白垩岩悬崖','完整词组']
+ };
+ const candidate=paired[p.id+'|'+p.english],variant=candidate&&clipPath(candidate[0])?candidate:null;
+ const displayText=variant?variant[0]:p.english,displayZh=variant?variant[1]:p.zh;
  const lower=displayText.toLowerCase(),audioText=clipPath(displayText)?displayText:clipPath(lower)?lower:displayText;
  const file=clipPath(audioText),pack=audioCatalog().packed?.[file],hasRecorded=Boolean(file);
  document.querySelector('#lessonTag').textContent='街区词汇 · STREET WORD';document.querySelector('#lessonTitle').textContent=displayText;
- body.innerHTML='<div class="bubble">'+displayZh+'</div><div class="speakrow"><button class="primary" id="wordAudio">'+(hasRecorded?'🔊 听英式发音':'🔊 设备朗读')+'</button><button class="secondary" id="wordSlow">慢速听</button></div><p id="audioStatus" class="audio-status" role="status" aria-live="polite"></p><p class="muted">'+(hasRecorded?'内置英式词汇音频。跟读一次，再回到街上探索。':'此词暂无内置录音，设备朗读优先英式语音，实际发音取决于设备。也可直接阅读和跟读。')+'</p><button class="primary" id="wordClose">继续漫游</button>';
+ const spokenLabel=variant&&variant[2]?'🔊 听所示词句':'🔊 听英式发音';
+ body.innerHTML='<div class="bubble">'+displayZh+'</div>'+(variant&&variant[2]?'<p class="muted" id="wordContext"></p>':'')+'<div class="speakrow"><button class="primary" id="wordAudio">'+(hasRecorded?spokenLabel:'🔊 设备朗读')+'</button><button class="secondary" id="wordSlow">慢速听</button></div><p id="audioStatus" class="audio-status" role="status" aria-live="polite"></p><p class="muted">'+(hasRecorded?'内置英式音频。跟读上方所示词句，再回到场景中探索。':'此词暂无内置录音。可点击设备朗读（发音取决于本机语音），或直接阅读和跟读。')+'</p><button class="primary" id="wordClose">继续漫游</button>';
+ if(variant&&variant[2])body.querySelector('#wordContext').textContent='场景词：'+p.english+' · '+p.zh+'。本页范读：'+variant[2]+'（标题所示）。';
  const normal=body.querySelector('#wordAudio'),slow=body.querySelector('#wordSlow'),status=body.querySelector('#audioStatus');
  const active=()=>normal.isConnected&&!lesson.hidden&&body.contains(status);
- function ready(){if(active()){normal.disabled=false;slow.disabled=false;normal.textContent='🔊 听英式发音';audioState('内置英式音频已就绪 · 点击播放');}}
+ function ready(){if(active()){normal.disabled=false;slow.disabled=false;normal.textContent=spokenLabel;audioState('内置英式音频已就绪 · 点击播放');}}
  function retry(){if(!active())return;normal.disabled=false;slow.disabled=true;normal.textContent='重试加载';audioState('音频暂未就绪 · 可重试或继续漫游');}
  function prepare(){
   if(!active())return;
@@ -475,14 +486,20 @@ window.openWord=(p)=>{
  if(p.id==='fountain')mountFountainDiscovery();
  body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
  if(hasRecorded&&!window.earthAudioData?.[file])prepare();
- else{audioState(hasRecorded?'内置英式音频已就绪 · 点击播放':'设备朗读 · 此词暂无内置录音');listen(audioText);}
+ else if(hasRecorded){audioState('内置英式音频已就绪 · 点击播放');listen(audioText);}
+ else{
+  // Avoid automatically raising a system-voice failure when a learner only
+  // wants to read the word. Explicit normal/slow buttons remain available.
+  audioState('此词暂无内置录音 · 可点击设备朗读');
+  if(!('speechSynthesis'in window)){normal.disabled=true;slow.disabled=true;audioState('此词暂无内置录音 · 本机朗读不可用，可直接阅读');}
+ }
 }
 
 // Optional creative quest only for the existing fountain word hotspot. Does not change
 // formal stamps, the two textbook check-ins, progress storage, backups, or uploads.
 function mountFountainDiscovery(){
  const card=document.createElement('section');card.className='checkin-card postcard-studio';card.id='fountainDiscovery';
- card.innerHTML='<small class="memory-label">FREE EXPLORE · DISCOVERY 01</small><h3>发现广场喷泉 · 我的探索明信片</h3><p>先观察水池、喷水和周围的环境，用自己的一句话描述。</p><div class="bubble"><b>I can see a fountain in the square.</b><p>我能看到广场上有一座喷泉。</p></div><button type="button" class="secondary full" id="fountainPhrase">🔊 听完整句</button><button type="button" class="primary full" id="fountainSpoken" aria-controls="fountainStudio" aria-expanded="false">我已开口 · 开始创作 →</button><section id="fountainStudio" hidden><div class="postcard-writing"><label for="fountainMessage">用自己的英语写明信片</label><p id="fountainHint" class="muted">观察提示：water（水）、basin（水池）、trees（树木）。任选一个细节写进你的句子。</p><textarea id="fountainMessage" maxlength="100" rows="3" spellcheck="true" aria-describedby="fountainHint" placeholder="I can see …"></textarea><details id="fountainExamples" style="margin:8px 0"><summary>需要一点英语灵感？</summary><p>句子开头：I can see … / The water … / There are …</p><p>参考：The water falls into the basin.（水流入池中。）试着换成自己观察到的细节。</p></details><small>不写真实姓名、地址或联系方式。只在本页生成，不上传。</small></div><button type="button" class="primary full" id="fountainGenerate">预览我的发现明信片</button><div id="fountainOutput" aria-live="polite"></div><button type="button" class="secondary full" id="fountainReturn">返回广场 · 继续发现</button></section><p class="muted">自由探索彩蛋；自评开口，不是自动发音评分，不计英国正式印章或原地标打卡。</p>';
+ card.innerHTML='<small class="memory-label">FREE EXPLORE · DISCOVERY 01</small><h3>发现广场喷泉 · 我的探索明信片</h3><p>先观察水池、喷水和周围的环境，用自己的一句话描述。</p><div class="bubble"><b>I can see a fountain in the square.</b><p>我能看到广场上有一座喷泉。</p></div><button type="button" class="secondary full" id="fountainPhrase">🔊 '+(clipPath('I can see a fountain in the square.')?'听完整句':'设备朗读完整句')+'</button><button type="button" class="primary full" id="fountainSpoken" aria-controls="fountainStudio" aria-expanded="false">我已开口 · 开始创作 →</button><section id="fountainStudio" hidden><div class="postcard-writing"><label for="fountainMessage">用自己的英语写明信片</label><p id="fountainHint" class="muted">观察提示：water（水）、basin（水池）、trees（树木）。任选一个细节写进你的句子。</p><textarea id="fountainMessage" maxlength="100" rows="3" spellcheck="true" aria-describedby="fountainHint" placeholder="I can see …"></textarea><details id="fountainExamples" style="margin:8px 0"><summary>需要一点英语灵感？</summary><p>句子开头：I can see … / The water … / There are …</p><p>参考：The water falls into the basin.（水流入池中。）试着换成自己观察到的细节。</p></details><small>不写真实姓名、地址或联系方式。只在本页生成，不上传。</small></div><button type="button" class="primary full" id="fountainGenerate">预览我的发现明信片</button><div id="fountainOutput" aria-live="polite"></div><button type="button" class="secondary full" id="fountainReturn">返回广场 · 继续发现</button></section><p class="muted">自由探索彩蛋；自评开口，不是自动发音评分，不计英国正式印章或原地标打卡。</p>';
  // Leave the original continue control visible before this extra section.
  body.append(card);
  const studio=card.querySelector('#fountainStudio'),spoken=card.querySelector('#fountainSpoken'),field=card.querySelector('#fountainMessage'),generate=card.querySelector('#fountainGenerate'),out=card.querySelector('#fountainOutput');
