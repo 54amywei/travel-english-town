@@ -1655,21 +1655,50 @@ for(let x of [1790,1794,1798]){
  person(x,-9,'#304d69','#c29b70','security');
 }
 for(let x of [1787,1791,1795,1799]){for(let z of [-2,1,4])cyl(x,0,z,.07,1.03,'#667e84',10);for(let z of [-2,1])box(x,1.02,z+1.5,.08,.045,3,'#527e9a')}
-box(1809,0,-1,9,.61,4.7,'#748185');box(1809,.62,-1,8.7,.09,4.45,'#41535b');box(1809,.73,-1,4.4,.13,2.0,'#b9c6c5');
-for(let i=0;i<5;i++){let x=1805.6+i*1.68,z=-2.65,h=[.69,.59,.78,.63,.71][i],c=['#3c6973','#b45142','#96764e','#414e69','#527658'][i];
- box(x,.74,z,.67,h,.38,c);box(x,.74+h-.055,z+.195,.63,.032,.023,'#b7b6a5');
- for(let a of [-.19,0,.19])box(x+a,.85,z+.202,.022,h-.19,.025,'#303e45');
- box(x,.74+h,z,.27,.075,.12,'#283c46');
- for(let a of [-.23,.23])box(x+a,.71,z,.13,.11,.21,'#283c46');
+// Original, static inclined luggage carousel with rounded ends, separate steel skirt
+// and charcoal tread slats. Generic airport teaching model; no live baggage allocation.
+function baggageBelt(){
+ const cx=1809,cz=-1;
+ function ring(hx,hz,r){
+  const result=[];
+  for(let c=0;c<4;c++){
+   let start=c*Math.PI/2,ex=c===0||c===3?hx-r:-hx+r,ez=c<2?hz-r:-hz+r;
+   const arc=Array.from({length:7},(_,i)=>[ex+r*Math.cos(start+i*Math.PI/12),ez+r*Math.sin(start+i*Math.PI/12)]);
+   result.push(...arc);
+   let next=(c+1)%4,nx=next===0||next===3?hx-r:-hx+r,nz=next<2?hz-r:-hz+r,end=[nx+r*Math.cos(start+Math.PI/2),nz+r*Math.sin(start+Math.PI/2)],p=arc.at(-1),n=c%2===0?19:8;
+   for(let i=1;i<=n;i++)result.push([lerp(p[0],end[0],i/(n+1)),lerp(p[1],end[1],i/(n+1))]);
+  }return result;
+ }
+ const lower=ring(4.45,2.31,.56),outer=ring(4.50,2.35,.60),inner=ring(3.38,1.02,.52),island=ring(3.29,.94,.46);
+ const pt=(q,y)=>[cx+q[0],y,cz+q[1]],tone=['#3e474a','#465053','#394347','#485155'];
+ for(let i=0;i<outer.length;i++){
+  let j=(i+1)%outer.length,lo=lower[i],L=lower[j],O=outer[i],P=outer[j],I=inner[i],J=inner[j],p=island[i],q=island[j];
+  face([pt(lo,.05),pt(L,.05),pt(L,.15),pt(lo,.15)],'#303739');
+  face([pt(lo,.15),pt(L,.15),pt(P,.55),pt(O,.55)],shade('#8f9da0',.86+.10*Math.cos(i*.4)));
+  face([pt(O,.55),pt(P,.55),pt(P,.65),pt(O,.65)],'#b8c5c5');
+  let u=[lerp(O[0],P[0],.04),lerp(O[1],P[1],.04)],v=[lerp(O[0],P[0],.96),lerp(O[1],P[1],.96)],f=[lerp(I[0],J[0],.04),lerp(I[1],J[1],.04)],g=[lerp(I[0],J[0],.96),lerp(I[1],J[1],.96)];
+  face([pt(O,.65),pt(P,.65),pt(J,.90),pt(I,.90)],'#283137');
+  face([pt(u,.659),pt(v,.659),pt(g,.909),pt(f,.909)],tone[i%4]);
+  face([pt(I,.90),pt(J,.90),pt(q,.95),pt(p,.95)],'#aab7b8');
+  face([pt(p,.95),pt(q,.95),[cx,.95,cz]],'#77898e');
+ }
 }
-for(let x=1805.05;x<1813;x+=.18)box(x,.708,.91,.032,.018,.35,'#63737b');
-box(1809,.60,1.34,8.8,.065,.10,'#a0afa9');
+baggageBelt();
+// Front and rear belt bags, deliberately unbranded; wheel, seam, handle and blank luggage tag.
+function beltBag(x,z,h,col,rot=0){
+ const y=.79,part=(u,v,w,W,H,D,c)=>box(x+u*Math.cos(rot)-w*Math.sin(rot),y+v,z+u*Math.sin(rot)+w*Math.cos(rot),W,H,D,c,rot);
+ part(0,.02,0,.66,h,.34,col);part(0,.055,0,.70,h-.07,.29,col);part(0,h-.025,0,.65,.045,.32,shade(col,.85));
+ for(let u of [-.21,0,.21])part(u,.13,.18,.023,h-.23,.018,shade(col,.75));
+ part(0,.09,.175,.61,.033,.020,'#a3b2ab');
+ for(let u of [-.12,.12])part(u,h-.008,0,.04,.09,.055,'#292f31');
+ part(0,h+.08,0,.28,.043,.065,'#3d4546');
+ for(let u of [-.24,.24])part(u,0,.02,.105,.09,.20,'#283438');
+ part(.20,h-.10,.205,.11,.15,.023,'#d3bf8c');
+}
+beltBag(1806.80,.64,.60,'#3e7380',-.06);beltBag(1809.15,.62,.72,'#9d5147',.06);beltBag(1811.45,.62,.57,'#526857',-.06);
+beltBag(1807.85,-2.68,.65,'#77704c',.08);beltBag(1810.50,-2.66,.73,'#464e70',-.04);
 box(1809,3.16,-3.62,5.65,.065,.14,'#8296a0');
-// A readable, terminal-neutral carousel: slatted belt edges and a suspended
-// information board. The number is a practice belt, not a live allocation.
-for(let x=1804.75;x<1813.3;x+=.18){
- for(let z of [-3.14,1.12])box(x,.71,z,.025,.032,.27,'#77898e');
-}
+// Retain the readable practice belt display; belt number is not a real-time allocation.
 box(1809,3.18,-3.62,5.65,.92,.14,'#344957');
 for(let x of [1806.52,1811.48])box(x,4.10,-3.62,.065,3.48,.065,'#758992');
 frontSign(1809,3.75,-3.53,'BAGGAGE RECLAIM',.34,'#f4de98');
