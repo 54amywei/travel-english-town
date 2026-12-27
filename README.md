@@ -553,3 +553,6 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 ### V10.146 King's Cross luggage trolley detail
 - Original unbranded rounded-edge leather suitcases with piped lid joins, buckles, straps, brass corners, arched handles and blank luggage tag; existing trolley, colliders and optional ask/walk/photo learning flow unchanged.
 - Reference for real-world stationary photo trolley: https://www.kingscross.co.uk/harry-potters-platform-9-34 ; station context: https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/
+
+### V10.147 Cambridge punt hull and interior
+- Refine the two existing original River Cam punts: flat-bottomed wood hull, squared sloping ends, open interior, planked floor, cushioned benches, platforms and timber ribs. Keep existing positions, safe bank and landing collision, lesson and 26-stamp rules. References: https://www.visitcambridge.org/2022/01/31/unique-cambridge/ and https://www.scudamores.com/history-of-punting (reference only; no third-party assets).

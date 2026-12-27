@@ -569,7 +569,59 @@ lamp(495,3);person(502,-1,'#386052','#ca976e','waiter');spot('restaurant',500,3.
 district(600,'#88a36c');box(600,.01,-1,13,.025,37,'#558d8b');for(let z=-17;z<=17;z+=2.5)box(600+(z%3)*1.3,.045,z,3.8,.009,.075,'#96b4a0');
 for(let x of [591.5,608.5])box(x,0,-15,6,1.2,3,'#b4a78b');for(let x of [592,608]){box(x,1.2,-15,6,7,4,'#bdac8a');roof(x,8.2,-15,6.3,4.4,2,'#6b6a57');for(let d of [-1,1]){box(x+d*1.3,3,-12.9,.75,2.15,.04,'#536a6b');cyl(x+d*2.5,8,-14.9,.2,1.9,'#a08e6a',8,.04)}}
 for(let x of [589,611])for(let z of [-10,0,10])tree(x,z,1.1);
-for(let pos of [[598,1],[603,-6]]){let [x,z]=pos;box(x,.08,z,2.0,.3,6.2,'#8a623b',.14);box(x,.38,z,1.72,.08,5.6,'#c1a279',.14);for(let zz of [-1.8,.25,2])box(x,.45,z+zz,1.66,.17,.38,'#a47a4a',.14);}
+// Original Cambridge punt, informed by the flat-bottomed, long wooden hulls
+// used on the Cam. Broad squared ends and open interior, rather than a solid
+// floating box. Fixed moored positions and the existing bank safety geometry
+// are unchanged. No operator livery or third-party assets.
+function timberPunt(x,z){
+ const a=.14,co=Math.cos(a),si=Math.sin(a);
+ const V=([u,y,v])=>[x+u*co-v*si,y,z+u*si+v*co];
+ const quad=(p,c)=>face(p.map(V),c);
+ const part=(u,y,v,W,H,D,c)=>{const P=V([u,y,v]);box(P[0],P[1],P[2],W,H,D,c,a)};
+ const stations=[-3.10,-2.73,-2.48,2.48,2.73,3.10];
+ const outerTop=[.79,.98,1.02,1.02,.98,.79],outerBottom=[.68,.80,.88,.88,.80,.68];
+ const low=[.27,.12,.085,.085,.12,.27],top=.53,inner=.12;
+ for(let i=0;i<stations.length-1;i++){
+  const A=stations[i],B=stations[i+1];
+  for(const side of [-1,1]){
+   const u=side*outerBottom[i],v=side*outerBottom[i+1],U=side*outerTop[i],W=side*outerTop[i+1];
+   const uI=U-side*inner,vI=W-side*inner;
+   const midA=(u+U)/2,midB=(v+W)/2;
+   quad([[u,low[i],A],[v,low[i+1],B],[midB,.34,B],[midA,.34,A]],'#81532f');
+   quad([[midA,.34,A],[midB,.34,B],[W,top,B],[U,top,A]],'#a6713e');
+   quad([[U,top,A],[W,top,B],[vI,top,B],[uI,top,A]],'#d5ab70');
+   quad([[uI,top,A],[vI,top,B],[vI*.94,.23,B],[uI*.94,.23,A]],'#9d784a');
+   // Slim hand-polished top edging and dark undercut, continuity at each station.
+   quad([[U,.51,A],[W,.51,B],[W,.535,B],[U,.535,A]],'#6e442b');
+  }
+  quad([[-outerBottom[i],low[i],A],[outerBottom[i],low[i],A],[outerBottom[i+1],low[i+1],B],[-outerBottom[i+1],low[i+1],B]],'#6f4d32');
+ }
+ for(const d of [-1,1]){
+  const j=d<0?0:5,b=stations[j],u=outerTop[j],v=outerBottom[j];
+  quad([[-v,low[j],b],[v,low[j],b],[u,top,b],[-u,top,b]],'#936237');
+  quad([[-u,top,b],[u,top,b],[u*.94,top,b-d*.1],[-u*.94,top,b-d*.1]],'#d1a56d');
+ }
+ // Warm wood floor, laid longitudinally; slight colour variation and fine seams.
+ for(let i=0;i<7;i++)part((i-3)*.23,.19,0,.218,.052,4.95,['#be9764','#cda777','#b88d60','#b89165'][i%4]);
+ // Cushioned passenger benches and low back rails; platforms at the squared ends.
+ for(let v of [-1.70,.12,1.72]){
+  part(0,.275,v,1.73,.105,.39,'#8c613e');
+  for(const u of [-.64,.64])part(u,.23,v,.095,.18,.26,'#76502f');
+  part(0,.385,v,1.49,.085,.35,'#596d58');
+  part(0,.386,v+.22,1.63,.15,.075,'#bc925c');
+ }
+ for(let v of [-2.70,2.70]){
+  part(0,.36,v,1.47,.15,.50,'#bc915b');
+  for(let i=0;i<5;i++)part((i-2)*.28,.514,v,.255,.02,.46,i%2?'#cda575':'#c39a65');
+  part(-.48,.54,v,.18,.035,.07,'#b7a77f');part(.48,.54,v,.18,.035,.07,'#b7a77f');
+ }
+ // Hand-cut shallow ribs and small fasteners on the visible interior.
+ for(let side of [-1,1])for(let v of [-2.2,-1.25,-.45,.85,2.2]){
+  part(side*.80,.24,v,.055,.23,.08,'#725332');
+  part(side*.91,.53,v,.040,.012,.05,'#d6ba88');
+ }
+}
+for(const [x,z] of [[598,1],[603,-6]])timberPunt(x,z);
 person(598,3,'#476a69','#d6a878','guide');box(599,.3,3,.07,4.7,.07,'#c9aa75');plaque(608,1.45,8,4.6,.8,'#38594d','CAMBRIDGE PUNTING',.23);
 // Original illustrative landing and continuous walking bank, inspired by the
 // city's designated punt stations. This is a learning space, not a map.
