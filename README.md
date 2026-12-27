@@ -1,3 +1,7 @@
+## V10.154 · London café tableware
+
+原创杯碟、杯足、内唇、弧形镂空杯把、咖啡奶泡与茶、茶匙、饼干小盘和餐巾。参考 [UK Tea & Infusions Association 的杯碟茶饮搭配](https://tea.co.uk/news/article/lets-celebrate-the-great-british-tea-break-on-national-tea-day) 与 [Specialty Coffee Association 的陶瓷杯碟材料及形态参考](https://new.sca.coffee/entries/notneutral)，仅使用原创几何，保持原有教学、碰撞和学习入口。
+
 ## V10.153 · King’s Cross intercity carriage detail
 
 原创静态、无品牌城际车厢：圆弧银灰车顶、深色窗框与玻璃高光、闭合车门、车厢字母、转向架与车轮。仍为压缩比例的研学场景，未模拟真实车次、发车或开关门。参考 [LNER 城际列车特征及乘车服务](https://next.lner.co.uk/our-trains/) 与 [LNER 车厢示意及车门说明](https://www.lner.co.uk/globalassets/_page-structure/azuma-content/azuma-seat-maps_pdf.pdf)。已有课内对话、车站安全区域和发车屏不变。

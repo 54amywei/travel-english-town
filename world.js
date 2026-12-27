@@ -370,8 +370,59 @@ for(let x=-6.4;x<=6.5;x+=1.6){
 }
 for(let xx=-6.6;xx<7;xx+=.62)box(xx,6.39,-13.43,.30,.17,.18,'#f1e5cd');
 // cafe terrace: coffee cups, table settings, upholstered chairs, menu board and striped awning
+// Original café tableware: tapered foot, recessed saucer, glazed bowl with an inner lip,
+// curved open handle, coffee/tea surface, spoon and biscuit plate. No copied brand or texture.
+function cafeRing(x,z,r0,y0,r1,y1,col,n=18){
+ for(let i=0;i<n;i++){
+  const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;
+  const p=(r,y,t)=>[x+r*Math.cos(t),y,z+r*Math.sin(t)];
+  face([p(r0,y0,a),p(r0,y0,b),p(r1,y1,b),p(r1,y1,a)],shade(col,.88+.12*Math.cos(a+1)));
+ }
+}
+function cafeCup(x,z,d,coffee){
+ const y=1.031,glaze=coffee?'#f6ebd3':'#d7e0d4',rim=coffee?'#fff9e9':'#f3f1e5';
+ // Recessed saucer and narrow accent.
+ cafeRing(x,z,.078,y,.150,y+.018,glaze);cafeRing(x,z,.150,y+.018,.158,y+.027,rim);
+ cafeRing(x,z,.158,y+.027,.136,y+.031,'#af9978');cafeRing(x,z,.136,y+.031,.075,y+.012,glaze);
+ cyl(x,y+.009,z,.077,.005,glaze,18);
+ cafeRing(x,z,.059,y+.016,.059,y+.033,'#b9afa0');cafeRing(x,z,.059,y+.033,.082,y+.060,glaze);
+ cafeRing(x,z,.082,y+.060,.104,y+.133,glaze);cafeRing(x,z,.104,y+.133,.108,y+.145,rim);
+ cafeRing(x,z,.108,y+.145,.095,y+.144,rim);cafeRing(x,z,.095,y+.144,.086,y+.117,'#c8bb9e');
+ cyl(x,y+.114,z,.087,.003,coffee?'#925b34':'#a76d3d',18);
+ if(coffee){
+  // Small original milk-foam leaf, contrasting with the espresso.
+  for(let j=0;j<5;j++){
+   let t=.038-j*.015,r=.021*(1-j*.09);
+   face([[x,y+.118,z+t+.014],[x-r,y+.118,z+t],[x,y+.118,z+t-.011],[x+r,y+.118,z+t]],'#ebd4a8');
+  }
+ }
+ // Swept oval handle with a visible open centre, on the outside of the cup.
+ const centre=x+d*.105,cy=y+.087;
+ for(let i=0;i<12;i++){
+  const t0=-Math.PI/2+i*Math.PI/12,t1=-Math.PI/2+(i+1)*Math.PI/12;
+  const v=(t,k)=>[centre+d*(.064+.012*Math.cos(k))*Math.cos(t),cy+(.052+.012*Math.cos(k))*Math.sin(t),z+.013*Math.sin(k)];
+  for(let j=0;j<6;j++){
+   let a=j*Math.PI/3,b=(j+1)*Math.PI/3;
+   face([v(t0,a),v(t1,a),v(t1,b),v(t0,b)],shade(glaze,.82+.17*Math.sin(a+.7)));
+  }
+ }
+ // A tiny spoon rests across the saucer, clear of handle and cup.
+ box(x-d*.109,y+.035,z+.061,.018,.01,.135,'#9ca39e',d*.18);
+ cyl(x-d*.109,y+.043,z+.12,.029,.006,'#aab5b0',10,.026);
+}
 for(let x of [-15.4,-10.8]){
- for(let d of [-1,1]){cyl(x+d*.27,1.035,-8.58,.115,.018,'#ece4d1',12);cyl(x+d*.27,1.055,-8.58,.074,.13,'#f2e7cc',10,.088);cyl(x+d*.27,1.187,-8.58,.075,.006,'#87603d',10);}
+ cafeCup(x-.27,-8.53,-1,true);cafeCup(x+.27,-8.53,1,false);
+ // Biscuit plate and linen napkin on the far side of the parasol pole.
+ cafeRing(x,-9.02,.08,1.031,.19,1.047,'#e8ddd1');
+ cafeRing(x,-9.02,.19,1.047,.17,1.058,'#f6ecd8');
+ cyl(x,1.042,-9.02,.172,.006,'#e7d8bc',20);
+ for(let d of [-1,1]){
+  const bx=x+d*.072,bz=-9.02+d*.032;
+  cyl(bx,1.048,bz,.064,.025,'#926039',12,.061);cyl(bx,1.073,bz,.061,.01,'#d5a05b',12,.055);
+  for(let k=0;k<4;k++){let a=k*Math.PI/2;cyl(bx+.025*Math.cos(a),1.083,bz+.025*Math.sin(a),.005,.002,'#795138',5);}
+ }
+ box(x+.40,1.031,-8.94,.17,.012,.19,'#eee6d9',-.18);
+ box(x+.40,1.043,-8.94,.012,.005,.19,'#c5b8a0',-.18);
 }
 for(let i=0;i<9;i++){let x=-16.45+i*.83;face([[x,2.97,-11.02],[x+.83,2.97,-11.02],[x+.83,2.63,-9.28],[x,2.63,-9.28]],i%2?'#eddbba':'#637c5a');box(x+.41,2.45,-9.29,.81,.18,.06,i%2?'#eddbba':'#637c5a');}
 box(-16,0,-8.02,.72,.065,.54,'#6a5845');box(-16,.06,-8.02,.65,1.02,.11,'#594836');plaque(-16,.27,-7.94,.53,.69,'#293e35','MENU',.13);
