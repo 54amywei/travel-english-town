@@ -762,3 +762,16 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 #world.town-focus .hotspot[aria-label="Reading Room guide 阅览室向导"]>span:last-child{
  min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal;
 }
+
+/* Wide Windsor labels used to paint English words outside their cards.
+   Leave the previously tested compact/short-landscape algorithm intact. */
+@media(min-width:951px) and (min-height:511px){
+ #world.coastal-focus .hotspot[aria-label="Christmas Broadcast 女王圣诞致辞"],
+ #world.coastal-focus .hotspot[aria-label="St George’s Chapel 圣乔治礼拜堂"]{
+  white-space:normal;min-height:44px;line-height:1.15;
+ }
+ #world.coastal-focus .hotspot[aria-label="Christmas Broadcast 女王圣诞致辞"]>span:last-child,
+ #world.coastal-focus .hotspot[aria-label="St George’s Chapel 圣乔治礼拜堂"]>span:last-child{
+  min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal;
+ }
+}

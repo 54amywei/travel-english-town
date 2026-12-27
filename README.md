@@ -631,3 +631,8 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 - Original interpretive circular library: continuous walnut shelf joinery, varied abstract book spines, individual radial writing desks, green enamel lamps, open books and compact tucked chairs. A warm quiet learning environment, not a measured reconstruction or a promise of real visitor access.
 - Chair collision matches the local tangible footprint, with preserved between-desk paths, lesson/audio, existing ten-minute Rowan reading timer and the independent 26-stamp completion gate. Long Reading Room labels wrap without clipping. No new media, external assets, or data collection.
 - Reference: https://www.britishmuseum.org/sites/default/files/2022-03/Greek_Revival_simplicity_and_splendour_large_print_guide.pdf#page=7 and https://www.britishmuseum.org/sites/default/files/2019-10/british-museum-building-development-framework-May-2014.pdf#page=7
+
+## V10.166 · Windsor chapel architecture
+
+- Original interpretive Perpendicular Gothic chapel with broader curved pointed windows, stone tracery, muted decorative glazing, stepped buttresses, pinnacles and parapet, stone joints, a dressed gate and proportionate mounted courtyard plaques. Existing learning anchors and collision unchanged. Correct long desktop Windsor labels without changing tested short-screen marker placement. This is not a measured reconstruction or a reconstruction of royal interiors. No new media or dependencies.
+- References: https://www.rct.uk/visit/windsor-castle/highlights-of-windsor-castle and https://www.stgeorges-windsor.org/news/maurice-and-shelagh-bond-memorial-lecture-2025/ and https://www.stgeorges-windsor.org/image_of_the_month/the-architects-regret/

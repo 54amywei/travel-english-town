@@ -2553,13 +2553,35 @@ for(let x=1498.06;x<=1501.95;x+=3.84){for(let z of [-9,-3,3,9]){box(x,2.67,z,.11
 district(2200,'#b4af9b');cobbles(2200,-2,22,43,['#b9b1a4','#c3baa9','#a59f93','#d0c4af']);
 const wStone='#9f9d8f',wTrim='#c7bdaa',wDark='#59666c';
 function windsorBattlement(x,y,z,w){box(x,y,z,w,.26,.65,wTrim);for(let off=-w/2+.42;off<w/2;off+=1.30)box(x+off,y+.26,z,.69,.72,.66,wStone);}
-function windsorWall(x,z,w,h){box(x,0,z,w,h,1.8,wStone);box(x,h-.3,z,w+.16,.28,2.0,wTrim);windsorBattlement(x,h,z+.65,w);for(let y=.45;y<h-.4;y+=.55){box(x,y,z+.91,w,.036,.045,'#827f74');for(let xx=x-w/2+.55+(Math.round(y*100)%2)*.44;xx<x+w/2;xx+=1.12)box(xx,y,z+.93,.044,.51,.024,'#88857a');}}
+function windsorWall(x,z,w,h){box(x,0,z,w,h,1.8,wStone);box(x,h-.3,z,w+.16,.28,2.0,wTrim);windsorBattlement(x,h,z+.65,w);
+ // Mortar seams are shallow, flat inlaid strips rather than thousands of
+ // little five-sided solids. Keep the masonry pattern and reduce triangles.
+ const zz=z+.914;
+ for(let y=.45;y<h-.4;y+=.55){
+  face([[x-w/2,y,zz],[x+w/2,y,zz],[x+w/2,y+.036,zz],[x-w/2,y+.036,zz]],'#827f74');
+  for(let xx=x-w/2+.55+(Math.round(y*100)%2)*.44;xx<x+w/2;xx+=1.12)face([[xx-.022,y+.037,zz],[xx+.022,y+.037,zz],[xx+.022,y+.548,zz],[xx-.022,y+.548,zz]],'#88857a');
+ }
+}
 windsorWall(2187,-8.6,15,5.8);windsorWall(2211,-8.6,17,5.8);
 for(let xx of [2180,2220]){cyl(xx,0,-8.5,1.6,7.6,wStone,20);cyl(xx,7.3,-8.5,1.76,.32,wTrim,20);for(let k=0;k<10;k++){let a=k*Math.PI/5;box(xx+1.43*Math.cos(a),7.62,-8.5+1.43*Math.sin(a),.59,.72,.48,wStone,-a+Math.PI/2);}}
 // Central gateway and wall returns at the foot of the Round Tower.
 for(let x of [2197.25,2202.75]){box(x,0,-7.4,1.66,4.85,1.65,wStone);box(x,4.75,-7.4,1.84,.28,1.83,wTrim);box(x,5.03,-6.8,1.15,.63,.65,wStone)}
 box(2200,3.78,-7.4,6.4,.86,1.66,wStone);box(2200,4.62,-7.4,6.55,.24,1.82,wTrim);
 for(let k=0;k<14;k++){const a=Math.PI*k/14,b=Math.PI*(k+1)/14,r=1.38,R=1.70,y=2.18;face([[2200+r*Math.cos(a),y+r*Math.sin(a),-6.51],[2200+R*Math.cos(a),y+R*Math.sin(a),-6.51],[2200+R*Math.cos(b),y+R*Math.sin(b),-6.51],[2200+r*Math.cos(b),y+r*Math.sin(b),-6.51]],wTrim)}
+// A recessed oak gate with the old semicircular outline, dressed voussoirs
+// and simple forged straps. Remains a visual element, not an open path.
+{
+ const zz=-6.60,y0=2.18,rad=1.35,outline=[[2198.65,.07,zz],[2201.35,.07,zz]];
+ for(let k=0;k<=16;k++){let a=k*Math.PI/16;outline.push([2200+rad*Math.cos(a),y0+rad*Math.sin(a),zz])}
+ face(outline,'#51483e');
+ for(let i=-6;i<=6;i++){const dx=i*.198,h=y0+Math.sqrt(Math.max(0,rad*rad-dx*dx))-.12;
+  box(2200+dx,.11,zz+.017,.024,h-.11,.025,'#342f2a');
+ }
+ for(const y of [.72,1.82])box(2200,y,zz+.035,2.56,.105,.045,'#676b62');
+ for(let k=0;k<14;k++){let a=(k+.5)*Math.PI/14,xx=2200+1.61*Math.cos(a),yy=y0+1.61*Math.sin(a);
+  ribbon([xx-.075*Math.cos(a),yy-.075*Math.sin(a),-6.493],[xx+.075*Math.cos(a),yy+.075*Math.sin(a),-6.493],.025,'#9f937e');
+ }
+}
 const tx=2200,tz=-12.5;
 cyl(tx,0,tz,7.2,1.4,'#707c53',36,5.65);cyl(tx,1.4,tz,5.6,.58,'#7e846d',36,5.15);
 cyl(tx,1.98,tz,5.0,9.1,wStone,48,4.72);
@@ -2571,18 +2593,127 @@ for(let k=0;k<24;k++){let a=k*Math.PI/12;box(tx+4.84*Math.cos(a),11.58,tz+4.84*M
 cyl(tx,11.5,tz,.085,2.8,'#b1a58d',12);
 // Neutral burgundy pennant (not a replica royal standard or claim about the sovereign's presence).
 face([[tx,14.1,tz],[tx+2.25,14.1,tz],[tx+1.84,13.45,tz],[tx+2.25,12.94,tz],[tx,12.94,tz]],'#7a3940');
-// Gothic chapel interpretation with stone buttresses, tall pointed windows, slate roof and parapet.
-box(2212,0,-3.8,12.8,6.7,6.8,'#acaa99');roof(2212,6.65,-3.8,13,7.15,2.05,'#535f65');
-for(let x of [2207.7,2210.5,2213.4,2216.3]){gothicWindow(x,1.4,-.33,1.36,4.23,'#d4c9b6','#435969');box(x,3.32,-.285,.66,.058,.055,'#9fa992');box(x,.9,-.18,1.6,.15,.4,wTrim)}
-for(let x of [2206,2209.2,2212,2215.1,2218]){box(x,0,-.10,.42,4.8,.9,wStone);box(x,4.8,-.27,.31,1.0,.54,wTrim);cyl(x,5.82,-.27,.23,.72,wStone,8,.025)}
-for(let x of [2206.2,2217.8]){box(x,0,-.75,1.45,7.65,1.4,wStone);box(x,7.6,-.75,1.65,.27,1.65,wTrim);for(let off of [-.53,.53]){box(x+off,7.86,-.08,.35,.61,.35,wStone);cyl(x+off,8.47,-.08,.16,.62,wTrim,7,.025)}}
-box(2212,0,-.03,1.5,2.70,.12,'#5d5245');gothicWindow(2212,1.3,.02,.96,1.35,wTrim,'#4e5f67');
+// St George's Chapel, an original interpretation of English Perpendicular
+// Gothic: broad four-centred window heads, vertical stone tracery, carved
+// parapet and stepped buttresses. The existing chapel footprint is retained.
+const chapelStone='#b5aa95',chapelLight='#d3c3a7',chapelDark='#8c897c',glazing=['#405465','#496269','#655c50','#46596c'];
+box(2212,0,-3.8,12.8,6.7,6.8,chapelStone);roof(2212,6.65,-3.8,13,7.15,2.05,'#59666c');
+// Thin courses behind the projection of the glass and the dressed pilasters.
+for(let row=0;row<11;row++){
+ const y=.48+row*.53;
+ face([[2205.63,y,-.386],[2218.37,y,-.386],[2218.37,y+.022,-.386],[2205.63,y+.022,-.386]],'#918b7b');
+ for(let x=2205.8+(row%2)*.39;x<2218.2;x+=.81)face([[x-.012,y-.49,-.381],[x+.012,y-.49,-.381],[x+.012,y-.01,-.381],[x-.012,y-.01,-.381]],'#9a9381');
+}
+for(const x of [2205.63,2218.37])for(let row=0;row<11;row++){
+ const y=.48+row*.53,xx=x<2212?2205.585:2218.415;
+ face([[xx,y,-7.15],[xx,y,-.44],[xx,y+.023,-.44],[xx,y+.023,-7.15]],'#958f80');
+ for(let z=-6.8+(row%2)*.39;z<-.6;z+=.81)face([[xx,y-.49,z-.012],[xx,y-.49,z+.012],[xx,y-.01,z+.012],[xx,y-.01,z-.012]],'#9b9482');
+}
+for(const [y,h,col] of [[.08,.24,chapelDark],[.32,.16,chapelLight],[.84,.11,'#c8b99e'],[4.08,.07,'#b0a58e'],[6.34,.15,chapelLight],[6.49,.14,'#a89e8b']]){
+ box(2212,y,-3.8,12.9,h,6.93,col);
+}
+// A curved, flattened pointed arch, sampled from two joined cubic Béziers.
+// Outline widths, depth and transom proportions are study-model dimensions.
+function chapelWindow(cx,base,z,width,height,seed=0){
+ function head(w,h,y){
+  const spring=y+h*.69,top=y+h,k=w/2;
+  const v=[];
+  for(let i=0;i<=9;i++){let t=i/9,u=1-t;
+   v.push([u*u*u*k+3*u*u*t*k+3*u*t*t*(k*.35),u*u*u*spring+3*u*u*t*(spring+h*.18)+3*u*t*t*(top-h*.05)+t*t*t*top]);
+  }
+  return [[-k,y],[k,y],...v,...v.slice(0,-1).reverse().map(([x,y])=>[-x,y])];
+ }
+ const ring=(w,h,y,zz)=>head(w,h,y).map(([x,y])=>[cx+x,y,zz]);
+ const outer=ring(width+.27,height+.22,base-.105,z+.10),inner=ring(width,height,base,z+.11);
+ const cavity=ring(width-.07,height-.07,base+.035,z+.025);
+ face(cavity,glazing[seed%glazing.length]);
+ for(let i=0;i<outer.length;i++){
+  let j=(i+1)%outer.length;
+  face([outer[i],outer[j],inner[j],inner[i]],shade(chapelLight,[.83,1.02,1.09,.95][i%4]));
+  face([inner[i],inner[j],cavity[j],cavity[i]],shade(chapelDark,i>2?1.08:.79));
+ }
+ // Three slender lights. The glazing remains dark enough to read as leaded
+ // panels; abstract muted colours replace repetitive flat horizontal bars.
+ const glassW=width*.91,span=glassW/3;
+ for(let j=0;j<3;j++){
+  const left=cx-glassW/2+j*span+.04,right=left+span-.08,mid=(left+right)/2;
+  for(let row=0;row<6;row++){
+   const lo=base+.10+row*height*.102,hi=lo+height*.098,colors=['#4e6774','#756a55','#45596b','#59636c','#597675','#6c6557'];
+   face([[left,lo,z+.047],[right,lo,z+.047],[right,hi,z+.047],[left,hi,z+.047]],shade(colors[(seed+row*3+j*5)%colors.length],.83+(row%3)*.05));
+   // Restrained lozenge leadwork, not an illustrated stained glass copy.
+   if(row%2===0){ribbon([left,lo,z+.051],[mid,hi,z+.051],.012,'#a1a99a');ribbon([right,lo,z+.051],[mid,hi,z+.051],.012,'#a1a99a');}
+   else ribbon([left,hi,z+.051],[right,lo,z+.051],.012,'#9b9a89');
+  }
+ }
+ // Primary verticals and two genuine horizontal transoms; secondary curved
+ // ribbons subdivide the window head into three softly pointed lancets.
+ for(const side of [-1,1]){
+  const x=cx+side*glassW/6,lo=base+.015,hi=base+height*.88;
+  box(x,lo,z+.132,.067,hi-lo,.063,chapelLight);
+  box(x,lo,z+.171,.019,hi-lo,.014,'#f1dfbb');
+ }
+ for(const frac of [.31,.61])box(cx,base+height*frac,z+.126,glassW,.062,.058,chapelLight);
+ function arc(left,right,y,peak){
+  const w=right-left, path=[];
+  for(let side=0;side<2;side++){
+   const a=side===0?left:right;
+   for(let i=0;i<=6;i++){const t=i/6,u=1-t;
+    const xx=u*u*u*a+3*u*u*t*a+3*u*t*t*(a+(left+right-2*a)*.24)+t*t*t*(left+right)/2;
+    const yy=u*u*u*y+3*u*u*t*(y+(peak-y)*.72)+3*u*t*t*(peak-(peak-y)*.10)+t*t*t*peak;
+    path.push([xx,yy,z+.155]);
+   }
+   for(let k=path.length-7;k<path.length-1;k++)ribbon(path[k],path[k+1],.052,chapelLight);
+  }
+ }
+ for(let j=0;j<3;j++){const l=cx-glassW/2+j*span+.025;
+  arc(l,l+span-.05,base+height*.67,base+height*(j===1?.96:.86));
+ }
+ box(cx,base-.16,z+.27,width+.44,.12,.39,chapelLight);
+ box(cx,base-.20,z+.19,width+.35,.047,.27,chapelDark);
+}
+for(let [i,x] of [2207.65,2210.53,2213.43,2216.3].entries())chapelWindow(x,1.14,-.32,1.73,4.52,i);
+// Dressed projecting buttresses with step mouldings, pointed crockets and
+// crenel-like stone parapet. No part projects into the established walkway.
+for(let x of [2206,2209.2,2212,2215.1,2218]){
+ box(x,0,-.22,.61,.42,1.34,chapelDark); // frontmost .45, within collision .5
+ box(x,.42,-.22,.52,2.05,1.23,chapelStone);
+ box(x,2.43,-.29,.57,.12,1.07,chapelLight);
+ box(x,2.55,-.29,.43,2.0,.91,chapelStone);
+ box(x,4.49,-.39,.48,.15,.80,chapelLight);
+ box(x,4.64,-.42,.35,1.34,.71,chapelStone);
+ for(const y of [1.18,2.62,4.75])box(x,y,-.01,.17,.065,.09,chapelLight);
+ box(x,5.96,-.42,.43,.16,.78,chapelLight);
+ cyl(x,6.12,-.32,.195,1.06,chapelLight,8,.025);
+ for(const y of [6.36,6.62,6.86]){box(x,y,-.32,.27,.055,.24,chapelDark)}
+}
+// Structural rhythm of the chapel; lower parapet keeps the existing slate roof.
+box(2212,6.63,-.34,12.88,.19,.22,chapelLight);
+for(let x=2206.52;x<2218;x+=.85){
+ box(x,6.82,-.35,.47,.29,.23,chapelStone);
+ box(x,7.11,-.35,.52,.07,.28,chapelLight);
+}
+for(let x of [2206.2,2217.8]){
+ box(x,0,-.75,1.45,7.65,1.4,chapelStone);box(x,7.58,-.75,1.65,.27,1.65,chapelLight);
+ for(let y=.62;y<7.4;y+=.55)face([[x-.715,y,-.024],[x+.715,y,-.024],[x+.715,y+.022,-.024],[x-.715,y+.022,-.024]],'#968e7c');
+ for(let off of [-.53,.53]){
+  box(x+off,7.86,-.08,.35,.61,.35,chapelStone);box(x+off,8.42,-.08,.43,.11,.42,chapelLight);
+  cyl(x+off,8.53,-.08,.19,.79,chapelLight,8,.022);
+ }
+}
+// Existing chapel entry stays at the same place behind its interpretive sign.
+box(2212,0,-.07,1.52,2.71,.11,'#68503b');
+for(let i=-3;i<=3;i++)box(2212+i*.19,.09,-.008,.028,2.43,.039,'#4e3e30');
+for(const y of [.43,1.58])box(2212,y,.035,1.42,.07,.035,'#535b55');
+box(2212,0,.08,1.68,.10,.61,chapelLight);
+
 plaque(2212,.75,.20,5.1,.60,'#324c42','ST GEORGE’S CHAPEL',.24); 
 // Visitor-facing decorative courtyard, not a recreation of the White Drawing Room.
 for(let x of [2188.9,2191.0]){box(x,0,3.2,.6,1.72,.6,'#a59b84');cyl(x,1.72,3.2,.06,1.55,'#425747',12);box(x,3.05,3.2,.36,.4,.36,'#e6c78b');box(x,3.47,3.2,.45,.11,.45,'#404c45')}
 winterTree(2193.5,2.6,4.3);giftPair(2192,3.6);giftPair(2194.4,3.7);holidayString(2212,.39,5.6,8.7);wreath(2212,2.28,.21,.40);
-plaque(2198,1.42,5.10,5.7,.67,'#2b4944','WINDSOR CASTLE',.30,'#f2ddab');
-plaque(2202,1.4,3.33,4.7,.62,'#674745','CHRISTMAS BROADCAST',.21,'#f4ddae');
+for(const [x,z,col,title,w,textSize] of [[2196.65,5.10,'#2b4944','WINDSOR CASTLE',3.18,.225],[2203.2,3.33,'#674745','CHRISTMAS BROADCAST',2.76,.155]]){
+ for(const u of [-w*.36,w*.36])box(x+u,0,z,.09,.96,.09,'#68635a');
+ plaque(x,.86,z,w,.42,col,title,textSize,'#f2ddab');
+}
 person(2204,5.0,'#5a625b','#d0ad83','local');
 spot('windsor',2200,4.4,-5.8,'🏰','Windsor Castle','温莎城堡');
 spot('windsor',2203,2.2,3.34,'🎄','Christmas Broadcast','女王圣诞致辞');
