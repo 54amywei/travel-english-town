@@ -542,3 +542,6 @@ The optional fountain postcard starts with a blank labelled field, visible word 
 
 ### V10.143 New Zealand farm-shop practice
 A fictional local food shop with original SVG, NZ pak choy/bok choy names, two products and quantity choices (1–4), optional English prompts, simulated shopkeeper response and integer-cent totals. No real prices, order, payment, recording or storage. UK lessons and stamps remain independent. Sources: [Vegetables NZ](https://www.vegetables.co.nz/vegetable-a-z/vegetables-a-z/asian-greens) and [British Council shopping role play](https://www.teachingenglish.org.uk/teaching-resources/teaching-secondary/activities/intermediate-b1/shopping-role-play).
+
+### V10.144 London square street lighting
+Six original static cast-iron-inspired lanterns gain moulded bases, tapering/fluted shafts, faceted glazing, fine mullions and a curved cap. Small collision boxes match actual cast bases. No copied historical designs or textures, new route/stamp, animation, lights or external asset. Historic type inspiration: [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1433513).

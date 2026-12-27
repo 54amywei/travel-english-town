@@ -229,7 +229,36 @@ box(14,0,6,7.8,3.25,5.5,'#326760');roof(14,3.25,6,8.3,6,.65,'#42595c');box(14,0,
  }
 }
 for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-19,-2],[19,-2],[-14,13],[14,13]])tree(x,z,.9);
-for(let [x,z] of [[-5,-5],[5,-5],[-6,6],[6,6],[-11,12],[11,12]])lamp(x,z);
+// Cast-iron street furniture inspired by historic London lantern construction,
+// not a reconstruction of a specific listed lamp. Only the six square lamps.
+function squareLantern(x,z){
+ const iron='#35423d',edge='#4b5850',dark='#263530',n=8,rot=Math.PI/8;
+ const pt=(rad,y,i)=>[x+Math.cos(rot+i*2*Math.PI/n)*rad,y,z+Math.sin(rot+i*2*Math.PI/n)*rad];
+ function ring(r0,y0,r1,y1,col,flute=false){
+  for(let i=0;i<n;i++)face([pt(r0,y0,i),pt(r0,y0,i+1),pt(r1,y1,i+1),pt(r1,y1,i)],shade(col,.83+.14*Math.cos(i*2*Math.PI/n-.7)+(flute&&i%2?.06:0)));
+ }
+ // Moulded plinth, tapering shaft, fluted lower casting and collar.
+ cyl(x,.01,z,.31,.10,dark,12,.30);cyl(x,.11,z,.30,.10,iron,12,.24);
+ ring(.245,.21,.19,.38,edge);ring(.19,.38,.16,.78,iron,true);
+ ring(.16,.78,.105,1.05,edge);cyl(x,1.05,z,.105,.07,dark,12);
+ ring(.105,1.12,.076,3.40,iron,true);
+ cyl(x,3.40,z,.115,.10,edge,12,.15);ring(.15,3.50,.24,3.61,iron);
+ // Glazed faceted lantern with graduated panes and metallic corner mullions.
+ ring(.24,3.61,.32,3.69,dark);
+ for(let i=0;i<n;i++){
+  let a=pt(.255,3.69,i),b=pt(.255,3.69,i+1),c=pt(.36,4.16,i+1),d=pt(.36,4.16,i);
+  face([a,b,c,d],['#d5c7a0','#e3d4af','#b9c2b4','#c9d3c2'][i%4]);
+  const top=pt(.36,4.16,i);jointTube(a,top,.018,.018,dark,5);
+  let mid=(u,v)=>u.map((x,k)=>(x+v[k])/2),m0=mid(a,b),m1=mid(d,c);
+  jointTube(m0,m1,.008,.009,edge,4);
+ }
+ ring(.36,4.16,.40,4.19,edge);ring(.40,4.19,.35,4.24,dark);
+ ring(.35,4.24,.22,4.37,iron);ring(.22,4.37,.07,4.45,edge);
+ cyl(x,4.45,z,.065,.045,dark,8,.06);ball(x,4.54,z,.07,edge);
+ // Keep the walking position outside the cast base; no invisible large blocker.
+ obstacles.push([x-.30,x+.30,z-.30,z+.30]);
+}
+for(let [x,z] of [[-5,-5],[5,-5],[-6,6],[6,6],[-11,12],[11,12]])squareLantern(x,z);
 for(const [x,z] of [[-5,4],[5,4],[-7,-4],[7,-4]]){
  // Original timber slats with cast-metal side frames; match the footprint.
  for(let i=0;i<5;i++)box(x,.55,z-.258+i*.129,2.8,.10,.113,i%2?'#b48e62':'#c49a6a');
