@@ -672,3 +672,8 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 - Local Cambridge foliage uses genuine polar cap triangles and explicit finite unit normals rather than degenerate ellipsoid cap quads. This removes the unnatural black underside patches visible from the existing Bridge of Sighs viewpoints. Tree positions, crown bounds, landscape and scene controls remain unchanged; the shared ellipsoid helper and Rowan model are untouched. No additional media or change to teaching or progress.
 - Technical context: GLSL ES vector normalization https://registry.khronos.org/OpenGL/specs/es/3.2/GLSL_ES_Specification_3.20.html .
+
+## V10.174 · Hotel reception study
+
+- Optional original hotel lobby, reception counter, luggage, waiting area and the existing breakfast example. Enter from the hotel study sheet or the exterior, walk within the room, and use the existing hotel dialogue with the receptionist. The original exterior and 26 formal stamps remain unchanged. Nothing is a real booking, hotel timetable or actual hotel reconstruction.
+- Educational context: https://learnenglish.britishcouncil.org/free-resources/writing/a1/email-book-hotel .

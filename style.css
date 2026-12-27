@@ -778,3 +778,6 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
   min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal;
  }
 }
+
+/* Room-only toolbar stays clear of directional controls on portrait phones. */
+@media(max-width:650px){#sceneTools:has(#hotelLobbyLesson:not([hidden])){bottom:calc(var(--rail-height) + 112px);right:8px}}
