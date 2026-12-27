@@ -729,7 +729,8 @@ plaque(296.3,.77,3.07,2.25,.27,'#384844','ROSETTA STONE',.18);plaque(303.7,.77,3
 person(302.7,4.1,'#547c76','#b7855e','museum');spot('museum',300,4,-2.2,'🏛️','Great Court','大英博物馆');spot('stone',296.3,2.88,2,'','Rosetta Stone','罗塞塔石碑',true);spot('porcelain',303.7,2.88,2,'','porcelain','瓷器',true);
 // National Gallery: an original British gallery interior, not a survey of the actual Turner room.
 district(400,'#b39a7c');
-box(400,0,-13,30,7.8,.4,'#683b48');box(385,0,-3,.4,7.8,20,'#6a394d');box(415,0,-3,.4,7.8,20,'#6a394d');
+// Mineral-blue cloth-inspired colour (an original interpretation, not a room survey).
+box(400,0,-13,30,7.8,.4,'#465f70');box(385,0,-3,.4,7.8,20,'#405967');box(415,0,-3,.4,7.8,20,'#405967');
 // Warm oak parquet, modelled as flush alternating boards rather than a carpet texture.
 const galleryOak=['#a98964','#b59671','#ae8e68','#bba07c','#a78660','#b39876'];
 for(let r=0;r<16;r++){let z=-12.65+r*1.40;for(let i=0;i<8;i++){let x=385.5+i*3.62+((r%2)?1.05:0);let x2=Math.min(414.8,x+3.58);if(x2>x)face([[x,.025,z],[x2,.025,z],[x2,.025,z+1.365],[x,.025,z+1.365]],galleryOak[(r*5+i*3+(i*r)%5)%6]);}
@@ -2348,8 +2349,58 @@ for(let z=-12.6;z<7;z+=2.45){
 }
 for(let x of [396.3,398.15,400,401.85,403.7])box(x,9.0,-3,.095,.09,20,'#bbc3ba');
 face([[385,7.25,-12.93],[390,8.49,-12.93],[394.4,9.1,-12.93],[405.6,9.1,-12.93],[410,8.49,-12.93],[415,7.25,-12.93]],'#ddd1b9');
-for(let x=386;x<=414;x+=2.2){box(x,.61,-12.48,2.0,.76,.075,'#583042');face([[x-.85,.67,-12.42],[x+.85,.67,-12.42],[x+.85,1.30,-12.42],[x-.85,1.30,-12.42]],'#805065');}
-box(400,1.94,-12.29,4.98,3.66,.12,'#60412e');box(400,2.03,-12.16,4.72,3.48,.07,'#b88d49');box(400,2.15,-12.18,4.44,3.18,.08,'#dbb878');box(400,2.28,-12.08,4.20,2.92,.04,'#bda888');
+for(let x=386;x<=414;x+=2.2){box(x,.61,-12.48,2.0,.76,.075,'#344b5a');face([[x-.85,.67,-12.42],[x+.85,.67,-12.42],[x+.85,1.30,-12.42],[x-.85,1.30,-12.42]],'#56717c');}
+// A genuine hollow moulding, inspired by gilded fluted frames described in the
+// Gallery's catalogue. The existing original sunset study below is untouched.
+function turnerGiltFrame(cx,cy){
+ const rings=[
+  [2.50,1.84,-12.29,'#654522'],
+  [2.49,1.83,-12.18,'#a67a39'],
+  [2.455,1.795,-12.09,'#e0b969'],
+  [2.42,1.76,-11.94,'#c39547'],
+  [2.38,1.72,-11.89,'#e8c986'],
+  [2.32,1.66,-12.015,'#89602e'],
+  [2.27,1.61,-12.045,'#b98a45'],
+  [2.23,1.57,-11.97,'#e4c385'],
+  [2.19,1.53,-11.91,'#ba8d4d'],
+  [2.14,1.48,-11.90,'#ecd698'],
+  [2.075,1.445,-11.952,'#7f5b36']
+ ];
+ function rectangle(r){const [hx,hy,z]=r;return [[cx-hx,cy-hy,z],[cx+hx,cy-hy,z],[cx+hx,cy+hy,z],[cx-hx,cy+hy,z]]}
+ for(let k=0;k<rings.length-1;k++){
+  const a=rectangle(rings[k]),b=rectangle(rings[k+1]);
+  for(let j=0;j<4;j++){
+   const n=(j+1)%4;face([a[j],a[n],b[n],b[j]],shade(rings[k][3],[.83,1.03,1.12,.94][j]));faces[faces.length-1].materialOverride=0;
+  }
+ }
+ // Narrow alternating raised/recessed ribs on the sloped hollow (not a flat texture).
+ function rib(a,b,c,d){
+  const mid=(u,v,t,z)=>[lerp(u[0],v[0],t),lerp(u[1],v[1],t),lerp(u[2],v[2],t)+z];
+  const A=mid(a,b,.5,.017),B=mid(c,d,.5,.014);
+  face([a,A,B,c],'#d5af6a');face([A,b,d,B],'#956a31');
+ }
+ for(const side of [-1,1]){
+  for(let i=0;i<32;i++){const x0=cx-2.24+i*4.48/32,x1=x0+.073;
+   rib([x0,cy+side*1.715,-11.898],[x1,cy+side*1.715,-11.898],[x0,cy+side*1.665,-12.00],[x1,cy+side*1.665,-12.00]);
+  }
+  for(let i=0;i<22;i++){const y0=cy-1.55+i*3.10/22,y1=y0+.073;
+   rib([cx+side*2.375,y0,-11.899],[cx+side*2.375,y1,-11.899],[cx+side*2.325,y0,-12.00],[cx+side*2.325,y1,-12.00]);
+  }
+ }
+ // Burnished beading along the inner slip and four restrained miter accents.
+ function bead(x,y,sx,sy){
+  const z=-11.885,k=.010;let p=[x,y,z+k],a=[x-sx,y,z],b=[x,y-sy,z],c=[x+sx,y,z],d=[x,y+sy,z];
+  face([a,b,p],'#ae8147');face([b,c,p],'#ceaa65');face([c,d,p],'#f4d99b');face([d,a,p],'#dfbb75');
+ }
+ for(const side of [-1,1]){
+  for(let i=0;i<32;i++)bead(cx-2.10+i*4.20/31,cy+side*1.49,.031,.018);
+  for(let i=0;i<22;i++)bead(cx+side*2.145,cy-1.43+i*2.86/21,.018,.031);
+  for(const other of [-1,1]){let x=cx+side*2.39,y=cy+other*1.73;bead(x,y,.063,.063);bead(x-side*.08,y-other*.08,.035,.035)}
+ }
+ // Backboard is recessed; paint study still occupies the same 4.12m canvas.
+ box(cx,2.28,-12.23,4.17,2.94,.06,'#9e8b6a');
+}
+turnerGiltFrame(400,3.76);
 const sunsetColors=['#607477','#7b9291','#ad9d89','#cba16e','#d8b387','#b5a99e','#9ca9a9'];
 for(let i=0;i<sunsetColors.length;i++)box(400,2.31+i*.41,-12.04,4.12,.42,.025,sunsetColors[i]);
 // Clearer warm dusk, low sun and watery reflections using original geometry.
@@ -3799,6 +3850,29 @@ if(pictureFocus&&compactLayout){
  }
 }
 let airportSize=null;
+// Keep the existing painting vocabulary accessible on the opening and near
+// manual viewpoints in a short landscape gallery. Only place the real anchor
+// while it projects into view, and never overlap controls or mandatory lessons.
+if(currentScene==='gallery'&&p.id==='painting'&&compactLayout&&!isPortrait()&&H<360&&
+ !activeGuideFrame&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-p.x,cam.z-p.z)<25){
+ const raw=project(v);
+ if(raw[0]>0&&raw[0]<W&&raw[1]>0&&raw[1]<H){
+  const hw=68,hh=24,sepX=145,sepY=55;
+  const ok=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&
+   !blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&
+   !placed.some(q=>Math.abs(q[0]-xx)<sepX&&Math.abs(q[1]-yy)<sepY);
+  const xs=[x,raw[0],W*.22,W*.29,W*.37,W*.45,W*.55,W*.64],ys=[y,raw[1],H*.32,H*.39,H*.46,H*.65];
+  for(const r of blocked){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}
+  for(const q of placed){xs.push(q[0]-sepX-1,q[0]+sepX+1);ys.push(q[1]-sepY-1,q[1]+sepY+1)}
+  let best=null,cost=Infinity;
+  for(const xx of xs)for(const yy of ys){
+   if(Math.abs(xx-raw[0])>W*.42||Math.abs(yy-raw[1])>H*.44||!ok(xx,yy))continue;
+   const score=(xx-x)**2+(yy-y)**2;
+   if(score<cost){best=[xx,yy];cost=score}
+  }
+  if(best){[x,y]=best;airportSize=[hw,hh];}
+ }
+}
 if((railShort&&['rail','timetable','luggage'].includes(p.id))||(collegeShort&&['cambridgecollege','apple-tree','camnewton'].includes(p.id))){
  const hw=66,hh=25,sepX=136,sepY=48;
  const a=collegeShort?(p.english==='Great Gate'?[W*.46,H*.41]:p.npc?[W*.73,H*.46]:p.id==='camnewton'?[W*.69,H*.65]:[W*.48,H*.65]):p.english==='King’s Cross'?[W*.49,H*.40]:p.npc?[W*.29,H*.42]:p.english==='Magic platform'?[W*.76,H*.47]:p.id==='timetable'?[W*.48,H*.67]:[W*.72,H*.68];

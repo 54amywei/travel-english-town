@@ -606,3 +606,7 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 ## V10.160 · Baker Street townhouse
 - Original Georgian-inspired facade with three upper sash levels, lower rustication, stone surround, fanlight, raised door panels, brass hardware and low iron railings. This is an illustrative teaching location, not a measured reconstruction. The original directions and front door vocabulary positions and the separate North Gower Street cafe remain unchanged. No new photos or external assets. Reference: [Sherlock Holmes Museum](https://www.sherlock-holmes.co.uk/about-the-museum/) and [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1066506).
+
+
+## V10.161 · National Gallery gilded frame
+- Original mineral-blue gallery palette and genuinely hollow, fluted gold frame with mitre accents and beaded slip around the existing abstract Turner study. Reference: [National Gallery’s frame catalogue](https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire/) and [Room 34](https://www.nationalgallery.org.uk/visiting/floorplans/level-2/room-34). Not a survey or reproduction; no reference imagery imported. Restored the existing painting word hotspot in safe compact-landscape positions without covering formal tasks or controls; independent art observation room and stamps unchanged.
