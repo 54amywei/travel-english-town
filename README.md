@@ -602,3 +602,7 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 ## V10.159 · Rowan’s reading corner
 - The Round Reading Room has an optional ten-minute visible-page timer. Start, pause, resume or end on demand. Background, page departure, collapse or a suspended timer pause the session; leaving the lesson removes the timer. No extra formal stamp or external audio/asset. The existing Rowan illustration is reused; only the count of completed timer sessions is stored locally, not verified reading activity or personal data. Design reference: [MDN Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API).
+
+
+## V10.160 · Baker Street townhouse
+- Original Georgian-inspired facade with three upper sash levels, lower rustication, stone surround, fanlight, raised door panels, brass hardware and low iron railings. This is an illustrative teaching location, not a measured reconstruction. The original directions and front door vocabulary positions and the separate North Gower Street cafe remain unchanged. No new photos or external assets. Reference: [Sherlock Holmes Museum](https://www.sherlock-holmes.co.uk/about-the-museum/) and [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1066506).

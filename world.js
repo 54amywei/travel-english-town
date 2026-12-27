@@ -586,9 +586,84 @@ frontSign(100,3.43,-4.39,'BAKER STREET',.37);
 
 person(102,1,'#2f4d70','#e0b174','station');spot('transport',98.6,2.0,-2.8,'🚇','Bakerloo line','地铁任务');spot('tap',96,2,5,'','tap in','刷卡进站',true);spot('platform',109,3,-7,'','platform','站台',true);
 // Baker Street: 221B facade, street, magnifying glass and traditional townhouse.
-district(200,'#c7bba2');building(200,-9,10,6,8.3,'#a97a5c','#475f51');building(188,-9,9,6,7.5,'#b7a28a','#5f5146');building(212,-9,9,6,7.5,'#ac8c72','#6a4c3d');
-box(200,0,-5.5,1.7,3.1,.21,'#263c37');for(let y=.25;y<2.5;y+=.6)box(200,y,-5.35,1.36,.44,.03,'#3f5143');box(200.46,1.35,-5.18,.13,.13,.13,'#ccad69');plaque(200,2.6,-5.32,1.25,.42,'#273a36','221B',.28);
-plaque(200,3.65,-5.23,5.8,.63,'#e8e6d4','BAKER STREET',.29,'#203930');lamp(195,0);tree(207,1,.9);person(203,-2,'#384954','#e5bb83','detective');box(200,-.02,9,44,.05,5,'#798482');for(let x=182;x<220;x+=4)box(x,.01,9,2.1,.025,.1,'#eadcc0');
+district(200,'#c7bba2');
+// Original Georgian-inspired teaching facade: four levels, sash reveals,
+// moulded stone surround, radial fanlight, panelled black door. The separate
+// North Gower Street cafe district, lesson anchors and approach remain unchanged.
+function bakerTownhouse(x){
+ const front=-6,brick='#9f7356',stone='#d9c9ae',cream='#e5dbc5',iron='#2b3432',wood='#182b28';
+ box(x,0,-9,10,8.60,6,brick);
+ // Shallow parapet, concealed roof and chimney stacks.
+ box(x,8.37,-9,10.16,.28,6.14,stone);box(x,8.65,-9,10.04,.62,6.04,'#55524a');
+ for(const xx of [x-3.35,x+3.10]){box(xx,9.1,-9.55,.90,.84,.65,brick);box(xx,9.92,-9.55,1.06,.14,.83,stone);for(const dx of [-.23,.23])cyl(xx+dx,10.06,-9.55,.115,.24,'#68483a',10);}
+ // Rusticated lower storey with horizontal stone seams and substantial stringcourse.
+ box(x,0,front+.095,10.02,3.42,.19,'#cdbda3');
+ for(let y=.34;y<3.40;y+=.30)box(x,y,front+.20,10.04,.021,.025,'#ab9d86');
+ for(const y of [3.38,3.51,8.23])box(x,y,front+.12,10.16,.10,.31,cream);
+ // Sash units: shadow reveal, inset glass, six small lights, thin sash rails and projecting sills.
+ function sash(xx,y,w,h,z,lower=false){
+   box(xx,y-.04,z,w+.20,h+.13,.105,'#b3a28b');
+   box(xx,y,z+.068,w+.055,h,.09,'#615d53');
+   box(xx,y+.08,z+.12,w-.14,h-.17,.055,'#3f5960');
+   const glass=['#59777e','#4a666d','#71888b','#45616a','#65818a','#536b71'];
+   for(let j=0;j<3;j++)for(let i=0;i<2;i++)box(xx+(i-.5)*(w-.16)/2,y+.115+j*(h-.22)/3,z+.158,(w-.16)/2-.026,(h-.22)/3-.033,.012,glass[(i+j*2+(lower?1:0))%6]);
+   const g=z+.188;
+   for(const dx of [-(w-.055)/2,(w-.055)/2,0])box(xx+dx,y+.045,g,.047,h-.075,.044,cream);
+   for(const dh of [.035,h/3,h*2/3,h-.06])box(xx,y+dh,g,w,.055,.045,cream);
+   box(xx,y-.13,z+.14,w+.36,.115,.34,stone);box(xx,y-.18,z+.10,w+.24,.06,.22,'#baab93');
+   if(!lower){
+     // Gauge-brick lintel, individually shaded headers with central keystone.
+     for(let j=-4;j<=4;j++)box(xx+j*(w+.22)/9,y+h+.045,z+.045,(w+.20)/9-.014,.16,.12,j===0?'#c79f78':['#ac7754','#be8860','#ad805e'][Math.abs(j)%3]);
+   }else box(xx,y+h,z+.095,w+.24,.15,.23,stone);
+ }
+ for(const xx of [x-3.05,x+3.05])sash(xx,.66,1.64,1.90,front+.24,true);
+ for(const y of [4.04,5.46,6.91])for(const xx of [x-2.92,x,x+2.92])sash(xx,y,1.31,y>6?1.02:1.17,front+.04);
+ // Door surround and threshold. Tops of the steps project only into the doorway approach.
+ box(x,.015,-5.19,2.47,.12,.76,'#ab9c86');box(x,.135,-5.38,2.25,.10,.56,stone);
+ const dz=-5.30,base=.24,archY=2.62,r=.72;
+ box(x,base,dz,1.48,2.38,.22,wood);
+ box(x,base+.03,dz+.125,1.36,2.32,.07,'#263631');
+ for(const yy of [base+.14,base+.89,base+1.64])for(const dx of [-.34,.34]){
+   box(x+dx,yy,dz+.17,.58,.57,.04,'#111e1d');
+   box(x+dx,yy+.045,dz+.202,.48,.48,.036,'#354741');
+   box(x+dx,yy+.085,dz+.23,.39,.39,.022,'#25332f');
+ }
+ // Narrow raised stile and meeting rails.
+ for(const dx of [-.69,0,.69])box(x+dx,base+.03,dz+.217,.065,2.30,.047,'#40514a');
+ for(const yy of [base+.04,base+.76,base+1.51,base+2.27])box(x,yy,dz+.215,1.40,.065,.046,'#40514a');
+ // Painted surround, plinth bases and arch: radial stone voussoirs and fanlight bars.
+ for(const dx of [-.87,.87]){
+   box(x+dx,.22,dz-.02,.26,2.42,.44,stone);
+   box(x+dx,.22,dz+.21,.12,2.39,.075,cream);
+   box(x+dx,.22,dz+.04,.38,.17,.46,'#b5a58a');
+   box(x+dx,2.50,dz+.04,.39,.13,.48,cream);
+ }
+ const arc=(a,R,Z)=>[x+R*Math.cos(a),archY+R*Math.sin(a),Z];
+ for(let i=0;i<18;i++){
+   let a=i*Math.PI/18,b=(i+1)*Math.PI/18;
+   face([[x,archY,dz+.19],arc(a,r-.025,dz+.19),arc(b,r-.025,dz+.19)],i%2?'#39545a':'#48636a');
+   const t=a+.018,u=b-.018,outer=.99,inr=.76,Z=dz+.21;
+   face([arc(t,inr,Z),arc(t,outer,Z),arc(u,outer,Z),arc(u,inr,Z)],i===8||i===9?'#e3d3b8':i%2?'#cdbda2':'#d9c9ae');
+ }
+ for(let i=1;i<6;i++){const a=i*Math.PI/6;const q=arc(a,r-.01,dz+.23),v=[x,archY,dz+.23];jointTube(v,q,.018,.018,'#ced2bd',6)}
+ jointTube([x-r,archY,dz+.23],[x+r,archY,dz+.23],.023,.023,cream,6);
+ // Brass letter plate, round knocker, and doorknob (not an interactive real-world door).
+ box(x,1.39,dz+.26,.35,.10,.05,'#b69759');
+ box(x,1.42,dz+.29,.26,.021,.023,'#4c3d2d');
+ const ky=1.87,kz=dz+.26;for(let i=0;i<16;i++){let a=i*Math.PI/8,b=(i+1)*Math.PI/8;jointTube([x+.126*Math.cos(a),ky+.155*Math.sin(a),kz],[x+.126*Math.cos(b),ky+.155*Math.sin(b),kz],.022,.022,'#c7ab65',6)}
+ ellipsoid(x+.50,1.14,dz+.31,.075,.075,.062,'#c2a261',12,7);
+ plaque(x,2.30,dz+.26,.68,.25,'#263330','221B',.18,'#e8dbb4');
+ // Low wrought-iron railings to either side only; leave the central doorway and directions hotspot clear.
+ for(const pair of [[x-4.70,x-2.55],[x+2.55,x+4.70]]){
+   const [a,b]=pair,Z=-4.85;box((a+b)/2,.11,Z,b-a,.15,.27,'#a89b84');
+   for(let q=a;q<=b+.001;q+=.29){cyl(q,.23,Z,.023,.79,iron,8);cyl(q,1.02,Z,.043,.085,iron,8,.01);}
+   box((a+b)/2,.44,Z,b-a,.047,.05,iron);box((a+b)/2,.93,Z,b-a,.047,.05,iron);
+   obstacles.push([a-.17,b+.17,Z-.17,Z+.17]);
+ }
+ obstacles.push([x-5.5,x+5.5,-12.6,-5.30]);obstacles.push([x-1.30,x+1.30,-5.30,-4.81]);
+}
+bakerTownhouse(200);building(188,-9,9,6,7.5,'#b7a28a','#5f5146');building(212,-9,9,6,7.5,'#ac8c72','#6a4c3d');
+plaque(200,3.65,-5.45,4.22,.39,'#e8e6d4','BAKER STREET',.24,'#203930');lamp(195,0);tree(207,1,.9);person(203,-2,'#384954','#e5bb83','detective');box(200,-.02,9,44,.05,5,'#798482');for(let x=182;x<220;x+=4)box(x,.01,9,2.1,.025,.1,'#eadcc0');
 spot('directions',198.55,2.55,-4.8,'🔎','221B Baker Street','侦探问路');spot('door',200,1.5,-5,'','front door','正门',true);
 // British Museum Great Court, concentric glass canopy, cases and porcelain.
 district(300,'#e5e1d6');box(300,0,-12,25,6.6,.5,'#ddd7c9');for(let x=288;x<=312;x+=3)cyl(x,0,-10.9,.28,6.2,'#e6e1d3',12);
@@ -1114,10 +1189,7 @@ npc('landmarks',896,8,'Traveller','旅伴 · 对话','📷');
 function cobbles(cx,z0,z1,w=25,c=['#c8bca3','#c0b39c','#d9ccb3','#b8ae99']){for(let z=z0;z<z1;z+=.95){const iz=Math.round(z*10);for(let ix=-Math.floor(w/2);ix<Math.floor(w/2);ix++){let x=cx+ix+.43*(Math.round(z/.95)&1);if(Math.abs(x-cx)>w/2)continue;let t=Math.abs(ix*17+iz*31)%c.length;face([[x,.025,z],[x+.93,.025,z],[x+.93,.025,z+.87],[x,.025,z+.87]],c[t]);}}}
 cobbles(200,-4,7,29);cobbles(500,-3,15,32);cobbles(800,-4,14,32,['#b6b0a2','#c3bba8','#ded8c2','#c2c3b9']);
 for(let [cx,zz] of [[200,7],[500,10],[800,11]]){for(let x=cx-18;x<cx+18;x+=1.45)box(x,.03,zz,1.4,.12,.27,'#b4a99a');}
-// 221B gets Victorian doorway detailing and brick depth on the foreground.
-for(let x=196;x<=204;x+=.6)for(let y=3.1;y<7.5;y+=.37){box(x,y,-5.44,.55,.025,.025,'#96775e')}
-for(let d of [-1,1]){cyl(200+d*.95,.10,-5.01,.11,2.75,'#bcb99e',10);box(200+d*.95,2.83,-5.01,.25,.14,.28,'#d5c6a9')}
-roof(200,3.06,-5.17,2.5,.78,.43,'#526052');plaque(197,2.37,-5.37,1.5,.58,'#394d42','221B',.27);
+// 221B doorway is integrated into bakerTownhouse; retain the surrounding pavement and planters.
 for(let x of [196,204]){box(x,0,1,.6,.45,.7,'#815c45');ball(x,.85,1,.42,'#52755b');}
 for(let x of [884,916]){lamp(x,5.8);tree(x,14,.72)}
 // King's Cross fiction-inspired luggage trolley and brick arch photo stop.
