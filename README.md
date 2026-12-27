@@ -559,3 +559,6 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 ### V10.148 Portobello Road stall details
 - Two original teaching market stalls now have striped canvas pitches, open timber trestles, second-hand books, ceramic vessels and wooden fruit crates; existing footprint, shop hotspot and lessons are unchanged. Cultural reference: https://www.rbkc.gov.uk/business-and-enterprise/business-advice/markets-and-street-trading (no third-party assets, no claim of actual shop inventory).
+
+### V10.149 Westminster red double-decker detail
+- The two existing original static bridge buses gain chamfered bodies, paired decks of glazing, entrance panels, lights, rounded tyres and hubs. No operator branding, route/registration claims, traffic simulation or new learning activity. Reference: https://tfl.gov.uk/info-for/media/press-releases/2012/february/first-passengers-jump-aboard-the-new-bus-for-london ; all previous scene footprints and teaching hotspots remain.

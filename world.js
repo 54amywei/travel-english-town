@@ -796,7 +796,51 @@ const ASTRA_PLAQUE_END=faces.length;
 for(let x of [905,910,915,920]){box(x,0,-2.75,.7,1.4,3.4,'#b0afa3');}
 for(let xx=905;xx<=920;xx+=.55){let t=((xx-905)%5)/5;let a=Math.sin(t*Math.PI)*.8;box(xx,1.22-a,-2.7,.61,.6+a,2.3,'#668772')}
 box(913,1.82,-2.7,22,.43,3.5,'#81928b');box(913,2.25,-.97,22,.42,.15,'#a9b9a6');box(913,2.25,-4.42,22,.42,.15,'#a9b9a6');for(let x=903;x<=923;x+=4)cyl(x,2.63,-.99,.06,1.3,'#384e45',8);
-for(let x of [909,917]){box(x,2.25,-2.7,2.9,1.27,1.35,'#bb3339');for(let dx of [-.9,0,.9])box(x+dx,2.86,-1.99,.65,.48,.05,'#9ab3bd')}
+// Original static double-deck city buses, inspired by the iconic London
+// red double-decker profile. Not a real route or licensed vehicle model.
+// Keep both original poses and the deck footprint; do not add traffic or interaction.
+function westminsterWheel(x,y,z,d){
+ const n=12,circle=(r,zz)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(2*Math.PI*i/n),y+r*Math.sin(2*Math.PI*i/n),zz]);
+ const rings=[circle(.147,z-d*.073),circle(.164,z-d*.041),circle(.164,z+d*.061),circle(.142,z+d*.081)];
+ for(let j=0;j<3;j++)for(let i=0;i<n;i++){let k=(i+1)%n;face([rings[j][i],rings[j][k],rings[j+1][k],rings[j+1][i]],shade('#2d383b',.80+.20*Math.sin(i*2*Math.PI/n)))}
+ face(rings[3],'#2d383b');face(circle(.110,z+d*.088),'#a6afac');face(circle(.048,z+d*.091),'#59686a');
+}
+function westminsterBus(x,z){
+ const g=2.25,L=1.45,W=.675,red='#b53c3e',dark='#39474b',glass='#7f9eab',hi='#abc2c5',base='#7d2f32';
+ // Chamfered plan ring with slightly narrowed shoulders and a gently curved roof cap.
+ const ring=(y,l,w)=>[[-l+.09,-w],[l-.09,-w],[l,-w+.09],[l,w-.09],[l-.09,w],[-l+.09,w],[-l,w-.09],[-l,-w+.09]].map(([a,b])=>[x+a,g+y,z+b]);
+ const rings=[ring(.16,L-.05,W-.045),ring(.25,L,W-.025),ring(1.13,L,W-.025),ring(1.21,L-.035,W-.055),ring(1.27,L-.11,W-.12)];
+ for(let j=0;j<rings.length-1;j++)for(let i=0;i<8;i++){let k=(i+1)%8;face([rings[j][i],rings[j][k],rings[j+1][k],rings[j+1][i]],shade(j===0?base:red,.85+.13*Math.sin(i*Math.PI/4+1)))}
+ face(rings.at(-1),'#c04c4d');
+ for(let d of [-1,1]){
+  const side=z+d*(W-.023),outer=side+d*.014;
+  // Two horizontal decks divided by a red belt, black window reveals and light reflections.
+  for(let y of [.48,.91]){box(x,g+y,side,2.67,.31,.027,dark);for(let i=0;i<5;i++){const xx=x-1.06+i*.53;box(xx,g+y+.025,outer,.47,.26,.014,glass);box(xx,g+y+.235,outer+d*.009,.45,.024,.010,hi);if(i<4)box(xx+.256,g+y,outer+d*.009,.035,.31,.012,dark)}}
+  // Lower entrance at the forward end: double glazed panels, slim centre seam.
+  const doorx=x+1.02;box(doorx,g+.226,outer+d*.023,.48,.53,.019,dark);for(let q of [-1,1])box(doorx+q*.12,g+.285,outer+d*.033,.202,.41,.012,'#8ea9b1');
+  box(doorx,g+.225,outer+d*.040,.025,.54,.012,'#2e4147');box(doorx,g+.203,outer+d*.032,.46,.055,.012,'#d1bd80');
+  box(x,g+.818,outer+d*.01,2.70,.067,.018,'#cc5b54');box(x,g+.165,outer+d*.009,2.6,.058,.022,base);
+  // Dark wheel surrounds and actual original rounded tyre meshes with hubs.
+  for(let dx of [-.94,.94]){
+   westminsterWheel(x+dx,g+.164,z+d*.56,d);
+  }
+  box(x+.08,g+.29,outer+d*.015,.045,.11,.018,'#b77a3a');
+  box(x+1.31,g+.70,z+d*.65,.066,.105,.09,dark);ellipsoid(x+1.34,g+.80,z+d*.70,.065,.06,.048,dark,8,4);
+ }
+ for(let dir of [-1,1]){
+  const end=x+dir*(L-.005);
+  for(let y of [.48,.91]){
+   box(end,g+y,z,.030,.31,1.06,dark);box(end+dir*.020,g+y+.025,z,.012,.26,1.0,glass);box(end+dir*.029,g+y+.236,z,.012,.023,.95,hi);
+   box(end+dir*.032,g+y,z,.014,.30,.045,dark);
+  }
+  for(let d of [-1,1]){box(end,g+.28,z+d*.42,.048,.105,.16,dir===1?'#e8debd':'#953c41');box(end+dir*.025,g+.27,z+d*.49,.017,.045,.071,dir===1?'#d4a969':'#e67556')}
+  box(end,g+.16,z,.04,.08,1.06,base);
+ }
+ // The front sign is intentionally plain, without operator branding, route number or registration.
+ box(x+L,g+.741,z,.032,.119,.90,'#343c3b');
+ box(x+.05,g+.777,z+W-.003,.88,.055,.025,'#a53033');
+}
+westminsterBus(909,-2.7);westminsterBus(917,-2.7);
 // South-bank textbook stand, viewpoint and photo moment
 box(900,.15,9.3,3.8,.86,1.7,'#756052');box(900,1.01,9.3,3.96,.12,1.8,'#b49b77');box(900,.99,9.3,1.18,.09,.85,'#e8e3ce',-.09);box(900,1.11,9.35,.6,.09,.69,'#8cafba',-.09);
 // Collision footprint of the original textbook stand (widest top board).
