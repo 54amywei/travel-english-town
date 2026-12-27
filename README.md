@@ -656,3 +656,9 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 - Six existing scene word cards (wand, walkway, detective statue, sandwich menu, baggage carousel, chalk cliffs) now present the exact existing recorded core word, question or phrase and a matching translation, while keeping the original marker and context visible. No new audio, external service, formal stamp or scene. The other unrecorded words remain marked as device speech; they no longer automatically trigger device speech merely by opening a card. The fountain sentence labels device speech when no recording exists.
 - Learner vocabulary context: https://dictionary.cambridge.org/dictionary/english/carousel and https://dictionary.cambridge.org/dictionary/english/walkway; coastal phrase reference: https://www.nationaltrust.org.uk/visit/sussex/birling-gap-and-the-seven-sisters/shifting-shores-at-birling-gap-at-the-seven-sisters.
+
+## V10.171 · Guided arrival sequence
+
+- The first recommended UK study route now aligns the home resume suggestion, map highlight, and post-lesson next button with the already displayed scene rail: passport control, baggage reclaim, airport rail, then hotel check-in. A direct Hotel link is also available in the airport rail lesson. Free exploration, existing completed stamps and their historic visual order, local backup format, and the 26-stamp certificate gate remain unchanged. This is a learning sequence, not real travel routing or a service timetable.
+- Context: [Heathrow baggage reclaim](https://www.heathrow.com/arrivals/baggage-reclaim) and [Heathrow rail options](https://www.heathrow.com/transport-and-directions/by-rail-or-train).
+- On narrow screens, the existing stamp impression uses a smaller animation scale to keep the complete seal inside its sheet, including during motion. Reduced-motion behaviour is unchanged.
