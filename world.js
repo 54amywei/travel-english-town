@@ -2060,7 +2060,7 @@ for(let k=0;k<2;k++){
 for(let x of [2086,2109,2118]){cyl(x,.12,3.5,.09,3.8,'#364448',10,.065);box(x,3.6,3.5,.32,.51,.32,'#e3d29b');box(x,4.1,3.5,.53,.12,.53,'#38434a')}
 person(2096,2.5,'#526a78','#d2ab82','local');
 spot('nottinghill',2100,3.0,.1,'🎶','Notting Hill','诺丁山 Citywalk');
-spot('nottingbook',2100,1.65,.80,'📚','Travel books','走进旅行书店');
+spot('nottingbook',2100,1.65,.80,'📚','Travel books','走进特色书店');
 spot('photo',2104,2.0,.8,'','photo','照片',true);
 spot('yorkmarket',2000,5.9,-11,'','York Minster','约克大教堂');spot('yorkmarket',1996,3.70,11.25,'','Shambles Market','集市导向牌');spot('yorkalley',1992,3.02,6.2,'','The Shambles','返回魔法古巷');spot('restaurant',2007,2.65,5.8,'','Tea and food','约克点餐');
 

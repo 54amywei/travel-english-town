@@ -1,3 +1,7 @@
+## V10.152 · Earth Online · 世界探索与研学定位
+
+统一首页、英国26站、研学手册、引导、许愿池、新西兰筹备和美西预告的展示语言，英文品牌 Earth Online；强调实用英语、独立出行规划、文化与自然探索。公开界面中文不再使用“旅行”一词，不变更既有任务、场景、素材、印章、证书门槛或本机数据。
+
 # Earth Online · UK Travel English | Christmas Study Tour
 Public educational beta (V10.16) · follow Rowan through a journey inspired by real UK travel photographs and experiences. 26 learning scenarios scheduled across England; every one of the 26 quizzes must pass before the completion certificate unlocks. Includes personal local-only profile, 3D model check-in postcards, a stamped passport, Christmas route animation, festive roleplay, 475 individual and 26 complete synthetic British English dialogues. Audio packs preserve original MP3 bytes and load on demand from this repository. First use continues the requested playback if the pack loads quickly while browser user activation remains; otherwise a fresh tap is requested; device speech for unrecorded dynamic phrases. Recording is local self-review only, NOT automated accent assessment. This is a stylized original educational world, not photogrammetry, exact geography, a real forecast, a live Santa tracker, or accredited certification.
 ## Run
