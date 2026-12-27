@@ -625,3 +625,9 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 - Original, interpretive theatre frontage with curved four-storey glass and steel, evening canopy, textured pavement, foyer and ticket booth. Based on Historic England entry 1236175, not a measured recreation; existing names, learning anchors and collision footprint are unchanged.
 - Astra R3 geometry retained, with generated static material lookup atlases replacing per-pixel decorative and ground light calculations. Theatre GPU buffers/textures are released on leaving, restored on re-entry; shader failure retains the original scene. Existing marquee text is protected from compact-screen marker overlap. No new photo, audio, external library or network asset.
 - Reference: https://historicengland.org.uk/listing/the-list/list-entry/1236175?section=official-list-entry and https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices
+
+## V10.165 · Round Reading Room study atmosphere
+
+- Original interpretive circular library: continuous walnut shelf joinery, varied abstract book spines, individual radial writing desks, green enamel lamps, open books and compact tucked chairs. A warm quiet learning environment, not a measured reconstruction or a promise of real visitor access.
+- Chair collision matches the local tangible footprint, with preserved between-desk paths, lesson/audio, existing ten-minute Rowan reading timer and the independent 26-stamp completion gate. Long Reading Room labels wrap without clipping. No new media, external assets, or data collection.
+- Reference: https://www.britishmuseum.org/sites/default/files/2022-03/Greek_Revival_simplicity_and_splendour_large_print_guide.pdf#page=7 and https://www.britishmuseum.org/sites/default/files/2019-10/british-museum-building-development-framework-May-2014.pdf#page=7

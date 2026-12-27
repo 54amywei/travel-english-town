@@ -1739,9 +1739,35 @@ spot('shopping',1498.4,-0+2.6,1,'🪄','Wand shop','进去购物');spot('restaur
 // Circular Reading Room: azure radial dome cells, fine gold outlines, annular shelves.
 district(1600,'#d3c5a7');const domeR=10.8, N=36;
 for(let i=0;i<N;i++){let a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N;let pt=(ang,r,y)=>[1600+r*Math.cos(ang),y,r*Math.sin(ang)];
- for(let y of [0,3.0]){face([pt(a,10,y),pt(b,10,y),pt(b,10,y+2.9),pt(a,10,y+2.9)],'#554437');
-  for(let sh=.5;sh<2.6;sh+=.5){face([pt(a,9.91,y+sh),pt(b,9.91,y+sh),pt(b,9.91,y+sh+.09),pt(a,9.91,y+sh+.09)],'#b48758');
-   for(let j=0;j<5;j++){let q=a+(b-a)*j/5,rr=q+(b-a)/5*.82;face([pt(q,9.78,y+sh+.12),pt(rr,9.78,y+sh+.12),pt(rr,9.78,y+sh+.42),pt(q,9.78,y+sh+.42)],['#a18168','#75564a','#405b5d','#b3a080','#a48963'][(i+j)%5])}}}
+ // Curved walnut library joinery. Continuous backing closes the former
+ // bright seam at the mezzanine, and radial pilasters separate the bays.
+ for(let y of [0,3.0]){
+  face([pt(a,10,y),pt(b,10,y),pt(b,10,y+3.02),pt(a,10,y+3.02)],'#47392f');
+  const panelA=a+.006,panelB=b-.006;
+  for(let sh=.5;sh<2.6;sh+=.5){
+   face([pt(panelA,9.91,y+sh),pt(panelB,9.91,y+sh),pt(panelB,9.91,y+sh+.075),pt(panelA,9.91,y+sh+.075)],'#ab8155');
+   face([pt(panelA,9.88,y+sh+.075),pt(panelB,9.88,y+sh+.075),pt(panelB,9.73,y+sh+.075),pt(panelA,9.73,y+sh+.075)],'#c09b72');
+   // Distinct, slightly irregular book sizes rather than a tiled strip.
+   // No book titles, photographs or scanned textures are used.
+   const row=Math.round(sh*2),count=7,span=(panelB-panelA)/count;
+   for(let j=0;j<count;j++){
+    const seed=(i*43+row*29+j*17+Math.round(y)*13)%97;
+    const q=panelA+j*span+span*(.05+(seed%3)*.02),rr=q+span*(.72+(seed%5)*.033);
+    const by=y+sh+.083,top=by+.21+(seed%11)*.017,br=9.76-(seed%3)*.018;
+    const colours=['#784e40','#385351','#324a58','#59624b','#9b815f','#776048','#885c4d','#65737b'];
+    const bookCol=colours[seed%colours.length];
+    face([pt(q,br,by),pt(rr,br,by),pt(rr,br,top),pt(q,br,top)],bookCol);
+    if(seed%3===0){
+     let end=top-.041;face([pt(q+.001,br-.007,end-.017),pt(rr-.001,br-.007,end-.017),pt(rr-.001,br-.007,end),pt(q+.001,br-.007,end)],'#be9b5e');
+    }
+   }
+  }
+  face([pt(a-.004,9.66,y+.14),pt(a+.004,9.66,y+.14),pt(a+.004,9.66,y+2.65),pt(a-.004,9.66,y+2.65)],'#a77d52');
+  face([pt(a,9.80,y+.15),pt(b,9.80,y+.15),pt(b,9.80,y+.24),pt(a,9.80,y+.24)],'#90643f');
+ }
+ for(const [bottom,top,col,rad] of [[2.68,2.86,'#805737',9.76],[2.86,2.94,'#c39a62',9.67],[2.94,3.05,'#66482f',9.64],[3.05,3.14,'#a87e50',9.70],[5.78,5.91,'#c9a06a',9.73]]){
+  face([pt(a,rad,bottom),pt(b,rad,bottom),pt(b,rad,top),pt(a,rad,top)],col);
+ }
  face([pt(a,10.08,5.9),pt(b,10.08,5.9),pt(b,10.08,9.2),pt(a,10.08,9.2)],'#e7dcc7');
  face([pt(a+.035,9.98,6.24),pt(b-.035,9.98,6.24),pt(b-.035,9.98,8.8),pt((a+b)/2,9.98,9.2),pt(a+.035,9.98,8.8)],'#9dbcc8');
  // Each high window retains its blue glass and gains a column and sill in the existing stone palette.
@@ -1762,12 +1788,68 @@ for(let i=0;i<72;i++){let a=i*Math.PI/36,b=(i+1)*Math.PI/36,pt=(ang,r,y)=>[1600+
 }
 cyl(1600,0,0,1.7,.8,'#8e6746',48);cyl(1600,.12,0,1.76,.10,'#a5815c',48);cyl(1600,.80,0,1.85,.16,'#b08b62',48);
 for(let i=0;i<24;i++){let a=i*Math.PI/12;box(1600+1.72*Math.cos(a),.20,1.72*Math.sin(a),.045,.57,.095,'#bd9870',a);}
-for(let i=0;i<8;i++){let a=i*Math.PI/4,x=1600+5.35*Math.cos(a),z=5.35*Math.sin(a),px=(u,v)=>[x+u*Math.cos(a)-v*Math.sin(a),z+u*Math.sin(a)+v*Math.cos(a)];
- box(x,.025,z,2,.795,1.3,'#795b43',a);box(x,.82,z,2.11,.12,1.4,'#ad865d',a);
- for(let v of [-.60,.60]){let [xx,zz]=px(0,v);box(xx,.18,zz,1.84,.065,.045,'#ab8058',a);}
- let [bx,bz]=px(-.23,0);box(bx,.95,bz,.80,.045,.54,'#d9c8a4',a);box(bx,.997,bz,.025,.007,.50,'#a68c68',a);
- let [lx,lz]=px(.53,0);cyl(lx,.95,lz,.19,.05,'#9b794a',16);cyl(lx,1,lz,.04,.40,'#c6a46e',12);box(lx,1.4,lz,.40,.15,.23,'#516e5b',a);
+// Eight original study desks with actual joinery, leather writing mats,
+// tucked chairs, open paper books and warm green-shade lamps. Each object
+// follows the same radial placement and uses native geometry only.
+function readingFurniture(x,z,a,centre=false){
+ const pt=(u,y,v)=>[x+u*Math.cos(a)-v*Math.sin(a),y,z+u*Math.sin(a)+v*Math.cos(a)];
+ const part=(u,y,v,w,h,d,c)=>{const [xx,,zz]=pt(u,y,v);box(xx,y,zz,w,h,d,c,a)};
+ const madeCyl=(u,y,v,r,h,c,n=12,r2=r)=>{const [xx,,zz]=pt(u,y,v);cyl(xx,y,zz,r,h,c,n,r2)};
+ const book=(u,y,v)=>{
+  part(u,y,v,.72,.028,.46,'#60483b');
+  // Folded pages catch light; tiny marks are abstract ruled lines, not text.
+  for(const dir of [-1,1]){
+   const p=pt(u,y+.059,v-.218),q=pt(u,y+.059,v+.218),r=pt(u+dir*.335,y+.036,v+.218),t=pt(u+dir*.335,y+.036,v-.218);
+   face([p,q,r,t],dir>0?'#eadbb1':'#f5e8c8');
+   for(let k=0;k<5;k++){const vv=v-.155+k*.067,ua=u+dir*.055,ub=u+dir*(k===4?.19:.285);
+    const h=uu=>y+.061-.023*Math.abs(uu-u)/.335;
+    face([pt(ua,h(ua),vv),pt(ub,h(ub),vv),pt(ub,h(ub),vv+.008),pt(ua,h(ua),vv+.008)],'#9c8b73');
+   }
+  }
+  part(u,y+.057,v-.03,.017,.006,.43,'#ad9066');
+ };
+ const lamp=(u,y,v)=>{
+  madeCyl(u,y,v,.16,.036,'#8e7039',16);
+  madeCyl(u,y+.036,v,.11,.028,'#b89a54',12);
+  madeCyl(u-.035,y+.06,v,.025,.34,'#bba368',10);
+  part(u,y+.37,v,.46,.028,.042,'#ae9256');
+  // Curved enamel shade, visible warm underside, brass rolled rim.
+  const profile=[[-.16,.036],[-.13,.135],[-.073,.178],[.073,.178],[.13,.135],[.16,.036]];
+  for(let i=0;i<profile.length-1;i++){
+   const [v0,h0]=profile[i],[v1,h1]=profile[i+1],col=['#315a48','#426e55','#638c68','#426e55','#315a48'][i];
+   face([pt(u-.225,y+.37+h0,v+v0),pt(u+.225,y+.37+h0,v+v0),pt(u+.225,y+.37+h1,v+v1),pt(u-.225,y+.37+h1,v+v1)],col);
+  }
+  for(const side of [-1,1]){const poly=profile.map(([vv,h])=>pt(u+side*.225,y+.37+h,v+vv));face(poly,'#365a48')}
+  face([pt(u-.22,y+.407,v-.158),pt(u+.22,y+.407,v-.158),pt(u+.22,y+.407,v+.158),pt(u-.22,y+.407,v+.158)],'#f3d98e');
+  for(const vv of [-.16,.16])part(u,y+.391,v+vv,.46,.022,.023,'#b4a16c');
+ };
+ if(centre){book(-.48,.965,.02);lamp(.48,.965,.14);part(-.40,.97,-.49,.47,.055,.30,'#704839');return}
+ // Slender legs and apron keep sightlines open rather than the old solid box.
+ for(const u of [-.84,.84])for(const v of [-.43,.43]){
+  part(u,.02,v,.16,.12,.16,'#66452f');part(u,.13,v,.105,.62,.105,'#805a3f');
+  part(u,.65,v,.145,.10,.145,'#a27a4e');
+ }
+ for(const v of [-.5,.5]){part(0,.67,v,1.86,.15,.105,'#855a3e');part(0,.73,v,1.70,.033,.113,'#b18c60')}
+ for(const u of [-.87,.87]){part(u,.67,0,.11,.15,.95,'#765239');part(u,.15,0,.085,.045,.88,'#98704b')}
+ part(0,.82,0,2.06,.07,1.21,'#8d633f');part(0,.89,0,2.11,.05,1.26,'#b88b55');
+ for(const v of [-.49,.49])part(0,.941,v,1.87,.005,.018,'#67482f');
+ part(-.25,.942,0,1.15,.013,.86,'#435d50');
+ for(const v of [-.40,.40])part(-.25,.955,v,1.07,.005,.018,'#899473');
+ book(-.26,.958,-.035);lamp(.64,.945,0);
+ // A chair at each side. Its compact footprint is matched by canWalk.
+ for(const side of [-1,1]){
+  const v=side*.89;
+  for(const u of [-.23,.23])for(const vv of [-.18,.18])part(u,0,v+vv,.067,.47,.067,'#755437');
+  part(0,.43,v,.55,.09,.50,'#93683e');
+  part(0,.52,v,.49,.052,.43,'#4f6353');
+  const backV=v+side*.226;
+  for(const u of [-.23,.23])part(u,.48,backV,.071,.56,.065,'#896340');
+  part(0,.93,backV,.52,.095,.084,'#ad8052');
+  for(const u of [-.14,0,.14])part(u,.55,backV,.053,.38,.047,'#8c633f');
+ }
 }
+for(let i=0;i<8;i++){const a=i*Math.PI/4;readingFurniture(1600+5.35*Math.cos(a),5.35*Math.sin(a),a);}
+readingFurniture(1600,0,0,true);
 person(1602.05,-1.7,'#547166','#b59069','museum');npc('readingroom',1602.05,-1.7,'Reading Room guide','阅览室向导');
 spot('readingroom',1600,4,-3,'📚','Round Reading Room','圆形阅览室');spot('bookshelf',1593,2.1,-4,'','bookshelf','书架',true);spot('dome',1600,10,-4,'','dome','穹顶',true);
 // Sherlock landmark, interpreted as a simple bronze sculpture (not a photograph/face).
@@ -4517,7 +4599,10 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:c===190
  const entering=[600,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
  if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===0&&Math.hypot(x,z)<2.79)return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===600&&currentScene==='punting'){const onBank=x>=607.36&&x<=613.45&&z>=-3.10&&z<=21.0,onLanding=x>=601.84&&x<607.36&&z>=17.32&&z<=21.0;if(!onBank&&!onLanding)return false;}if(c===600&&currentScene==='camriver'&&(Math.abs(x-600)>.52||z<-4.3||z>8.35))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600){
  const r=Math.hypot(x-c,z);if(r>9.05||r<2.09)return false;
- for(let i=0;i<8;i++){const a=i*Math.PI/4,dx=x-c-5.35*Math.cos(a),dz=z-5.35*Math.sin(a),u=dx*Math.cos(a)+dz*Math.sin(a),v=-dx*Math.sin(a)+dz*Math.cos(a);if(Math.abs(u)<1.30&&Math.abs(v)<.94)return false;}
+ for(let i=0;i<8;i++){const a=i*Math.PI/4,dx=x-c-5.35*Math.cos(a),dz=z-5.35*Math.sin(a),u=dx*Math.cos(a)+dz*Math.sin(a),v=-dx*Math.sin(a)+dz*Math.cos(a);if(Math.abs(u)<1.30&&Math.abs(v)<.94)return false;
+  // Chair back and seat extend tangent to the desk, without widening the
+  // entire radial footprint or blocking the between-desk aisles.
+  if(Math.abs(u)<.54&&Math.abs(v)<1.36)return false;}
  }if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
 function move(dt){if(dest){const d=dest;const p=1-Math.exp(-dt*5);cam.x=lerp(cam.x,d.x,p);cam.z=lerp(cam.z,d.z,p);cam.yaw+=Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw))*p;cam.pitch=lerp(cam.pitch,d.pitch??.045,p);cam.y=lerp(cam.y,d.eye??2.15,p);dirty=true;if(Math.hypot(cam.x-d.x,cam.z-d.z)<.12&&Math.abs(Math.atan2(Math.sin(d.yaw-cam.yaw),Math.cos(d.yaw-cam.yaw)))<.03){cam.x=d.x;cam.z=d.z;cam.yaw=d.yaw;cam.pitch=d.pitch??.045;cam.y=d.eye??2.15;dest=null;}return}
 if((moving.size||keys.size)&&movementBlocked()){clearManualInput();return;}let f=(moving.has('forward')||keys.has('w')||keys.has('arrowup')?1:0)-(moving.has('back')||keys.has('s')||keys.has('arrowdown')?1:0),r=(moving.has('right')||keys.has('d')||keys.has('arrowright')?1:0)-(moving.has('left')||keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!r)return;let speed=isPortrait()?3.3:5.1,mag=Math.hypot(f,r)||1;let dx=(Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*dt*speed/mag,dz=(-Math.cos(cam.yaw)*f+Math.sin(cam.yaw)*r)*dt*speed/mag;const ox=cam.x,oz=cam.z;if(canWalk(cam.x+dx,cam.z))cam.x+=dx;if(canWalk(cam.x,cam.z+dz))cam.z+=dz;

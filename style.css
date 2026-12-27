@@ -752,3 +752,13 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 #footprintPreview img{width:100%;height:auto;display:block;border:1px solid #c3b28a;border-radius:10px;margin:12px 0 8px}
 #footprintPreview a{min-height:44px;display:flex;align-items:center;justify-content:center}
 .footprint-note{font-size:11px!important;color:#607365;line-height:1.5}
+
+/* Keep the two long Reading Room labels completely within their own cards. */
+#world.town-focus .hotspot[aria-label="Round Reading Room 圆形阅览室"],
+#world.town-focus .hotspot[aria-label="Reading Room guide 阅览室向导"]{
+ white-space:normal;max-width:150px;line-height:1.15;min-height:44px;
+}
+#world.town-focus .hotspot[aria-label="Round Reading Room 圆形阅览室"]>span:last-child,
+#world.town-focus .hotspot[aria-label="Reading Room guide 阅览室向导"]>span:last-child{
+ min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal;
+}
