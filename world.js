@@ -2080,9 +2080,44 @@ for(const x of [kpX-.60,kpX+.60]){
 }
 jointTube([kpX-.65,1.29,-1.58],[kpX+.65,1.29,-1.58],.070,.070,'#506858',12);
 for(let z=-3.64;z<-2.08;z+=.25)jointTube([kpX-.59,.39,z],[kpX+.59,.39,z],.038,.038,'#a6aaa1',8);
-box(kpX,.40,-3.09,1.25,.46,1.12,'#674938');box(kpX,.86,-3.09,1.1,.37,.94,'#9c724d');box(kpX,.42,-2.49,1.09,.065,.10,'#d5b57d');
-for(const x of [kpX-.38,kpX+.38]){box(x,.40,-2.50,.085,.43,.04,'#d9b078');box(x,.82,-2.50,.13,.095,.05,'#c1a06c');box(x,.87,-2.595,.075,.33,.036,'#6e4933');}
-box(kpX,.98,-2.57,.37,.08,.05,'#b89659');
+// Handcrafted leather cases: softly bevelled edges, functional-looking straps,
+// corner caps, metal buckles and arched handles. No branded luggage or copied prop.
+function kpCase(x,y,z,w,h,d,leather,liner,strap){
+ const b=.067,ring=(Y,r)=>[
+  [-w/2+r,-d/2+b+r],[-w/2+b+r,-d/2+r],[w/2-b-r,-d/2+r],[w/2-r,-d/2+b+r],
+  [w/2-r,d/2-b-r],[w/2-b-r,d/2-r],[-w/2+b+r,d/2-r],[-w/2+r,d/2-b-r]
+ ].map(([X,Z])=>[x+X,Y,z+Z]);
+ const rings=[ring(y,.032),ring(y+.045,0),ring(y+h-.05,0),ring(y+h,.036)];
+ for(let i=0;i<3;i++)for(let j=0;j<8;j++){const k=(j+1)%8;face([rings[i][j],rings[i][k],rings[i+1][k],rings[i+1][j]],shade(leather,.80+.19*(j/7)+.06*i));}
+ face(rings[3],shade(leather,1.12));
+ // Piped join along lid, each side.
+ for(let zz of [-1,1])box(x,y+h*.70,z+zz*d/2,w-.12,.029,.025,liner);
+ for(let xx of [-1,1])box(x+xx*w/2,y+h*.70,z,.025,.029,d-.12,liner);
+ for(let dx of [-w*.29,w*.29]){
+  box(x+dx,y+.047,z+d/2+.013,.094,h-.087,.029,strap);
+  box(x+dx,y+h+.001,z,.094,.025,d-.11,strap);
+  box(x+dx,y+h*.43,z+d/2+.039,.128,.118,.025,'#c19c63');
+  box(x+dx,y+h*.455,z+d/2+.052,.073,.067,.022,'#62472f');
+  box(x+dx,y+h*.47,z+d/2+.069,.020,.055,.012,'#e2c68e');
+  for(let r of [.09,h-.10])box(x+dx,y+r,z+d/2+.038,.024,.024,.014,'#d9b775');
+ }
+ for(let dz of [-1,1])for(let dx of [-1,1]){
+  box(x+dx*(w/2-.072),y+.036,z+dz*(d/2-.016),.12,.105,.033,'#9c7449');
+  box(x+dx*(w/2-.072),y+h-.126,z+dz*(d/2-.016),.12,.095,.033,'#9c7449');
+  box(x+dx*(w/2-.07),y+h+.002,z+dz*(d/2-.07),.104,.022,.104,'#b68d55');
+ }
+ // Arched padded handle mounts face the traveller.
+ const f=z+d/2+.055;
+ for(let dx of [-.19,.19])box(x+dx,y+h*.59,f,.10,.068,.038,'#c19b61');
+ jointTube([x-.19,y+h*.625,f],[x-.13,y+h*.64,f+.12],.032,.030,liner,8);
+ jointTube([x-.13,y+h*.64,f+.12],[x+.13,y+h*.64,f+.12],.042,.042,'#533a2b',10);
+ jointTube([x+.13,y+h*.64,f+.12],[x+.19,y+h*.625,f],.030,.032,liner,8);
+}
+kpCase(kpX,.40,-3.09,1.25,.46,1.12,'#674938','#b99063','#a97946');
+kpCase(kpX+.03,.86,-3.09,1.10,.37,.94,'#bd8960','#b5a180','#704b35');
+// A blank cream luggage tag hangs from the upper case, no personal data.
+box(kpX+.36,.91,-2.565,.145,.20,.035,'#e5d7b9',-.12);
+jointTube([kpX+.36,1.13,-2.54],[kpX+.36,1.08,-2.49],.012,.012,'#8c7758',6);
 // Original unbranded seasonal scarf, no house crest or actor likeness.
 box(kpX+.43,1.28,-1.63,.32,.08,.30,'#315c50');
 for(let k=0;k<8;k++)box(kpX+.43,.66+k*.075,-1.61,.32,.079,.045,k%2?'#cfb575':'#315c50');

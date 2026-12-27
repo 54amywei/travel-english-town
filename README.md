@@ -549,3 +549,7 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 ### V10.145 Tower Bridge steelwork details
 - Refined the existing Tower Bridge scene with original blue parallel suspension links, riveted cross-braced walkway details, bridge deck rails and a closed bascule seam. No new scenes, stamps, external assets or dynamic lights.
 - Reference: official Tower Bridge engineering and architectural articles, https://www.towerbridge.org.uk/stories/what-type-of-bridge-is-tower-bridge and https://www.towerbridge.org.uk/stories/the-architectural-style-of-tower-bridge. This is an interpretive diorama, not a surveyed model.
+
+### V10.146 King's Cross luggage trolley detail
+- Original unbranded rounded-edge leather suitcases with piped lid joins, buckles, straps, brass corners, arched handles and blank luggage tag; existing trolley, colliders and optional ask/walk/photo learning flow unchanged.
+- Reference for real-world stationary photo trolley: https://www.kingscross.co.uk/harry-potters-platform-9-34 ; station context: https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/
