@@ -523,3 +523,7 @@ Refine the original red telephone kiosk with recessed window margins, eight cros
 
 ### V10.137 New Zealand journey preview
 - Adds a compact upcoming NZ route entry and original standalone preview with North/South Island learning themes, three starter phrases and official travel links. UK 26 stations, progress, certificate, lesson engine, assets and 3D geometry unchanged.
+
+### V10.138 Bloomsbury Square fountain
+- Refine the original two-tier fountain with annular stone mouldings, open water surfaces, subtle ripples and static water jets. Replace the oversized invisible square walking exclusion with a circular clearance matching the basin.
+- Recover the original fountain vocabulary marker at close range on compact landscape views.

@@ -190,8 +190,45 @@ box(-19,0,3,8,4.7,6,'#b9c9c7');box(-19,4.7,3,8.6,.4,6.5,'#405e66');box(-19,0,6.0
 // Underground station entrance
 box(14,0,6,7.8,3.25,5.5,'#326760');roof(14,3.25,6,8.3,6,.65,'#42595c');box(14,0,8.8,3.7,2.55,.2,'#243f43');box(14,2.65,8.86,7.2,.5,.22,'#f1dfc1');frontSign(14,2.91,9.0,'UNDERGROUND',.43,'#264857');cyl(14,3.4,8.9,0.62,.12,'#b63e35',18);box(14,4.05,8.9,2.25,.43,.25,'#273b55');frontSign(14,4.28,9.05,'TUBE',.27);obstacles.push([9.7,18.3,2.8,9.2]);
 // public square fountain, foliage, street furniture
-cyl(0,0,0,2.55,.24,'#c1baa6',22);cyl(0,.24,0,2.42,.37,'#b4b1a0',22);cyl(0,.61,0,2.12,.04,'#6ea6ad',20);cyl(0,.66,0,.68,1.3,'#b6b4a4',16,.3);cyl(0,1.78,0,1.08,.18,'#d1c9b7',20);cyl(0,1.97,0,.93,.045,'#79afbb',20);cyl(0,2.03,0,.18,.5,'#afd3d0',10);
-obstacles.push([-2.5,2.5,-2.5,2.5]);for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-19,-2],[19,-2],[-14,13],[14,13]])tree(x,z,.9);
+// Original two-tier stone fountain with an open bowl, water surface and static
+// jet ribbons. Build as annular bands (rather than capped cylinders) so the
+// coping rises visibly above the water and the upper basin reads as a bowl.
+{
+ const n=32,stone='#c4bdab',dark='#9d9b8d',light='#d9d2bd';
+ const surface=(r,y,i)=>[r*Math.cos(i*2*Math.PI/n),y,r*Math.sin(i*2*Math.PI/n)];
+ function band(r0,y0,r1,y1,colour,narrow=false){
+  for(let i=0;i<n;i++)face([surface(r0,y0,i),surface(r0,y0,i+1),surface(r1,y1,i+1),surface(r1,y1,i)],shade(colour,.89+.10*Math.cos(i*2*Math.PI/n-.65)+(narrow&&i%4===0?-.06:0)));
+ }
+ cyl(0,.015,0,2.52,.13,dark,n,2.55);
+ band(2.55,.145,2.55,.39,stone,true);
+ band(2.55,.39,2.48,.50,light);
+ band(2.48,.50,2.50,.60,stone);
+ band(2.50,.60,2.39,.65,light);
+ band(2.39,.65,2.25,.65,light);
+ band(2.25,.65,2.23,.43,dark);
+ cyl(0,.43,0,2.235,.012,'#719da5',n);
+ // Subtle tessellated ripple highlights, no new animated water or asset.
+ for(const [r,col] of [[.88,'#8cb4b7'],[1.28,'#82a9ad'],[1.82,'#94b6b7'],[2.10,'#88abad']]){
+  for(let i=0;i<n;i+=2){
+   const r0=r,r1=r+.018+((i%6)*.002);
+   face([surface(r0,.446,i),surface(r0,.446,i+1),surface(r1,.446,i+1),surface(r1,.446,i)],col);
+  }
+ }
+ cyl(0,.44,0,.72,.13,stone,24,.62);cyl(0,.57,0,.62,.20,light,24,.48);
+ cyl(0,.77,0,.48,.65,dark,24,.30);cyl(0,1.42,0,.30,.19,stone,24,.42);
+ cyl(0,1.61,0,.42,.10,light,24,.62);
+ band(.62,1.71,1.05,1.90,stone);
+ band(1.05,1.90,1.045,2.00,light);
+ band(1.045,2.00,.93,2.00,light);
+ band(.93,2,.88,1.86,dark);
+ cyl(0,1.86,0,.89,.018,'#7ea9b2',n);cyl(0,1.878,0,.14,.25,stone,16,.085);
+ // Real geometry expressed as a narrow arch with highlight, rather than a
+ // texture pretending to stream. Fixed in space to maintain the frame budget.
+ for(let j=0;j<5;j++){const a=j*2*Math.PI/5+.3,at=(t,w)=>{const r=.07+1.72*t;return [r*Math.cos(a)-w*Math.sin(a),2.12+1.08*t-2.75*t*t,r*Math.sin(a)+w*Math.cos(a)]};
+  for(let k=0;k<12;k++){let t=k/12,u=(k+1)/12;face([at(t,-.018),at(u,-.018),at(u,.018),at(t,.018)],k%2?'#b8d6da':'#a6cbd0')}
+ }
+}
+for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-19,-2],[19,-2],[-14,13],[14,13]])tree(x,z,.9);
 for(let [x,z] of [[-5,-5],[5,-5],[-6,6],[6,6],[-11,12],[11,12]])lamp(x,z);
 for(const [x,z] of [[-5,4],[5,4],[-7,-4],[7,-4]]){
  // Original timber slats with cast-metal side frames; match the footprint.
@@ -3023,6 +3060,21 @@ if(currentScene==='landmarks'&&p.id==='bigben'&&p.isWord&&x>=30&&x<=W-30&&y>=50&
   }
  }
 }
+// Keep the nearby fountain vocabulary accessible on a short landscape view
+// even when the ordinary projection lands under the navigation controls.
+if(currentScene===null&&p.id==='fountain'&&compactLayout&&!isPortrait()&&!activeGuideFrame&&Math.hypot(cam.x,cam.z)<12&&x>0&&x<W&&y>0&&y<H){
+ const hw=58,hh=23,original=[x,y];
+ const fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&
+  !blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&
+  !placed.some(q=>Math.abs(q[0]-xx)<100&&Math.abs(q[1]-yy)<48);
+ const xs=[x,x-84,x+84,x-130,x+130,W*.35,W*.50,W*.65],ys=[y,y-53,y+53,H*.38,H*.50,H*.62];
+ let best=null,cost=Infinity;
+ for(const xx of xs)for(const yy of ys){
+  if(Math.abs(xx-x)>W*.35||Math.abs(yy-y)>H*.38||!fits(xx,yy))continue;
+  const dd=(xx-original[0])**2+(yy-original[1])**2;if(dd<cost){best=[xx,yy];cost=dd}
+ }
+ if(best){[x,y]=best;airportSize=[hw,hh];}
+}
 // A nearby phone box word can be crowded out by a distant museum task.
 if(currentScene===null&&p.id==='phone'&&compactLayout&&!activeGuideFrame&&
  Math.hypot(cam.x-p.x,cam.z-p.z)<10&&x>0&&x<W&&y>0&&y<H){
@@ -3076,7 +3128,7 @@ function canWalk(x,z){const c=Math.round(cam.x/100)*100,maxZ=c===2600?31:c===190
  // Permit only inward progress from those authored views, never walking farther
  // outside or sideways until the ordinary boundary has been re-entered.
  const entering=[600,2000,2200].includes(c)&&cam.z>maxZ&&z<cam.z&&x===cam.x;
- if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===600&&currentScene==='punting'){const onBank=x>=607.36&&x<=613.45&&z>=-3.10&&z<=21.0,onLanding=x>=601.84&&x<607.36&&z>=17.32&&z<=21.0;if(!onBank&&!onLanding)return false;}if(c===600&&currentScene==='camriver'&&(Math.abs(x-600)>.52||z<-4.3||z>8.35))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600){
+ if(x<c-(c?21:27)||x>c+(c?21:27)||z<-11||(z>maxZ&&!entering))return false;if(c===0&&Math.hypot(x,z)<2.79)return false;if(c===1300&&(x<1288.30||x>1311.70||z<-9.89||z>12.63))return false;if(c===1800&&(x<1780.94||x>1820.36||z>20.26))return false;if(c===1100&&(x<1084.30||x>1115.70||z<-10.12||z>18.91))return false;if(c===2300&&(x<2286.64||x>2313.36||z<-3.48||z>18.65))return false;if(c===2500&&(x<2484.04||x>2515.96||z<-6.66||z>15.35))return false;if(c===2400&&(x<2383.99||x>2416.01||z<-5.21||z>12.53))return false;if(c===1900&&(z<9.6||Math.abs(x-c)>19))return false;if(c===600&&currentScene==='punting'){const onBank=x>=607.36&&x<=613.45&&z>=-3.10&&z<=21.0,onLanding=x>=601.84&&x<607.36&&z>=17.32&&z<=21.0;if(!onBank&&!onLanding)return false;}if(c===600&&currentScene==='camriver'&&(Math.abs(x-600)>.52||z<-4.3||z>8.35))return false;if(c===1500&&Math.abs(x-c)>1.75)return false;if(c===1600){
  const r=Math.hypot(x-c,z);if(r>9.05||r<2.09)return false;
  for(let i=0;i<8;i++){const a=i*Math.PI/4,dx=x-c-5.35*Math.cos(a),dz=z-5.35*Math.sin(a),u=dx*Math.cos(a)+dz*Math.sin(a),v=-dx*Math.sin(a)+dz*Math.cos(a);if(Math.abs(u)<1.30&&Math.abs(v)<.94)return false;}
  }if(c===2700&&(x<2694.0||x>2706.0||z<-5.66||z>6.17))return false;if(c===1000&&z<10.8)return false;if(c===900&&z<5.7)return false;if(c===300&&Math.hypot(x-300,z+7)<4.84)return false;if(c===500&&[498,502].some(t=>Math.hypot(x-t,z)<.98))return false;if(c===400&&(Math.abs(x-c)>14.6||z>7))return false;if(c===700&&(Math.abs(x-c)>14.6||z<-9.7))return false;return !obstacles.some(a=>x>a[0]-.24&&x<a[1]+.24&&z>a[2]-.24&&z<a[3]+.24)}
