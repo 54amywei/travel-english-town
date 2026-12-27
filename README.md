@@ -530,3 +530,6 @@ Refine the original red telephone kiosk with recessed window margins, eight cros
 
 ### V10.139 New Zealand arrival rehearsal
 - Three original English choices for declaring food, used outdoor gear and uncertain items; accessible immediate feedback, result and restart. Independently sourced official MPI/NZTD guidance; no personal data, persistence, official submission, or UK progress change.
+
+### V10.140 US West future destination
+- Reserve a compact US West textbook exploration entry and independent, explicitly upcoming preview. No new formal lessons, stamps or official trip claims. UK and NZ links and existing progress remain independent.
