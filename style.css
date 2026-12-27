@@ -739,3 +739,16 @@ button.rowan-companion-prompt[hidden]{display:none!important}
 button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-offset:2px}
 .rowan-companion-words{min-width:0}
 @media(prefers-reduced-motion:reduce){#guideLaunch .rowan-mini-face,#guideLaunch .rowan-mini-face svg,#guideLaunch .rowan-eyes{animation:none!important;transform:none!important}}
+
+/* Compact shareable learning footprint inside the existing optional growth card. */
+.study-footprint{margin:8px 0 14px;padding:13px 12px;border:1px solid #b8c6af;border-radius:13px;background:#fcf9f0;color:#244b43;min-width:0}
+.footprint-kicker{font-size:10px;letter-spacing:.12em;color:#637a67;font-weight:700}
+.study-footprint h3{font-size:19px;margin:5px 0 4px;color:#244b43}
+.study-footprint label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+.study-footprint select{width:100%;min-height:44px;padding:8px 11px;border:1px solid #8b9f8a;border-radius:9px;background:#fffdf7;font-size:16px;color:#23483d}
+#footprintMetric{font-size:13px;line-height:1.5;margin:10px 0;padding:9px;border-radius:8px;background:#edf1e6;color:#36594b}
+#makeFootprint:disabled{cursor:default;opacity:.65}
+#footprintPreview{min-width:0;scroll-margin:85px 0 8px}
+#footprintPreview img{width:100%;height:auto;display:block;border:1px solid #c3b28a;border-radius:10px;margin:12px 0 8px}
+#footprintPreview a{min-height:44px;display:flex;align-items:center;justify-content:center}
+.footprint-note{font-size:11px!important;color:#607365;line-height:1.5}

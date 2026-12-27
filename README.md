@@ -615,3 +615,7 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 - Refined the existing York study scene with original pointed arches, a Great West Window stone heart motif, recessed timber door and paired tower openings. Existing market route, anchors and progress remain intact. The model is interpretive, not a measured survey.
 - Architectural reference: https://yorkminster.org/discover/stories/story/creating-one-of-the-kingdoms-greatest-churches/
+
+## V10.163 · Personal study footprint
+
+- The existing optional growth card now generates a private-by-default, anonymous shareable PNG based on actual recorded formal stamps, with all-time landmark check-ins and completed ten-minute reading timers. Annual view only includes stamps with valid recorded dates; unknown-date stamps and undated lifetime metrics are excluded. No upload, no identity, no new formal stamp and no certificate change. User-initiated local-data deletion now also covers the reading timer record. Legacy v1 backups are still importable; when an older undated stamp is present, the new backup uses v2 with null rather than inventing a calendar date.

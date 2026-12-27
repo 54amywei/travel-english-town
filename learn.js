@@ -719,11 +719,117 @@ const growthGoals=[
  {title:'自己介绍一个英国地标',line:'Big Ben is the Great Bell.',zh:'大本钟是那口大钟。',practice:'找一张大本钟的图片，孩子用这句英语介绍，再说自己最喜欢的细节。',next:'landmarks'}
 ];
 let growthGoal=-1,growthPracticed=false;
-function growthCard(){
- return '<details class="growth-card" id="growthCard"><summary>✨ 2027 · 我的研学成长小卡</summary><p>新年选一个愿望，和家人用 3 分钟试一试。选学，不影响盖章。</p><div class="growth-counts"><div><small>本机研学纪念章</small><b id="growthStamps">'+passCount()+'/'+missionTotal+'</b></div><div><small>本轮页面预演</small><b>'+familyDone.size+'/8</b></div></div><div class="growth-goals" aria-label="选择一个英语练习目标">'+growthGoals.map((g,i)=>'<button class="secondary" data-growth="'+i+'" aria-pressed="'+(growthGoal===i)+'">'+g.title+'</button>').join('')+'</div><div id="growthPractice" aria-live="polite"></div><p class="growth-note">纪念章是站内通关记录；预演和小目标仅本次页面会话保留。自报练过不代表口语测评或官方认证。</p><div id="growthImage"></div></details>';
+// Optional private-by-default share card. Only explicit user clicks render an image.
+const studyFocusStorageKey='earth-online-reading-focus-v1';
+function footprintDate(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+ const dt=Date.parse(value+'T00:00:00Z');return Number.isFinite(dt)&&new Date(dt).toISOString().slice(0,10)===value?value:null;
+}
+function footprintData(period='all'){
+ refreshPassportStorage();refreshProfileStorage();
+ const stamps=allMissions.filter(id=>saved[id]===true).map(id=>({id,date:footprintDate(stampDates[id])}));
+ const years=[...new Set([String(new Date().getFullYear()),...stamps.map(x=>x.date?.slice(0,4)).filter(Boolean)])].sort((a,b)=>b.localeCompare(a));
+ const selected=period==='all'||years.includes(period)?period:'all';
+ const included=stamps.filter(x=>selected==='all'||x.date?.slice(0,4)===selected);
+ // Do not assign unknown or historical lifetime metrics to a calendar year.
+ let focus=null,checkins=null;
+ if(selected==='all'){
+  try{const v=localStorage.getItem(studyFocusStorageKey);focus=v===null?0:/^\d+$/.test(v)&&Number.isSafeInteger(+v)&&+v<=1000000?+v:null}catch{}
+  checkins=['landmarks','towerbridge'].filter(id=>localProfile.checkins.includes(id)).length;
+ }
+ const recent=[...included].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||allMissions.indexOf(a.id)-allMissions.indexOf(b.id));
+ return {period:selected,years,ids:included.map(x=>x.id),recent:recent.map(x=>x.id),undated:stamps.filter(x=>!x.date).length,focus,checkins};
+}
+function footprintKey(data){return JSON.stringify(data)}
+function studyFootprintMarkup(){
+ return '<section class="study-footprint" aria-labelledby="footprintTitle"><div class="footprint-kicker">MY EARTH ONLINE · FIELD NOTES</div><h3 id="footprintTitle">我的研学足迹</h3><p>把真正完成的研学记录做成一张可分享的纪念卡。不包含姓名、头像、具体日期或录音。</p><label for="footprintPeriod">选择统计范围</label><select id="footprintPeriod" aria-label="选择统计范围"><option value="all">当前浏览器全部记录</option></select><div id="footprintMetric" aria-live="polite"></div><button class="primary full" type="button" id="makeFootprint" disabled>生成匿名研学足迹 PNG</button><div id="footprintPreview" aria-live="polite"></div></section>';
+}
+function bindStudyFootprint(){
+ const root=body.querySelector('.study-footprint');if(!root)return;
+ const selector=root.querySelector('#footprintPeriod'),metric=root.querySelector('#footprintMetric'),btn=root.querySelector('#makeFootprint'),dest=root.querySelector('#footprintPreview');
+ let fingerprint='';
+ const update=()=>{
+  if(!root.isConnected)return;
+  let data=footprintData(selector.value||'all');
+  const optionKey=data.years.join(',');
+  if(selector.dataset.years!==optionKey){selector.replaceChildren(new Option('当前浏览器全部记录','all'),...data.years.map(y=>new Option(y+' 年足迹',y)));selector.dataset.years=optionKey;selector.value=data.period;}
+  const key=footprintKey(data);if(key!==fingerprint){
+   fingerprint=key;dest.replaceChildren();
+   const text=data.period==='all'?'已盖章 '+data.ids.length+'/'+missionTotal+' · 地标打卡 '+data.checkins+' · 已完成计时 '+(data.focus===null?'不可读取':data.focus+' 次'):'本年有日期的正式章 '+data.ids.length+' 枚。'+(data.undated?'另有 '+data.undated+' 枚旧记录无可靠日期，未归入任何年份。':'打卡、计时只有累计数据，不列入年度卡。早期备份日期可能为整理日期。');
+   metric.textContent=text;
+  }
+  const hasRecord=data.ids.length>0||(data.period==='all'&&((data.focus||0)>0||data.checkins>0));
+  btn.disabled=!hasRecord;if(!hasRecord&&dest.childElementCount===0){const p=document.createElement('p');p.className='footprint-note';p.textContent='先完成一个研学任务，再留下足迹。';dest.append(p)}
+  return data;
+ };
+ selector.addEventListener('change',update);
+ root._refreshFootprint=update;
+ btn.onclick=()=>{const data=update();if(!data||btn.disabled)return;try{renderFootprintPNG(data,dest);focusLearningPart(lesson,'#footprintPreview')}catch{dest.textContent='暂时无法生成图片。学习记录不受影响，请稍后再试。'}};
+ update();
+}
+function refreshStudyFootprint(){body.querySelector('.study-footprint')?._refreshFootprint?.()}
+function renderFootprintPNG(data,dest){
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');if(!g)throw Error('Canvas unavailable');
+ const W=c.width,H=c.height,ink='#214f43',light='#e5c78b',paper='#f6f1e5',muted='#63736b';
+ const round=(x,y,w,h,r,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.fill()};
+ const txt=(s,x,y,sz,colour=ink,bold=false,max=950)=>{g.font=(bold?'700 ':'')+sz+'px system-ui, sans-serif';g.fillStyle=colour;g.textAlign='left';g.fillText(s,x,y,max)};
+ g.fillStyle=paper;g.fillRect(0,0,W,H);g.strokeStyle='#c5b482';g.lineWidth=2;g.strokeRect(26,26,W-52,H-52);
+ // Subtle paper grain, deliberately deterministic and independent of any user data.
+ g.fillStyle='rgba(95,81,46,.037)';for(let i=0;i<1500;i++)g.fillRect(30+(i*113.73)%1020,30+(i*197.77)%1290,2,2);
+ round(48,48,984,318,23,ink);txt('EARTH ONLINE',80,108,32,light,true);txt('UK STUDY FIELD NOTES',80,144,20,'#e9e9cb');
+ txt(data.period==='all'?'我的研学足迹':data.period+' 研学足迹',80,232,64,'#fff8e7',true,785);
+ txt('从课本走进世界',84,286,32,'#dde6d4');txt('PERSONAL LEARNING RECORD',84,332,19,light,true);
+ // Original compass mark, not an official seal or map.
+ g.save();g.translate(926,146);g.strokeStyle='#d4b976';g.lineWidth=2;
+ for(let r of [54,42]){g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke()}
+ for(let k=0;k<8;k++){g.rotate(Math.PI/4);g.beginPath();g.moveTo(0,-55);g.lineTo(0,-48);g.stroke()}
+ g.fillStyle=light;g.beginPath();g.moveTo(0,-38);g.lineTo(10,5);g.lineTo(0,0);g.lineTo(-10,5);g.closePath();g.fill();
+ g.fillStyle='#c9dfc8';g.beginPath();g.moveTo(0,38);g.lineTo(10,-5);g.lineTo(0,0);g.lineTo(-10,-5);g.closePath();g.fill();g.restore();
+ const n=data.ids.length;
+ txt(data.period==='all'?'已完成正式研学场景':'本年有日期的正式研学章',66,425,31,ink,true);
+ txt(data.period==='all'?n+' / '+missionTotal:n+' 枚',63,520,89,ink,true);
+ txt(data.period==='all'?'STUDY STAMPS':'DATED STUDY STAMPS',70,557,23,muted,true);
+ // Exact 26-position membership, not merely a fabricated chronological route.
+ const active=new Set(data.ids);for(let i=0;i<allMissions.length;i++){
+  const x=72+(i%13)*74,y=609+Math.floor(i/13)*44;
+  g.fillStyle=active.has(allMissions[i])?'#3f705b':'#d9ded0';g.beginPath();g.arc(x+18,y,14,0,Math.PI*2);g.fill();
+  if(active.has(allMissions[i])){g.strokeStyle='#fff5db';g.lineWidth=3;g.beginPath();g.moveTo(x+11,y);g.lineTo(x+16,y+5);g.lineTo(x+25,y-6);g.stroke()}
+ }
+ txt('我的探索片段',66,720,33,ink,true);txt('SELECTED FROM COMPLETED MISSIONS',67,751,18,muted,true);
+ const ids=data.recent.slice(0,4);
+ if(ids.length===0){round(66,778,948,126,16,'#e7ebdf');txt('下一站，等我出发！',92,845,34,ink,true)}
+ for(let i=0;i<ids.length;i++){
+  const id=ids[i],l=lessons[id],x=66+(i%2)*481,y=772+Math.floor(i/2)*103;
+  round(x,y,467,89,14,i%2?'#ece5d0':'#e2eadf');
+  txt(String(allMissions.indexOf(id)+1).padStart(2,'0'),x+16,y+31,21,'#9c7945',true);
+  txt(l.zh,x+62,y+32,27,ink,true,386);txt(shortNames[id],x+62,y+66,20,muted,false,386);
+ }
+ if(n>4)txt('另有 '+(n-4)+' 枚已完成的研学章',69,986,22,muted,true);
+ if(data.period==='all'){
+  round(66,1012,464,156,17,'#e3ebde');round(550,1012,464,156,17,'#efe7d2');
+  txt('地标打卡',87,1051,25,ink,true);txt(String(data.checkins)+' 枚',87,1120,50,ink,true);
+  txt('阅读角 · 完成计时',571,1051,25,ink,true);
+  txt(data.focus===null?'不可读取':data.focus+' 次',571,1112,48,ink,true,422);
+  if(data.focus!==null)txt('10 分钟／次，累计完成计时',571,1144,19,muted,false,422);
+ }else{
+  round(66,1012,948,156,17,'#e7ebdf');txt('年度记录只统计带有效日期的研学章',88,1065,30,ink,true,904);
+  txt(data.undated?'另有 '+data.undated+' 枚未注明可靠日期的旧章，不计入年度。':'地标打卡和阅读计时仅有累计数据，不列入年度。',88,1116,24,muted,false,900);
+ }
+ txt('本机学习纪念 · 非学校证书或实际出入境记录',67,1229,24,ink,true,944);if(data.period!=='all')txt('早期备份日期可能为整理日期。',67,1198,19,muted,false,944);
+ txt('54amywei.github.io/travel-english-town/',67,1274,23,muted,false,944);
+ const url=c.toDataURL('image/png');if(!url.startsWith('data:image/png;base64,'))throw Error('Image generation failed');
+ const img=document.createElement('img');img.src=url;img.alt=(data.period==='all'?'本机全部研学足迹':data.period+' 年研学足迹')+'，'+n+' 枚正式研学章'+(data.period==='all'?'，'+data.checkins+' 枚地标打卡，完成计时 '+(data.focus===null?'不可读取':data.focus+' 次'):'');
+ const a=document.createElement('a');a.href=url;a.download='Earth-Online-Footprint-'+(data.period==='all'?'all':data.period)+'.png';a.className='certificate-download';a.textContent='保存研学足迹 PNG';
+ const hint=document.createElement('p');hint.className='footprint-note';hint.textContent='可先查看图片，自己保存或分享。手机也可长按图片保存。';
+ dest.replaceChildren(img,a,hint);
+}
+
+function growthCard(withFootprint=false){
+ return '<details class="growth-card" id="growthCard"><summary>'+(withFootprint?'✨ 我的研学足迹与成长小卡':'✨ 2027 · 我的研学成长小卡')+'</summary>'+(withFootprint?studyFootprintMarkup():'')+'<p>新年选一个愿望，和家人用 3 分钟试一试。选学，不影响盖章。</p><div class="growth-counts"><div><small>本机研学纪念章</small><b id="growthStamps">'+passCount()+'/'+missionTotal+'</b></div><div><small>本轮页面预演</small><b>'+familyDone.size+'/8</b></div></div><div class="growth-goals" aria-label="选择一个英语练习目标">'+growthGoals.map((g,i)=>'<button class="secondary" data-growth="'+i+'" aria-pressed="'+(growthGoal===i)+'">'+g.title+'</button>').join('')+'</div><div id="growthPractice" aria-live="polite"></div><p class="growth-note">纪念章是站内通关记录；预演和小目标仅本次页面会话保留。自报练过不代表口语测评或官方认证。</p><div id="growthImage"></div></details>';
 }
 function bindGrowthCard(){
  const card=body.querySelector('#growthCard');if(!card)return;
+ bindStudyFootprint();
  const mount=card.querySelector('#growthPractice'),image=card.querySelector('#growthImage');
  const render=()=>{
   for(const b of card.querySelectorAll('[data-growth]'))b.setAttribute('aria-pressed',String(+b.dataset.growth===growthGoal));
@@ -1033,7 +1139,7 @@ function openNottingBook(restarted=false){
 function initNavigation(){const nav=document.querySelector('#places'),mp=document.querySelector('#mapList');['immigration','baggage','airporttrain',...allMissions.filter(x=>!['immigration','baggage','airporttrain'].includes(x))].forEach((id,i)=>{let l=lessons[id],b=document.createElement('button');b.dataset.id=id;b.title=l.en+' · '+l.zh;b.innerHTML='<span class="icon">'+l.emoji+'</span><span>'+shortNames[id]+'</span><span class="zh">'+l.zh+'</span>';if(id==='christmas')b.classList.add('festive');b.onclick=()=>{goTo(id);openLesson(id)};nav.append(b);let m=document.createElement('button');m.dataset.id=id;m.innerHTML='<span>'+(i<12?String(i+1).padStart(2,'0'):'✦')+'　'+l.emoji+' '+l.zh+'</span><small>'+category[id]+'</small>';m.onclick=()=>{goTo(id);openLesson(id)};mp.append(m)});let b=document.createElement('button');b.dataset.id='nottinghill';b.title='Notting Hill · 诺丁山 Citywalk';b.innerHTML='<span class="icon">🎶</span><span>Notting Hill</span><span class="zh">诺丁山彩蛋</span>';b.onclick=()=>{goTo('nottinghill');openNottingHill()};nav.append(b);let m=document.createElement('button');m.dataset.id='nottinghill';m.innerHTML='<span>🎶　诺丁山音乐电影 Citywalk</span><small>文化彩蛋 · 不另计章</small>';m.onclick=b.onclick;mp.append(m);let w=document.createElement('button');w.dataset.id='windsor';w.title='Windsor Castle · 温莎城堡';w.innerHTML='<span class="icon">🏰</span><span>Windsor</span><span class="zh">温莎城堡 · 圣诞致辞</span>';w.onclick=()=>{goTo('windsor');openWindsor()};nav.append(w);let wm=document.createElement('button');wm.dataset.id='windsor';wm.innerHTML='<span>🏰　温莎城堡 · 女王圣诞致辞</span><small>文化彩蛋 · 不另计章</small>';wm.onclick=w.onclick;mp.append(wm);let p=document.createElement('button');p.dataset.id='magicplatform';p.title='King’s Cross · Platform 9¾';p.innerHTML='<span class="icon">🚂</span><span>Platform 9¾</span><span class="zh">魔法拍照点</span>';p.onclick=()=>{goTo('magicplatform');openMagicPlatform()};nav.append(p);let pm=document.createElement('button');pm.dataset.id='magicplatform';pm.innerHTML='<span>🚂　9¾ 站台 · 魔法行李拍照</span><small>文化支线 · 不另计章</small>';pm.onclick=p.onclick;mp.append(pm);let a=document.createElement('button');a.dataset.id='artchair';a.title='National Gallery · Art observation';a.innerHTML='<span class="icon">🎨</span><span>Art Walk</span><span class="zh">梵高 · 莫奈</span>';a.onclick=()=>{goTo('artchair');openArtWalk('artchair')};nav.append(a);let am=document.createElement('button');am.dataset.id='artchair';am.innerHTML='<span>🎨　艺术观察室 · 梵高与莫奈</span><small>艺术支线 · 不另计章</small>';am.onclick=a.onclick;mp.append(am);let po=document.createElement('button');po.dataset.id='poetscorner';po.title='Westminster Abbey · Poets’ Corner';po.innerHTML='<span class="icon">📚</span><span>Poets’ Corner</span><span class="zh">诗人角 · 文学</span>';po.onclick=()=>{goTo('poetscorner');openPoetsWalk('poetscorner')};nav.append(po);let pom=document.createElement('button');pom.dataset.id='poetscorner';pom.innerHTML='<span>📚　威斯敏斯特教堂 · 诗人角</span><small>文学支线 · 不另计章</small>';pom.onclick=po.onclick;mp.append(pom);let cb=document.createElement('button');cb.dataset.id='camriver';cb.title='Cambridge · River & Science';cb.innerHTML='<span class="icon">🧭</span><span>Cambridge Study</span><span class="zh">康河 · 科学探索</span>';cb.onclick=()=>{goTo('camriver');openCamWalk('camriver')};nav.append(cb);let cm=document.createElement('button');cm.dataset.id='camriver';cm.innerHTML='<span>🧭　剑桥康河与科学探索</span><small>可选科学支线 · 不另计章</small>';cm.onclick=cb.onclick;mp.append(cm);let pr=document.createElement('button');pr.dataset.id='pronunciation';pr.title='British English · Speaking Lab';pr.innerHTML='<span class="icon">🎧</span><span>Speaking Lab</span><span class="zh">英式自然口语</span>';pr.onclick=()=>openPronunciation();nav.append(pr);let prm=document.createElement('button');prm.dataset.id='pronunciation';prm.innerHTML='<span>🎧　英式自然口语 · 四句练习</span><small>可选口语练习 · 不另计章</small>';prm.onclick=pr.onclick;mp.append(prm);let lb=document.createElement('button');lb.dataset.id='studylibrary';lb.title='Rowan’s Study Library · 学习资料库';lb.innerHTML='<span class="icon">📚</span><span>Study Library</span><span class="zh">学习资料库</span>';lb.onclick=()=>openStudyLibrary();nav.append(lb);let lm=document.createElement('button');lm.dataset.id='studylibrary';lm.innerHTML='<span>📚　实用英语学习资料库</span><small>独立选学 · 不另计章</small>';lm.onclick=lb.onclick;mp.append(lm);state()}
 function showPassport(){refreshPassportStorage();refreshProfileStorage();stopAudio();clearRecord();current=null;showLessonSheet();document.querySelector('#lessonTag').textContent='EARTH ONLINE · UK STUDY TOUR';document.querySelector('#lessonTitle').textContent='我的英国研学手册';const n=passCount();let pages='';
  for(let group=0;group<allMissions.length;group+=6){const ids=allMissions.slice(group,group+6);pages+='<section class="visa-page"><div class="visa-pagehead"><span>UNITED KINGDOM · STUDY JOURNAL</span><b>PAGE '+String(group/6+1).padStart(2,'0')+'</b></div><div class="visa-grid">'+ids.map(id=>'<button class="visa-entry" data-pass="'+id+'">'+stampMark(id,!!saved[id])+'<span class="visa-caption">'+lessons[id].zh+'</span></button>').join('')+'</div></section>';}
- body.innerHTML='<div class="passport-cover"><div class="passport-covercode">EARTH ONLINE · STUDY TRAVEL JOURNAL</div><div class="passport-emblem">✦</div><h2>研学手册</h2><span>UNITED KINGDOM</span><div class="passport-tally">'+n+' / '+missionTotal+' STAMPS</div><small>从课本走进世界 · 全部场景完成后领取结业证书</small></div>'+localProfileCard()+'<p class="goal passport-guide">每通过一个场景，即在这本学习手册收集一枚研学纪念章。点击空白印章继续学习；与真实出入境护照无关。</p>'+growthCard()+pages+'<button class="secondary full" id="savePassport">生成我的研学手册 PNG</button><div id="passportImage"></div><div class="certificate-lock"><h3>Certificate of Completion</h3><p id="certStatus">'+(n===missionTotal?'恭喜！所有 '+missionTotal+' 个学习场景均已盖章，填写姓名或昵称即可生成结业证书。':'尚有 '+(missionTotal-n)+' 个场景未盖章，证书锁定（'+n+'/'+missionTotal+'）。请完成所有正式关卡，含节日回忆中的约克寻宝。')+'</p><label for="learner">学员姓名 / 昵称</label><input id="learner" placeholder="输入姓名或昵称" maxlength="45" '+(n!==missionTotal?'disabled':'')+'><label class="certificate-avatar-option"><input type="checkbox" id="certAvatar" '+(localProfile.avatar?'checked':'disabled')+'> 将本机头像放入证书（可选）</label><button id="cert" class="primary" '+(n!==missionTotal?'disabled':'')+'>生成结业证书 PNG</button><div id="certificatePreview"></div><small>Earth Online 学习结业纪念，非学校或官方资格认证；进度仅存本机。</small></div>';
+ body.innerHTML='<div class="passport-cover"><div class="passport-covercode">EARTH ONLINE · STUDY TRAVEL JOURNAL</div><div class="passport-emblem">✦</div><h2>研学手册</h2><span>UNITED KINGDOM</span><div class="passport-tally">'+n+' / '+missionTotal+' STAMPS</div><small>从课本走进世界 · 全部场景完成后领取结业证书</small></div>'+localProfileCard()+'<p class="goal passport-guide">每通过一个场景，即在这本学习手册收集一枚研学纪念章。点击空白印章继续学习；与真实出入境护照无关。</p>'+growthCard(true)+pages+'<button class="secondary full" id="savePassport">生成我的研学手册 PNG</button><div id="passportImage"></div><div class="certificate-lock"><h3>Certificate of Completion</h3><p id="certStatus">'+(n===missionTotal?'恭喜！所有 '+missionTotal+' 个学习场景均已盖章，填写姓名或昵称即可生成结业证书。':'尚有 '+(missionTotal-n)+' 个场景未盖章，证书锁定（'+n+'/'+missionTotal+'）。请完成所有正式关卡，含节日回忆中的约克寻宝。')+'</p><label for="learner">学员姓名 / 昵称</label><input id="learner" placeholder="输入姓名或昵称" maxlength="45" '+(n!==missionTotal?'disabled':'')+'><label class="certificate-avatar-option"><input type="checkbox" id="certAvatar" '+(localProfile.avatar?'checked':'disabled')+'> 将本机头像放入证书（可选）</label><button id="cert" class="primary" '+(n!==missionTotal?'disabled':'')+'>生成结业证书 PNG</button><div id="certificatePreview"></div><small>Earth Online 学习结业纪念，非学校或官方资格认证；进度仅存本机。</small></div>';
  bindGrowthCard();
  body.querySelectorAll('[data-pass]').forEach(b=>b.onclick=()=>{goTo(b.dataset.pass);openLesson(b.dataset.pass)});document.querySelector('#passProfileName').textContent=localProfile.name||'探索者';document.querySelector('#editProfile').onclick=()=>showProfile();document.querySelector('#learner').value=localProfile.name;document.querySelector('#cert').onclick=()=>makeCertificate(document.querySelector('#learner').value);document.querySelector('#savePassport').onclick=()=>exportPassport();lesson.scrollTop=0;state()
 }
@@ -1089,7 +1195,7 @@ function refreshOpenPassport(){
  if(name)name.textContent=localProfile.name||'探索者';if(sub)sub.textContent='本机研学手册 · '+localProfile.checkins.length+' 枚地标打卡';
  if(avatar){const image=avatar.querySelector('img');if(localProfile.avatar){if(image)image.src=localProfile.avatar;else{const im=document.createElement('img');im.alt='学员本机头像';im.src=localProfile.avatar;avatar.replaceChildren(im)}}else avatar.textContent='✶'}
  if(certAvatar){certAvatar.disabled=!localProfile.avatar;if(!localProfile.avatar)certAvatar.checked=false;}
- body.querySelector('#passportImage')?.replaceChildren();body.querySelector('#certificatePreview')?.replaceChildren();
+ body.querySelector('#passportImage')?.replaceChildren();body.querySelector('#certificatePreview')?.replaceChildren();refreshStudyFootprint();
 }
 function syncSharedStudy({clearedPassport=false,clearedProfile=false,force=false}={}){
  const previousName=localProfile.name,oldPassport=passportRaw,oldProfile=profileRaw,p=refreshPassportStorage(clearedPassport),u=refreshProfileStorage(clearedProfile);
@@ -1104,7 +1210,7 @@ function syncSharedStudy({clearedPassport=false,clearedProfile=false,force=false
   body.querySelector('#localBackupBox')?.dispatchEvent(new CustomEvent('study-storage-update',{detail:{cleared:clearedPassport||clearedProfile}}));
  }else state();
 }
-window.addEventListener('storage',e=>{if(e.storageArea!==localStorage||![null,passportKey,profileKey,lastMissionKey].includes(e.key))return;syncSharedStudy({clearedPassport:(e.key===null||e.key===passportKey&&e.newValue===null),clearedProfile:(e.key===null||e.key===profileKey&&e.newValue===null),force:true})});
+window.addEventListener('storage',e=>{if(e.storageArea===localStorage&&e.key===studyFocusStorageKey){refreshStudyFootprint();return}if(e.storageArea!==localStorage||![null,passportKey,profileKey,lastMissionKey].includes(e.key))return;syncSharedStudy({clearedPassport:(e.key===null||e.key===passportKey&&e.newValue===null),clearedProfile:(e.key===null||e.key===profileKey&&e.newValue===null),force:true})});
 window.addEventListener('pageshow',()=>syncSharedStudy());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSharedStudy()});
 // Original two-sided postcard: inspired by the layout of a real souvenir, not its artwork or brand.
