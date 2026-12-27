@@ -527,3 +527,6 @@ Refine the original red telephone kiosk with recessed window margins, eight cros
 ### V10.138 Bloomsbury Square fountain
 - Refine the original two-tier fountain with annular stone mouldings, open water surfaces, subtle ripples and static water jets. Replace the oversized invisible square walking exclusion with a circular clearance matching the basin.
 - Recover the original fountain vocabulary marker at close range on compact landscape views.
+
+### V10.139 New Zealand arrival rehearsal
+- Three original English choices for declaring food, used outdoor gear and uncertain items; accessible immediate feedback, result and restart. Independently sourced official MPI/NZTD guidance; no personal data, persistence, official submission, or UK progress change.
