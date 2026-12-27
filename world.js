@@ -1947,15 +1947,50 @@ box(1794,4.92,-6.85,10.4,1.03,.10,'#293f58');
 frontSign(1794,5.56,-6.73,'LONDON HEATHROW (LHR)',.39,'#f8e7b9');
 frontSign(1794,5.15,-6.73,'ARRIVALS · PASSPORT CONTROL',.32,'#ede9d7');
 for(let x of [1789.2,1798.8])box(x,5.95,-6.85,.065,1.67,.065,'#677e87');
-for(let x of [1790,1794,1798]){
- box(x,0,-8,2.6,1.1,1.5,'#63717a');box(x,1.10,-8,2.75,.12,1.6,'#a3b7ba');
- // Solid desk footprint includes the existing counter top; keep the gaps open.
+// Original staffed study counters, not a reconstruction of a real border-control facility.
+// A chamfered eight-sided shell gives the small desks volume without extra box stacks.
+function arrivalBevel(x,z,y0,y1,w0,d0,w1,d1,col,top){
+ const ring=(w,d,y)=>{const u=w/2,v=d/2,c=.13;return [[-u+c,-v],[u-c,-v],[u,-v+c],[u,v-c],[u-c,v],[-u+c,v],[-u,v-c],[-u,-v+c]].map(([a,b])=>[x+a,y,z+b])};
+ const lo=ring(w0,d0,y0),hi=ring(w1,d1,y1);
+ for(let i=0;i<8;i++){const j=(i+1)%8;face([lo[i],lo[j],hi[j],hi[i]],shade(col,[.79,.82,.88,.92,1.07,.92,.82,.79][i]))}
+ if(top)face(hi,top);
+}
+for(let [n,x] of [1790,1794,1798].entries()){
+ arrivalBevel(x,-8,0,.14,2.34,1.32,2.42,1.38,'#344853','#54666b');
+ arrivalBevel(x,-8,.14,1.08,2.40,1.36,2.60,1.50,'#496677','#718993');
+ // Inset blue fascia, satin metal strips and a pale solid-surface bevel.
+ const y0=.24,y1=.99,z=-7.246;
+ face([[x-1.05,y0,z],[x+1.05,y0,z],[x+1.15,y1,z],[x-1.15,y1,z]],'#365769');
+ face([[x-1.12,.96,z+.005],[x+1.12,.96,z+.005],[x+1.12,.99,z+.005],[x-1.12,.99,z+.005]],'#aebec0');
+ face([[x-1.04,.27,z+.005],[x+1.04,.27,z+.005],[x+1.04,.30,z+.005],[x-1.04,.30,z+.005]],'#819aa0');
+ for(let u of [-.98,-.86,-.74,-.62,-.50])face([[x+u,.32,z+.008],[x+u+.035,.32,z+.008],[x+u+.035,.94,z+.008],[x+u,.94,z+.008]],'#4b6f80');
+ arrivalBevel(x,-8,1.08,1.13,2.60,1.50,2.75,1.60,'#92a7aa',null);
+ arrivalBevel(x,-8,1.13,1.22,2.75,1.60,2.70,1.56,'#bac8c7','#d6dfd8');
+ // A low side screen and generic office kit preserve the face and pass-through.
+ for(let sign of [-1,1]){box(x+sign*1.18,1.22,-8.05,.045,.38,.92,'#7c9298');box(x+sign*1.18,1.59,-8.05,.07,.04,.96,'#b4c7c8')}
+ box(x+.66,1.22,-7.78,.46,.046,.28,'#647b83');
+ box(x+.66,1.26,-7.80,.095,.15,.092,'#3a4f5b');
+ box(x+.66,1.38,-7.80,.65,.415,.09,'#233d4b',-.08);
+ box(x+.66,1.40,-7.854,.57,.35,.02,'#557786',-.08);
+ box(x+.66,1.35,-7.744,.24,.05,.015,'#83999d',-.08);
+ box(x+.1,1.22,-8.25,.46,.035,.22,'#5a6f75');
+ box(x-.63,1.22,-7.52,.41,.055,.15,'#788e91');
+ // Solid original counter collision extent preserved; no personal documents or data.
  obstacles.push([x-1.375,x+1.375,-8.8,-7.2]);
- box(x+.65,1.22,-7.65,.67,.57,.12,'#263e4e');
  plaque(x,3.25,-7.2,2.6,.51,'#30475b','PASSPORT CONTROL',.13);
+ // Small desk number badge is ornamental, not a live service assignment.
+ box(x-1.03,1.225,-7.55,.27,.23,.105,'#324a5a');
+ frontSign(x-1.03,1.355,-7.49,'0'+(n+1),.13,'#f5e9be');
  person(x,-9,'#304d69','#c29b70','security');
 }
-for(let x of [1787,1791,1795,1799]){for(let z of [-2,1,4])cyl(x,0,z,.07,1.03,'#667e84',10);for(let z of [-2,1])box(x,1.02,z+1.5,.08,.045,3,'#527e9a')}
+for(let x of [1787,1791,1795,1799]){
+ for(let z of [-2,1,4]){
+  // Static broad foot, brushed upright, separate darker retractable head.
+  cyl(x,0,z,.17,.055,'#899da1',8,.145);cyl(x,.055,z,.055,.88,'#a8b8bb',8);
+  cyl(x,.935,z,.073,.095,'#455d6b',8);cyl(x,1.03,z,.067,.045,'#344a5a',8);
+ }
+ for(let z of [-2,1])box(x,1.005,z+1.5,.062,.06,2.88,'#416c87');
+}
 // Original, static inclined luggage carousel with rounded ends, separate steel skirt
 // and charcoal tread slats. Generic airport teaching model; no live baggage allocation.
 function baggageBelt(){

@@ -641,3 +641,8 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 - Existing North and South Island route preview is now an original interactive schematic atlas with eight educational stops, each an observation prompt and optional English reference. It is not a geographic map, actual route, booking or visa decision; New Zealand 3D scenes remain planned. Independent existing arrival and farm-shop simulations and UK 26-stamp certificate remain unchanged. No personal input, storage, analytics, new media or external scripts.
 - References: official destination pages from Tourism New Zealand and Department of Conservation, and MPI declaration guidance; linked next to each selected stop.
+
+## V10.168 · Heathrow arrivals counter detail
+
+- Original terminal-neutral study desks rebuilt from chamfered shell, inset blue fascia, satin surfaces, low side panels, generic office kit and numbered practice desks; queues have weighted bases and distinct retractable heads. Existing arrival learning hotspots, collision extents and other airport lessons remain unchanged. No real terminal configuration, live assignments, external media or personal data.
+- Reference for the staffed passport-control context: https://www.heathrow.com/arrivals/immigration-and-passports and https://www.heathrow.com/at-the-airport/travelling-with-children.
