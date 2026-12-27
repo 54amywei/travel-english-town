@@ -556,3 +556,6 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 ### V10.147 Cambridge punt hull and interior
 - Refine the two existing original River Cam punts: flat-bottomed wood hull, squared sloping ends, open interior, planked floor, cushioned benches, platforms and timber ribs. Keep existing positions, safe bank and landing collision, lesson and 26-stamp rules. References: https://www.visitcambridge.org/2022/01/31/unique-cambridge/ and https://www.scudamores.com/history-of-punting (reference only; no third-party assets).
+
+### V10.148 Portobello Road stall details
+- Two original teaching market stalls now have striped canvas pitches, open timber trestles, second-hand books, ceramic vessels and wooden fruit crates; existing footprint, shop hotspot and lessons are unchanged. Cultural reference: https://www.rbkc.gov.uk/business-and-enterprise/business-advice/markets-and-street-trading (no third-party assets, no claim of actual shop inventory).

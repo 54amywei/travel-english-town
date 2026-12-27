@@ -1899,11 +1899,47 @@ frontSign(2100,2.52,.03,'TRAVEL BOOKS',.28,'#f1d3a1');
 for(let xx of [2098.45,2101.55]){box(xx,.50,-.09,1.70,1.52,.10,'#d5bf8f');for(let j=0;j<7;j++){box(xx-.69+j*.21,.60,-.005,.14,.72+(j%3)*.18,.13,['#345d60','#b18163','#7b6e90','#d1ac71'][j%4]);}box(xx,1.48,.005,1.65,.07,.10,'#264349');}
 box(2100,.2,.06,.93,1.9,.14,'#30566a');box(2100,.7,.15,.64,.91,.035,'#7e9496');
 plaque(2094,3.02,.26,4.0,.48,'#35545b','PORTOBELLO ROAD',.23,'#f4e9ce');
-for(let k=0;k<2;k++){let x=2093+k*14;box(x,.08,5.3,2.7,.12,1.8,'#7e6250');box(x,.2,5.3,2.75,.84,1.32,'#8a7456');
- for(let dx of [-1.22,1.22])for(let z of [4.55,6.05])cyl(x+dx,.12,z,.055,2.2,'#645642',8);
- for(let j=0;j<8;j++){let xx=x-1.4+.36*j;face([[xx,2.4,4.38],[xx+.36,2.4,4.38],[xx+.36,2.14,6.18],[xx,2.14,6.18]],j%2?'#a65a57':'#e4d4a6');}
- for(let j=0;j<6;j++)box(x-1.04+j*.38,1.08,5.2,.23,.12+(j%3)*.15,.52,['#a98360','#435b58','#d0b082'][j%3]);
- obstacles.push([x-1.5,x+1.5,4.37,6.2])}
+// Portobello Road: original antique/decor and produce stalls, guided by the
+// council's description of antiques, fresh goods and food. Preserve the prior
+// footprints, location, shop/lesson hotspots, and route collision.
+function portobelloPot(x,y,z,r,h,col,band){
+ const zs=12,levels=[[0,r*.62],[h*.12,r*.80],[h*.48,r],[h*.79,r*.76],[h*.92,r*.62],[h,r*.67]],rings=levels.map(([yy,rr])=>Array.from({length:zs},(_,i)=>{const a=2*Math.PI*i/zs;return [x+rr*Math.cos(a),y+yy,z+rr*Math.sin(a)]}));
+ for(let j=0;j<rings.length-1;j++)for(let i=0;i<zs;i++){let k=(i+1)%zs;face([rings[j][i],rings[j][k],rings[j+1][k],rings[j+1][i]],shade(j===2?band:col,.85+.15*Math.cos(i*2*Math.PI/zs)))}
+ const inner=rings.at(-1).map(([xx,yy,zz])=>[x+(xx-x)*.77,yy-.016,z+(zz-z)*.77]);
+ for(let i=0;i<zs;i++){let k=(i+1)%zs;face([rings.at(-1)[i],rings.at(-1)[k],inner[k],inner[i]],'#d7c7ac');face([inner[i],inner[k],[x,y+h*.65,z]],shade(col,.67))}
+}
+function portobelloBook(x,y,z,w,h,d,col,rot=0){
+ box(x,y,z,w,h,d,col,rot);box(x,y+h*.13,z,w*.93,h*.68,d*.88,'#e6d9bd',rot);box(x,y+h*.85,z,w,h*.15,d,col,rot);
+}
+for(let k=0;k<2;k++){
+ const x=2093+k*14,z=5.3,col=k?'#6c8266':'#a65a57';
+ // Timber trestles, apron, visible tabletop and open lower structure.
+ box(x,.91,z,2.76,.11,1.42,'#b39568');
+ for(let dx of [-1.12,1.12])for(let dz of [-.51,.51])box(x+dx,0,z+dz,.095,.93,.10,'#675645');
+ for(let dx of [-1.12,1.12])box(x+dx,.24,z,.085,.10,1.10,'#7b6347');
+ box(x,.37,z,2.27,.085,.10,'#7b6347');
+ box(x,.83,z+.73,2.70,.10,.06,'#72563c');
+ for(let j=0;j<11;j++){let xx=x-1.23+j*.245;box(xx,.86,z+.722,.23,.04,.075,'#c1a477')}
+ // Stripe pitches follow the former canopy overall height and depth.
+ for(let dx of [-1.22,1.22])for(let zz of [4.55,6.05])cyl(x+dx,.12,zz,.042,2.19,'#645642',8);
+ for(let dx of [-1.24,1.24])box(x+dx,2.13,z,.05,.05,1.78,'#6a5747');
+ box(x,2.33,z,2.78,.045,.055,'#785e48');
+ for(let j=0;j<8;j++){let xx=x-1.4+.35*j,cc=j%2?col:'#e4d4a6';face([[xx,2.13,4.38],[xx+.35,2.13,4.38],[xx+.35,2.40,z],[xx,2.40,z]],shade(cc,.88));face([[xx,2.40,z],[xx+.35,2.40,z],[xx+.35,2.13,6.18],[xx,2.13,6.18]],cc);face([[xx,2.13,6.18],[xx+.35,2.13,6.18],[xx+.35,2.04,6.18],[xx+.175,1.99,6.18],[xx,2.04,6.18]],cc)}
+ if(k===0){
+   // Original unbranded second-hand books, a small ceramic collection.
+   for(let j=0;j<3;j++){let xx=x-.98+j*.34;portobelloBook(xx,1.02,z-.15,.30,.07,.40,['#9b6753','#4f6559','#817995'][j],.03*(j-1));portobelloBook(xx,1.09,z-.15,.27,.064,.36,['#8d9b77','#9a7e51','#65717c'][j],-.05*(j-1));}
+   for(let j=0;j<3;j++)portobelloBook(x-.75+j*.25,1.02,z+.30,.23,.065,.32,['#5d807d','#bf855f','#8c7862'][j],.06*(j-1));
+   portobelloPot(x+.31,1.02,z+.28,.16,.26,'#e1d3ae','#5d8a91');
+   portobelloPot(x+.77,1.02,z+.21,.20,.32,'#dcd6c4','#556b86');
+   portobelloPot(x+.98,1.02,z-.29,.12,.18,'#b78562','#d7aa75');
+   portobelloPot(x+.39,1.02,z-.29,.14,.14,'#bfc7b3','#668575');
+ }else{
+   // Two open timber crates, each visibly filled with different produce.
+   for(let j=0;j<3;j++){let cx=x-.86+j*.86,cz=z+.04;box(cx,1.02,cz,.79,.055,.94,'#89633f');for(let dx of[-.37,.37])box(cx+dx,1.065,cz,.05,.17,.91,'#b08b5e');for(let dz of[-.44,.44]){box(cx,1.065,cz+dz,.76,.065,.05,'#ba9768');box(cx,1.18,cz+dz,.76,.055,.05,'#ba9768')}for(let a=0;a<3;a++)for(let b=0;b<2;b++){let xx=cx-.23+a*.23,zz=cz-.2+b*.33,r=j===2?.12:.10,cc=['#c45c43','#de9a4c','#728b57'][j];ball(xx,1.20,zz,r,shade(cc,.92+(a+b)*.03));box(xx,1.20+r*.75,zz,.015,.04,.015,'#526d3d')}}
+ }
+ plaque(x,1.89,6.175,2.60,.26,'#3e5248',k?'FRUIT & VEG':'BOOKS & CERAMICS',.14);
+ obstacles.push([x-1.5,x+1.5,4.37,6.2]);
+}
 for(let x of [2086,2109,2118]){cyl(x,.12,3.5,.09,3.8,'#364448',10,.065);box(x,3.6,3.5,.32,.51,.32,'#e3d29b');box(x,4.1,3.5,.53,.12,.53,'#38434a')}
 person(2096,2.5,'#526a78','#d2ab82','local');
 spot('nottinghill',2100,3.0,.1,'🎶','Notting Hill','诺丁山 Citywalk');
