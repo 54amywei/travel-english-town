@@ -514,3 +514,6 @@ Refine the existing generic parked car with tapered chamfered body, sloping glaz
 
 ### V10.134 Bloomsbury café terrace
 Refine original café furniture (canvas parasols, metal bases, timber slats) and stop walking through tabletops, chairs, menu board and staff, while leaving the central pedestrian approach clear. General streetscape reference: Camden Council https://www.camden.gov.uk/en/pavement-licensing . No real café replica or new learning content.
+
+### V10.135 Bloomsbury Square phone box
+Refine the original red telephone kiosk with recessed window margins, eight crossbars, plinth, signage, handle and shallow domed roof. K6 design reference: Historic England https://historicengland.org.uk/listing/the-list/list-entry/1420380 . Near the existing kiosk, recover the phone-box vocabulary marker when distant markers obscure it. Walking footprint preserved and no new learning content.

@@ -204,8 +204,50 @@ for(const [x,z] of [[-5,4],[5,4],[-7,-4],[7,-4]]){
  obstacles.push([x-1.4,x+1.4,z-.38,z+.325]);
 }
 
-// Red telephone box
-box(-6,0,9,1.28,2.82,1.28,'#b52c2d');box(-6,2.76,9,1.36,.36,1.36,'#d3453a');for(let y=.72;y<2.3;y+=.46){box(-6-.3,y,9.65,.46,.36,.03,'#7fadb0');box(-6+.3,y,9.65,.46,.36,.03,'#7fadb0')}obstacles.push([-6.8,-5.2,8.3,9.8]);
+// Red telephone kiosk: original low-poly interpretation of K6 proportions.
+{
+ const X=-6,Z=9,R=.60,red='#b82e36',edge='#8f2129',trim='#ce4247';
+ box(X,.00,Z,1.39,.11,1.39,'#8b8177');box(X,.10,Z,1.32,.12,1.32,edge);
+ box(X,.22,Z,1.20,.42,1.20,red);
+ // Recessed side glazing and eight horizontal divisions on three sides.
+ for(const side of [-1,1]){
+  const c=Z+side*R;
+  for(const x of [-.53,.53])box(X+x,.22,c,.13,2.13,.12,red);
+  box(X,.63,c, .92,1.42,.035,'#5e838c');
+  for(let i=0;i<9;i++)box(X,.63+i*.1775,c+side*.022,.94,.033,.045,trim);
+  for(let x of [-.32,.32])box(X+x,.64,c+side*.025,.034,1.40,.047,trim);
+  box(X,2.06,c,1.10,.09,.14,red);
+  box(X,2.16,c,1.11,.24,.11,edge);
+  box(X,2.19,c+side*.063,.98,.18,.026,'#f4e5c4');
+  if(side===1)frontSign(X,2.28,c+.088,'TELEPHONE',.128,'#542f2e');
+  // Small crown-shaped relief, no official logo artwork.
+  const zz=c+side*.069;
+  box(X,2.45,zz,.30,.045,.044,trim);
+  for(let k=-1;k<=1;k++)box(X+k*.105,2.48,zz,.075,.065+(.04*(1-Math.abs(k))),.04,trim);
+ }
+ for(const side of [-1,1]){
+  const x=X+side*R;
+  for(const z of [-.53,.53])box(x,.22,Z+z,.12,2.13,.13,red);
+  box(x,.63,Z,.035,1.42,.92,'#617d85');
+  for(let i=0;i<9;i++)box(x+side*.022,.63+i*.1775,Z,.045,.033,.94,trim);
+  for(let z of [-.32,.32])box(x+side*.025,.64,Z+z,.047,1.40,.034,trim);
+  box(x,2.06,Z,.14,.09,1.10,red);
+  box(x,2.16,Z,.11,.24,1.11,edge);
+  box(x+side*.064,2.19,Z,.025,.18,.98,'#efdbb7');
+  box(x+side*.070,2.45,Z,.044,.045,.30,trim);
+  for(let k=-1;k<=1;k++)box(x+side*.07,2.48,Z+k*.105,.040,.065+(.04*(1-Math.abs(k))),.075,trim);
+ }
+ // Door handle, hinges and low base plinth.
+ box(X+.43,1.18,Z+.664,.043,.25,.058,'#d4b582');
+ for(let y of [.35,1.88])box(X-.49,y,Z+.65,.06,.13,.047,edge);
+ box(X,2.54,Z,1.37,.10,1.37,edge);
+ // Shallow domed roof with square perimeter, rounded corners and tapered rows.
+ const ring=(r,y)=>[[-r,-r*.86],[-r*.86,-r],[r*.86,-r],[r,-r*.86],[r,r*.86],[r*.86,r],[-r*.86,r],[-r,r*.86]].map(([x,z])=>[X+x,y,Z+z]);
+ const rings=[ring(.66,2.64),ring(.61,2.74),ring(.47,2.84),ring(.27,2.895),ring(.085,2.91)];
+ for(let i=0;i<rings.length-1;i++)for(let j=0;j<8;j++){let k=(j+1)%8;face([rings[i][j],rings[i][k],rings[i+1][k],rings[i+1][j]],j<4?'#c33a41':'#d64b4f');}
+ face(rings.at(-1),'#d64b4f');
+ obstacles.push([X-.70,X+.70,Z-.70,Z+.70]);
+}
 // double-decker London bus
 box(-12,.47,16,5.9,2.95,2.15,'#bc3236');box(-12,1.79,16,6.04,.12,2.22,'#a42f30');for(let x=-14.35;x<-9.5;x+=.84){for(let y of [.98,2.22])box(x,y,17.1,.65,.78,.04,'#799ca1')}box(-8.97,.85,16, .06,.92,1.8,'#7c9c9b');for(let x of [-14,-10]){box(x,0,16,.85,.65,2.28,'#384441');box(x,.15,17.15,.44,.42,.14,'#949e97')}frontSign(-12,3.27,17.14,'24 · WESTMINSTER',.22);obstacles.push([-15.2,-8.8,14.5,17.4]);
 // Café terrace: original canvas parasols, timber bistro seats and cast-metal tables.
@@ -336,9 +378,6 @@ box(5.2,0,-6.5,.11,2.85,.11,'#40514b');plaque(5.2,2.41,-6.5,1.8,.42,'#f0e6d2','G
 for(let x=-17;x<=17;x+=5){for(let z of [13.8]){cyl(x,0,z,.11,.92,'#42564d',10,.09);ball(x,.96,z,.13,'#42564d');}}
 for(let [x,z] of [[-8,11],[8,11],[-8,-5],[8,-5]]){cyl(x,0,z,.27,.79,'#3e574e',12);cyl(x,.79,z,.33,.12,'#34483d',12);box(x,.64,z+.27,.25,.10,.06,'#27382f');for(let k=0;k<12;k++){const a=k*Math.PI/6;cyl(x+.265*Math.cos(a),.10,z+.265*Math.sin(a),.018,.64,'#55675b',6);}obstacles.push([x-.33,x+.33,z-.33,z+.33]);}
 for(let [x,z] of [[-3.7,5],[3.7,5],[-3.7,-4],[3.7,-4]]){box(x,0,z,1.65,.48,.75,'#b0a58b');box(x,.43,z,1.65,.07,.75,'#c7bba1');box(x,.50,z,1.49,.012,.59,'#766c54');for(let j=0;j<5;j++){ball(x-.64+j*.32,.62,z,.24,'#637e4e');for(let k=0;k<4;k++){const a=k*Math.PI/2;ball(x-.64+j*.32+.075*Math.cos(a),.83,z+.075*Math.sin(a),.055,j%2?'#ddb56e':'#bf7d83');}ball(x-.64+j*.32,.84,z,.043,'#dfb358');}obstacles.push([x-.825,x+.825,z-.375,z+.375]);}
-plaque(-6,2.51,9.69,1.1,.23,'#e4ccaf','TELEPHONE',.14,'#542b29');
-for(let dx of [-.64,.64]){box(-6+dx,0,9,.08,2.78,1.31,'#8a252b');for(let k=0;k<3;k++)box(-6+dx,.75+k*.52,9,.04,.39,.87,'#8eaeaf');}
-box(-6,0,9.71,1.12,.23,.10,'#8d2928');
 // double decker tyres, headlamps, route board
 for(let x of [-14,-10]){cyl(x,.19,16,.42,.43,'#292f31',12);box(x,.13,17.15,.34,.34,.07,'#858d8f');}
 for(let z of [15.33,16.66]){box(-8.96,.86,z,.08,.28,.31,'#eac98d');box(-15.0,.78,z,.08,.28,.25,'#8e1b26');}
@@ -350,7 +389,7 @@ for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-19,-2],[19,-2],[-14,13],[14,13]]
 for(let [x,z] of [[-11.5,-8.0],[2,-8.5],[10,11],[-3,10],[11.4,-8.4]])shadow(x,z,.38,.27);
 // phone box, café cup and museum object vocabulary
 function spot(id,x,y,z,emoji,english,zh,isWord=false){points.push({id,x,y,z,emoji,english,zh,isWord})}
-spot('museum',0,6.25,-10.8,'🏛️','Museum','博物馆');spot('cafe',-13,2.95,-7.1,'☕','Café','咖啡店');spot('hotel',14.4,1.5,-8.3,'🛎️','Hotel','酒店');spot('transport',14,4.9,8.5,'🚇','Tube','地铁问路');spot('airport',-19,4.7,5.8,'🛬','Heathrow (LHR)','希思罗机场入境');spot('shopping',-22,3,-8.5,'🛍️','Market','购物');spot('emergency',22,3,-8.5,'✚','Pharmacy','紧急求助');spot('fountain',0,2.85,0,'','fountain','喷泉',true);spot('phone',-6,3.45,9,'','phone box','电话亭',true);spot('bus',-12,3.86,16,'','double-decker bus','双层巴士',true);spot('bench',5,1.6,4,'','bench','长椅',true);spot('menu',-16,1.7,-8,'','menu','菜单',true);spot('street sign',5.2,3.2,-6.5,'','street sign','路牌',true);
+spot('museum',0,6.25,-10.8,'🏛️','Museum','博物馆');spot('cafe',-13,2.95,-7.1,'☕','Café','咖啡店');spot('hotel',14.4,1.5,-8.3,'🛎️','Hotel','酒店');spot('transport',14,4.9,8.5,'🚇','Tube','地铁问路');spot('airport',-19,4.7,5.8,'🛬','Heathrow (LHR)','希思罗机场入境');spot('shopping',-22,3,-8.5,'🛍️','Market','购物');spot('emergency',22,3,-8.5,'✚','Pharmacy','紧急求助');spot('fountain',0,2.85,0,'','fountain','喷泉',true);spot('phone',-6,3.17,9,'','phone box','电话亭',true);spot('bus',-12,3.86,16,'','double-decker bus','双层巴士',true);spot('bench',5,1.6,4,'','bench','长椅',true);spot('menu',-16,1.7,-8,'','menu','菜单',true);spot('street sign',5.2,3.2,-6.5,'','street sign','路牌',true);
 // Seven distinct miniature destinations. Stylised educational reconstructions, not exact floor plans.
 const district=(cx,ground='#d1c6ad')=>box(cx,-.14,0,48,.13,46,ground);
 function wallArt(x,y,z,w,h,colors){box(x,y,z,w+.23,h+.23,.14,'#b2884a');box(x,y+.115,z+.09,w,h,.09,'#e3d6b5');for(let i=0;i<colors.length;i++){let yy=y+.17+(h-.12)*i/colors.length;box(x,yy,z+.15,w-.13,(h-.12)/colors.length,.02,colors[i])}ball(x-.23,y+h*.58,z+.19,.22,'#e6c77a')}
@@ -2968,6 +3007,22 @@ if(currentScene==='landmarks'&&p.id==='bigben'&&p.isWord&&x>=30&&x<=W-30&&y>=50&
    if(best){[x,y]=best;airportSize=[hw,hh];}else {el.hidden=true;el.style.display='none';return;}
   }
  }
+}
+// A nearby phone box word can be crowded out by a distant museum task.
+if(currentScene===null&&p.id==='phone'&&compactLayout&&!activeGuideFrame&&
+ Math.hypot(cam.x-p.x,cam.z-p.z)<10&&x>0&&x<W&&y>0&&y<H){
+ const hw=58,hh=23,original=[x,y],roof=view([-6,2.92,9]);
+ const roofY=roof[2]>1.5?project(roof)[1]:y+20;
+ const fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&
+ !blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&
+ !placed.some(q=>Math.abs(q[0]-xx)<105&&Math.abs(q[1]-yy)<52);
+ const xs=[x,x-75,x+75,x-118,x+118,W*.34,W*.47],ys=[Math.min(y,roofY-29),y-48,y-88,y+42,H*.43,H*.56];
+ let best=null,cost=Infinity;
+ for(const xx of xs)for(const yy of ys){
+  if(Math.abs(xx-x)>W*.36||Math.abs(yy-y)>H*.33||!fits(xx,yy))continue;
+  const dd=(xx-original[0])**2+(yy-original[1])**2;if(dd<cost){best=[xx,yy];cost=dd}
+ }
+ if(best){[x,y]=best;airportSize=[hw,hh];}
 }
 if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(windsorShort||railShort||collegeShort?136:focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(windsorShort||railShort||collegeShort?48:focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
 function isPortrait(){return W<650&&H>W*1.25}
