@@ -509,11 +509,55 @@ for(let row=0;row<7;row++){let z=-12+row*3.4;let f=(x,zz)=>8.7+1.7*Math.cos((x-3
  }}
 
 cyl(300,0,-7,4.6,5.5,'#d1c8b6',32);cyl(300,5.5,-7,4.9,.38,'#e8e1d3',32);frontSign(300,4.58,-2.31,'GREAT COURT',.50,'#293d3d');
-for(let i=0;i<3;i++){let x=296.3+3.7*i;box(x,0,2,2.7,1.1,2.1,'#cbc6b7');box(x,1.1,2,2.7,.10,2.1,'#303b41');if(i===0){box(x,1.2,2,.98,1.55,.39,'#3a4343',-.08);for(let j=0;j<6;j++)box(x,1.4+j*.19,2.23,.74,.02,.02,'#a3aca2');}else{for(let j=-1;j<=1;j++){cyl(x+j*.83,1.23,2,.27,.2,'#e9e3c8',16,.36);cyl(x+j*.83,1.43,2,.36,.46,'#d7e3df',16,.2);cyl(x+j*.83,1.88,2,.20,.22,'#4d7e9b',16,.29)}}}
+// Original teaching replicas, not a reconstruction of the museum's actual Room 4 displays.
+function rosettaStudy(x,z){
+ const y=1.24,profile=[[0,-.59,.60],[.29,-.63,.58],[.60,-.63,.65],[.89,-.65,.62],[1.08,-.59,.43],[1.23,-.56,.28],[1.39,-.47,.04],[1.52,-.35,-.12]];
+ const ring=(r,depth)=>[[x+r[1],y+r[0],z+depth],[x+r[2],y+r[0],z+depth]];
+ for(let k=0;k<profile.length-1;k++){
+  const a=ring(profile[k],.17), b=ring(profile[k+1],.17), c=ring(profile[k],-.17),d=ring(profile[k+1],-.17);
+  face([a[0],a[1],b[1],b[0]],['#434746','#404543','#474a48','#444947'][k%4]);
+  face([c[1],c[0],d[0],d[1]],'#353936');face([c[0],a[0],b[0],d[0]],'#565b55');face([a[1],c[1],d[1],b[1]],'#303532');
+ }
+ const a=ring(profile.at(-1),.17),b=ring(profile.at(-1),-.17);face([a[0],a[1],b[1],b[0]],'#676b61');
+ const bounds=h=>{for(let k=0;k<profile.length-1;k++){let A=profile[k],B=profile[k+1];if(h>=A[0]&&h<=B[0]){let t=(h-A[0])/(B[0]-A[0]);return [lerp(A[1],B[1],t)+.085,lerp(A[2],B[2],t)-.080]}}return null};
+ // The three differently spaced bands are abstract incision marks, NOT transcribed scripts.
+ for(let h=.105;h<1.43;h+=h<.50?.048:h<.94?.047:.077){
+  let b=bounds(h);if(!b||b[1]-b[0]<.085)continue;
+  const upper=h>=.94,middle=h>=.50&&!upper,step=upper?.080:middle?.047:.063;
+  for(let i=0;i<Math.floor((b[1]-b[0])/step);i++){
+   let q=b[0]+i*step+.012, l=step*(.46+.18*Math.sin(i*2.3+h*11)),dy=upper?.020:middle?.011:.014,ink=upper?'#aaa99a':middle?'#959e91':'#9ca197';
+   face([[x+q,y+h,z+.173],[x+q+l,y+h,z+.173],[x+q+l*.70,y+h+dy,z+.173],[x+q+.004,y+h+dy,z+.173]],ink);
+   if(upper||(!middle&&i%3===0))face([[x+q+.009,y+h-dy*.35,z+.174],[x+q+.019,y+h-dy*.35,z+.174],[x+q+.019,y+h+dy*1.55,z+.174],[x+q+.009,y+h+dy*1.55,z+.174]],ink);
+  }
+ }
+ for(let i=0;i<33;i++){let h=.04+(i*67%133)/100,b=bounds(h);if(!b||b[1]-b[0]<.09)continue;let q=b[0]+(b[1]-b[0])*(i*37%101)/101;face([[x+q,y+h,z+.172],[x+q+.018,y+h+.003,z+.172],[x+q+.005,y+h+.014,z+.172]],i%3===0?'#787c70':'#515751')}
+ for(let dx of [-.43,.43])box(x+dx,1.20,z+.12,.095,.13,.49,'#756b54');
+}
+// Lathed blue-and-white study vessels with foot, shoulder, neck, open rim and original ornament.
+function ceramicStudy(x,z,type){
+ let scale=type===1?1.10:.86, y=1.22;
+ let p=type===1?[[0,.19],[.07,.19],[.13,.25],[.27,.34],[.52,.36],[.68,.29],[.77,.18],[.88,.145],[.96,.19],[.99,.19]]:
+ [[0,.16],[.06,.17],[.12,.23],[.27,.31],[.43,.33],[.58,.24],[.64,.17],[.72,.17],[.75,.20],[.79,.20]];
+ const blue='#355d89',white='#e8e9dc',n=24;
+ function pt(r,h,i,d=0){let a=i/n*Math.PI*2;return [x+(r*scale+d)*Math.cos(a),y+h*scale,z+(r*scale+d)*Math.sin(a)]}
+ for(let k=0;k<p.length-1;k++){
+  const [h,r]=p[k],[H,R]=p[k+1];
+  for(let i=0;i<n;i++){let kcol=k===1||k===p.length-2?blue:white;face([pt(r,h,i),pt(r,h,i+1),pt(R,H,i+1),pt(R,H,i)],shade(kcol,.85+.15*Math.sin(i/n*Math.PI*2)))}
+  if(k===3||k===4){for(let i=0;i<n;i+=2){let h0=h+(H-h)*.12,h1=h+(H-h)*.85,r0=lerp(r,R,.12),r1=lerp(r,R,.85),rm=lerp(r,R,.5),hm=(h+H)*.5;face([pt(r0,h0,i+1,.004),pt(rm,hm,i+1.65,.004),pt(r1,h1,i+1,.004),pt(rm,hm,i+.35,.004)],blue)}}
+ }
+ let [h,r]=p.at(-1);
+ for(let i=0;i<n;i++){face([pt(r,h,i),pt(r,h,i+1),pt(r-.034,h,i+1),pt(r-.034,h,i)],'#f7f1d9');face([pt(r-.034,h,i),pt(r-.034,h,i+1),pt(r-.043,h-.10,i+1),pt(r-.043,h-.10,i)],'#a8b5ad')}
+ cyl(x,y+(h-.103)*scale,z,(r-.043)*scale,.005,'#718e9b',24);
+}
+for(let i=0;i<3;i++){let x=296.3+3.7*i;box(x,0,2,2.7,1.1,2.1,'#cbc6b7');box(x,1.1,2,2.7,.10,2.1,'#303b41');
+ if(i===0)rosettaStudy(x,2);
+ else for(let j=-1;j<=1;j++)ceramicStudy(x+j*.83,2,j===0?1:0);
+}
 // Existing display plinths: keep their actual footprint solid and the aisles open.
 for(let x of [296.3,300,303.7])obstacles.push([x-1.35,x+1.35,.95,3.05]);
 for(let x of [296.3,300,303.7]){for(let dx of [-1.25,1.25])for(let dz of [-.92,.92])box(x+dx,1.18,2+dz,.035,1.69,.035,'#afa994');box(x,2.87,2,2.55,.06,1.89,'#c3c0ad');for(let z of [1.08,2.92])box(x,1.16,z,2.55,.055,.05,'#c0bbaa');}
-plaque(296.3,1.52,3.13,2.55,.36,'#384844','ROSETTA STONE',.22);plaque(303.7,1.52,3.13,2.55,.36,'#384844','CHINESE CERAMICS',.19);
+// Mount the labels below the cases, rather than obstructing the teaching pieces.
+plaque(296.3,.77,3.07,2.25,.27,'#384844','ROSETTA STONE',.18);plaque(303.7,.77,3.07,2.25,.27,'#384844','CHINESE CERAMICS',.16);
 
 person(302.7,4.1,'#547c76','#b7855e','museum');spot('museum',300,4,-2.2,'🏛️','Great Court','大英博物馆');spot('stone',296.3,2.88,2,'','Rosetta Stone','罗塞塔石碑',true);spot('porcelain',303.7,2.88,2,'','porcelain','瓷器',true);
 // National Gallery: an original British gallery interior, not a survey of the actual Turner room.

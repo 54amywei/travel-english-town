@@ -562,3 +562,7 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 ### V10.149 Westminster red double-decker detail
 - The two existing original static bridge buses gain chamfered bodies, paired decks of glazing, entrance panels, lights, rounded tyres and hubs. No operator branding, route/registration claims, traffic simulation or new learning activity. Reference: https://tfl.gov.uk/info-for/media/press-releases/2012/february/first-passengers-jump-aboard-the-new-bus-for-london ; all previous scene footprints and teaching hotspots remain.
+
+### V10.150 Museum teaching display detail
+- Original irregular Rosetta Stone study replica with three abstract bands of incision marks (not actual transcriptions), and original blue-and-white lathed vessels with open rims and ornament. Existing educational hotspots, collision footprints and 26 formal stamps stay unchanged.
+- Museum official references: [Room 4 Touch Tour](https://www.britishmuseum.org/sites/default/files/2023-11/Room-4-Touch-Tour-Guide.pdf#page=17) and [Chinese Ceramics education guide](https://www.britishmuseum.org/sites/default/files/2019-10/Chinese-Art-Teachers-guide.pdf#page=12). The Great Court learning scene combines teaching examples; the original stone is displayed in Room 4 and a touchable reproduction in Room 1. No museum photos or third-party geometry imported.
