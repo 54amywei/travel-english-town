@@ -728,3 +728,6 @@ Optional £20 challenge inside the existing York shop receipt: select at least t
 
 ### V10.186 · Clear customer / shopkeeper turns
 The existing restaurant and York shop receipts now identify the simulated cashier’s amount separately from the learner’s own customer expression, keeping dynamic prices text-only and the fixed recorded UK-English model plainly described. Multiple purchases use a written total-price question with the existing single-item question identified as a reference, rather than playing it as identical. No new routes, stamp, storage, payment, audio or assets. Design reference: [British Council TeachingEnglish – role-play](https://www.teachingenglish.org.uk/professional-development/teachers/planning-lessons-and-courses/role-play).
+
+### V10.187 · Reading-room local privacy sync
+The optional ten-minute reading timer now observes the browser’s same-origin local storage events: if another study page clears local data, reset the in-flight timer and its displayed count immediately, including when there was no saved focus count. Newly completed counts in another page refresh the display without cancelling a session. The listener is removed on lesson close. No additional storage keys, network or new stamp. Technical reference: [MDN Window storage event](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event).

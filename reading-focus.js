@@ -2,6 +2,8 @@
 (function(root){
 'use strict';
 const DURATION=600000, MAX_GAP=2000, STORAGE='earth-online-reading-focus-v1';
+// The existing privacy action removes each of these local study keys; a saved reading count may be absent.
+const CLEARED_STUDY_KEYS=new Set([STORAGE,'earth-online-uk-passport-v7-all','earth-online-learner-v7','earth-online-last-mission-v1']);
 function createClock(){
  let state='ready',elapsed=0,last=null;
  const snapshot=()=>({state,elapsed,remaining:DURATION-elapsed});
@@ -76,17 +78,26 @@ function mount(host,lesson,onStart){
   clearTimer();timer=root.setInterval(tick,250);
  });
  reset.addEventListener('click',()=>{clearTimer();counted=false;update(clock.reset(),'本次计时已结束，未完成的时长不计入记录。');btn.focus();});
+ // React to a real same-origin storage event. Do not resurrect pre-clear timers or records.
+ const storage=e=>{
+  if(destroyed||!card.isConnected)return;
+  try{if(e.storageArea!==root.localStorage)return;}catch{return;}
+  if(e.key===null||CLEARED_STUDY_KEYS.has(e.key)&&e.newValue===null){
+   clearTimer();counted=false;update(clock.reset(),'其他学习页面执行了清除，本次计时已重置。');updateHistory();return;
+  }
+  if(e.key===STORAGE)updateHistory();
+ };
  const visibility=()=>{if(doc.hidden)pause('切到后台，已暂停；回来后点击继续。');};
  const pagehide=()=>pause('离开页面，已暂停。');
  const toggle=()=>{if(!card.open)pause('收起后已暂停。');};
  card.addEventListener('toggle',toggle);
- doc.addEventListener('visibilitychange',visibility);root.addEventListener('pagehide',pagehide);
+ doc.addEventListener('visibilitychange',visibility);root.addEventListener('pagehide',pagehide);root.addEventListener('storage',storage);
  const observer=new MutationObserver(()=>{
   if(!card.isConnected||lesson.hidden){destroy();}
  });
  function destroy(){
   if(destroyed)return;destroyed=true;clock.pause();clearTimer();observer.disconnect();
-  doc.removeEventListener('visibilitychange',visibility);root.removeEventListener('pagehide',pagehide);card.removeEventListener('toggle',toggle);
+  doc.removeEventListener('visibilitychange',visibility);root.removeEventListener('pagehide',pagehide);root.removeEventListener('storage',storage);card.removeEventListener('toggle',toggle);
   card.remove();
  }
  host.querySelector('.goal')?.before(card);
