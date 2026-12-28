@@ -1,6 +1,6 @@
 /* Earth Online — original interactive UK discovery map. No assets or network.
  * Inserts a non-destructive exploration surface ahead of the original #mapList.
- * Route buttons delegate to existing data-id handlers; no lesson or stamp data.
+ * Route buttons delegate to existing data-id handlers; progress mirrors canonical UI only.
  */
 (function () {
   'use strict';
@@ -106,6 +106,9 @@
     });
     detailHead.append(title,back);
     const subtitle=make('p','eo-discovery-hint');
+    const progress=make('p','eo-discovery-progress');progress.setAttribute('role','status');progress.setAttribute('aria-atomic','true');
+    const next=make('button','eo-discovery-next-route');next.type='button';next.hidden=true;
+    next.addEventListener('click',()=>{const target=mapList.querySelector('button[data-id][data-study-state="next"]');if(target)target.click()});
     const quote=make('div','eo-discovery-quote');
     const phrase=make('strong','');
     const translation=make('span','');
@@ -113,7 +116,7 @@
     const links=make('div','eo-discovery-links');
     links.setAttribute('role','group');
     links.setAttribute('aria-label','进入此地区的既有研学场景');
-    detail.append(detailHead,subtitle,quote,links);
+    detail.append(detailHead,subtitle,progress,quote,links,next);
     card.append(top,field,note,detail);
     mapList.prepend(card);
     const heading=panel.querySelector('#mapTitle');
@@ -132,16 +135,21 @@
       for(const [route,title] of p.routes){
         const target=routeButton(mapList,route);
         if(!target)continue;
-        const b=make('button','eo-discovery-route',title+' ›');
+        const b=make('button','eo-discovery-route');
         b.type='button';
         b.dataset.eoRoute=route;
         b.setAttribute('aria-label','进入'+p.name+'：'+title);
+        const routeLabel=make('span','eo-discovery-route-name',title+' ›');
+        const status=make('small','eo-discovery-route-status');status.id='eoDiscoveryStatus-'+route;
+        b.setAttribute('aria-describedby',status.id);
+        b.append(routeLabel,status);
         b.addEventListener('click',()=>{
           // Dispatch through the original route; it already owns goTo and modal focus.
           routeButton(mapList,route)?.click();
         });
         links.append(b);
       }
+      refresh();
       if(user){
         // Do not force-scroll a user away from their active pin on tall screens.
         // Only pointer activation scrolls on short screens; a keyboard selection
@@ -153,6 +161,26 @@
         }
       }
     }
+    // Read the canonical route state, which already mirrors the local study record.
+    // Update in place on stamp, import, clear, or cross-tab changes; never write or count a chapter here.
+    function refresh(){
+      let total=0,earned=0,visibleNext=false;
+      for(const b of links.querySelectorAll('button[data-eo-route]')){
+        const state=routeButton(mapList,b.dataset.eoRoute)?.dataset.studyState;
+        const text={earned:'✓ 已盖章',next:'建议下一站',pending:'待研学',bonus:'探索支线 · 不计章'}[state]||'';
+        const status=b.querySelector('.eo-discovery-route-status');
+        if(status.textContent!==text)status.textContent=text;
+        if(b.dataset.eoStatus!==(state||''))b.dataset.eoStatus=state||'';
+        if(['earned','next','pending'].includes(state)){total++;if(state==='earned')earned++;if(state==='next')visibleNext=true}
+      }
+      const label=total?'本区域所列正式站 · '+earned+'/'+total+' 已盖章':'探索支线 · 不计正式印章';
+      if(progress.textContent!==label)progress.textContent=label;
+      const recommended=mapList.querySelector('button[data-id][data-study-state="next"]');
+      const show=Boolean(recommended&&!visibleNext);
+      next.hidden=!show;
+      if(show){const text='建议下一站 · '+(recommended.dataset.studyLabel||'继续研学')+' →';if(next.textContent!==text)next.textContent=text}
+    }
+    window.EarthDiscoveryMap=Object.freeze({refresh});
     select('london',false);
     return true;
   }

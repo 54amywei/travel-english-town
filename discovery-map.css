@@ -47,3 +47,15 @@
 @media (max-height:510px){
  #mapList .eo-discovery .eo-discovery-backmap{display:block}
 }
+
+/* Existing local progress, always textual rather than colour alone. */
+#mapList .eo-discovery-progress{margin:4px 0 6px;color:#466558;font-size:12px;font-weight:700;line-height:1.45}
+#mapList .eo-discovery-route-name{display:block;font-weight:750;line-height:1.35}
+#mapList .eo-discovery-route-status{display:block;margin-top:3px;font-size:11px;line-height:1.35;font-weight:600;color:#526b5c;white-space:normal}
+#mapList .eo-discovery-route[data-eo-status=earned]{background:#dbead8;border-color:#adc8a8}
+#mapList .eo-discovery-route[data-eo-status=earned] .eo-discovery-route-status{color:#245b43}
+#mapList .eo-discovery-route[data-eo-status=next]{border-color:#b7975b;background:#f3e9cc;color:#3f583d}
+#mapList .eo-discovery-route[data-eo-status=next] .eo-discovery-route-status{color:#76551a}
+#mapList .eo-discovery-route[data-eo-status=bonus]{background:#f5f2e6;border-color:#ded7bc}
+#mapList .eo-discovery .eo-discovery-next-route{width:100%;min-height:44px;margin-top:8px;padding:8px 10px;text-align:left;border:1px solid #cad9c5;border-radius:8px;background:#fffdf3;color:#305a49;font-size:12px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+#mapList .eo-discovery [hidden]{display:none!important}

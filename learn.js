@@ -288,8 +288,10 @@ function notify(s){if(toastTimer!==null)clearTimeout(toastTimer);toast.textConte
 function syncRouteMarks(){
  const suggested=nextUnfinished();
  document.querySelectorAll('#mapList button[data-id],.journal-timeline button[data-jump]').forEach(button=>{
-  const id=button.dataset.id||button.dataset.jump;
-  if(!allMissions.includes(id))return;
+  const id=button.dataset.id||button.dataset.jump,formal=allMissions.includes(id);
+  button.dataset.studyState=formal?(saved[id]?'earned':id===suggested?'next':'pending'):'bonus';
+  if(formal)button.dataset.studyLabel=lessons[id].zh;
+  if(!formal)return;
   const label=saved[id]?'✓ 已盖章':id===suggested?'建议下一站':'';
   let mark=button.querySelector('.route-mark');
   if(!label){mark?.remove();return}
@@ -297,6 +299,7 @@ function syncRouteMarks(){
   mark.classList.toggle('earned',!!saved[id]);
   mark.textContent=label;
  });
+ window.EarthDiscoveryMap?.refresh();
 }
 function state(){syncHomeStart();syncRouteMarks();document.querySelector('#progress span').textContent=passCount()+'/'+missionTotal;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('done',!!saved[b.dataset.id]));window.syncSceneRail?.()}
 // A single HTMLAudioElement plays a bundled British English MP3 directly on the user's tap.
