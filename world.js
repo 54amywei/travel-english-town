@@ -3478,21 +3478,142 @@ spot('camnewton',1207,5.05,2,'🍎','Newton study','苹果与重力');
  B(5.00,.14,-7.22,.035,2.95,.035,'#495854');
  B(5.00,3.33,-7.35,1.40,.43,.10,dark);S(5,3.6,-7.22,'LIFT',.20);
  B(6.14,1.40,-7.12,.16,.29,.065,gold);
- // Reception counter with softly layered surfaces, panels and functional props.
- B(0,.03,-2.95,4.7,1.11,1.25,wood);
- B(0,.05,-2.95,4.81,.15,1.37,dark);B(0,1.10,-2.95,4.94,.16,1.48,'#c2af89');
- B(0,1.21,-2.95,4.92,.04,1.46,'#e1cba5');
- for(let x of [-1.55,0,1.55]){
-   B(x,.26,-2.28,1.41,.69,.085,'#8a6850');
-   B(x,.33,-2.223,1.21,.54,.035,'#614839');
-   B(x,.29,-2.19,1.32,.035,.027,gold);B(x,.87,-2.19,1.32,.035,.027,gold);
- }
- for(let x of [-2.24,2.24])B(x,.18,-2.20,.11,.86,.08,trim);
- // Front-facing bell and an undecorated key card; the computer faces the clerk.
- cyl(X-.94,1.26,-2.44,.18,.038,gold,16);
- cyl(X-.94,1.298,-2.44,.135,.15,'#bda36a',16,.045);
- cyl(X-.94,1.45,-2.44,.04,.035,'#e0c99a',12);
- B(-.47,1.258,-2.39,.31,.012,.19,'#315750',.12);
+// Original fluted walnut reception, +Y up, +Z faces guests. Lengths in world units.
+// Slabs are closed continuous rounded lofts, bell is turned on a vertical axis.
+// emit(points, sRGB hex, material, part, per-corner RGBA 0..1)
+function reception(emit, detail='mobile') {
+  const level=['far','mobile','high'].indexOf(detail);
+  if(level<0)throw Error(detail);
+  const n=[2,4,9][level], pi=Math.PI, cos=Math.cos, sin=Math.sin;
+  const hex=v=>'#'+v.slice(0,3).map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('');
+  const palette={walnut:0xa36948,bronze:0xe4bb74,stone:0xf2e3c9,ink:0x303334,
+                 enamel:0x235951,linen:0xf9e6bc,leather:0x673f35};
+  const tone=(m,k)=>[16,8,0].map(s=>Math.min(1,((palette[m]>>s)&255)*k/255)).concat(1);
+  let part;
+  function paint(v,m,light){
+    // Analytic normals on the ellipsoidal bell keep the rim sharp.
+    let normals;
+    if(part==='Service bell'&&v.every(q=>q[1]>=1.328&&q[1]<1.456)){
+      normals=v.map(([x,y,z])=>{
+        const a=[(x+.94)/.14**2,(y-1.328)/.129**2,(z-.51)/.14**2];
+        return a.map(q=>q/Math.hypot(...a));
+      });
+    }
+    const cc=v.map(p=>tone(m,typeof light==='function'?light(...p):light));
+    emit(v,hex([0,1,2].map(j=>cc.reduce((sum,c)=>sum+c[j],0)/v.length)),m,part,cc,normals);
+  }
+  // Rings traverse +X toward +Z. Reverse upper fan for upward normals.
+  function loft(rings,styles){
+    const last=rings.length-1;
+    paint(rings[0],styles[0][0],.55);
+    for(let j=1;j<=last;j++){
+      const a=rings[j-1],b=rings[j];
+      for(let i=0;i<a.length;i++){
+        const k=(i+1)%a.length;
+        paint([a[i],b[i],b[k],a[k]],...styles[j-1]);
+      }
+    }
+    paint([...rings[last]].reverse(),...styles[last]);
+  }
+  function rounded(w,d,r,count=n){
+    const a=[];
+    for(let j=0;j<4;j++)for(let k=0;k<=count;k++){
+      const t=(j+k/count)*pi/2;
+      a.push([(j===0||j===3?1:-1)*(w/2-r)+r*cos(t),(j<2?1:-1)*(d/2-r)+r*sin(t)]);
+    }
+    return a;
+  }
+  function slab(x,z,w,d,r,rows,angle=0,count=n,transform=p=>p){
+    loft(rows.map(([y,inset])=>rounded(w-2*inset,d-2*inset,r-inset,count).map(
+      ([a,b])=>transform([x+a*cos(angle)-b*sin(angle),y,z+a*sin(angle)+b*cos(angle)]))),
+      rows.map(v=>v.slice(2)));
+  }
+  function eased(x,y,z,w,h,d,r,b,m,k=1,ang=0,count=n,transform){
+    slab(x,z,w,d,r,[[y,b,m,k*.68],[y+b,0,m,k*.84],[y+h-b,0,m,k*1.15],[y+h,b,m,k]],ang,count,transform);
+  }
+  part='Plinth';
+  slab(0,0,4.57,1.22,.29,[[.018,.035,'ink',.56],[.05,0,'ink',.95],[.146,0,'bronze',.82],[.168,0,'ink',.6]]);
+  part='Tambour';
+  // Sculpt the entire front into one corrugated surface. There is no backing
+  // plane behind these ribs. A short dark band models the overhang occlusion.
+  const border=rounded(4.74,1.34,.31,n), path=border.slice(0,n+1);
+  const ribs=[22,36,56][level],steps=[2,3,5][level];
+  for(let i=1;i<ribs*steps;i++) {
+    const f=i/steps;
+    path.push([2.06-4.12*f/ribs,.67+.032*Math.abs(sin(f*pi))]);
+  }
+  path.push(...border.slice(n+1));
+  const wood=(x,y,z)=>(.91+.032*sin(x*32)+.052*sin(14*x+3*y)+.072*cos(x+1))*
+    (z>.669&&Math.abs(x)<=2.061?.65+9*(z-.67):.83)*(y>1?.53:y<.19?.68:1);
+  const rings=[.168,.27,.973,1.122].map(y=>path.map(([x,z])=>[x,y,z]));
+  for(let j=1;j<rings.length;j++)path.forEach((p,i)=>{
+    let k=(i+1)%path.length;
+    paint([rings[j-1][i],rings[j][i],rings[j][k],rings[j-1][k]],'walnut',wood);
+  });
+  // A centre fan across a scalloped edge would fold the end triangles over.
+  // Close each corrugation at its troughs before capping the convex core.
+  for(const j of [0,3]){
+    const rim=rings[j],cap=v=>paint(j?v.reverse():v,'walnut',.7);
+    for(let i=0;i<path.length;i++){
+      let k=(i+1)%path.length;
+      if(i>=n&&i<n+ribs*steps){
+        if((i-n)%steps)continue;
+        k=i+steps;
+        let strip=rim.slice(i,k+1);
+        if(steps>3)strip=strip.slice(2).concat(strip.slice(0,2));
+        cap(strip);
+      }
+      cap([[0,rim[i][1],0],rim[i],rim[k]]);
+    }
+  }
+  part='Honed limestone';
+  const sunlight=(x,y,z)=>.958-.045*x/2.47+.032*sin(x*1.7-z*3);
+  slab(0,0,4.94,1.48,.36,[[1.122,.032,'bronze',.93],[1.149,.032,'stone',.69],
+    [1.168,.012,'stone',.90],[1.185,0,'stone',sunlight],[1.241,0,'stone',1.14],[1.26,.021,'stone',sunlight]]);
+  part='Cloisonne';
+  const upright=([x,y,z])=>[x,.644-z,y];
+  eased(0,.681,0,1.12,.043,.697,.174,.006,'bronze',1,0,n,upright);
+  eased(0,.724,0,1.055,.009,.634,.142,.003,'enamel',.91,0,n,upright);
+  const facet=(x,y,w,h,z,m,k)=>paint([[x-w,y,z],[x,y-h,z],[x+w,y,z],[x,y+h,z]],m,k);
+  facet(0,.644,.32,.214,.735,'bronze',1.1);
+  facet(0,.644,.259,.166,.736,'enamel',.98);
+  facet(0,.644,.122,.113,.737,'bronze',1.1);
+  for(const s of [-1,1])for(let i=-1;i<=1;i++)
+    facet(s*(i?.337:.397),.644+i*.071,.081,.019,.738,'bronze',1.04);
+  part='Service bell';
+  const turn=(rows)=>{
+    const slices=[8,16,36][level];
+    loft(rows.map(([y,r])=>Array.from({length:slices},(_,i)=>{
+      const a=2*pi*i/slices;return [-.94+r*cos(a),y,.51+r*sin(a)];
+    })),rows.map(([,r,m,k])=>[m,(x,y,z)=>k*(m==='bronze'?.79+.24*cos(4*Math.atan2(z-.51,x+.94))+.29*Math.exp(-(((x+.998)/.024)**2)):1)]));
+  };
+  turn([[1.26,.167,'ink',.66],[1.272,.18,'ink',.91],[1.294,.18,'bronze',1.07],
+        [1.305,.167,'ink',.86],[1.316,.14,'bronze',.59],[1.328,.14,'bronze',1.03],
+        ...Array.from({length:[2,4,9][level]},(_,i)=>{
+          let t=1.30*(i+1)/[2,4,9][level];return [1.328+.129*sin(t),.14*cos(t),'bronze',1.22-.15*sin(t)];
+        }),[1.46,.022,'ink',.9],[1.482,.022,'bronze',1.2],[1.489,.05,'bronze',.89],[1.505,.05,'bronze',1.19],[1.515,.039,'bronze',1.15]]);
+  part='Leather folio';
+  const a=-.16;
+  eased(-.39,1.26,.455,.575,.025,.385,.046,.007,'leather',1,a,2);
+  // Tilt the key in a shallow presentation wedge; lip remains inside the slab.
+  part='Key card';
+  const tilt=([x,y,z])=>{
+    const v=y-1.285, t=z-.118, b=.47, u=.46+.118+t*cos(b)+v*sin(b);
+    return [-.39+x*cos(a)-(u-.46)*sin(a),1.285+v*cos(b)-t*sin(b),.46+x*sin(a)+(u-.46)*cos(a)];
+  };
+  const card=(x,y,z,w,h,d,r,m,k)=>slab(x,z,w,d,r,[[y,0,m,.84],[y+h,0,m,k]],0,2,tilt);
+  card(0,1.285,0,.374,.013,.236,.025,'enamel',1.12);
+  card(-.113,1.298,0,.028,.002,.23,.005,'bronze',1.15);
+  paint([[.032,1.301,-.066],[-.044,1.301,0],[.032,1.301,.066],[.108,1.301,0]].map(tilt),'linen',1);
+  const hold=(x,y,z)=>[-.39+x*cos(a)-z*sin(a),y,.46+x*sin(a)+z*cos(a)];
+  const lo=[-.134,.134].map(x=>[hold(x,1.285,-.079),hold(x,1.285,.117),hold(x,1.385,-.079)]);
+  paint(lo[0],'leather',.91);paint([...lo[1]].reverse(),'leather',.9);
+  for(let j=0;j<3;j++){let k=(j+1)%3;paint([lo[0][j],lo[1][j],lo[1][k],lo[0][k]],'leather',.87)}
+}
+
+ reception((points,c,material,part,vertexColours,normals)=>{
+   faces.push({v:points.map(([x,y,z])=>[X+x,y,z-2.95]),c,vertexColours,normals,materialOverride:0});
+ },'far');
  B(1.49,1.26,-3.02,.54,.045,.36,dark);
  B(1.49,1.3,-3.02,.095,.39,.095,dark);
  B(1.49,1.63,-3.02,.88,.60,.105,'#3b4848');

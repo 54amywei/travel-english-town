@@ -700,3 +700,7 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 ## V10.179 · From museum observation to speaking
 - Completing the original two object observations now reveals a short English observation note and one direct action into the existing four-turn museum role-play; learners no longer need to scroll back through the object controls to find it. The original optional replay remains, and the formal quiz, 26 stamps, sample audio and stored progress do not change. No new assets, courses, uploads, or identity fields.
+
+## V10.180 · Hotel reception detail
+- Original fluted walnut reception desk with rounded pale stone, brass bell, and a raised, unbranded fictional key card. The installed low-detail procedural mesh keeps the existing desk height, collision boundaries, receptionist, breakfast practice, audio, navigation and 26 formal stamps unchanged. No new media or requests.
+- The independently prepared mobile-density candidate was reduced to the lightweight model after simulated mobile-browser sampling; no physical-device performance claim. See [MDN's WebGL practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices) for the general geometry and rendering rationale.
