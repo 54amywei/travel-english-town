@@ -47,3 +47,10 @@
 .eo-paper-note{margin:8px 2px 0;color:#65786b;font-size:11px;text-align:center;line-height:1.5}
 @container(max-width:285px){.eo-paper-controls{flex-wrap:wrap;justify-content:space-around}.eo-paper-dots{order:-1;flex-basis:100%;justify-content:center}.eo-paper-stage{min-height:190px}.eo-paper-host .eo-paper-hot{font-size:11px;padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){.eo-paper-host .eo-paper-fold,.eo-paper-host .eo-paper-hot,.eo-paper-turning .eo-paper-fold,.eo-paper-chevron{animation:none!important;transform:none!important;opacity:1!important}.eo-paper-host .eo-paper-hot{transform:translate(-50%,-50%)!important}}
+
+#lesson .eo-paper-return-lesson{min-height:44px;margin:6px 0 9px;color:#325b4d;background:#f6f0df;border:1px solid #d1c4a2;font-size:13px;text-align:left;padding:10px 12px;white-space:normal}
+#lesson .eo-paper-return-lesson:focus-visible{outline:3px solid #bc8445;outline-offset:2px}
+.eo-paper-discover .eo-paper-learn-status{display:block;margin:3px 0 8px;color:#526b57;font-size:12px;line-height:1.45;font-weight:650}
+.eo-paper-discover .eo-paper-learn-status[data-status=earned]{color:#2b6547}
+.eo-paper-discover .eo-paper-learn-status[data-status=bonus]{color:#746a4e}
+.eo-paper-discover .eo-paper-learn-status[hidden]{display:none!important}

@@ -18,7 +18,7 @@ function insertPrivacyBox(){if(!document.querySelector('.passport-cover')||docum
  const out=box.querySelector('#backupResult');let pendingBackup=null,request=0;const active=()=>box.isConnected&&!lesson.hidden;
  function invalidate(){request++;pendingBackup=null;out.replaceChildren()}
  box.querySelector('#deleteLocalStudy').onclick=()=>{const e=box.querySelector('#deleteConfirm');e.innerHTML='<p>清除会删除当前浏览器的印章、昵称、头像、打卡状态及阅读计时记录，并清空本次临时作品册（不删除已下载的图片）。建议先备份印章与打卡进度（计时记录不在备份中）。</p><button id="cancelLocalClear" class="secondary full">取消</button><button id="confirmLocalClear" class="secondary full">确认清除（不可撤销）</button>';e.querySelector('#cancelLocalClear').onclick=()=>e.replaceChildren();e.querySelector('#confirmLocalClear').onclick=()=>{
-  invalidate();const failed=[];window.EarthCreatorAlbum?.clear();
+  invalidate();const failed=[];window.EarthCreatorAlbum?.clear();window.EarthPaperJournal?.reset();
   for(const [key,label,onClear] of [[passportKey,'印章',()=>{saved={};stampDates={};passportRaw=null;unsavedStamps={}}],[profileKey,'昵称、头像及打卡',()=>{localProfile={name:'',avatar:'',registered:false,checkins:[]};profileRaw=null;unsavedCheckins=[]}],[lastMissionKey,'最近学习站点',()=>{lastMission=null}],[studyFocusStorageKey,'阅读计时记录',()=>{}]]){
    try{localStorage.removeItem(key);onClear()}catch{failed.push(label)}
   }
