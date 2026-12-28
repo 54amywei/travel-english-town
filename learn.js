@@ -589,7 +589,7 @@ body.querySelector('.phases').after(switchRole);document.querySelector('#back').
 let q=l.quiz[stepIndex];h+='<div class="step">'+l.quiz.map((x,i)=>'<i class="'+(i<=stepIndex?'current':'')+'"></i>').join('')+'</div><p class="goal">情境 '+(stepIndex+1)+' / '+l.quiz.length+'：'+q.zh+'</p><div class="bubble">'+q.q+' <button id="sayQ" class="speak" aria-label="听英文题目">🔊</button></div><div class="sectionlabel">你会怎么回答？先说出口，再选择</div>'+q.opts.map((x,i)=>'<button class="option '+(selected!==null?(i===q.a?'correct':i===selected?'incorrect':''):'')+'" data-opt="'+i+'" '+(selected!==null?'disabled':'')+'>'+x+'</button>').join('');if(selected!==null){h+='<div class="feedback" role="group" tabindex="-1">'+(selected===q.a?'✅ 很好！':'再练一下，正确回答是：')+'<b>'+q.opts[q.a]+'</b><br>'+q.note+'</div><button class="secondary" id="sayAnswer">'+(quizAudio(q)===q.q?'🔊 听英文题目':'🔊 听正确回答')+'</button><button class="primary bottom" id="next">'+(stepIndex===l.quiz.length-1?'完成任务':'下一题')+'</button>'}
 body.innerHTML=h;document.querySelector('#sayQ').onclick=()=>listen(q.q);body.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.opt);if(selected===q.a)correctCount++;renderLesson();focusLearningPart(lesson,'.feedback',false,body.querySelector('.feedback')?.innerText||'');listen(quizAudio(q))});if(selected!==null){document.querySelector('#sayAnswer').onclick=()=>listen(quizAudio(q));document.querySelector('#next').onclick=()=>{stopAudio();selected=null;if(++stepIndex>=l.quiz.length){phase='done';if(correctCount===l.quiz.length){stampMission(current);state()}}renderLesson();focusLessonStep()}}
 }else{const next=nextUnfinished();let pass=correctCount===l.quiz.length;h+='<div class="stamp-result">'+(pass?stampMark(current,true):'<div class="stamp">↻</div>')+'</div><h3 class="complete">'+(pass?(current==='christmas'?'Magic badge unlocked!':current==='landmarks'?'Textbook badge unlocked!':'Study stamp unlocked!'):'Try once more!')+'</h3><p class="goal center">'+(pass?'你获得了「'+l.zh+'」印章。':'全部答对即可获得「'+l.zh+'」印章。')+'<br>答对 '+correctCount+'/'+l.quiz.length+' 道情境题。<br>真实情境中能自己说出来，比拿满分更重要。</p><button class="secondary full" id="viewStamp">查看我的研学手册</button><button class="primary bottom" id="next">'+(pass?(passCount()===missionTotal?'领取研学证书':next?'下一站 · '+lessons[next].zh:'查看研学手册'):'重做情境题（第 3 步）')+'</button><button class="secondary full" id="again">回看示范（第 1 步）</button>';body.innerHTML=h;document.querySelector('#viewStamp').onclick=showPassport;document.querySelector('#next').onclick=()=>{if(!pass){stopAudio();clearRecord();stepIndex=0;correctCount=0;selected=null;phase='quiz';renderLesson();focusLessonStep()}else if(passCount()===missionTotal){showPassport()}else if(next){goTo(next);openLesson(next)}else showPassport()};document.querySelector('#again').onclick=()=>openLesson(current)}
-appendPaperReturn();window.syncSceneRail?.()
+appendPaperReturn();if(phase==='done'&&paperJourney===current&&['landmarks','towerbridge'].includes(current)&&correctCount===l.quiz.length&&window.EarthPaperSouvenir){const create=document.createElement('button');create.type='button';create.className='secondary full eo-paper-complete-create';create.id='paperCompleteCreate';create.textContent='✂ 创作本地标的纸艺明信片';create.onclick=()=>openPaperWorkshop(current);body.querySelector('#returnPaperBook')?.after(create)}window.syncSceneRail?.()
 }
 
 // Original literature trail: contextual language, verified facts, fixed embedded audio.
@@ -1180,7 +1180,7 @@ function showPassport(resumePaper=false){paperJourney=null;refreshPassportStorag
  const paper=document.createElement('details');paper.className='eo-paper-handbook';paper.id='eoPaperHandbook';
  paper.innerHTML='<summary><span class="eo-paper-icon" aria-hidden="true">✦</span><span><b>翻开立体旅行书</b><small>伦敦 · 剑桥 · 约克 · 点地标进入原课</small></span><span class="eo-paper-chevron" aria-hidden="true">›</span></summary><div id="eoPaperHost" class="eo-paper-host"></div>';
  body.querySelector('.passport-cover').after(paper);
- function mountPaper(){if(!paper.open||!paper.isConnected||lesson.hidden)return;const host=paper.querySelector('#eoPaperHost');if(!window.EarthPaperJournal){host.textContent='纸艺书尚未加载，请重新打开页面；原手册可继续使用。';return;}window.EarthPaperJournal.mount(host,id=>{if(!paper.open||!paper.isConnected||lesson.hidden||!body.contains(paper)||!['landmarks','towerbridge','camturing','punting','yorkmarket','yorkalley'].includes(id))return;goTo(id);paperJourney=id;openLesson(id);},id=>allMissions.includes(id)?(saved[id]?'earned':'pending'):'bonus');}
+ function mountPaper(){if(!paper.open||!paper.isConnected||lesson.hidden)return;const host=paper.querySelector('#eoPaperHost');if(!window.EarthPaperJournal){host.textContent='纸艺书尚未加载，请重新打开页面；原手册可继续使用。';return;}window.EarthPaperJournal.mount(host,id=>{if(!paper.open||!paper.isConnected||lesson.hidden||!body.contains(paper)||!['landmarks','towerbridge','camturing','punting','yorkmarket','yorkalley'].includes(id))return;goTo(id);paperJourney=id;openLesson(id);},id=>allMissions.includes(id)?(saved[id]?'earned':'pending'):'bonus',window.EarthPaperSouvenir?id=>{if(paper.open&&paper.isConnected&&!lesson.hidden&&body.contains(paper)&&['landmarks','towerbridge'].includes(id))openPaperWorkshop(id)}:null);}
  paper.addEventListener('toggle',mountPaper);
  window.EarthCreatorAlbum?.mount(body,paper,id=>{if(id==='landmarks'){goTo(id);openLesson(id)}});
  bindGrowthCard();
@@ -1247,7 +1247,7 @@ function syncSharedStudy({clearedPassport=false,clearedProfile=false,force=false
  if(clearedPassport||clearedProfile){window.EarthCreatorAlbum?.clear();window.EarthPaperJournal?.reset();paperJourney=null;body.querySelector('#returnPaperBook')?.remove();}
  if(clearedProfile){avatarEpoch++;pendingAvatar='';profileNext=null;profileOverlay.hidden=true;window.syncModalFocus();document.querySelector('#profileName').value='';document.querySelector('#avatarFile').value='';previewAvatar('');}
  if(p||u||clearedPassport||clearedProfile){syncProfileUI();state();
-  if(!lesson.hidden&&body.querySelector('.passport-cover')){
+  if(!lesson.hidden&&(body.querySelector('.passport-cover')||body.querySelector('[data-paper-only=yes]')&&(clearedPassport||clearedProfile))){
    if(clearedPassport||clearedProfile){showPassport();notify('其他学习页面已清除本机记录，当前页面已同步。')}
    else{const learner=body.querySelector('#learner');if(learner&&learner.value===previousName&&document.activeElement!==learner)learner.value=localProfile.name;refreshOpenPassport()}
   }
@@ -1268,14 +1268,23 @@ I am by the River Thames. Tower Bridge looks wonderful. I hope we can visit toge
 Best wishes,
 A traveller`}
 };
-function checkinPanel(id){
+function openPaperWorkshop(id){
+ if(!['landmarks','towerbridge'].includes(id)||!window.EarthPaperSouvenir)return;
+ stopAudio();clearRecord();current=null;paperJourney=id;showLessonSheet();
+ document.querySelector('#lessonTag').textContent='PAPER EDITION · CREATE';
+ document.querySelector('#lessonTitle').textContent=cardPlaces[id].title+' · 纸艺';
+ body.innerHTML=checkinPanel(id,true);appendPaperReturn();bindPostcard(id);
+ body.querySelector('[data-checkin]')?.addEventListener('click',()=>makeCheckin(id).catch(()=>notify('纸艺明信片制作失败，请重试')));
+ lesson.scrollTop=0;focusLearningPart(lesson,'[data-paper-only=yes] h3',true);
+}
+function checkinPanel(id,paperOnly=false){
  const place=cardPlaces[id];if(!place)return '';
- return `<section class="checkin-card postcard-studio"><small class="memory-label">TEXTBOOK TO EARTH ONLINE · POSTCARD STUDIO</small><h3>寄一张来自伦敦的研学明信片</h3><p>从课本走进真实世界！挑选正面风景，写一段简短英语，生成可保存的正反两面纪念卡。原创纸艺成品暂存在本次作品册，刷新清空。明信片不实际邮寄。</p>
- <fieldset class="postcard-choices"><legend>正面风格 · Choose a view</legend><label><input type="radio" name="pcStyle" value="bluehour" checked><span>🌆 蓝调时刻<br><small>原创地标插画</small></span></label><label><input type="radio" name="pcStyle" value="scene"><span>📷 3D街景<br><small>本站模型抓拍 · 自动取向</small></span></label>${window.EarthPaperSouvenir?'<label class="paper-choice"><input type="radio" name="pcStyle" value="paper"><span>✂️ 原创纸艺<br><small>选图案 · 纸色 · 自由摆放</small></span></label>':''}</fieldset>
+ return `<section class="checkin-card postcard-studio"${paperOnly?' data-paper-only="yes"':''}><small class="memory-label">TEXTBOOK TO EARTH ONLINE · POSTCARD STUDIO</small><h3>${paperOnly?'设计一张自己的明信片':'寄一张来自伦敦的研学明信片'}</h3><p>${paperOnly?'选纸色和图案，再用英语写下你的探索记忆。作品可下载，也会暂存作品册；刷新清空。独立创作不计正式章或打卡。':'从课本走进真实世界！挑选正面风景，写一段简短英语，生成可保存的正反两面纪念卡。原创纸艺成品暂存在本次作品册，刷新清空。'}明信片不实际邮寄。</p>
+ ${paperOnly?'<input type="radio" name="pcStyle" value="paper" checked hidden aria-hidden="true">':`<fieldset class="postcard-choices"><legend>正面风格 · Choose a view</legend><label><input type="radio" name="pcStyle" value="bluehour" checked><span>🌆 蓝调时刻<br><small>原创地标插画</small></span></label><label><input type="radio" name="pcStyle" value="scene"><span>📷 3D街景<br><small>本站模型抓拍 · 自动取向</small></span></label>${window.EarthPaperSouvenir?'<label class="paper-choice"><input type="radio" name="pcStyle" value="paper"><span>✂️ 原创纸艺<br><small>选图案 · 纸色 · 自由摆放</small></span></label>':''}</fieldset>`}
  ${window.EarthPaperSouvenir?.markup()||''}
  <div class="postcard-writing"><label for="postcardMessage">背面英文寄语 · Write a postcard</label><p>问候 → 在哪里 → 看见什么 → 祝愿。可以修改范例，写出自己的探索记忆。</p><textarea id="postcardMessage" maxlength="240" rows="5" spellcheck="true">${place.sample}</textarea><button class="secondary full" id="postcardExample" type="button">使用英文范例</button><small id="postcardCount" role="status"></small><small>不需要填写真实姓名或地址；内容只在当前页面制作，不上传。建议不写联系方式。</small></div>
- <label class="postcard-identity"><input type="checkbox" id="postcardIdentity"> 可选：把本机昵称／头像放在正面（默认不加入）</label>
- <button type="button" class="primary full" data-checkin="${id}">${localProfile.checkins.includes(id)?'重新制作双面明信片':'生成双面研学明信片'}</button><div id="checkinPreview" aria-live="polite"></div></section>`;
+ ${paperOnly?'':'<label class="postcard-identity"><input type="checkbox" id="postcardIdentity"> 可选：把本机昵称／头像放在正面（默认不加入）</label>'}
+ <button type="button" class="primary full" data-checkin="${id}">${paperOnly?'生成双面纸艺明信片':localProfile.checkins.includes(id)?'重新制作双面明信片':'生成双面研学明信片'}</button><div id="checkinPreview" aria-live="polite"></div></section>`;
 }
 function bindPostcard(id){
  const ta=body.querySelector('#postcardMessage'),count=body.querySelector('#postcardCount'),example=body.querySelector('#postcardExample');
@@ -1339,7 +1348,7 @@ function wrapPostcard(g,text,width){
 }
 async function makeCheckin(id){
  const dest=document.querySelector('#checkinPreview'),place=cardPlaces[id],field=document.querySelector('#postcardMessage');if(!dest||!place||!field)return;
- const button=body.querySelector('[data-checkin]'),style=body.querySelector('[name=pcStyle]:checked')?.value||'bluehour',paper=style==='paper'&&window.EarthPaperSouvenir,paperOptions=paper?paper.read(body):null,withIdentity=!paper&&body.querySelector('#postcardIdentity')?.checked;
+ const button=body.querySelector('[data-checkin]'),paperOnly=Boolean(body.querySelector('[data-paper-only=yes]')),style=paperOnly?'paper':body.querySelector('[name=pcStyle]:checked')?.value||'bluehour',paper=style==='paper'&&window.EarthPaperSouvenir,paperOptions=paper?paper.read(body):null,withIdentity=!paperOnly&&!paper&&body.querySelector('#postcardIdentity')?.checked;if(paperOnly&&!paper){notify('纸艺工坊暂未加载，请返回手册后重试。');return;}
  const text=field.value.trim().slice(0,240);if(!text){notify('请写一句英文寄语，或使用范例。');field.focus();return;}if(paper&&text===place.sample.trim()){notify('纸艺工坊：把范例改成自己的英文寄语再生成。');field.focus();return;}
  if(!button||button.disabled)return;button.disabled=true;const revision=dest.dataset.revision||"0";
  try{

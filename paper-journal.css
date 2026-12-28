@@ -54,3 +54,10 @@
 .eo-paper-discover .eo-paper-learn-status[data-status=earned]{color:#2b6547}
 .eo-paper-discover .eo-paper-learn-status[data-status=bonus]{color:#746a4e}
 .eo-paper-discover .eo-paper-learn-status[hidden]{display:none!important}
+
+.eo-paper-discover .eo-paper-create{display:block;width:100%;min-height:44px;margin-top:8px;padding:9px 12px;border-radius:9px;border:1px solid #b6ab8a;background:#fbf6e8;color:#345d4b;font:650 14px/1.35 system-ui;text-align:center}
+.eo-paper-discover .eo-paper-create[hidden]{display:none!important}
+.eo-paper-discover .eo-paper-create:focus-visible{outline:3px solid #bc8445;outline-offset:2px}
+#lesson .eo-paper-complete-create{min-height:44px;margin:5px 0 10px;color:#345d4b;border:1px solid #bcad89}
+
+#lesson [data-paper-only=yes] h3:focus-visible{outline:2px solid #bcad89;outline-offset:3px;border-radius:3px}
