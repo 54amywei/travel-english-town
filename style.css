@@ -117,7 +117,7 @@ header .progress{margin-left:auto}
 .local-backup{margin:13px 0;padding:12px 13px;background:#edf0e7;border:1px solid #c3d2bc;border-radius:14px;color:#284c3f}
 .local-backup h3{margin:4px 0;font-size:17px}.local-backup>small{font-size:11px;color:#60756a}.local-backup p{font-size:13px;line-height:1.5;margin:7px 0}
 .backupActions{display:flex;gap:7px;margin:8px 0;position:relative}.backupActions button,.backupFile{flex:1;display:grid;place-items:center;min-height:44px;padding:8px;background:#fffdf5;border:1px solid #bdcdb8;border-radius:9px;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
-.local-backup details{font-size:12px;margin-top:7px}.local-backup summary{font-weight:700;cursor:pointer}
+.local-backup details{font-size:12px;margin-top:7px}.local-backup summary{box-sizing:border-box;min-height:44px;padding:12px 4px;font-weight:700;font-size:13px;line-height:1.45;cursor:pointer}.local-backup summary:focus-visible{outline:2px solid #21584c;outline-offset:2px;border-radius:5px}
 .backupPaste textarea,.backupText{display:block;width:100%;min-height:80px;resize:vertical;border:1px solid #a9b9a8;border-radius:8px;padding:8px;margin:6px 0;background:#fffdf7;font:12px monospace}.backupText[hidden]{display:none!important}.backupPaste label{display:block;font-size:12px;margin:7px 0 3px}.backupPaste button{min-height:44px}
 .heathrow-options{display:grid;gap:7px;margin:10px 0}.heathrow-options>div{padding:9px 11px;background:#f4eef9;border-radius:9px;border-left:4px solid #744e83}.heathrow-options>div:nth-child(2){border-color:#7455ab}.heathrow-options>div:nth-child(3){background:#edf0f7;border-color:#304b79}.heathrow-options b,.heathrow-options small{display:block}.heathrow-options small{font-size:12px;color:#526172;margin-top:3px}
 

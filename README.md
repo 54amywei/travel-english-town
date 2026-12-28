@@ -754,3 +754,7 @@ After the learner correctly answers one of the existing three art or three liter
 ## V10.193 · Accurate startup feedback origin
 
 The existing startup-failure link passes its own version to the fallback feedback form. The same validated version appears in diagnostics and both submission paths; older or direct links with no originating build explicitly report unknown instead of the obsolete V10.88. No extra personal data, endpoints or study changes.
+
+## V10.194 · Easier local backup controls
+
+The existing paste-backup and local-data-details disclosures now use comfortably tappable 44 CSS pixel minimum heights and visible keyboard focus, retaining native disclosure semantics and all local-only backup, merge, clear, and certificate behavior. See [W3C C44](https://www.w3.org/WAI/WCAG22/Techniques/css/C44). No new inputs or data.
