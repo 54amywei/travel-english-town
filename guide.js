@@ -111,7 +111,7 @@ new MutationObserver(()=>{
  }
  updateGuideEntry();
 }).observe(guideMap,{attributes:true,attributeFilter:['hidden']});
-document.querySelector('#reset').addEventListener('click',()=>{leaveGuide();sceneForGuide=null});document.querySelector('#progress').addEventListener('click',()=>{if(route)leaveGuide()});
+document.querySelector('#reset').addEventListener('click',()=>{leaveGuide();sceneForGuide=null});window.addEventListener('earth-home-return',()=>{leaveGuide();sceneForGuide=null;guideStartPending=false;lastGuided=null});document.querySelector('#progress').addEventListener('click',()=>{if(route)leaveGuide()});
 updateGuideEntry();
 
 window.onGuideAudioState=msg=>{

@@ -5108,7 +5108,12 @@ function animate(t){if(document.hidden){cancelBenchmark();autoIdleSince=null;las
  }else if(markerDirty){renderMarkers();}
  requestAnimationFrame(animate)
 }requestAnimationFrame(animate);
-function begin(){started=true;document.querySelector('#intro').hidden=true;document.querySelector('#sceneTools').hidden=false;document.querySelector('#gesture').hidden=false;dirty=true;setTimeout(()=>document.querySelector('#gesture').hidden=true,5000)}
+let gestureTimer=0;
+function begin(){
+ started=true;document.querySelector('#intro').hidden=true;document.querySelector('#homeBack').hidden=false;
+ document.querySelector('#sceneTools').hidden=false;document.querySelector('#gesture').hidden=false;dirty=true;
+ clearTimeout(gestureTimer);gestureTimer=setTimeout(()=>document.querySelector('#gesture').hidden=true,5000);
+}
 // The learning controller owns the start action; boot enables it after all handlers are ready.
 function setZoom(value){zoom=clamp(value,.72,1.65);lens()}
 function separation(){const p=[...pointers.values()];return p.length>=2?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0}
@@ -5266,6 +5271,25 @@ document.querySelector('#closePhoto').onclick=()=>{document.querySelector('#phot
 document.querySelector('#photoToLesson').onclick=()=>{document.querySelector('#photoOverlay').hidden=true;window.syncModalFocus();if(currentScene)window.openLesson(currentScene)};
 
 document.querySelector('#reset').onclick=()=>{if(clockObservation)exitClockObservation(false);clearManualInput();if(!started)begin();currentScene=null;window.closeRouteMap();window.syncSceneRail();document.querySelector('#places').scrollTo({left:0,behavior:'instant'});setZoom(1);sceneTools(null);const square={x:0,z:18,yaw:0,pitch:.035,eye:2.15};if(Math.abs(cam.x)>50){cam.x=square.x;cam.z=square.z;cam.yaw=square.yaw;cam.pitch=square.pitch;cam.y=square.eye;dest=null;}else dest=square;document.querySelector('#locName').textContent='Bloomsbury Square';dirty=true};
+// The plaza reset and home navigation are different actions. On home return
+// stop transient activity but preserve every saved stamp, local profile and the
+// last formal course; begin() re-enters the world on the next explicit choice.
+function returnToStudyHome(){
+ if(!started||currentModal())return false;
+ if(clockObservation)exitClockObservation(false);
+ clearManualInput();cancelBenchmark();window.dispatchEvent(new Event('earth-home-return'));
+ stopAudio();clearRecord();window.rowanHide();
+ clearTimeout(gestureTimer);document.querySelector('#gesture').hidden=true;
+ started=false;currentScene=null;openingPose=null;dest=null;
+ Object.assign(cam,{x:0,y:2.6,z:19,yaw:0,pitch:.035});setZoom(1);sceneTools(null);
+ document.querySelector('#homeBack').hidden=true;document.querySelector('#locName').textContent='Bloomsbury Square';
+ const intro=document.querySelector('#intro');
+ for(const id of ['homeExplore','holidayMemories'])document.querySelector('#'+id).open=false;
+ intro.hidden=false;intro.scrollTop=0;
+ window.syncModalFocus();state();dirty=true;markerDirty=true;
+ document.querySelector('#start').focus({preventScroll:true});return true;
+}
+document.querySelector('#homeBack').onclick=returnToStudyHome;
 document.querySelector('#map').onclick=()=>{let m=document.querySelector('#mapPanel');if(!m.hidden){window.closeRouteMap(true);return;}m.hidden=false;window.syncModalFocus();document.querySelector('#map').setAttribute('aria-expanded','true');document.querySelector('#closeMap').focus({preventScroll:true});};document.querySelector('#closeMap').onclick=()=>window.closeRouteMap(true);
 window.seekYorkFolklore=()=>{if(currentScene!=='yorkalley')window.goTo('yorkalley');clearManualInput();dest=null;Object.assign(cam,{x:1499.60,y:2.15,z:10.7,yaw:.50,pitch:-.12});setZoom(1);dirty=true;};
 window.worldDebug={cam,faces,points,render,goTo:window.goTo,astraClockRects,astraClockPixels,get rowan(){return guidePose?{...guidePose,walking:guideWalking,ambient:ambientRowan}:null},get renderer(){return gpu?'WebGL (depth-buffered)':'Canvas perspective fallback'},stats:performanceStats,benchmark,cancelBenchmark,setQuality};

@@ -685,3 +685,9 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 ## V10.176 · Discover, observe and create
 - A schematic UK discovery map connects six places with 15 existing lessons, preserving the full route list. The original illustrative 3D vessel in the museum lesson can be rotated, tilted and zoomed to answer two simple English observation questions.
 - The original Big Ben/Tower Bridge postcard studio now offers personal paper-cut designs, requiring learner-written English before exporting an original two-sided PNG. No new formal stamps, personal data collection, price or external assets.
+
+## V10.177 · Close the experience loop
+- Return to the original homepage directly from the 3D scene; "return to the square" remains separate. Reach the navigation map and optional pre-departure rehearsal with clearer labels. Fully completed learners can view their certificate without entering a different scene.
+- Role-play gives a purposeful prompt to each of the existing 104 learner turns, with on-demand Chinese support and original sample speech/recording and 26 formal stamp rules.
+- In the current tab, generated anonymous paper postcards, fountain and station mementos can be viewed and saved again from the study handbook. Recent items can be removed or cleared; no persistent gallery, profile upload or new stamp.
+- Existing hypothetical New Zealand shop offers an optional NZ$10 mixed-basket challenge to practise budget, quantities and a card-payment question. No real purchases, no new UK stamps.
