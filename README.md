@@ -697,3 +697,6 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 - The current-session works album asks for confirmation before removing a single piece or clearing all works. Cancel keeps every original PNG; confirmation deletes only temporary album references and leaves downloads, formal learning stamps, and learner settings unchanged.
 - Real PNG dimensions reserve preview space before lazy image decoding, preventing controls from jumping. Each category retains the newest work; the notice recommends saving previous versions before recreating.
 - Inspiration: W3C WAI [Understanding Error Prevention](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html) (confirmation before hard-to-reverse data deletion), applied here as a usability safeguard, not a formal conformance claim.
+
+## V10.179 · From museum observation to speaking
+- Completing the original two object observations now reveals a short English observation note and one direct action into the existing four-turn museum role-play; learners no longer need to scroll back through the object controls to find it. The original optional replay remains, and the formal quiz, 26 stamps, sample audio and stored progress do not change. No new assets, courses, uploads, or identity fields.

@@ -43,3 +43,12 @@
 @media (max-height:450px) and (min-width:600px){.eo-museum-stage canvas{max-height:250px;aspect-ratio:1.5}}
 
 .eo-museum-lab [hidden]{display:none!important}
+
+/* Completed observation: recall the two findings and move into the existing lesson. */
+.eo-museum-recap{background:#fffcf1;border:1px solid #d8caac;border-radius:10px;padding:12px;margin:0 0 8px}
+.eo-museum-recap p[lang=en]{font:700 15px/1.55 Georgia,serif;color:#244b42;margin:6px 0}
+.eo-museum-recap .eo-museum-conversation{display:block;width:100%;background:#286459;color:#fff;border-color:#286459;padding:9px 8px;margin-top:10px;font-size:14px}
+.eo-museum-recap .eo-museum-conversation:hover{background:#204e45}
+.eo-museum-conversation-note{display:block;font-size:12px;color:#547267;line-height:1.45;margin-top:6px}
+.eo-museum-lab .eo-museum-next.eo-museum-replay{background:#fffdf5;color:#204e45;border-color:#b9c7b9}
+.eo-museum-lab .eo-museum-next.eo-museum-replay:hover{background:#e5eee4}
