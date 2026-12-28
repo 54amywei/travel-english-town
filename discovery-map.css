@@ -1,0 +1,49 @@
+/* Isolated map discovery component: only #mapList .eo-discovery is targeted. */
+#mapList .eo-discovery{
+  --eo-ink:#284d43;--eo-muted:#577166;--eo-gold:#a77843;
+  padding:12px 10px 10px;margin:0 0 12px;border-radius:14px;
+  border:1px solid #b8c7a7;background:#f5f3e4;color:var(--eo-ink);
+  box-shadow:inset 0 1px 0 #fff7df;
+}
+#mapList .eo-discovery-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+#mapList .eo-discovery-label{font-size:16px;font-weight:750;line-height:1.2}
+#mapList .eo-discovery-label span{display:block;font:700 10px/1.4 Georgia,serif;letter-spacing:1.1px;color:#7e835f;margin-top:2px}
+#mapList .eo-discovery button{font:inherit;margin:0;min-height:44px;min-width:44px}
+#mapList .eo-discovery .eo-discovery-listlink{width:auto;flex:none;text-align:center;padding:7px 9px;border:1px solid #c1c9ac;border-radius:8px;background:#fbf6e5;color:var(--eo-ink);font-size:12px;font-weight:700}
+#mapList .eo-discovery-field{position:relative;isolation:isolate;aspect-ratio:320/270;min-height:218px;border-radius:11px;overflow:hidden;border:1px solid #8eb0a4;background:#c2d8ca}
+#mapList .eo-discovery-art{width:100%;height:100%;display:block;position:absolute;inset:0;pointer-events:none}
+#mapList .eo-discovery .eo-discovery-pin{
+  position:absolute;left:var(--eo-x);top:var(--eo-y);transform:translate(-50%,-50%);z-index:1;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;min-height:44px;width:auto;max-width:47%;padding:5px 7px;gap:1px;
+  border-radius:9px;border:1px solid #9aaf91;background:#fff9e8;color:#2f5749;
+  box-shadow:1px 3px 0 #718d7664, inset 0 1px #fffbe9;white-space:nowrap;overflow-wrap:normal;
+  font-weight:750;letter-spacing:0;line-height:1.14;
+}
+#mapList .eo-discovery-pin .eo-pin-cn{font-size:12px;white-space:nowrap}
+#mapList .eo-discovery-pin .eo-pin-en{font:700 9px/1.12 Georgia,serif;white-space:nowrap}
+#mapList .eo-discovery .eo-discovery-pin[aria-pressed=true]{background:#30614e;color:#fff5d7;border-color:#285640;box-shadow:1px 3px 0 #2e524655,0 0 0 2px #f9dd8b}
+#mapList .eo-discovery button:focus-visible{outline:3px solid #b47735;outline-offset:2px}
+#mapList .eo-discovery-note{margin:5px 0 8px;text-align:center;font-size:10px;line-height:1.35;color:#687a67}
+#mapList .eo-discovery-detail{padding:10px;background:#fffdf3;border:1px solid #d4d6b9;border-radius:11px}
+#mapList .eo-discovery-title{margin:0;font:700 17px/1.35 Georgia,serif;color:#294f42}
+#mapList .eo-discovery-hint{font-size:12px;margin:4px 0 6px;color:var(--eo-muted);line-height:1.5}
+#mapList .eo-discovery-quote{border-inline-start:3px solid #baa064;background:#f5f1dd;padding:7px 8px;margin:6px 0 8px;border-radius:5px;}
+#mapList .eo-discovery-quote strong{font:700 13px/1.4 Georgia,serif;color:#284d43;display:block;overflow-wrap:anywhere}
+#mapList .eo-discovery-quote span{display:block;font-size:11px;color:#65785f;margin-top:3px}
+#mapList .eo-discovery-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#mapList .eo-discovery .eo-discovery-route{min-height:44px;width:100%;padding:7px 8px;text-align:left;display:block;border-radius:7px;background:#e5eddd;color:#305b4a;font-weight:750;font-size:12px;border:1px solid #d1dcc5;overflow-wrap:anywhere}
+#mapList .eo-discovery .eo-discovery-route:active{background:#d3e1cd}
+@media (max-width:370px){
+ #mapList .eo-discovery{padding:9px 7px 8px}
+ #mapList .eo-discovery-pin .eo-pin-cn{font-size:11px}
+ #mapList .eo-discovery-pin .eo-pin-en{font-size:9px}
+}
+@media (prefers-reduced-motion:no-preference){
+ #mapList .eo-discovery .eo-discovery-pin{transition:background .13s,color .13s}
+}
+#mapList .eo-discovery-detailhead{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#mapList .eo-discovery .eo-discovery-backmap{display:none;width:auto;flex:none;min-height:44px;padding:6px 8px;font-size:11px;text-align:center;background:#f4efde;border:1px solid #d4d6b9;border-radius:7px;color:#365d4c}
+@media (max-height:510px){
+ #mapList .eo-discovery .eo-discovery-backmap{display:block}
+}

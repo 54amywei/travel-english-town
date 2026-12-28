@@ -681,3 +681,7 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 ## V10.175 · Paper travel journal
 - A compact, optional pop-up paper book inside the existing UK study journal. Open London, Cambridge and York; select six original illustrated landmarks and enter the associated existing 3D lesson directly.
 - Original code-native SVG/CSS artwork, no external dependencies, no additional data, stamps or qualification. The 26 formal chapters and locked certificate remain unchanged.
+
+## V10.176 · Discover, observe and create
+- A schematic UK discovery map connects six places with 15 existing lessons, preserving the full route list. The original illustrative 3D vessel in the museum lesson can be rotated, tilted and zoomed to answer two simple English observation questions.
+- The original Big Ben/Tower Bridge postcard studio now offers personal paper-cut designs, requiring learner-written English before exporting an original two-sided PNG. No new formal stamps, personal data collection, price or external assets.

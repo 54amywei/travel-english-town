@@ -1,0 +1,14 @@
+/* Scoped to the existing postcard studio. No global body, canvas, form or modal changes. */
+.postcard-studio .postcard-choices .paper-choice{grid-column:1/-1;background:linear-gradient(105deg,#fff7df,#e4e9d2);border-color:#b2c0a2}
+.postcard-studio .postcard-choices .paper-choice:has(input:checked){border:2px solid #2d6856;background:#deeadb}
+.postcard-studio .paper-souvenir-options{min-width:0;margin:12px 0;border:1px solid #cabf9e;border-radius:12px;padding:11px;background:#fffaf0}
+.postcard-studio .paper-souvenir-options[hidden],.postcard-studio .paper-hidden-identity{display:none!important}
+.postcard-studio .paper-souvenir-options legend{color:#345a49;font-size:14px;font-weight:750;padding:0 5px}
+.postcard-studio .paper-souvenir-options p{font-size:13px;color:#536858;line-height:1.55;margin:3px 0 9px}
+.postcard-studio .paper-souvenir-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.postcard-studio .paper-souvenir-label{display:grid;min-width:0;gap:4px;font-size:12px;font-weight:650;color:#35584a}
+.postcard-studio .paper-souvenir-label select{display:block;width:100%;min-width:0;min-height:44px;border:1px solid #b9c0ac;border-radius:9px;padding:6px 6px;background:#fff;color:#28483d;font:14px/1.3 system-ui;box-sizing:border-box}
+.postcard-studio .paper-souvenir-label select:focus-visible{outline:3px solid #729e83;outline-offset:2px}
+.postcard-studio [data-paper-preview]{display:block;width:100%;height:auto;border:1px solid #c8b98e;border-radius:8px;box-shadow:0 3px 11px #334b2e22}
+.postcard-studio .paper-souvenir-options .paper-souvenir-hint{font-size:12px;color:#647362;margin:9px 0 0}
+@media(max-width:350px){.postcard-studio .paper-souvenir-grid{grid-template-columns:1fr}}

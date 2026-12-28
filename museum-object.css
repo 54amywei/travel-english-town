@@ -1,0 +1,45 @@
+/* Earth Online | original porcelain observation lab. All styles scoped. */
+.eo-museum-lab{margin:12px 0 15px;overflow:hidden;border:1px solid #c8d4c8;border-radius:15px;background:#f8f4e8;color:#264c45}
+.eo-museum-lab>summary{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px;cursor:pointer;list-style:none!important;line-height:1.4;text-align:left}
+.eo-museum-lab>summary::-webkit-details-marker{display:none}
+.eo-museum-icon{width:42px;height:48px;flex:none;border-radius:13px;display:grid;place-items:center;background:#25554e;color:#f3e9ce}
+.eo-museum-icon svg{width:30px;height:38px}
+.eo-museum-title{flex:1;min-width:0}
+.eo-museum-title b{display:block;font-size:16px;letter-spacing:.01em}
+.eo-museum-title small{display:block;font-size:12px;color:#52766b;font-weight:500;margin-top:2px}
+.eo-museum-chevron{font-size:22px;transform:rotate(0deg);transition:transform 140ms}
+.eo-museum-lab[open] .eo-museum-chevron{transform:rotate(90deg)}
+.eo-museum-content{padding:0 11px 13px;min-width:0}
+.eo-museum-stage{margin:0;position:relative;overflow:hidden;border-radius:13px;border:1px solid #536e69;background:#193c3c}
+.eo-museum-stage canvas{width:100%;height:auto;aspect-ratio:1.15;display:block;max-height:370px;touch-action:none;cursor:grab;outline-offset:-3px}
+.eo-museum-stage canvas:active{cursor:grabbing}
+.eo-museum-stage-title{color:#f8ecd0;position:absolute;top:10px;left:11px;pointer-events:none;font-size:10px;letter-spacing:.17em;font-weight:700}
+.eo-museum-stage-label{position:absolute;bottom:10px;left:11px;font-size:11px;color:#e6dfc6;pointer-events:none}
+.eo-museum-stage-label span{font-size:12px;font-weight:800}
+.eo-museum-stage .eo-museum-scale{position:absolute;right:11px;bottom:10px;color:#e9ebdb;font-size:11px;pointer-events:none}
+.eo-museum-hint{font-size:12px;line-height:1.5;margin:8px 1px 7px;color:#45665c}
+.eo-museum-buttons,.eo-museum-views,.eo-museum-choice{display:grid;gap:6px;margin-top:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.eo-museum-buttons{grid-template-columns:repeat(5,minmax(0,1fr))}
+.eo-museum-lab button{min-height:44px;font:700 13px/1.2 system-ui,sans-serif;padding:7px 3px;border:1px solid #b9c7b9;border-radius:9px;background:#fffdf5;color:#204e45;cursor:pointer;overflow-wrap:anywhere;white-space:normal;min-width:0;box-shadow:none}
+.eo-museum-buttons button{font-size:17px}
+.eo-museum-lab button:hover{background:#e5eee4}
+.eo-museum-lab button[aria-pressed="true"]{background:#286459;color:white;border-color:#286459}
+.eo-museum-lab button:focus-visible,.eo-museum-lab summary:focus-visible,.eo-museum-lab canvas:focus-visible{outline:3px solid #be8542;outline-offset:2px}
+.eo-museum-lab button:disabled{opacity:.45;cursor:default}
+.eo-museum-caption{font-size:12px;margin:8px 1px 10px;color:#567267}
+.eo-museum-observe{border-top:1px solid #d1d9cd;margin:8px 0 0;padding:12px 1px 0}
+.eo-museum-observe-heading{margin:0 0 7px}
+.eo-museum-observe small{display:block;font-weight:750;font-size:11px;letter-spacing:.12em;color:#8a7049}
+.eo-museum-observe h4{font:700 16px/1.35 Georgia,serif;margin:4px 0;color:#234b42}
+.eo-museum-observe p{font-size:13px;line-height:1.4;margin:4px 0;color:#547267}
+.eo-museum-answer{min-height:42px;margin:8px 0 9px;padding:8px 10px;border-left:3px solid #b7c7b0;border-radius:0 8px 8px 0;background:#e8eee3;font:13px/1.5 system-ui,sans-serif}
+.eo-museum-answer[data-correct="true"]{border-color:#2e7762;background:#deeee1}
+.eo-museum-answer[data-correct="false"]{border-color:#ae7742;background:#f5e7d4}
+.eo-museum-lab .eo-museum-next{width:100%;background:#286459;color:#fff;border-color:#286459;min-height:44px;font-size:14px}
+.eo-museum-lab .eo-museum-next:hover{background:#204e45}
+.eo-museum-fallback{padding:10px 12px;margin:0;color:#fbefd5;font:13px/1.5 system-ui,sans-serif}
+.eo-museum-lab .eo-museum-fallback[hidden],.eo-museum-lab canvas[hidden]{display:none}
+@media (max-width:400px){.eo-museum-content{padding:0 9px 11px}.eo-museum-stage canvas{aspect-ratio:1.06}.eo-museum-buttons{gap:5px}.eo-museum-views button{font-size:12px}}
+@media (max-height:450px) and (min-width:600px){.eo-museum-stage canvas{max-height:250px;aspect-ratio:1.5}}
+
+.eo-museum-lab [hidden]{display:none!important}
