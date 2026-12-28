@@ -1,0 +1,49 @@
+/* All selectors are scoped to the native paper travel book; no global layout changes. */
+.eo-paper-handbook{margin:10px 0 15px;border:1px solid #baa878;border-radius:14px;background:#f6edda;overflow:hidden;box-shadow:0 2px 8px #4b5f4820}
+.eo-paper-handbook>summary{list-style:none;display:flex;gap:11px;min-height:64px;padding:11px 13px;align-items:center;cursor:pointer;color:#284c3e;background:linear-gradient(110deg,#f6edda,#e9dabc);font-family:system-ui,sans-serif;line-height:1.3}
+.eo-paper-handbook>summary::-webkit-details-marker{display:none}
+.eo-paper-handbook>summary:focus-visible,.eo-paper-host button:focus-visible{outline:3px solid #ad7048;outline-offset:-3px}
+.eo-paper-handbook>summary b{display:block;font-size:17px}
+.eo-paper-handbook>summary small{display:block;color:#65745f;font-size:12px;padding-top:4px;line-height:1.45}
+.eo-paper-icon{width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;border-radius:10px;background:#37634f;border:2px double #dab77a;color:#f2d5a2;font-size:26px}
+.eo-paper-chevron{margin-left:auto;font-size:25px;line-height:1;transition:transform .25s}
+.eo-paper-handbook[open] .eo-paper-chevron{transform:rotate(90deg)}
+.eo-paper-host{--ink:#233e36;--paper:#f7efdc;--muted:#597066;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--ink);line-height:1.4;padding:11px 9px 10px;min-width:0;container-type:inline-size;overflow-wrap:normal}
+.eo-paper-host *{box-sizing:border-box}
+.eo-paper-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 8px;font:700 11px Georgia,serif;letter-spacing:1.2px;color:#9b713e}
+.eo-paper-heading b{font:italic 17px Georgia,serif;letter-spacing:.5px;white-space:nowrap;color:#857350}
+.eo-paper-book{margin:0;border-radius:13px;background:#eadcc0;border:1px solid #c6b999;box-shadow:0 5px 12px #273b2e20;overflow:hidden}
+.eo-paper-stage{position:relative;display:grid;place-items:center;perspective:1000px;aspect-ratio:720/500;min-height:210px;overflow:hidden;margin:0;background:radial-gradient(ellipse at 50% 56%,#f9f0d8,#dfd3b4)}
+.eo-paper-stage svg{display:block;width:100%;height:100%;max-height:none;overflow:visible;min-width:0}
+.eo-paper-host .eo-paper-fold{transform-box:fill-box;transform-origin:center bottom;animation:eoPaperRise .82s cubic-bezier(.16,.9,.25,1.15) both;animation-delay:calc(var(--i,0)*80ms);filter:url(#eoPaper-cutShadow)}
+.eo-paper-turning .eo-paper-fold{animation:eoPaperClose .28s ease-in both;animation-delay:0ms}
+@keyframes eoPaperRise{0%{transform:perspective(500px) rotateX(-84deg) scaleY(.12);opacity:.28}65%{transform:perspective(500px) rotateX(5deg) scaleY(1.02);opacity:1}100%{transform:none;opacity:1}}
+@keyframes eoPaperClose{to{transform:perspective(500px) rotateX(-82deg) scaleY(.14);opacity:.2}}
+@keyframes eoPaperFade{from{opacity:0}to{opacity:1}}
+.eo-paper-cardedge{stroke:#ddcaa1;stroke-width:3.5;stroke-linejoin:round;paint-order:stroke fill}
+.eo-paper-paper-texture{pointer-events:none;mix-blend-mode:multiply;opacity:.09}
+.eo-paper-host .eo-paper-hot{position:absolute;transform:translate(-50%,-50%);min-height:44px;min-width:44px;max-width:46%;padding:5px 7px;border:1px solid #a68e58;border-radius:25px;box-shadow:0 2px 0 #8d795a55,0 4px 9px #2f3a2c26;display:flex;align-items:center;justify-content:center;gap:5px;background:#fff9e8f4;color:#233e36;font-family:inherit;font-size:12px;font-weight:750;text-align:center;line-height:1.15;overflow-wrap:normal;z-index:2;animation:eoPaperFade .35s ease .7s both}
+.eo-paper-hot::before{content:"";width:7px;height:7px;flex:0 0 7px;background:#af5442;border-radius:50%;box-shadow:0 0 0 3px #af54421c}
+.eo-paper-host .eo-paper-hot[aria-pressed=true]{background:#355d4c;color:#fff4d7;border-color:#355d4c}
+.eo-paper-hot[aria-pressed=true]::before{background:#e9c57d}
+.eo-paper-hint{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);font-size:10px;padding:3px 8px;border:1px solid #a9a0887a;background:#faf1ddeb;border-radius:99px;color:#58685a;white-space:nowrap}
+.eo-paper-footer{padding:10px 11px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#f7ecd6;border-top:1px solid #b6a78673}
+.eo-paper-footer h3{font:700 19px Georgia,"Songti SC",serif;margin:0;color:#284c3e}
+.eo-paper-footer p{margin:4px 0 0;font-size:12px;line-height:1.45;color:#456658}
+.eo-paper-stamp{border:2px dashed #995b43;transform:rotate(-5deg);padding:6px 5px;text-align:center;font:700 10px/1.35 Georgia,serif;letter-spacing:.6px;color:#995b43;border-radius:4px;min-width:62px}
+.eo-paper-controls{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:11px 0 0}
+.eo-paper-host .eo-paper-nav,.eo-paper-host .eo-paper-dot{margin:0;min-height:44px;min-width:44px;white-space:nowrap;padding:6px 8px;border:1px solid #8a967e;border-radius:9px;background:#f5efdd;color:#355d4c;font-size:13px;font-weight:700}
+.eo-paper-host .eo-paper-nav:disabled{opacity:.35}
+.eo-paper-host .eo-paper-next{background:#315849;color:#fff6df;border-color:#315849}
+.eo-paper-dots{display:flex;gap:3px}
+.eo-paper-host .eo-paper-dot{border-radius:50%;padding:0;width:44px;height:44px;font:700 14px Georgia,serif}
+.eo-paper-host .eo-paper-dot[aria-current=page]{background:#ccaa6e;border-color:#926f40;color:#233e36}
+.eo-paper-discover{margin:11px 0 0;padding:11px;border:1px solid #a2a88d;border-radius:11px;background:#fff9e8}
+.eo-paper-discover>span{display:block;letter-spacing:1px;font-size:10px;color:#a66a40;font-weight:750}
+.eo-paper-discover h3{font:700 19px/1.22 Georgia,serif;margin:6px 0;color:#244b3d;overflow-wrap:break-word}
+.eo-paper-discover p{margin:4px 0;color:#536b5e;font-size:14px}
+.eo-paper-discover small{font-size:12px;color:#536b5e}
+.eo-paper-host .eo-paper-enter{display:block;width:100%;min-height:44px;margin:9px 0 0;padding:8px 10px;border-radius:8px;border:1px solid #355d4c;background:#355d4c;color:#fff4d7;font-family:inherit;font-size:14px;font-weight:700}
+.eo-paper-note{margin:8px 2px 0;color:#65786b;font-size:11px;text-align:center;line-height:1.5}
+@container(max-width:285px){.eo-paper-controls{flex-wrap:wrap;justify-content:space-around}.eo-paper-dots{order:-1;flex-basis:100%;justify-content:center}.eo-paper-stage{min-height:190px}.eo-paper-host .eo-paper-hot{font-size:11px;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){.eo-paper-host .eo-paper-fold,.eo-paper-host .eo-paper-hot,.eo-paper-turning .eo-paper-fold,.eo-paper-chevron{animation:none!important;transform:none!important;opacity:1!important}.eo-paper-host .eo-paper-hot{transform:translate(-50%,-50%)!important}}

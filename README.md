@@ -677,3 +677,7 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 
 - Optional original hotel lobby, reception counter, luggage, waiting area and the existing breakfast example. Enter from the hotel study sheet or the exterior, walk within the room, and use the existing hotel dialogue with the receptionist. The original exterior and 26 formal stamps remain unchanged. Nothing is a real booking, hotel timetable or actual hotel reconstruction.
 - Educational context: https://learnenglish.britishcouncil.org/free-resources/writing/a1/email-book-hotel .
+
+## V10.175 · Paper travel journal
+- A compact, optional pop-up paper book inside the existing UK study journal. Open London, Cambridge and York; select six original illustrated landmarks and enter the associated existing 3D lesson directly.
+- Original code-native SVG/CSS artwork, no external dependencies, no additional data, stamps or qualification. The 26 formal chapters and locked certificate remain unchanged.
