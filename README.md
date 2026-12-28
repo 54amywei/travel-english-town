@@ -750,3 +750,7 @@ Device and speaking-lab playback checks distinguish browser media state from the
 ## V10.192 · Consistent cultural observation answers
 
 After the learner correctly answers one of the existing three art or three literary observation questions, the confirmed choice stays visibly selected and conflicting choices are locked for the current page session. Returning from 3D preserves the same result and next step; normal incorrect-first retries remain available. No new route, official stamp, data or media.
+
+## V10.193 · Accurate startup feedback origin
+
+The existing startup-failure link passes its own version to the fallback feedback form. The same validated version appears in diagnostics and both submission paths; older or direct links with no originating build explicitly report unknown instead of the obsolete V10.88. No extra personal data, endpoints or study changes.
