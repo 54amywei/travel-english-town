@@ -762,3 +762,7 @@ The existing paste-backup and local-data-details disclosures now use comfortably
 ## V10.195 · Easier quiz listening
 
 - Keep the original formal quiz question and its listening control together in a two-column card, with a 44 by 44 CSS-pixel control and natural wrapping. No changes to prompts, sound recordings, answers, learning progress or certificate rules.
+
+## V10.196 · Consistent speaking-lab feedback
+
+- Keep correct listening and rhythm choices selected after success, even when revisiting a completed optional practice. Wrong attempts before success remain retryable. No change to the four original prompts, recordings, formal stamps, persistence or certificate gate.

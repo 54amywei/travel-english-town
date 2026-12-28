@@ -990,12 +990,19 @@ function openPronunciation(key='pay'){
  reveal.onclick=()=>revealText(transcript.hidden);
  const route=k=>{openPronunciation(k);focusLearningPart(lesson,'[data-pron-tab="'+k+'"]')};
  body.querySelectorAll('[data-pron-tab]').forEach(b=>b.onclick=()=>route(b.dataset.pronTab));
- body.querySelectorAll('[data-pron-answer]').forEach(b=>b.onclick=()=>{if(+b.dataset.pronAnswer!==t.answer){body.querySelector('#pronFeedback').textContent='再听一次，注意关键词。';return}understood=true;revealText(true);body.querySelector('#pronFeedback').textContent='✓ '+t.answers[t.answer];body.querySelector('#pronRhythm').hidden=false;});
- body.querySelectorAll('[data-pron-concept]').forEach(b=>b.onclick=()=>{if(!understood)return;if(+b.dataset.pronConcept!==t.correct){body.querySelector('#pronConceptResult').textContent='再看一下上方的发音提示。';return}conceptDone=true;body.querySelector('#pronConceptResult').textContent='✓ '+t.explain;pronDone.add(key);panel.textContent=pronDone.size+'/4';body.querySelector('#pronPractice').hidden=false;const active=body.querySelector('.pron-tabs .active');if(!active.textContent.startsWith('✓'))active.textContent='✓ '+active.textContent;});
+ // A completed optional exercise retains its positive feedback and selected
+ // answer, while wrong attempts before success remain freely retryable.
+ const answerButtons=[...body.querySelectorAll('[data-pron-answer]')],conceptButtons=[...body.querySelectorAll('[data-pron-concept]')];
+ function lockPronOptions(buttons,correct){buttons.forEach((button,i)=>{const selected=i===correct;button.classList.toggle('correct',selected);button.setAttribute('aria-pressed',String(selected));button.disabled=!selected;});}
+ function showListeningComplete(){lockPronOptions(answerButtons,t.answer);body.querySelector('#pronFeedback').textContent='✓ '+t.answers[t.answer];body.querySelector('#pronRhythm').hidden=false;}
+ function showConceptComplete(){lockPronOptions(conceptButtons,t.correct);body.querySelector('#pronConceptResult').textContent='✓ '+t.explain;body.querySelector('#pronPractice').hidden=false;}
+ if(seen){showListeningComplete();showConceptComplete();}
+ answerButtons.forEach(b=>b.onclick=()=>{if(!panel.isConnected||understood||b.disabled)return;if(+b.dataset.pronAnswer!==t.answer){body.querySelector('#pronFeedback').textContent='再听一次，注意关键词。';return}understood=true;revealText(true);showListeningComplete();});
+ conceptButtons.forEach(b=>b.onclick=()=>{if(!panel.isConnected||!understood||conceptDone||b.disabled)return;if(+b.dataset.pronConcept!==t.correct){body.querySelector('#pronConceptResult').textContent='再看一下上方的发音提示。';return}conceptDone=true;pronDone.add(key);panel.textContent=pronDone.size+'/4';showConceptComplete();const active=body.querySelector('.pron-tabs .active');if(!active.textContent.startsWith('✓'))active.textContent='✓ '+active.textContent;});
  record.onclick=()=>window.openVoicePractice(t.phrase,t.zh,'pronunciation');
  const formal=()=>{goTo(t.scene);openLesson(t.scene)};
  body.querySelector('#pronScene').onclick=formal;
- body.querySelector('#pronNext').onclick=()=>{if(!conceptDone)return;let next=keys[keys.indexOf(key)+1];if(next)route(next);else formal()};
+ body.querySelector('#pronNext').onclick=()=>{if(!panel.isConnected||!conceptDone)return;let next=keys[keys.indexOf(key)+1];if(next)route(next);else formal()};
  lesson.scrollTop=0;state();
 }
 
