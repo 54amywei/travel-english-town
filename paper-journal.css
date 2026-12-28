@@ -61,3 +61,6 @@
 #lesson .eo-paper-complete-create{min-height:44px;margin:5px 0 10px;color:#345d4b;border:1px solid #bcad89}
 
 #lesson [data-paper-only=yes] h3:focus-visible{outline:2px solid #bcad89;outline-offset:3px;border-radius:3px}
+
+/* During the brief page turn, prevent selecting the previous scene without dropping focus. */
+.eo-paper-host [aria-disabled=true]{opacity:.62;cursor:wait}

@@ -59,12 +59,32 @@ const scenes=[
 ];
 let page=rememberedPage,chosen=rememberedChoice,busy=false;const $=id=>Array.from(host.querySelectorAll('[data-paper-id]')).find(el=>el.dataset.paperId===id),stage=$('stage');
 function refresh(){if(!host.isConnected){if(activeRefresh===refresh)activeRefresh=null;return;}const data=scenes[page].landmarks[chosen],state=typeof getStatus==='function'?getStatus(data.id):'';const label={earned:'✓ 此正式站已盖章 · 可以重温',pending:'正式研学站 · 待盖章',bonus:'探索支线 · 不另计正式印章'}[state]||'';const node=$('learnStatus');if(node.textContent!==label)node.textContent=label;node.dataset.status=state||'';node.hidden=!label;}
-function select(i){chosen=i;rememberedPage=page;rememberedChoice=i;const data=scenes[page].landmarks[i];$('phrase').textContent=data.phrase;$('translation').textContent=data.translation;$('route').textContent=data.route;$('enter').textContent='进入 '+data.label+' 研学';$('enter').onclick=()=>onEnter(data.id);const create=$('create');create.hidden=typeof onCreate!=='function'||!['landmarks','towerbridge'].includes(data.id);create.textContent='制作 '+data.label+' 纸艺明信片';create.onclick=create.hidden?null:()=>onCreate(data.id);stage.querySelectorAll('.eo-paper-hot').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));refresh();}
+function select(i){chosen=i;rememberedPage=page;rememberedChoice=i;const data=scenes[page].landmarks[i];$('phrase').textContent=data.phrase;$('translation').textContent=data.translation;$('route').textContent=data.route;$('enter').textContent='进入 '+data.label+' 研学';$('enter').onclick=()=>{if(!busy)onEnter(data.id)};const create=$('create');create.hidden=typeof onCreate!=='function'||!['landmarks','towerbridge'].includes(data.id);create.textContent='制作 '+data.label+' 纸艺明信片';create.onclick=create.hidden?null:()=>{if(!busy)onCreate(data.id)};stage.querySelectorAll('.eo-paper-hot').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));refresh();}
 function draw(index=0){const p=scenes[page];stage.innerHTML=`<svg viewBox="0 0 720 460" role="img" aria-label="${p.title} 纸艺地标立体场景" preserveAspectRatio="xMidYMid meet">${defs}${p.render()}<rect x="0" y="0" width="720" height="460" filter="url(#eoPaper-grain)" class="eo-paper-paper-texture" opacity=".07"/></svg>`;$('city').textContent=p.title;$('story').textContent=p.story;$('stamp').innerHTML=p.stamp;$('pageNum').textContent=String(page+1).padStart(2,'0')+' / 03';$('prev').disabled=page===0;$('next').disabled=page===scenes.length-1;
- p.landmarks.forEach((l,i)=>{const b=document.createElement('button');b.className='eo-paper-hot';b.textContent=l.label;b.style.left=l.x+'%';b.style.top=l.y+'%';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>select(i));stage.appendChild(b)});
+ p.landmarks.forEach((l,i)=>{const b=document.createElement('button');b.className='eo-paper-hot';b.textContent=l.label;b.style.left=l.x+'%';b.style.top=l.y+'%';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(!busy)select(i)});stage.appendChild(b)});
  const hint=document.createElement('div');hint.className='eo-paper-hint';hint.textContent='点地标 · 观察 · 说英语';stage.appendChild(hint);
  $('dots').replaceChildren(...scenes.map((s,i)=>{const b=document.createElement('button');b.className='eo-paper-dot';b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label','翻到 '+s.title);if(i===page)b.setAttribute('aria-current','page');b.onclick=()=>turn(i,true);return b}));select(index)}
-function turn(i,fromDot=false){if(i<0||i>=scenes.length||i===page||busy)return;busy=true;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;stage.classList.add('eo-paper-turning');setTimeout(()=>{if(!host.isConnected){busy=false;return;}page=i;stage.classList.remove('eo-paper-turning');draw();busy=false;if(fromDot)$('dots').querySelector('[aria-current=page]')?.focus({preventScroll:true});},reduced?0:300)}
+function turn(i,fromDot=false){
+ if(i<0||i>=scenes.length||i===page||busy)return;
+ busy=true;const origin=document.activeElement,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ stage.classList.add('eo-paper-turning');stage.setAttribute('aria-busy','true');
+ for(const id of ['enter','create'])$(id).setAttribute('aria-disabled','true');
+ setTimeout(()=>{
+  if(!host.isConnected){busy=false;return;}
+  // Capture before rebuilding page buttons; do not steal focus if the learner moved.
+  const active=document.activeElement,inside=host.contains(active),shouldRestore=inside&&active===origin;
+  page=i;stage.classList.remove('eo-paper-turning');stage.removeAttribute('aria-busy');draw();busy=false;
+  for(const id of ['enter','create'])$(id).removeAttribute('aria-disabled');
+  if(host.closest('[hidden],[inert],details:not([open])'))return;
+  // A previous/next arrow can become disabled at a boundary. The old page dots
+  // and landmarks are also replaced, so give their remaining focus to the current page.
+  const lost=inside&&(!active.isConnected||active.disabled||active.hidden);
+  if((shouldRestore&&fromDot)||lost){
+   const dot=$('dots').querySelector('[aria-current=page]');
+   if(dot){dot.scrollIntoView({block:'center',behavior:'instant'});dot.focus({preventScroll:true});}
+  }
+ },reduced?0:300);
+}
 $('prev').onclick=()=>turn(page-1);$('next').onclick=()=>turn(page+1);host.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();turn(page+(e.key==='ArrowLeft'?-1:1),true);}});activeRefresh=refresh;draw(chosen);host.dataset.loaded='yes';
 
 }
