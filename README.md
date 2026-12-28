@@ -758,3 +758,7 @@ The existing startup-failure link passes its own version to the fallback feedbac
 ## V10.194 · Easier local backup controls
 
 The existing paste-backup and local-data-details disclosures now use comfortably tappable 44 CSS pixel minimum heights and visible keyboard focus, retaining native disclosure semantics and all local-only backup, merge, clear, and certificate behavior. See [W3C C44](https://www.w3.org/WAI/WCAG22/Techniques/css/C44). No new inputs or data.
+
+## V10.195 · Easier quiz listening
+
+- Keep the original formal quiz question and its listening control together in a two-column card, with a 44 by 44 CSS-pixel control and natural wrapping. No changes to prompts, sound recordings, answers, learning progress or certificate rules.
