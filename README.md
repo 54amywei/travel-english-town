@@ -742,3 +742,7 @@ Three existing Cambridge science stops now use illustrated buttons with the asso
 ## V10.190 · Local handbook and certificate export safeguards
 - A delayed optional avatar decode cannot reintroduce removed local profile data or overwrite a newer certificate. Closing the handbook, changing the certificate input/avatar choice, or receiving changed local study data invalidates pending image exports. The 26-chapter certificate gate, original layouts, and local-only identity controls remain unchanged.
 - Technical reference: [MDN storage event](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event) and [W3C Privacy Principles](https://www.w3.org/TR/privacy-principles/); no formal compliance claim.
+
+## V10.191 · Current-session device report
+
+Device and speaking-lab playback checks distinguish browser media state from the learner’s own hearing confirmation. Opening a new check resets previous results; the copied local report no longer mixes previous practice or discarded recordings. The existing audio, permissions, local-only recording and 26 study-stamp gates are unchanged.

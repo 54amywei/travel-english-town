@@ -33,7 +33,7 @@ const diag=document.createElement('div');diag.id='deviceOverlay';diag.hidden=tru
 document.body.append(diag);
 const deviceBtn=document.createElement('button');deviceBtn.id='deviceCheck';deviceBtn.className='device-check';deviceBtn.textContent='设备/反馈';deviceBtn.setAttribute('aria-label','设备检测与问题反馈');document.querySelector('header').append(deviceBtn);
 let diagReturnFocus=null,diagBenchPending=false,diagReplayEpoch=0,diagReplayPending=false;
-let diagState={mode:'diagnostics',phrase:'Welcome to London!',zh:'欢迎来到伦敦！'},diagRec=null,diagStream=null,diagURL=null,diagEpoch=0,diagTimer=null,diagResult={audio:'未试听',recording:'未录音',performance:'未测试',quality:'自动'};
+let diagState={mode:'diagnostics',phrase:'Welcome to London!',zh:'欢迎来到伦敦！'},diagRec=null,diagStream=null,diagURL=null,diagEpoch=0,diagTimer=null,diagResult={audio:'未试听',hearing:'未确认',recording:'未录音',performance:'未测试',quality:'自动'},diagAudioRequested=false;
 const escText=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
 function diagStatus(id,text){const e=diag.querySelector('#'+id);if(e)e.textContent=text;}
 function cleanupDevice(){diagReplayEpoch++;diagReplayPending=false;if(diagBenchPending){diagBenchPending=false;diagResult.performance='上次测速已取消';}window.worldDebug?.cancelBenchmark?.();diagEpoch++;if(diagTimer)clearTimeout(diagTimer);diagTimer=null;try{if(diagRec?.state==='recording')diagRec.stop()}catch{}diagStream?.getTracks().forEach(t=>t.stop());diagStream=null;diagRec=null;if(diagURL)URL.revokeObjectURL(diagURL);diagURL=null;diag.querySelector('#devicePlayback')?.pause();stopAudio();}
@@ -47,20 +47,28 @@ window.addEventListener('earth-performance-change',()=>{
  diagResult.performance='画质或画面尺寸已变化，需重新测试';
  if(!diag.hidden){diagStatus('deviceRenderInfo',fmtStats(window.worldDebug.stats()));diagStatus('deviceBenchState',diagResult.performance);updateDeviceReport();}
 });
-function renderDevice(){let isPractice=diagState.mode==='pronunciation',isGuide=diagState.mode==='guide'||isPractice;const secure=window.isSecureContext,canMic=!!navigator.mediaDevices?.getUserMedia&&!!window.MediaRecorder;const s=window.worldDebug.stats();
+function renderDevice(){// A new panel is a new test; never carry a result from another phrase or a discarded recording.
+ diagAudioRequested=false;diagResult={audio:'未试听',hearing:'未确认',recording:'未录音',performance:'未测试',quality:'自动'};
+ let isPractice=diagState.mode==='pronunciation',isGuide=diagState.mode==='guide'||isPractice;const secure=window.isSecureContext,canMic=!!navigator.mediaDevices?.getUserMedia&&!!window.MediaRecorder;const s=window.worldDebug.stats();
  diag.innerHTML='<section class="deviceSheet"><div class="deviceTop"><div><small>'+ (isPractice?'SPEAKING LAB · 本机回听':isGuide?'ROWAN · SPEAK WITH ME':'MOBILE TEST · 本机检测')+'</small><h2 id="deviceTitle">'+(isPractice?'英式自然口语 · 本机回听':isGuide?'跟 Rowan 开口说':'手机体验自检')+'</h2></div><button id="closeDevice" aria-label="关闭设备检测">×</button></div>'+
  '<p class="deviceIntro">'+(isGuide?'先听本站英式范读，再录一遍并回听。练习不评分，也不影响研学纪念章。':'无需登录。用三步验证这部手机能否正常听音、录音和渲染3D。测试数据不上传。')+'</p>'+
  (isGuide?'':'<button id="bugFeedbackOpen" class="secondary full bug-entry">反馈问题 · Bug</button><p class="deviceStatus">遇到无法点击、听不到声音或画面异常？可生成设备信息和问题报告。</p>')+
- '<section class="deviceBlock"><b>1 · 听与跟读</b><div class="devicePhrase"><strong>'+escText(diagState.phrase)+'</strong><small>'+escText(diagState.zh)+'</small></div><div class="deviceActions"><button id="devicePlay" class="primary">▶ 正常速度</button><button id="deviceSlow" class="secondary">🐢 慢速</button></div><p id="deviceAudioState" class="deviceStatus" role="status">点击播放，确认听到声音。</p><div class="deviceActions"><button id="deviceHeard" class="secondary">听到了</button><button id="deviceSilent" class="secondary">没有声音</button></div></section>'+
+ '<section class="deviceBlock"><b>1 · 听与跟读</b><div class="devicePhrase"><strong>'+escText(diagState.phrase)+'</strong><small>'+escText(diagState.zh)+'</small></div><div class="deviceActions"><button id="devicePlay" class="primary">▶ 正常速度</button><button id="deviceSlow" class="secondary">🐢 慢速</button></div><p id="deviceAudioState" class="deviceStatus" role="status">点击播放，确认听到声音。</p><div class="deviceActions"><button id="deviceHeard" class="secondary" disabled>听到了</button><button id="deviceSilent" class="secondary" disabled>没有声音</button></div></section>'+
  '<section class="deviceBlock"><b>2 · 录音回听</b><small class="deviceStatus">'+(secure&&canMic?'浏览器支持录音接口；真正权限需点击后验证。':!secure?'当前页面不是安全连接；请使用 HTTPS Safari。':'浏览器未提供录音接口；请改用支持录音的 Safari。')+'</small><div class="deviceActions"><button id="deviceRecord" class="primary" '+(secure&&canMic?'':'disabled')+'>● 开始录音</button><button id="deviceStop" class="secondary" disabled>停止</button></div><p id="deviceRecordState" class="deviceStatus" role="status">录制最长 8 秒，仅保留在本次页面。</p><audio id="devicePlayback" controls playsinline preload="metadata" hidden></audio><button id="deviceReplay" class="secondary" hidden>▶ 回听我的声音</button></section>'+
  (isGuide?'':'<section class="deviceBlock"><b>3 · 3D性能</b><p class="deviceStatus" id="deviceRenderInfo">'+escText(fmtStats(s))+'</p><label for="deviceQuality">画质选择</label><select id="deviceQuality"><option value="auto">自动（推荐）</option><option value="smooth">流畅优先</option><option value="quality">细节优先</option></select><div class="deviceActions"><button id="deviceBench" class="primary">测3D渲染速度（约2秒）</button></div><p id="deviceBenchState" class="deviceStatus" role="status">测量当前浏览器画面提交频率及CPU提交耗时，不等同于显示器刷新率或标准跑分。</p></section><section class="deviceBlock"><b>结果</b><textarea id="deviceReport" readonly aria-label="本机检测结果"></textarea><button id="deviceCopy" class="secondary">复制结果（不含录音）</button><p id="deviceCopyState" class="deviceStatus" role="status"></p></section>')+
  '<button id="deviceDone" class="primary full">'+(isPractice?'完成回听，返回口语练习':isGuide?'完成练习，回到向导':'关闭并继续研学')+'</button></section>';
  diag.querySelector('#closeDevice').onclick=dismissDevice;diag.querySelector('#deviceDone').onclick=dismissDevice;diag.querySelector('#bugFeedbackOpen')?.addEventListener('click',()=>openBugFeedback(true));
  const phrase=diagState.phrase;prefetchLine(phrase);
- diag.querySelector('#devicePlay').onclick=()=>{diagResult.audio='播放请求';updateDeviceReport();diag.querySelector('#devicePlayback')?.pause();listen(phrase,.92);};
- diag.querySelector('#deviceSlow').onclick=()=>{diagResult.audio='慢速播放请求';updateDeviceReport();diag.querySelector('#devicePlayback')?.pause();listen(phrase,.67);};
- diag.querySelector('#deviceHeard').onclick=()=>{diagResult.audio='用户确认听到';diagStatus('deviceAudioState','✓ 你确认已经听到声音。');updateDeviceReport()};
- diag.querySelector('#deviceSilent').onclick=()=>{diagResult.audio='用户反馈无声音';diagStatus('deviceAudioState','未听到：请调高媒体音量、切换 Safari 并确认蓝牙输出后重试。');updateDeviceReport()};
+ function requestDeviceAudio(rate){
+  diagAudioRequested=true;diagResult.audio=rate===.67?'慢速播放请求':'播放请求';diagResult.hearing='未确认';
+  diag.querySelector('#devicePlayback')?.pause();
+  for(const id of ['deviceHeard','deviceSilent'])diag.querySelector('#'+id).disabled=false;
+  diagStatus('deviceAudioState',diagResult.audio+' · 等待浏览器播放。');updateDeviceReport();listen(phrase,rate);
+ }
+ diag.querySelector('#devicePlay').onclick=()=>requestDeviceAudio(.92);
+ diag.querySelector('#deviceSlow').onclick=()=>requestDeviceAudio(.67);
+ diag.querySelector('#deviceHeard').onclick=()=>{if(!diagAudioRequested)return;diagResult.hearing='用户确认听到';diagStatus('deviceAudioState','✓ 你确认已经听到声音。');updateDeviceReport()};
+ diag.querySelector('#deviceSilent').onclick=()=>{if(!diagAudioRequested)return;diagResult.hearing='用户反馈无声音';diagStatus('deviceAudioState','未听到：请调高媒体音量、切换 Safari 并确认蓝牙输出后重试。');updateDeviceReport()};
  diag.querySelector('#deviceRecord').onclick=startDeviceRecord;diag.querySelector('#deviceStop').onclick=stopDeviceRecord;diag.querySelector('#devicePlayback').onplay=()=>stopAudio();
  const replay=diag.querySelector('#deviceReplay');replay.onclick=()=>{const a=diag.querySelector('#devicePlayback'),epoch=++diagReplayEpoch;diagReplayPending=true;stopAudio();a.play().then(()=>{if(epoch!==diagReplayEpoch||!a.isConnected||diag.hidden)return;diagReplayPending=false;if(document.hidden||a.paused)return;diagResult.recording='已开始回放（是否听到需本人确认）';diagStatus('deviceRecordState','正在回听本机录音。');updateDeviceReport()}).catch(e=>{if(epoch!==diagReplayEpoch||!a.isConnected||diag.hidden)return;diagReplayPending=false;if(!document.hidden)diagStatus('deviceRecordState','回放未启动：'+e.name+'，请点击音频控件重试。')})};
  if(!isGuide){let q=diag.querySelector('#deviceQuality');q.value=s.mode;diagResult.quality=q.options[q.selectedIndex].text;q.onchange=()=>{diagResult.quality=q.options[q.selectedIndex].text;window.worldDebug.setQuality(q.value);diagStatus('deviceRenderInfo',fmtStats(window.worldDebug.stats()));updateDeviceReport();};
@@ -149,10 +157,10 @@ function renderDatabaseBugFeedback(){
  update();diag.querySelector('#deviceTitle').focus({preventScroll:true});
 }
 const lessonBug=document.createElement('button');lessonBug.id='lessonBugFeedback';lessonBug.className='lesson-bug-feedback';lessonBug.textContent='反馈';lessonBug.setAttribute('aria-label','反馈当前课程的问题');lessonBug.onclick=()=>openBugFeedback(false);document.querySelector('#lesson .sheethead').insertBefore(lessonBug,document.querySelector('#closeLesson'));
-function updateDeviceReport(){const e=diag.querySelector('#deviceReport');if(e){e.value=['Earth Online '+(document.querySelector('meta[name=earth-build]')?.content?.match(/^V\d+\.\d+/)?.[0]||'')+' 本机检测','播放：'+diagResult.audio,'录音：'+diagResult.recording,'性能：'+diagResult.performance,'画质：'+diagResult.quality,'视口：'+innerWidth+'×'+innerHeight,'可见区域：'+(window.visualViewport?Math.round(visualViewport.width)+'×'+Math.round(visualViewport.height):'未提供'),'安全区（上／右／下／左）：'+[getComputedStyle(document.body).paddingTop,getComputedStyle(document.body).paddingRight,getComputedStyle(document.body).paddingBottom,getComputedStyle(document.body).paddingLeft].join(' / '),'说明：没有上传音频、照片、姓名或定位。'].join('\n')}}
+function updateDeviceReport(){const e=diag.querySelector('#deviceReport');if(e){e.value=['Earth Online '+(document.querySelector('meta[name=earth-build]')?.content?.match(/^V\d+\.\d+/)?.[0]||'')+' 本机检测','播放：'+diagResult.audio,'听感反馈：'+diagResult.hearing,'录音：'+diagResult.recording,'性能：'+diagResult.performance,'画质：'+diagResult.quality,'视口：'+innerWidth+'×'+innerHeight,'可见区域：'+(window.visualViewport?Math.round(visualViewport.width)+'×'+Math.round(visualViewport.height):'未提供'),'安全区（上／右／下／左）：'+[getComputedStyle(document.body).paddingTop,getComputedStyle(document.body).paddingRight,getComputedStyle(document.body).paddingBottom,getComputedStyle(document.body).paddingLeft].join(' / '),'说明：没有上传音频、照片、姓名或定位。'].join('\n')}}
 function lockDeviceModel(locked){for(const id of ['devicePlay','deviceSlow','deviceReplay']){const b=diag.querySelector('#'+id);if(b)b.disabled=locked}}
-async function startDeviceRecord(){diagReplayEpoch++;diagReplayPending=false;const epoch=++diagEpoch,btn=diag.querySelector('#deviceRecord'),stopBtn=diag.querySelector('#deviceStop');btn.disabled=true;stopBtn.disabled=false;stopBtn.textContent='取消授权等待';lockDeviceModel(true);stopAudio();const playback=diag.querySelector('#devicePlayback');playback.pause();playback.hidden=true;diag.querySelector('#deviceReplay').hidden=true;if(diagURL)URL.revokeObjectURL(diagURL);diagURL=null;playback.removeAttribute('src');let stream=null;
- try{diagStatus('deviceRecordState','等待系统麦克风授权…');stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
+async function startDeviceRecord(){diagReplayEpoch++;diagReplayPending=false;const epoch=++diagEpoch,btn=diag.querySelector('#deviceRecord'),stopBtn=diag.querySelector('#deviceStop');btn.disabled=true;stopBtn.disabled=false;stopBtn.textContent='取消授权等待';lockDeviceModel(true);stopAudio();if(diagAudioRequested&&/正在播放|播放请求|准备|加载/.test(diagResult.audio)){diagResult.audio='已停止范读 · 开始录音';updateDeviceReport()}const playback=diag.querySelector('#devicePlayback');playback.pause();playback.hidden=true;diag.querySelector('#deviceReplay').hidden=true;if(diagURL)URL.revokeObjectURL(diagURL);diagURL=null;playback.removeAttribute('src');let stream=null;
+ try{diagResult.recording='等待系统麦克风授权';diagStatus('deviceRecordState','等待系统麦克风授权…');updateDeviceReport();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
   if(epoch!==diagEpoch||diag.hidden||document.hidden){stream.getTracks().forEach(t=>t.stop());return}diagStream=stream;stopBtn.textContent='停止';
   diag.querySelector('#devicePlayback').pause();if(diagURL)URL.revokeObjectURL(diagURL);diagURL=null;
   const mime=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>typeof MediaRecorder.isTypeSupported==='function'&&MediaRecorder.isTypeSupported(t));
@@ -193,6 +201,12 @@ document.addEventListener('visibilitychange',()=>{
  if(diag.querySelector('#deviceRecord')?.disabled)stopDeviceRecord();
 });
 window.addEventListener('pagehide',cleanupDevice);
-window.onDeviceAudioState=msg=>{if(!diag.hidden)diagStatus('deviceAudioState',msg)};
+window.onDeviceAudioState=msg=>{
+ if(diag.hidden||!diagAudioRequested||!diag.querySelector('#deviceAudioState'))return;
+ // The browser's playback state is evidence of media activity, not evidence that the learner heard it.
+ diagResult.audio=msg;
+ if(diagResult.hearing==='未确认')diagStatus('deviceAudioState',msg);
+ updateDeviceReport();
+};
 
 queueMobileLayout();
