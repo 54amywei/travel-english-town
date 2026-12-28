@@ -746,3 +746,7 @@ Three existing Cambridge science stops now use illustrated buttons with the asso
 ## V10.191 · Current-session device report
 
 Device and speaking-lab playback checks distinguish browser media state from the learner’s own hearing confirmation. Opening a new check resets previous results; the copied local report no longer mixes previous practice or discarded recordings. The existing audio, permissions, local-only recording and 26 study-stamp gates are unchanged.
+
+## V10.192 · Consistent cultural observation answers
+
+After the learner correctly answers one of the existing three art or three literary observation questions, the confirmed choice stays visibly selected and conflicting choices are locked for the current page session. Returning from 3D preserves the same result and next step; normal incorrect-first retries remain available. No new route, official stamp, data or media.
