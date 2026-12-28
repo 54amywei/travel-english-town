@@ -738,3 +738,7 @@ Three existing Cambridge science stops now use illustrated buttons with the asso
 ## V10.189 · Stable paper-book page turning
 - The optional paper journal now keeps a reachable keyboard focus at the first and last page and avoids shifting focus back to the page indicators after the learner has moved to another control. While the brief flip animation is in progress, paper-book route and postcard actions cannot use the previous landmark. All destination links, formal stamps and stored learning data remain unchanged.
 - Focus-order reference: [W3C WAI Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum) and [Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html). Not a formal accessibility conformance claim.
+
+## V10.190 · Local handbook and certificate export safeguards
+- A delayed optional avatar decode cannot reintroduce removed local profile data or overwrite a newer certificate. Closing the handbook, changing the certificate input/avatar choice, or receiving changed local study data invalidates pending image exports. The 26-chapter certificate gate, original layouts, and local-only identity controls remain unchanged.
+- Technical reference: [MDN storage event](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event) and [W3C Privacy Principles](https://www.w3.org/TR/privacy-principles/); no formal compliance claim.
