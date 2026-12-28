@@ -795,3 +795,6 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 @media(max-width:650px),(max-width:950px) and (max-height:510px){
  body.guided:has(#guideCard[data-framing]:not([data-framing=""]):not([hidden])) .topbar{grid-template-columns:minmax(0,1fr) auto auto auto auto}
 }
+
+/* Optional York purchasing mission; standard free-selection receipt stays unchanged. */
+.shop-mission{margin:10px 0;color:#314c3d}.shop-mission>button{font-weight:650;background:#f8f5e9;border-color:#b8bba6}.shop-mission>button[aria-pressed=true]{background:#dfe8d7;border-color:#668273}.shop-mission #shopBudgetPanel{padding:2px 10px 10px;border-left:2px solid #78907b}.shop-mission #shopBudgetStatus{font-size:13px;line-height:1.55;color:#315645;overflow-wrap:anywhere}.shop-mission #shopBudgetStatus.over{color:#8a3b30}.shop-recap{margin:12px 0 0;padding:12px;border:1px solid #bacbb6;border-radius:10px;background:#ecf0e3;color:#315645}.shop-recap>small{font-weight:700;letter-spacing:.03em}.shop-recap p{overflow-wrap:anywhere}
