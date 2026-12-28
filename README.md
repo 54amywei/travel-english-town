@@ -691,3 +691,9 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 - Role-play gives a purposeful prompt to each of the existing 104 learner turns, with on-demand Chinese support and original sample speech/recording and 26 formal stamp rules.
 - In the current tab, generated anonymous paper postcards, fountain and station mementos can be viewed and saved again from the study handbook. Recent items can be removed or cleared; no persistent gallery, profile upload or new stamp.
 - Existing hypothetical New Zealand shop offers an optional NZ$10 mixed-basket challenge to practise budget, quantities and a card-payment question. No real purchases, no new UK stamps.
+
+
+## V10.178 · Protect creative travel keepsakes
+- The current-session works album asks for confirmation before removing a single piece or clearing all works. Cancel keeps every original PNG; confirmation deletes only temporary album references and leaves downloads, formal learning stamps, and learner settings unchanged.
+- Real PNG dimensions reserve preview space before lazy image decoding, preventing controls from jumping. Each category retains the newest work; the notice recommends saving previous versions before recreating.
+- Inspiration: W3C WAI [Understanding Error Prevention](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html) (confirmation before hard-to-reverse data deletion), applied here as a usability safeguard, not a formal conformance claim.
