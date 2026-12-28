@@ -704,3 +704,8 @@ Six original static cast-iron-inspired lanterns gain moulded bases, tapering/flu
 ## V10.180 · Hotel reception detail
 - Original fluted walnut reception desk with rounded pale stone, brass bell, and a raised, unbranded fictional key card. The installed low-detail procedural mesh keeps the existing desk height, collision boundaries, receptionist, breakfast practice, audio, navigation and 26 formal stamps unchanged. No new media or requests.
 - The independently prepared mobile-density candidate was reduced to the lightweight model after simulated mobile-browser sampling; no physical-device performance claim. See [MDN's WebGL practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices) for the general geometry and rendering rationale.
+
+## V10.181 · Explore a railway carriage before travelling
+- Optional original educational carriage inside the existing King's Cross railway lesson: inspect aisle, seating, windows and overhead luggage rack using four fixed 3D viewpoints. Choose a preferred seat and a suitable small-bag position, practise two real-life English requests, then resume the original four-turn railway conversation. This is not a real train, booking or operational timetable. No new course, formal stamp, identity data or persistent learner state.
+- The previously prepared original 719,700-byte GLB is fetched only when the optional panel opens on supported devices, rendered on demand at a bounded resolution; an original schematic and the same practice are available if WebGL2 or the model fails. Original route/rail exterior and audio remain unchanged.
+- Reference for terminology only: [LNER train information](https://next.lner.co.uk/our-trains/). Actual baggage limits and locations vary by train/operator.

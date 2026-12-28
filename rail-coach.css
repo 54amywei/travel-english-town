@@ -1,0 +1,32 @@
+/* Scoped original rail coach observation in the existing lesson. */
+.eo-rail-coach{margin:12px 0 15px;border:1px solid #c9d2c4;border-radius:15px;background:#f8f4e8;color:#264c45;overflow:hidden}
+.eo-rail-coach>summary{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:72px;padding:12px;list-style:none!important;line-height:1.4;text-align:left}
+.eo-rail-coach>summary::-webkit-details-marker{display:none}
+.eo-rail-emblem{width:42px;height:45px;border-radius:12px;background:#28574d;color:#f7e3b4;display:grid;place-items:center;flex:none;font-size:25px}
+.eo-rail-title{flex:1;min-width:0}.eo-rail-title b{display:block;font-size:16px}.eo-rail-title small{display:block;font-size:12px;font-weight:500;color:#4e6e63;margin-top:2px}
+.eo-rail-coach>summary>span:last-child{font-size:22px;transition:transform .14s}.eo-rail-coach[open]>summary>span:last-child{transform:rotate(90deg)}
+.eo-rail-content{padding:0 10px 13px;min-width:0}
+.eo-rail-stage{border:1px solid #486b5e;border-radius:12px;overflow:hidden;position:relative;background:#254942;aspect-ratio:1.12}
+#lesson .eo-rail-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;touch-action:pan-y;cursor:default}
+.eo-rail-mode{position:absolute;top:9px;left:9px;font-size:11px;font-weight:700;background:#153c35ed;color:#f5e9c3;padding:6px 9px;border-radius:7px;pointer-events:none}
+.eo-rail-diagram{position:absolute;inset:0;width:100%;height:100%;display:grid;align-content:center;justify-items:center;color:#f6edda;padding:16px}
+.eo-rail-diagram svg{max-width:230px;width:100%;height:auto}.eo-rail-diagram p{font-size:12px;margin:5px 0 0}
+.eo-rail-coach [hidden]{display:none!important}
+.eo-rail-views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.eo-rail-coach button{min-height:44px;white-space:normal;overflow-wrap:anywhere;border:1px solid #b5c6b5;border-radius:9px;background:#fffdf5;color:#204e44;padding:7px 3px;font:700 13px/1.3 system-ui,sans-serif;box-shadow:none;cursor:pointer}
+.eo-rail-views button span,.eo-rail-views button small{display:block}.eo-rail-views button small{font-size:11px;font-weight:500}
+.eo-rail-coach button[aria-pressed=true]{color:white;background:#286459;border-color:#286459}
+.eo-rail-coach button:focus-visible,.eo-rail-coach summary:focus-visible{outline:3px solid #bb8039;outline-offset:2px}
+.eo-rail-observation{margin:9px 0 5px;font:700 14px/1.45 Georgia,serif;color:#244b42}
+.eo-rail-caption{font-size:12px;color:#567367;margin:6px 0 10px}
+.eo-rail-task{border-top:1px solid #d1d9cd;padding:11px 0 0}
+.eo-rail-task small,.eo-rail-recap small{font-size:11px;letter-spacing:.12em;color:#8a7049;font-weight:750}
+.eo-rail-task h4{font-size:15px;margin:8px 0 5px}
+.eo-rail-pref,.eo-rail-bag{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.eo-rail-feedback{padding:9px 10px;border-left:3px solid #b8cbb5;border-radius:0 8px 8px 0;background:#e6eee1;line-height:1.5;font-size:13px;margin:9px 0}
+.eo-rail-recap{border:1px solid #d8caac;padding:11px;border-radius:10px;background:#fffdf4}
+.eo-rail-recap p[lang=en]{font:700 15px/1.5 Georgia,serif;margin:4px 0;color:#244b42}.eo-rail-recap p{font-size:12px;color:#527065;margin:5px 0;line-height:1.5}
+.eo-rail-coach .eo-rail-continue{width:100%;background:#286459;color:white;border-color:#286459;margin-top:7px;font-size:14px}
+@media(max-width:400px){.eo-rail-content{padding:0 8px 10px}.eo-rail-views{gap:4px}.eo-rail-views button small{font-size:10px}}
+@media(max-height:450px) and (min-width:600px){.eo-rail-stage{aspect-ratio:auto;height:185px;max-width:490px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.eo-rail-coach>summary>span:last-child{transition:none}}
