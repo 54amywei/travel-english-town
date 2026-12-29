@@ -766,3 +766,7 @@ The existing paste-backup and local-data-details disclosures now use comfortably
 ## V10.196 · Consistent speaking-lab feedback
 
 - Keep correct listening and rhythm choices selected after success, even when revisiting a completed optional practice. Wrong attempts before success remain retryable. No change to the four original prompts, recordings, formal stamps, persistence or certificate gate.
+
+## V10.197 · Photo comparison and chapter navigation
+
+- Increase the photo comparison close target to 44 CSS pixels, preserve heading space, and ensure the New Zealand back control is at least 44 pixels. Align the US preview’s New Zealand entry with the current release and use the canonical official English-language cable-car guide. No changes to photos, lessons, audio, progress, or certificate gates.
