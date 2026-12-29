@@ -1180,14 +1180,55 @@ person(-21,8,'#768b74','#ba865e','station');npc('baggage',-21,8,'Airport staff',
 person(23.7,-7,'#607869','#e9b57a','museum');npc('emergency',23.7,-7,'Pharmacist','药店人员 · 对话');
 // Preserve walking space around the pharmacist but stop the camera passing through them.
 obstacles.push([23.36,24.04,-7.22,-6.75]);shadow(23.7,-7,.38,.27);
-// Car-hire lesson: a compact original pick-up office and parked vehicle in the existing square.
-box(-24,0,8,5.2,.15,4.0,'#b9b5a7');
-box(-24,0,7.0,4.7,2.65,1.55,'#8a9d95');
-box(-24,2.65,7.0,4.95,.18,1.85,'#354e4b');
-box(-24,1.0,7.83,3.9,1.1,.07,'#b8d3ce');
-box(-24,.68,7.95,4.08,.15,.38,'#d8c49a');
-for(let dx of [-1.96,0,1.96])box(-24+dx,.95,7.91,.075,1.18,.08,'#536b65');
-plaque(-24,2.17,7.87,4.38,.40,'#324e4c','CAR HIRE · PICK UP',.22);
+// Car-hire lesson: original dimensional car-hire reception kiosk, same walking footprint.
+// A real-looking service counter, paperwork and key display ground the existing English task.
+{
+ const X=-24,Z=7,ink='#304945',metal='#6e837c',stone='#a9b3a7',cream='#d7dbc8';
+ box(X,0,8,5.2,.15,4.0,'#b9b5a7');
+ // Base, enclosed rear and side walls; front workstation is a genuinely recessed opening.
+ box(X,.15,6.31,4.70,2.48,.19,stone);
+ for(let d of [-1,1]){
+  box(X+d*2.25,.15,Z,.20,2.48,1.55,metal);
+  box(X+d*2.16,.15,7.58,.25,2.48,.46,ink);
+  box(X+d*2.18,.15,7.83,.30,.13,.34,'#88958a');
+ }
+ // Raised canopy with shadow line and shallow contemporary standing seams.
+ box(X,2.51,Z,4.86,.11,1.80,ink);
+ box(X,2.62,Z,4.99,.13,1.94,'#526a62');
+ box(X,2.75,Z,4.82,.04,1.81,'#7b8d82');
+ for(let dx of [-1.8,-.9,0,.9,1.8])face([[X+dx-.014,2.793,Z-.895],[X+dx+.014,2.793,Z-.895],[X+dx+.014,2.793,Z+.895],[X+dx-.014,2.793,Z+.895]],'#9eaaa0');
+ // Warm back panel and recessed work surfaces instead of a single flat green window.
+ box(X,.18,7.08,4.26,.73,.96,'#536b63');
+ box(X,.82,7.12,4.37,.14,1.10,'#bfa97e');
+ box(X,.96,7.12,4.49,.065,1.18,'#d1c8a8');
+ box(X,.25,7.69,4.37,.56,.205,'#546c65');
+ for(let dx of [-1.73,-.57,.57,1.73])face([[X+dx-.445,.31,7.829],[X+dx+.445,.31,7.829],[X+dx+.445,.68,7.829],[X+dx-.445,.68,7.829]],'#758e84');
+ // Two counter stations, key tray, practice blank contract and pen: no personal data.
+ for(let d of [-1,1]){
+  const xx=X+d*1.20;
+  box(xx,.98,6.87,.43,.04,.28,'#3c5453');
+  box(xx,1.02,6.87,.085,.18,.085,'#526b68');
+  box(xx,1.20,6.85,.62,.38,.075,'#263e40');
+  face([[xx-.27,1.225,6.911],[xx+.27,1.225,6.911],[xx+.27,1.545,6.911],[xx-.27,1.545,6.911]],'#a7b9b3');
+  box(xx,1.01,7.36,.50,.018,.28,'#ece5d0',d*.06);
+  for(let n=0;n<3;n++){const zz=7.28+n*.065;face([[xx-.155,1.033,zz-.006],[xx+.155,1.033,zz-.006],[xx+.155,1.033,zz+.006],[xx-.155,1.033,zz+.006]],'#a6b0a2');}
+  box(xx+.26,1.045,7.36,.023,.025,.23,'#384a4b',.21);
+ }
+ box(X,1.01,7.36,.40,.035,.23,'#94846b');
+ box(X,1.055,7.34,.17,.045,.10,'#394648',.12);
+ box(X+.10,1.066,7.35,.10,.02,.035,'#b5b9b0',.12);
+ // Back wall has a small generic wayfinding header, with a softly shaded display.
+ box(X,1.65,6.44,3.85,.48,.08,'#c8d1bd');
+ frontSign(X,1.94,6.50,'COLLECT YOUR KEYS',.19,'#304945');
+ box(X,2.10,7.78,4.44,.40,.19,ink);
+ plaque(X,2.17,7.90,4.38,.38,'#324e4c','CAR HIRE · PICK UP',.22);
+ // Canopy trims and glazing piers remain inside the previous collision boundary.
+ for(let dx of [-2.03,2.03])box(X+dx,.94,7.65,.10,1.18,.12,'#465e57');
+ box(X,2.03,7.67,4.17,.08,.09,'#436058');
+ // Muted pavement inset and threshold. No change to walkability or car position.
+ box(X,.153,8.03,4.60,.018,.25,'#9e9783');
+ for(let d of [-1,1]){let x=X+d*2.15;face([[x-.0275,.166,8.17],[x+.0275,.166,8.17],[x+.0275,.166,8.93],[x-.0275,.166,8.93]],'#e6d7af');}
+}
 person(-25.1,9.4,'#435c71','#c69670','station');
 spot('rental',-24,2.6,8.1,'🚗','Car hire','租车交接');
 npc('rental',-25.1,9.4,'Hire staff','租车工作人员 · 对话');

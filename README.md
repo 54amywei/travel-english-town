@@ -774,3 +774,7 @@ The existing paste-backup and local-data-details disclosures now use comfortably
 ## V10.198 · Speedy’s café exterior
 
 Original low-poly café façade modelled in Blender: burgundy scalloped awning, dimensional window frames and counter, recessed doorway. Preserves the original lesson, collision bounds and study stamps. Not a newly added stop or real café visit.
+
+## V10.199 · Car hire reception kiosk
+
+Original dimensional reception counter with recessed workstations, blank practice documents and key tray. Preserves the car, collision grid, original course and 26 independent stamps.
