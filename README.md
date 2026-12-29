@@ -770,3 +770,7 @@ The existing paste-backup and local-data-details disclosures now use comfortably
 ## V10.197 · Photo comparison and chapter navigation
 
 - Increase the photo comparison close target to 44 CSS pixels, preserve heading space, and ensure the New Zealand back control is at least 44 pixels. Align the US preview’s New Zealand entry with the current release and use the canonical official English-language cable-car guide. No changes to photos, lessons, audio, progress, or certificate gates.
+
+## V10.198 · Speedy’s café exterior
+
+Original low-poly café façade modelled in Blender: burgundy scalloped awning, dimensional window frames and counter, recessed doorway. Preserves the original lesson, collision bounds and study stamps. Not a newly added stop or real café visit.
