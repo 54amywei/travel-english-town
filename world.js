@@ -2626,16 +2626,23 @@ obstacles.push([1805.12,1806.08,1.70,2.32]);
 friendlyStaff(1794,2.1,'#415571','#cfa878');npc('immigration',1794,2.1,'Border officer','入境官');
 // A freestanding arrivals-to-rail directory, with a frame rather than floating boards.
 for(let x of [1814.25,1819.75]){box(x,0,6.37,.13,4.36,.14,'#667c84');box(x,0,6.37,.48,.09,.46,'#829092')}
-box(1817,1.25,6.35,6.1,3.0,.13,'#324b53');
-plaque(1817,3.45,6.52,5.82,.64,'#263e50','TRAINS TO LONDON',.28,'#f9e6b1');
- // Educational rail wayfinding only: no actual terminal assignment / live timetable.
- for(const [i,label,col,to] of [[0,'HEATHROW EXPRESS','#6d4673','PADDINGTON'],[1,'ELIZABETH LINE','#7053a5','BOND STREET'],[2,'PICCADILLY LINE','#304b79','SOUTH KENSINGTON']]){
- const y=2.78-i*.56;
- box(1817,y-.012,6.50,5.68,.51,.10,'#8b9a9b');
- box(1817,y+.017,6.57,5.56,.45,.047,col);
- frontSign(1817,y+.302,6.607,label,.222,'#f9f4e2');
- frontSign(1817,y+.092,6.607,to,.158,'#e0e8d9');
+box(1817,1.56,6.35,6.1,2.69,.13,'#324b53');
+plaque(1817,3.67,6.52,5.82,.46,'#263e50','TRAINS TO LONDON',.29,'#f9e6b1');
+// Educational rail route schematic: examples, not terminal assignments,
+// full lines, live times, prices or an official TfL map.
+for(const [i,label,col,stops] of [[0,'HEATHROW EXPRESS','#795060',['HEATHROW','PADDINGTON']],[1,'ELIZABETH LINE','#7655a1',['HEATHROW','PADDINGTON','BOND STREET']],[2,'PICCADILLY LINE','#355d91',['HEATHROW','SOUTH KENSINGTON']]]){
+ const y=2.99-i*.64;
+ box(1817,y-.012,6.50,5.68,.59,.10,'#96a5a6');
+ box(1817,y+.017,6.57,5.56,.54,.047,col);
+ frontSign(1817,y+.433,6.607,label,.245,'#fff9ec');
+ const xs=stops.length===3?[1815.85,1817,1818.15]:[1815.90,1818.05];
+ box((xs[0]+xs.at(-1))/2,y+.266,6.609,xs.at(-1)-xs[0],.027,.018,'#ebdbc3');
+ for(let j=0;j<xs.length;j++){
+  box(xs[j],y+.226,6.62,.095,.095,.025,'#fff6dc',Math.PI/4);
+  frontSign(xs[j],y+.088,6.641,stops[j],stops.length===3?.125:.145,'#fff6e4');
+ }
 }
+frontSign(1817,1.60,6.45,'STUDY ROUTES  ·  CHECK LIVE SERVICE',.125,'#d0dfdd');
 // Support the existing customs direction board, rather than leaving it floating over the walkway.
 for(let x of [1785.7,1790.3]){box(x,0,6.4,.13,3.47,.14,'#667c84');box(x,0,6.4,.48,.09,.46,'#829092')}
 plaque(1788,3.4,6.4,5.2,.7,'#224d54','CUSTOMS  ·  WAY OUT',.23);
@@ -5928,6 +5935,20 @@ if(currentScene==='theatre'&&gpu?.theatreActive&&compactLayout&&['theatre','boxo
   }
   if(best){[x,y]=best;airportSize=[hw,hh]}
  }
+}
+// Preserve the existing airport railway lesson during close inspection.
+// The real anchor is still in front of the traveller; keep the card off
+// the three route labels and avoid the navigation controls.
+if(currentScene==='airporttrain'&&p.id==='airporttrain'&&compactLayout&&isPortrait()&&!activeGuideFrame&&Math.abs(cam.yaw)<.30&&Math.abs(cam.x-1817)<2.6&&cam.z>8.4&&cam.z<16.4){
+ const hw=76,hh=27,pp=view([1817,1.56,6.64]),bottom=pp[2]>.3?project(pp)[1]:H*.67;
+ const ok=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&
+  !blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&
+  !placed.some(q=>Math.abs(q[0]-xx)<145&&Math.abs(q[1]-yy)<55);
+ const xs=[W*.26,W*.50,W*.74],ys=[bottom+hh+8,H*.72,H*.66,H*.59,H*.28,H*.37,H*.46];
+ for(const r of blocked){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}
+ let best=null,cost=Infinity;
+ for(const xx of xs)for(const yy of ys){if(!ok(xx,yy))continue;const d=(xx-W*.26)**2+(yy-(bottom+hh+8))**2+(yy<bottom-8?4000:0);if(d<cost){best=[xx,yy];cost=d}}
+ if(best){[x,y]=best;airportSize=[hw,hh];}
 }
 if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(windsorShort||railShort||collegeShort?136:focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(windsorShort||railShort||collegeShort?48:focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
 function isPortrait(){return W<650&&H>W*1.25}

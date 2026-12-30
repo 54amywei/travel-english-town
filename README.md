@@ -944,3 +944,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.240 · King’s Cross ticket counter
 
 - Gives the existing station staff dialogue a dimensional ticket counter, generic payment reader, paper practice ticket and single/return board. The central passage and official departure-board study remain, and a near portrait label preserves the original rail staff interaction. No real fares, transactions or station replica. National Rail: https://www.nationalrail.co.uk/tickets-railcards-and-offers/buying-a-ticket/ .
+
+### V10.241 · Heathrow route directory
+
+- Refines the three existing routes into a colour-and-node teaching schematic, including Paddington on the Elizabeth line. The original route task and audio remain; the near portrait label stays accessible. No live timetable, fare or terminal directions implied. Official reference: https://www.heathrow.com/transport-and-directions/by-rail-or-train .
