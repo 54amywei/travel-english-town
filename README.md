@@ -892,3 +892,6 @@ Original timber-framed street projecting shop signs: a wand symbol and tea-cup s
 
 ### V10.226 · Speaking Lab in hotel and Cambridge
 Extend four optional listening/stress exercises to six, with original breakfast stress diagram and optional /d/ + /j/ assimilation in a guided-punt question. Existing recorded phrases, normal and slow; optional device-local recording and no scoring, six-session count independent of formal stamps.
+
+### V10.227 · Clear York desktop wayfinding
+Seven existing York opening markers are distributed off the central alley and physical signboards in wide, tall desktop views. The guides, destinations and folklore remain clickable, with no clipped long titles. The mobile layout, 3D geometry, audio, and formal stamps are unchanged.

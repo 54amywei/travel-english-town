@@ -985,3 +985,8 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 .pron-merge b{font-size:13px;overflow-wrap:anywhere}.pron-merge small{display:block;width:100%;font-size:11px;line-height:1.4;color:#48645c}
 .pron-merge>span{font-size:20px;font-weight:700;transform:rotate(-90deg)}
 @media(min-width:650px){.pron-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Close the desktop lesson with a full-sized, consistent target. */
+@media(min-width:651px) and (min-height:511px){#lesson #closeLesson{min-width:44px;min-height:44px;flex-shrink:0}}
+
+@media(min-width:1000px) and (min-height:670px){#world.york-alley-focus .hotspot{white-space:normal;width:max-content;max-width:190px;min-height:44px;max-height:none}#world.york-alley-focus .hotspot>span{min-width:0}#world.york-alley-focus .hotspot .mini{white-space:normal}}
