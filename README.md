@@ -817,3 +817,7 @@ The existing museum lab now offers two selectable objects without adding a forma
 ## V10.208 · Tower Bridge bascule exploration
 
 Optional original bridge mechanism study inside the existing Tower Bridge lesson. Two hinged bascules lift, a boat passes, and the deck closes, with explanatory bilingual states and the original British MP3 for asking to cross. The upper walkway stays still, reset and reduced motion work, and the associated role-play/course retains its existing stamp. Illustrative, not a navigation or bridge-control interface. Reference: [Tower Bridge official bridge mechanism](https://www.towerbridge.org.uk/stories/how-does-tower-bridge-work). No assets, accounts or new lessons.
+
+## V10.209 · Cambridge tangible computational-thinking table
+
+The five generic blocks on the existing King’s College study desk are replaced by an original sloped timber 3×3 command board with two raised blocked tiles, a cursor token, goal flag and direction tiles matching the existing English direction exercise. A reversible near viewpoint and original college panorama share the existing science story and do not count a formal stamp. This is a learning prop, not an actual Turing machine or archive object. Historical context: [King’s College Turing Digital Archive](https://turingarchive.kings.cam.ac.uk/about-alan-turing). Same obstacles, lesson paths and assets.
