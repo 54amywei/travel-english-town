@@ -797,3 +797,7 @@ Original dimensional reception counter with recessed workstations, blank practic
 ## V10.203 · Review my London day
 
 The optional family rehearsal now shows the actual selected fictional itinerary, cost, time and reserve on its final summary. Learners can revise only the route, revalidate its constraints, or cancel and restore the original choice without replaying the other seven steps. No stamps, personal details, bookings or persistence changed. Inspired by [GOV.UK check answers](https://design-system.service.gov.uk/patterns/check-answers/).
+
+## V10.204 · Baggage reclaim field practice
+
+The existing Heathrow baggage lesson gains an optional three-step rehearsal: read a fictional arrival board, verify a matching fictional baggage tag (two bags share a colour), then choose and practise the missing-bag phrase. Existing British MP3s, formal course and stamps remain unchanged. No real flights, identifiers, data collection or storage. Reference: [Heathrow baggage reclaim](https://www.heathrow.com/arrivals/baggage-reclaim).
