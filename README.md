@@ -920,3 +920,6 @@ The original Great Court study model now uses a continuous triangular steel-and-
 ### V10.234 · Museum wide-screen markers
 
 The opening Great Court view on desktop now separates the four existing court, guide, Rosetta Stone and porcelain cards so the guide no longer intercepts the porcelain vocabulary target. Existing mobile framing, learning paths and scene geometry are unchanged. Wide opening target sizes follow the 44 CSS pixel design aim in [W3C target size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced); this is not a site-wide compliance claim.
+
+### V10.235 · Museum ceramics comparison case
+- Original central display contrasts a celadon-coloured bowl, open-neck blue-and-white vase and shallow blue-and-white dish on an angled stand; not a replica of a specific item. The existing porcelain observation, right exhibit, route, collision, speech and formal stamps are unchanged.

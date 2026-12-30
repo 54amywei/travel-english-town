@@ -918,8 +918,27 @@ function ceramicStudy(x,z,type){
  for(let i=0;i<n;i++){face([pt(r,h,i),pt(r,h,i+1),pt(r-.034,h,i+1),pt(r-.034,h,i)],'#f7f1d9');face([pt(r-.034,h,i),pt(r-.034,h,i+1),pt(r-.043,h-.10,i+1),pt(r-.043,h-.10,i)],'#a8b5ad')}
  cyl(x,y+(h-.103)*scale,z,(r-.043)*scale,.005,'#718e9b',24);
 }
+// Original generic ceramics for the central comparison case: curved bowl and upright dish.
+// Not named or copied historical objects; the existing right-hand blue-and-white study stays unchanged.
+function ceramicBowlStudy(x,z){
+ const n=16,y=1.22,profile=[[.0,.18],[.055,.19],[.085,.20],[.12,.27],[.21,.36],[.30,.405],[.35,.42],[.35,.393],[.25,.35],[.16,.26],[.115,.10],[.115,.045]];
+ const pt=(r,h,j)=>[x+r*Math.cos(j/n*2*Math.PI),y+h,z+r*Math.sin(j/n*2*Math.PI)];
+ for(let k=0;k<profile.length-1;k++){let [h,r]=profile[k],[H,R]=profile[k+1];
+  for(let j=0;j<n;j++){let c=k===6?'#dae3c9':k<2?'#8a9b7d':k>6?'#a7c1a6':'#91b19a';face([pt(r,h,j),pt(r,h,j+1),pt(R,H,j+1),pt(R,H,j)],shade(c,.91+.09*Math.sin(j/n*2*Math.PI)));}}
+ cyl(x,y+.11,z,.046,.006,'#a7c1a6',n);
+}
+function ceramicDishStudy(x,z){
+ const y=1.71,n=20,profile=[[0,.115],[.025,.128],[.05,.24],[.088,.395],[.126,.46],[.158,.46],[.158,.426],[.114,.36],[.075,.23],[.063,.045]];
+ // A shallow blue-white teaching dish on an angled stand; facing the aisle (+z).
+ const pt=(r,h,j)=>{let a=j/n*2*Math.PI,u=r*Math.cos(a),v=r*Math.sin(a);return [x+u,y+v*.96+h*.28,z-v*.28+h*.96]};
+ for(let k=0;k<profile.length-1;k++){let [h,r]=profile[k],[H,R]=profile[k+1];
+  for(let j=0;j<n;j++){let c=k===4||k===6?'#355d89':k===7&&j%3===0?'#6686a7':'#e6e7db';face([pt(r,h,j),pt(r,h,j+1),pt(R,H,j+1),pt(R,H,j)],shade(c,.9+.1*Math.sin(j/n*2*Math.PI)));}}
+ for(let j=0;j<n;j++){face([pt(.045,.063,j),pt(.045,.063,j+1),[x,y+.063*.28,z+.063*.96]],'#d5e1dc');}
+ for(let dx of [-.22,.22])box(x+dx,1.22,z-.055,.055,.19,.35,'#756b54');
+}
 for(let i=0;i<3;i++){let x=296.3+3.7*i;box(x,0,2,2.7,1.1,2.1,'#cbc6b7');box(x,1.1,2,2.7,.10,2.1,'#303b41');
  if(i===0)rosettaStudy(x,2);
+ else if(i===1){ceramicBowlStudy(x-.83,2);ceramicStudy(x,2,1);ceramicDishStudy(x+.83,2);}
  else for(let j=-1;j<=1;j++)ceramicStudy(x+j*.83,2,j===0?1:0);
 }
 // Existing display plinths: keep their actual footprint solid and the aisles open.
