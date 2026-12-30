@@ -875,3 +875,7 @@ The existing first paper journal spread gains original stone-style twin towers, 
 ## V10.221 · National Gallery original light studio
 
 The existing optional Monet observation stop now includes a small original canvas art study inspired by the National Gallery's explanation of changing light and reflections in Monet's garden series. Select morning, overcast, sunset and still water or ripples; the original pond illustration and short self-reading English description change together. Existing recorded British English “I like the colours and the light.” at two speeds; new descriptive lines are explicitly self-reading only. Generate a local 1200×870 PNG of the chosen illustration and phrase and optionally keep it in the existing session-only artwork album (one latest pond study). No identity, network upload, new audio, monet reproduction, or stamp. Reference https://www.nationalgallery.org.uk/paintings/claude-monet-the-water-lily-pond .
+
+## V10.222 · Poets’ Corner reading lecterns
+
+The existing original literary room gains sloped oak lecterns and curved open-book leaves for its Austen and Shakespeare titles. The dedicated author viewpoints move nearer to make the existing books and memorials easier to inspect; no new learning routes, footprints, original edition images or formal stamps. Memorial dates and burial places remain as verified from the Abbey's own pages: https://www.westminster-abbey.org/abbey-commemorations/commemorations/jane-austen and https://www.westminster-abbey.org/abbey-commemorations/commemorations/william-shakespeare .
