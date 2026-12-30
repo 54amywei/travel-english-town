@@ -783,3 +783,8 @@ Original dimensional reception counter with recessed workstations, blank practic
 - Original menu case on the existing tavern frontage uses the ordering vocabulary; a closer authored opening view brings the existing dining tables into focus. One table has an illustrative fish-and-chips meal and the next table an ordering menu. No copied menu, restaurant prices or dietary assurances.
 - Preserves the existing walking footprint, lesson, audio, roleplay, quizzes and 26-stamp gate.
 - Cultural reference: [Visit York, Fish & Chips](https://visityork.org/business-directory/category/eat-drink/fish-chips). Food-allergy questions should always be confirmed with staff; no dish is represented as allergen-free.
+
+## V10.201 · Textbook-to-world reading lectern
+- An original inclined open study atlas replaces the flat block on the Westminster viewing stand. The left page is an original geometric clock-tower study; the other has a river/clock diagram, linking the existing landmark vocabulary to the 3D skyline. Original native geometry, not a reproduction of any textbook or real street installation.
+- The walkable footprint, Big Ben model and clock observation, photo/postcard, dialogue, quizzes and the 26-stamp gate remain unchanged.
+- Primary architectural reference: [UK Parliament – Big Ben facts and figures](https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/).

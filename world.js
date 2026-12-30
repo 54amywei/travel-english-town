@@ -1193,8 +1193,64 @@ function westminsterBus(x,z){
  box(x+.05,g+.777,z+W-.003,.88,.055,.025,'#a53033');
 }
 westminsterBus(909,-2.7);westminsterBus(917,-2.7);
-// South-bank textbook stand, viewpoint and photo moment
-box(900,.15,9.3,3.8,.86,1.7,'#756052');box(900,1.01,9.3,3.96,.12,1.8,'#b49b77');box(900,.99,9.3,1.18,.09,.85,'#e8e3ce',-.09);box(900,1.11,9.35,.6,.09,.69,'#8cafba',-.09);
+// South-bank textbook stand: original reading lectern and open study atlas.
+// An original miniature silhouette connects the printed landmark to the 3D skyline.
+// Same external footprint, no replica of a commercial textbook or street signage.
+{
+ const X=900,Z=9.3,wood='#756052',edge='#b49b77',brass='#d1b47c',paper='#f6ebcf';
+ for(const dx of [-1.62,1.62]){box(X+dx,.045,Z,.43,.94,1.24,wood);box(X+dx,.025,Z,.58,.08,1.42,'#4e4a3e');}
+ box(X,.24,Z,3.26,.13,.21,wood);
+ box(X,.8,Z,3.73,.25,1.55,wood);
+ box(X,1.045,Z,3.96,.095,1.8,edge);
+ box(X,1.10,Z+.82,3.90,.12,.08,'#bfa180');
+ frontSign(X,1.16,Z+.90,'TEXTBOOK TO THE WORLD',.105,'#f7eed9');
+ // One continuous inclined board: near fore-edge lower, rear edge higher.
+ const P=(u,v,h=0)=>[X+u,1.18+v*.86+h,Z+.78-v*1.55];
+ const rect=(l,r,a,b,c,h=0)=>face([P(l,a,h),P(r,a,h),P(r,b,h),P(l,b,h)],c);
+ rect(-1.80,1.80,0,.99,'#365b51');
+ // Two triangular timber braces visually connect the plane to the top.
+ for(const dx of [-1.64,1.64]){
+  face([[X+dx,1.14,Z-.75],[X+dx,1.14,Z+.78],P(dx,.99,-.045)],'#795b42');
+  face([[X+dx+.08,1.14,Z-.75],[X+dx+.08,1.14,Z+.78],P(dx+.08,.99,-.045)],'#8a6b49');
+  face([P(dx,.99,-.045),[X+dx,1.14,Z-.75],[X+dx+.08,1.14,Z-.75],P(dx+.08,.99,-.045)],'#a0835a');
+ }
+
+ face([P(-1.80,0,-.035),P(1.80,0,-.035),P(1.80,0),P(-1.80,0)],'#25493f');
+ face([P(-1.80,0,-.035),P(-1.80,0),P(-1.80,.99),P(-1.80,.99,-.035)],'#25493f');
+ face([P(1.80,0,-.035),P(1.80,.99,-.035),P(1.80,.99),P(1.80,0)],'#25493f');
+ // Cover and two separate leaves with slight curvature near the gutter.
+ rect(-1.55,1.55,.07,.91,'#ad8256',.018);
+ for(const side of [-1,1]){
+  let left=side===-1?-1.48:.035,right=side===-1?-.035:1.48;
+  const f=(v,h=0)=>[P(left,v,h),P(right,v,h)];
+  rect(left,right,.10,.88,'#d8c7a6',.044);
+  rect(left,right,.113,.861,paper,.066);
+  rect(left+.045,right-.045,.121,.845,side===-1?'#eee1be':'#f4e9cd',.071);
+  for(let i=0;i<3;i++)rect(left+.04,right-.04,.104+i*.003,.107+i*.003,'#a99c84',.048+i*.004);
+ }
+ rect(-.027,.027,.105,.875,'#c6ac86',.077);
+ // Left leaf: original geometric Elizabeth Tower study (not a copied illustration).
+ rect(-1.32,-.20,.21,.74,'#b8cdca',.077);
+ rect(-1.32,-.20,.21,.35,'#87a3a3',.079);
+ const R=(l,r,a,b,c)=>rect(l,r,a,b,c,.082);
+ R(-1.28,-.86,.315,.43,'#a48865');
+ for(let i=0;i<4;i++){const u=-1.26+i*.105;R(u,u+.04,.35,.43,'#6f7062');}
+ R(-.78,-.50,.30,.66,'#d2b17c');R(-.82,-.46,.58,.69,'#a68756');
+ face([P(-.84,.69,.084),P(-.44,.69,.084),P(-.64,.82,.084)],'#405c57');
+ R(-.65,-.63,.82,.87,'#b59f68');
+ const centre=[-.64,.638],clock=[];
+ for(let i=0;i<12;i++){const t=i*Math.PI/6;clock.push(P(centre[0]+Math.cos(t)*.093,centre[1]+Math.sin(t)*.045,.086));}
+ face(clock,'#f5ead0');
+ function ink(u,v,uu,vv,width,col){let a=[uu-u,vv-v],len=Math.hypot(a[0],a[1])||1,n=[-a[1]/len*width,a[0]/len*width];face([P(u+n[0],v+n[1],.09),P(uu+n[0],vv+n[1],.09),P(uu-n[0],vv-n[1],.09),P(u-n[0],v-n[1],.09)],col)}
+ ink(-.64,.638,-.64,.669,.008,'#354c53');ink(-.64,.638,-.58,.625,.008,'#354c53');
+ // Right leaf: simple original river route and a clock-observation sketch.
+ R(.18,1.34,.70,.74,'#486c61');R(.18,1.11,.635,.65,'#baa987');
+ for(let i=0;i<4;i++)R(.18,.83+(i%2)*.27,.55-i*.054,.563-i*.054,'#b9ae96');
+ R(.18,1.34,.22,.27,'#9db7b7');ink(.23,.245,.51,.31,.014,'#607f71');ink(.51,.31,.82,.25,.014,'#607f71');ink(.82,.25,1.26,.31,.014,'#607f71');
+ R(.22,.35,.30,.36,'#a48865');R(1.12,1.25,.27,.33,'#a48865');
+ rect(.88,1.33,.42,.61,'#e8d3a4',.077);
+ ink(1.10,.515,1.10,.585,.008,'#486c61');ink(1.10,.515,1.24,.492,.008,'#486c61');
+}
 // Collision footprint of the original textbook stand (widest top board).
 obstacles.push([898.02,901.98,8.4,10.2]);
 person(896,8,'#587a8a','#dcae81','traveller');lamp(893,6.8);tree(910,11,1);tree(884,12,.95);
