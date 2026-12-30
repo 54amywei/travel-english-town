@@ -52,3 +52,33 @@
 .eo-museum-conversation-note{display:block;font-size:12px;color:#547267;line-height:1.45;margin-top:6px}
 .eo-museum-lab .eo-museum-next.eo-museum-replay{background:#fffdf5;color:#204e45;border-color:#b9c7b9}
 .eo-museum-lab .eo-museum-next.eo-museum-replay:hover{background:#e5eee4}
+
+/* Original Rosetta Stone observation, sharing the existing museum lesson. */
+.eo-museum-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 10px}
+.eo-museum-switch button,.eo-stone-controls button,.eo-stone-answers button,.eo-stone-continue{min-height:44px;border:1px solid #bbc9bc;border-radius:9px;background:#fffdf4;color:#274c43;padding:7px 8px;font:650 13px/1.35 system-ui,sans-serif;white-space:normal}
+.eo-museum-switch button[aria-pressed=true],.eo-stone-controls button[aria-pressed=true]{background:#286459;color:#fff;border-color:#286459}
+.eo-stone-heading{padding:8px 4px 4px}
+.eo-stone-heading span{font:750 11px/1.4 system-ui;letter-spacing:.12em;color:#8a7049}
+.eo-stone-panel h4{font:700 17px/1.4 Georgia,serif;color:#244b42;margin:5px 0}
+.eo-stone-panel p{font:13px/1.5 system-ui,sans-serif;color:#416458;margin:5px 0 9px}
+.eo-stone-stage{position:relative;border-radius:12px;background:radial-gradient(ellipse at 50% 37%,#45675d,#193b37 70%);overflow:hidden;display:grid;justify-items:center;padding:5px 12px 10px}
+.eo-stone-stage svg{display:block;width:min(100%,410px);height:auto;max-height:315px}
+.eo-stone-stage small{font:11px/1.5 system-ui;color:#e6dbc0;text-align:center}
+.eo-stone-zones rect{fill-opacity:0;stroke-opacity:0;pointer-events:none}
+.eo-stone-zones rect.is-active{fill-opacity:.12;stroke-opacity:.9}
+.eo-stone-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}
+.eo-stone-controls button{font-size:12px;padding:7px 3px;overflow-wrap:anywhere}
+.eo-stone-controls button.is-seen::after{content:' ✓';font-size:11px}
+.eo-stone-reading{padding:10px 12px;background:#f2eee2;border:1px solid #ded2b7;border-radius:10px;min-height:100px}
+.eo-stone-reading b{font:700 14px/1.4 system-ui;color:#2e5247}
+.eo-stone-reading p{font:700 16px/1.4 Georgia,serif;color:#244b42;margin:5px 0}
+.eo-stone-reading small{font:12px/1.5 system-ui;color:#547267}
+.eo-stone-challenge{border-top:1px solid #d1d9cd;margin-top:12px;padding-top:8px}
+.eo-stone-answers{display:grid;gap:6px}
+.eo-stone-answers button[aria-pressed=true]{border-color:#286459;background:#e1eee2}
+.eo-stone-answers button:disabled{opacity:.55}
+.eo-stone-result{min-height:24px;padding:2px 4px}
+.eo-stone-result[data-correct="true"]{color:#286459;font-weight:700}
+.eo-stone-result[data-correct="false"]{color:#805b36}
+.eo-stone-continue{width:100%;background:#286459;color:#fff;border-color:#286459}
+@media (max-height:450px) and (min-width:600px){.eo-stone-stage svg{max-height:216px}}

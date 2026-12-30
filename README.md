@@ -809,3 +809,7 @@ Original dimensioned gate cabinets replace blocks on the existing Tube platform,
 ## V10.206 · Seven Sisters paper study spread
 
 The existing paper study journal gains an original fourth spread of the Sussex chalk coast, with three observation hotspots, existing recorded British questions at normal/slow speeds, and a route to the same hiking lesson (one formal stamp only). No new photographs or third-party art. Paper landscape is illustrative, not navigation. [Seven Sisters cliff safety](https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/).
+
+## V10.207 · Rosetta Stone observation
+
+The existing museum lab now offers two selectable objects without adding a formal stamp. An original schematic of the stone highlights three inscription zones, lets the learner observe each and unlocks a short English inference about the same decree. Abstract marks are not transcription or a scan. Reference: [British Museum family exploration guide, p. 9](https://www.britishmuseum.org/sites/default/files/2024-06/Museum_explorers_Ancient_Egypt.pdf#page=9). Original porcelain viewing and role-play remain intact. No new assets, data, or audio.
