@@ -367,11 +367,11 @@ function primeOptionalAudio(packs){
  }).catch(()=>{if(active())audioState('音频加载失败，请重试')});
 }
 
-function audioState(message){audioMode=message;const el=document.querySelector('#audioStatus');if(el)el.textContent=message;const receiptAudio=document.querySelector('#receiptAudio');if(receiptAudio)receiptAudio.textContent=message;const breakfastAudio=document.querySelector('#breakfastAudio');if(breakfastAudio)breakfastAudio.textContent=message;window.onDeviceAudioState?.(message);window.onGuideAudioState?.(message);}
+function audioState(message){audioMode=message;const el=document.querySelector('#audioStatus');if(el)el.textContent=message;const receiptAudio=document.querySelector('#receiptAudio');if(receiptAudio)receiptAudio.textContent=message;const breakfastAudio=document.querySelector('#breakfastAudio');if(breakfastAudio)breakfastAudio.textContent=message;window.onDeviceAudioState?.(message);window.onGuideAudioState?.(message);window.EarthDiscoveryMap?.audioState?.(message);}
 function stopClip(){if(demoCueFrame){cancelAnimationFrame(demoCueFrame);demoCueFrame=0;}if(audioWatchdog)clearTimeout(audioWatchdog);audioWatchdog=null;lessonAudio.onended=null;lessonAudio.onerror=null;lessonAudio.ontimeupdate=null;lessonAudio.pause();try{lessonAudio.currentTime=0}catch{}if(clipBlob){lessonAudio.removeAttribute('src');delete lessonAudio.dataset.asset;URL.revokeObjectURL(clipBlob);clipBlob=null;}}
 function clipPath(text){const clips=audioCatalog().clips;return clips[text]||clips[text.trim()]||clips[text.trim().replace(/[.!?]$/,'')]}
 // When a playback surface has its own live status, avoid a second, stale toast.
-function audioNotice(message){if(!document.querySelector('#audioStatus'))notify(message);}
+function audioNotice(message){if(!document.querySelector('#audioStatus')&&!document.querySelector('#mapPanel:not([hidden]) .eo-discovery-audio-status'))notify(message);}
 function playFile(file,rate,onend,onerror,times){
  stopClip();const requestToken=audioToken,encoded=window.earthAudioData?.[file];if(!encoded){
   // A short, explicitly requested playback may survive loading only while the browser grants user activation.

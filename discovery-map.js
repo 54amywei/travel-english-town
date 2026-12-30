@@ -7,9 +7,9 @@
 
   const places = [
     {id:'york', name:'约克', en:'York', x:69, y:15, hint:'在古老城墙、哥特式教堂和小巷中发现故事。', phrase:'Where is the wand shop?', translation:'魔杖店在哪里？',
-      routes:[['yorkalley','古街探秘'],['yorkmarket','集市与大教堂'],['shopping','纪念品购物']]},
+      routes:[['yorkalley','古街探秘'],['yorkmarket','集市与大教堂'],['shopping','纪念品购物'],['restaurant','小巷点餐']]},
     {id:'cambridge', name:'剑桥', en:'Cambridge', x:75, y:39, hint:'沿康河观察桥梁、学院与牛顿的苹果树。', phrase:'A guided tour, please.', translation:'我想参加一次导览。', routes:[['punting','康河撑篙'],['cambridgecollege','学院与牛顿'],['camriver','科学探索']]},
-    {id:'windsor', name:'温莎', en:'Windsor', x:22, y:54, hint:'从伦敦西侧出发，看看城堡、圆塔与王室文化。', phrase:'What a beautiful castle!', translation:'多么美丽的城堡！', routes:[['windsor','城堡研学']]},
+    {id:'windsor', name:'温莎', en:'Windsor', x:22, y:54, hint:'从伦敦西侧出发，看看城堡、圆塔与王室文化。', phrase:'Can I take photographs?', translation:'这里可以拍照吗？', routes:[['windsor','城堡研学']]},
     {id:'heathrow', name:'希思罗', en:'Heathrow', x:22, y:76, hint:'旅程开始：入境、领取行李，再乘铁路前往伦敦。', phrase:'I’m here on holiday.', translation:'我来这里度假。', routes:[['immigration','机场入境'],['baggage','行李海关'],['airporttrain','机场铁路']]},
     {id:'london', name:'伦敦', en:'London', x:76, y:64, hint:'泰晤士河两岸，课本中的地标与真实生活口语相遇。', phrase:'Could you take a photo for me?', translation:'可以帮我拍张照片吗？', routes:[['landmarks','大本钟'],['towerbridge','伦敦塔桥'],['museum','大英博物馆'],['gallery','国家美术馆']]},
     {id:'coast', name:'七姐妹白崖', en:'Seven Sisters', x:74, y:87, hint:'到英格兰东南海岸看白垩岩，感受英吉利海峡。', phrase:'Is that the English Channel?', translation:'那是英吉利海峡吗？', routes:[['hiking','白崖与海峡']]}
@@ -112,7 +112,40 @@
     const quote=make('div','eo-discovery-quote');
     const phrase=make('strong','');
     const translation=make('span','');
-    quote.append(phrase,translation);
+    // Reuse the exact prerecorded UK clips, loaded only after a deliberate tap.
+    const audioRow=make('div','eo-discovery-audio');
+    const play=make('button','eo-discovery-listen','🔊 听这句');
+    const slow=make('button','eo-discovery-slow','慢速');
+    play.type=slow.type='button';
+    const audioStatus=make('p','eo-discovery-audio-status','听一遍，再跟着说。');
+    audioStatus.setAttribute('role','status');audioStatus.setAttribute('aria-atomic','true');
+    let mapAudioActive=false,selectedPhrase='';
+    function stopMapAudio(reset=true){
+      if(mapAudioActive){mapAudioActive=false;window.stopAudio?.();}
+      play.textContent='🔊 听这句';play.setAttribute('aria-label','听英式范读：'+selectedPhrase);
+      if(reset)audioStatus.textContent='听一遍，再跟着说。';
+    }
+    function mapAudioState(message){
+      if(!mapAudioActive||panel.hidden)return;
+      audioStatus.textContent=message;
+      if(/播放完成|已就绪|未播放|失败|不可用|请检查|没有播放|暂不可用|未就绪|无法/.test(message))stopMapAudio(false);
+    }
+    function startMapAudio(rate){
+      if(panel.hidden||!selectedPhrase)return;
+      stopMapAudio(false);
+      // No unverified generic speech synthesis: these six phrases have exact embedded clips.
+      if(typeof window.listen!=='function'||typeof window.clipPath!=='function'||!window.clipPath(selectedPhrase)){
+        audioStatus.textContent='音频暂不可用，可先读英文。';return;
+      }
+      mapAudioActive=true;play.textContent='停止';play.setAttribute('aria-label','停止地图范读');
+      audioStatus.textContent='正在准备英式音频…';
+      window.listen(selectedPhrase,rate);
+    }
+    play.addEventListener('click',()=>{if(mapAudioActive)stopMapAudio();else startMapAudio(.92);});
+    slow.addEventListener('click',()=>startMapAudio(.67));
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMapAudio();});
+    audioRow.append(play,slow);
+    quote.append(phrase,translation,audioRow,audioStatus);
     const links=make('div','eo-discovery-links');
     links.setAttribute('role','group');
     links.setAttribute('aria-label','进入此地区的既有研学场景');
@@ -126,6 +159,8 @@
 
     function select(id, user){
       const p=byId.get(id);if(!p)return;
+      stopMapAudio();selectedPhrase=p.phrase;
+      play.setAttribute('aria-label','听英式范读：'+selectedPhrase);slow.setAttribute('aria-label','慢速英式范读：'+selectedPhrase);
       for(const [key,b] of pins)b.setAttribute('aria-pressed',key===id?'true':'false');
       title.textContent=p.name+' · '+p.en;
       subtitle.textContent=p.hint;
@@ -180,7 +215,7 @@
       next.hidden=!show;
       if(show){const text='建议下一站 · '+(recommended.dataset.studyLabel||'继续研学')+' →';if(next.textContent!==text)next.textContent=text}
     }
-    window.EarthDiscoveryMap=Object.freeze({refresh});
+    window.EarthDiscoveryMap=Object.freeze({refresh,stopAudio:stopMapAudio,audioState:mapAudioState,audioActive:()=>mapAudioActive});
     select('london',false);
     return true;
   }

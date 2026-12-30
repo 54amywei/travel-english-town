@@ -59,3 +59,12 @@
 #mapList .eo-discovery-route[data-eo-status=bonus]{background:#f5f2e6;border-color:#ded7bc}
 #mapList .eo-discovery .eo-discovery-next-route{width:100%;min-height:44px;margin-top:8px;padding:8px 10px;text-align:left;border:1px solid #cad9c5;border-radius:8px;background:#fffdf3;color:#305a49;font-size:12px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
 #mapList .eo-discovery [hidden]{display:none!important}
+
+/* A compact, explicitly activated listening cue under each map phrase. */
+#mapList .eo-discovery-audio{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:7px}
+#mapList .eo-discovery .eo-discovery-listen,#mapList .eo-discovery .eo-discovery-slow{
+ display:block;width:auto;min-height:44px;padding:6px 9px;border:1px solid #aabcaa;border-radius:7px;text-align:center;
+ background:#e6eddf;color:#305b4a;font-size:12px;font-weight:700;white-space:normal
+}
+#mapList .eo-discovery .eo-discovery-slow{background:#fffdf3}
+#mapList .eo-discovery-audio-status{font-size:11px;line-height:1.35;color:#526754;margin:4px 0 0;overflow-wrap:anywhere;min-height:15px}

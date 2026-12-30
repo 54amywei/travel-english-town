@@ -788,3 +788,8 @@ Original dimensional reception counter with recessed workstations, blank practic
 - An original inclined open study atlas replaces the flat block on the Westminster viewing stand. The left page is an original geometric clock-tower study; the other has a river/clock diagram, linking the existing landmark vocabulary to the 3D skyline. Original native geometry, not a reproduction of any textbook or real street installation.
 - The walkable footprint, Big Ben model and clock observation, photo/postcard, dialogue, quizzes and the 26-stamp gate remain unchanged.
 - Primary architectural reference: [UK Parliament – Big Ben facts and figures](https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/).
+
+## V10.202 · Listen before exploring
+- The six existing UK discovery-map phrase cues use verified existing embedded British-English clips, normal and slow, only on learner tap. Selecting another region or leaving the map stops pending or active map audio. No new audio assets, data, autoplay, or additional stamps.
+- Windsor asks a practical permission question (not an assertion of photography rights). The York pin also leads to the existing tavern lesson.
+- Learning-method reference: [British Council – how to get your English to B1](https://learnenglish.britishcouncil.org/english-levels/improve-your-english-level/how-get-your-english-b1-level).
