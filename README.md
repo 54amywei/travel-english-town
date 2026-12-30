@@ -793,3 +793,7 @@ Original dimensional reception counter with recessed workstations, blank practic
 - The six existing UK discovery-map phrase cues use verified existing embedded British-English clips, normal and slow, only on learner tap. Selecting another region or leaving the map stops pending or active map audio. No new audio assets, data, autoplay, or additional stamps.
 - Windsor asks a practical permission question (not an assertion of photography rights). The York pin also leads to the existing tavern lesson.
 - Learning-method reference: [British Council – how to get your English to B1](https://learnenglish.britishcouncil.org/english-levels/improve-your-english-level/how-get-your-english-b1-level).
+
+## V10.203 · Review my London day
+
+The optional family rehearsal now shows the actual selected fictional itinerary, cost, time and reserve on its final summary. Learners can revise only the route, revalidate its constraints, or cancel and restore the original choice without replaying the other seven steps. No stamps, personal details, bookings or persistence changed. Inspired by [GOV.UK check answers](https://design-system.service.gov.uk/patterns/check-answers/).

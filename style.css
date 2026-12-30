@@ -812,3 +812,6 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 
 /* Keep the photo heading clear of the reachable dismissal target. */
 .photoSheet #closePhoto{width:44px;height:44px;min-width:44px;min-height:44px}.photoSheet h3{margin-right:48px}
+
+/* Family rehearsal review: the actual chosen example plan, not a booking. */
+.family-route-review-list{list-style:decimal;padding-left:1.5em;margin:8px 0;color:#234b42}.family-route-review-list li{padding:8px 0;border-bottom:1px solid #e4dbc3;font-size:13px}.family-route-review-list li span,.family-route-review-list li b{display:block;overflow-wrap:anywhere}.family-route-review-list li b{font-size:11px;color:#6a654e;margin-top:3px}.family-route-review .route-totals span{font-size:12px}.family-route-review button,#familyRouteCancel{min-height:44px}

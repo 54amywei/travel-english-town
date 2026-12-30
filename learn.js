@@ -723,7 +723,7 @@ const familyRouteGroups=[
  {label:'02 · ART 艺术探索',items:[['National Gallery · 常设展',0,75],['Paid art exhibition · 示例付费展',18,90],['Skip the art · 不参观展览',0,0]]},
  {label:'03 · LUNCH & REST 午餐休息',items:[['Light lunch · 简餐与休息',7,35],['Sit-down lunch · 坐下用餐',13,45],['No break · 不留休息',0,0]]}
 ];
-let familyStep=0,familyDone=new Set(),familyAnswer=null,familyFlightProgress=0,familyHelpProgress=0,familyRouteChoices=[null,null,null];
+let familyStep=0,familyDone=new Set(),familyAnswer=null,familyFlightProgress=0,familyHelpProgress=0,familyRouteChoices=[null,null,null],familyRouteReview=null;
 function familyRouteTotals(){
  let cost=0,minutes=45,selected=0;
  familyRouteChoices.forEach((v,i)=>{if(v===null)return;const item=familyRouteGroups[i].items[v];cost+=item[1];minutes+=item[2];selected++});
@@ -737,7 +737,18 @@ function familyRouteIssue(t){
  if(t.time<30)return '时间余量不足 30 分钟，调整计划再试。';
  return '';
 }
-function familyRouteCard(solved){return '<section class="route-sample" aria-label="伦敦半日规划练习"><div class="flight-head"><span>MY LONDON DAY</span><b>SAMPLE · 教学预算</b></div><p class="route-plan-intro">一位旅伴的模拟预算 £30 · 4小时；普通开放日，费用和用时均为练习假设，非即时报价。</p><div class="route-anchor"><b>Big Ben · 大本钟外观观察</b><span>45 min · £0</span></div><p>任务：观察钟塔与一件艺术作品，安排午餐，至少留 £5 和 30 分钟机动。</p>'+familyRouteGroups.map((g,gi)=>'<fieldset class="route-group"><legend>'+g.label+'</legend>'+g.items.map((item,ii)=>'<button type="button" class="route-option" data-route-group="'+gi+'" data-route-choice="'+ii+'" aria-pressed="'+(familyRouteChoices[gi]===ii)+'" '+(familyRouteChoices[gi]===ii?'data-selected="true" ':'')+(solved?'disabled':'')+'><span>'+item[0]+'</span><small>£'+item[1]+' · '+item[2]+' min</small></button>').join('')+'</fieldset>').join('')+'<div class="route-totals" aria-live="polite"><div><small>剩余预算 · LEFT</small><b id="routeMoney"></b><meter id="routeMoneyBar" min="0" max="30" value="30" aria-label="剩余预算"></meter></div><div><small>剩余时间 · LEFT</small><b id="routeTime"></b><meter id="routeTimeBar" min="0" max="240" value="195" aria-label="剩余时间"></meter></div></div><p id="routeHint" role="status"></p><button type="button" id="routeConfirm" class="primary full" '+(solved?'disabled':'')+'>'+ (solved?'✓ 我的计划已完成':'检查我的计划')+'</button></section>';}
+// Review only the fictional in-memory route; learners can revise without replaying the other seven steps.
+function familyRouteSummary(){
+ const t=familyRouteTotals();if(familyRouteIssue(t))return '';
+ const rows=[['Big Ben · 大本钟外观观察',0,45],...familyRouteGroups.map((g,i)=>g.items[familyRouteChoices[i]])];
+ return '<section class="route-sample family-route-review" aria-labelledby="familyRouteReviewTitle"><div class="flight-head"><span>MY LONDON DAY</span><b>SAMPLE · 教学计划</b></div><h4 id="familyRouteReviewTitle">我的伦敦半日计划</h4><ol class="family-route-review-list">'+rows.map(([label,cost,time])=>'<li><span>'+label+'</span><b>£'+cost+' · '+time+' min</b></li>').join('')+'</ol><div class="route-totals"><div><small>已安排 · TOTAL</small><b>£'+t.cost+'</b><span>'+t.minutes+' min</span></div><div><small>机动余量 · LEFT</small><b>£'+t.money+'</b><span>'+t.time+' min</span></div></div><p>向家人介绍：I’ll travel, explore art and have lunch. I have money and time left. 这是练习计划，不是实时价格或预订。</p><button class="secondary full" id="familyRouteEdit">调整我的计划</button></section>';
+}
+function returnFamilyRouteReview(cancel=false){
+ if(!familyRouteReview)return;
+ if(cancel)familyRouteChoices=familyRouteReview.slice();
+ familyRouteReview=null;familyDone.add(2);familyStep=7;familyAnswer=familyStory[7].a;renderFamilySummary();focusLearningPart(lesson,'#familyRouteReviewTitle',true);
+}
+function familyRouteCard(solved){return '<section class="route-sample" aria-label="伦敦半日规划练习"><div class="flight-head"><span>MY LONDON DAY</span><b>SAMPLE · 教学预算</b></div><p class="route-plan-intro">一位旅伴的模拟预算 £30 · 4小时；普通开放日，费用和用时均为练习假设，非即时报价。</p><div class="route-anchor"><b>Big Ben · 大本钟外观观察</b><span>45 min · £0</span></div><p>任务：观察钟塔与一件艺术作品，安排午餐，至少留 £5 和 30 分钟机动。</p>'+familyRouteGroups.map((g,gi)=>'<fieldset class="route-group"><legend>'+g.label+'</legend>'+g.items.map((item,ii)=>'<button type="button" class="route-option" data-route-group="'+gi+'" data-route-choice="'+ii+'" aria-pressed="'+(familyRouteChoices[gi]===ii)+'" '+(familyRouteChoices[gi]===ii?'data-selected="true" ':'')+(solved?'disabled':'')+'><span>'+item[0]+'</span><small>£'+item[1]+' · '+item[2]+' min</small></button>').join('')+'</fieldset>').join('')+'<div class="route-totals" aria-live="polite"><div><small>剩余预算 · LEFT</small><b id="routeMoney"></b><meter id="routeMoneyBar" min="0" max="30" value="30" aria-label="剩余预算"></meter></div><div><small>剩余时间 · LEFT</small><b id="routeTime"></b><meter id="routeTimeBar" min="0" max="240" value="195" aria-label="剩余时间"></meter></div></div><p id="routeHint" role="status"></p><button type="button" id="routeConfirm" class="primary full" '+(solved?'disabled':'')+'>'+ (solved?'✓ 我的计划已完成':familyRouteReview?'检查并返回总结':'检查我的计划')+'</button>'+(familyRouteReview?'<button type="button" class="secondary full" id="familyRouteCancel">取消调整 · 保留原计划</button>':'')+'</section>';}
 function bindFamilyRoute(solved){
  const panel=body.querySelector('.route-sample');if(!panel)return;
  function refresh(){
@@ -751,7 +762,8 @@ function bindFamilyRoute(solved){
   panel.querySelectorAll('[data-route-group]').forEach(b=>{const selected=familyRouteChoices[+b.dataset.routeGroup]===+b.dataset.routeChoice;b.setAttribute('aria-pressed',String(selected));b.dataset.selected=String(selected);});
  }
  panel.querySelectorAll('[data-route-group]').forEach(b=>b.onclick=()=>{if(solved)return;familyRouteChoices[+b.dataset.routeGroup]=+b.dataset.routeChoice;refresh()});
- panel.querySelector('#routeConfirm').onclick=()=>{if(solved||familyRouteIssue(familyRouteTotals()))return;familyDone.add(2);familyAnswer=familyStory[2].a;renderFamilyJourney();focusLearningPart(lesson,'#familyResult')};
+ panel.querySelector('#routeConfirm').onclick=()=>{if(solved||familyRouteIssue(familyRouteTotals()))return;if(familyRouteReview){returnFamilyRouteReview();return;}familyDone.add(2);familyAnswer=familyStory[2].a;renderFamilyJourney();focusLearningPart(lesson,'#familyResult')};
+ panel.querySelector('#familyRouteCancel')?.addEventListener('click',()=>returnFamilyRouteReview(true));
  refresh();
 }
 
@@ -771,11 +783,12 @@ function renderFamilyJourney(){
  body.innerHTML='<section class="family-card"><div class="family-kicker">在家体验 · 出发前预演</div><h3>从敢说英语，到敢探索世界</h3><p class="family-intro">在家也能开启英国研学预演。家长陪伴孩子，或成人独自预演。</p><div class="family-route" aria-label="研学预演进度">'+dots+'</div><p class="family-progress" role="status">本轮预演 '+familyDone.size+'/8 · 不收真实资料、不计正式印章</p><div class="family-ticket"><span aria-hidden="true">'+p.icon+'</span><div><small>'+p.tag+'</small><b>'+p.ticket+'</b></div></div><h3 id="familyTask" tabindex="-1">'+p.title+'</h3><p>'+p.kid+'</p>'+(flight?familyFlightCard():help?familyHelpCard():'')+'<details class="family-parent"><summary>家长提示 · 真实行前检查</summary><p>'+p.parent+'</p></details>'+(routePlan?familyRouteCard(solved):'<h4>'+p.q+'</h4><div class="family-choices">'+choices+'</div>')+'<p id="familyResult" role="status">'+(solved?p.reply:routePlan?'按自己的想法选择，检查通过后再下一步。':familyAnswer!==null?'再想一想。选择一种更合适的准备方式。':extraTasks&&extraProgress>0?extraTasks[extraProgress-1].reply:'请选择一项。')+'</p>'+(p.links?p.links.map(([n,url])=>'<a class="video-resource-link family-source" href="'+url+'" target="_blank" rel="noopener noreferrer">'+n+' ↗</a>').join(''):'')+(p.scenes?p.scenes.map(([n,id])=>'<button class="secondary full" data-family-scene="'+id+'">→ '+n+'</button>').join(''):'')+'<div class="family-controls"><button class="secondary" id="familyPrev" '+(familyStep===0?'disabled':'')+'>上一任务</button><button class="primary" id="familyNext" '+(!solved?'disabled':'')+'>'+(familyStep===7?'查看学习总结 →':'下一任务 →')+'</button></div><button class="secondary full" id="familySkip">直接从希思罗开启 Rowan 3D 导览</button>'+(complete?'<button class="secondary full" id="familyRestart">重新预演（不影响研学纪念章）</button>':'')+'</section>';
  lesson.scrollTop=0;
  if(routePlan)bindFamilyRoute(solved);
+ if(familyRouteReview){body.querySelector('.family-controls').hidden=true;body.querySelector('#familySkip').hidden=true;body.querySelector('.family-controls').style.display='none';body.querySelector('#familySkip').style.display='none';}
  body.querySelectorAll('[data-family-answer]').forEach(b=>b.onclick=()=>{familyAnswer=Number(b.dataset.familyAnswer);if(familyAnswer===p.a){if(extraTasks&&extraProgress<extraTasks.length-1){if(flight)familyFlightProgress++;else familyHelpProgress++;familyAnswer=null;renderFamilyJourney();focusLearningPart(lesson,'#familyResult');return;}if(flight)familyFlightProgress=3;if(help)familyHelpProgress=3;familyDone.add(familyStep);renderFamilyJourney();focusLearningPart(lesson,'#familyResult');}else{body.querySelectorAll('[data-family-answer]').forEach(e=>e.classList.toggle('family-wrong',e===b));body.querySelector('#familyResult').textContent=help?['再看看公共区域的服务台标识，找场馆工作人员。','先告诉工作人员，你需要与家人取得联系。','不要独自离开，请工作人员帮助联系家人。'][familyHelpProgress]:'再想一想。选择一种更合适的准备方式。';}});
  body.querySelector('#familyPrev').onclick=()=>{if(familyStep>0){familyStep--;familyAnswer=familyDone.has(familyStep)?familyStory[familyStep].a:null;renderFamilyJourney();focusLearningPart(lesson,'#familyTask',true);}};
  body.querySelector('#familyNext').onclick=()=>{if(!solved)return;if(familyStep<familyStory.length-1){familyStep++;familyAnswer=familyDone.has(familyStep)?familyStory[familyStep].a:null;renderFamilyJourney();focusLearningPart(lesson,'#familyTask',true);}else{renderFamilySummary();}};
  body.querySelector('#familySkip').onclick=()=>{window.startRowanImmigration?.();};
- body.querySelector('#familyRestart')?.addEventListener('click',()=>{familyStep=0;familyDone.clear();familyFlightProgress=0;familyHelpProgress=0;familyRouteChoices=[null,null,null];familyAnswer=null;renderFamilyJourney();focusLearningPart(lesson,'#familyTask',true);});
+ body.querySelector('#familyRestart')?.addEventListener('click',()=>{familyStep=0;familyDone.clear();familyFlightProgress=0;familyHelpProgress=0;familyRouteChoices=[null,null,null];familyRouteReview=null;familyAnswer=null;renderFamilyJourney();focusLearningPart(lesson,'#familyTask',true);});
  body.querySelectorAll('[data-family-scene]').forEach(b=>b.onclick=()=>{launch(b.dataset.familyScene);});
 }
 /* Optional New Year field note; never writes scores, profile or stamp storage. */
@@ -923,8 +936,9 @@ function exportGrowthCard(dest){
 }
 
 function renderFamilySummary(){
- body.innerHTML='<section class="family-card"><div class="family-kicker">MY JOURNEY · 8/8</div><h3 id="familyTask" tabindex="-1">我完成了英国研学预演</h3><p>完成本轮行前准备和语言任务！真正出行时请与家长核对官方信息；继续26站英语实战，收集研学纪念章。</p><div class="family-parent"><b>家长可以一起复盘</b><p>信息核查 · 路线预算 · 出发检查 · 开口沟通 · 课本探秘 · 遇事求助</p><p>请孩子不看答案，用一句英语说出自己印象最深的情境任务。</p></div>'+growthCard()+'<button id="familySummary3D" class="primary full">开始正式3D研学 · 希思罗第一站</button><button id="familySummaryBook" class="secondary full">去课本地标打卡</button><button id="familySummaryReview" class="secondary full">回顾八步任务</button></section>';
+ body.innerHTML='<section class="family-card"><div class="family-kicker">MY JOURNEY · 8/8</div><h3 id="familyTask" tabindex="-1">我完成了英国研学预演</h3><p>完成本轮行前准备和语言任务！真正出行时请与家长核对官方信息；继续26站英语实战，收集研学纪念章。</p><div class="family-parent"><b>家长可以一起复盘</b><p>信息核查 · 路线预算 · 出发检查 · 开口沟通 · 课本探秘 · 遇事求助</p><p>请孩子不看答案，用一句英语说出自己印象最深的情境任务。</p></div>'+familyRouteSummary()+growthCard()+'<button id="familySummary3D" class="primary full">开始正式3D研学 · 希思罗第一站</button><button id="familySummaryBook" class="secondary full">去课本地标打卡</button><button id="familySummaryReview" class="secondary full">回顾八步任务</button></section>';
  bindGrowthCard();
+ body.querySelector('#familyRouteEdit')?.addEventListener('click',()=>{familyRouteReview=familyRouteChoices.slice();familyDone.delete(2);familyStep=2;familyAnswer=null;renderFamilyJourney();focusLearningPart(lesson,'#familyTask',true);});
  body.querySelector('#familySummary3D').onclick=()=>window.startRowanImmigration?.();
  body.querySelector('#familySummaryBook').onclick=()=>launch('landmarks');
  body.querySelector('#familySummaryReview').onclick=()=>{familyStep=0;familyAnswer=familyStory[0].a;renderFamilyJourney();focusLearningPart(lesson,'#familyTask',true);};
