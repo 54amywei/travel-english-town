@@ -96,6 +96,38 @@
   }
   bridgeTower(g,254,p);bridgeTower(g,642,p);g.restore();
  }
+
+ // Original cut-card vista: interlocking layers of sea, chalk and downland.
+ // The path is drawn inland; it is an illustrative landscape, never a route map.
+ function sevenSisters(g,p){
+  const sea=[[0,236],[1000,236],[1000,560],[0,560]];
+  sheet(g,(f,s,lw)=>poly(g,sea,f,s,lw),p.water,p,5);
+  for(let i=0;i<17;i++){let x=20+(i*149)%938,y=268+(i%5)*22;line(g,x,y,x+18+(i%4)*14,y,p.light,1.7)}
+  // Distant headland, then an increasingly large succession of chalk faces.
+  const top=[[0,240],[56,192],[111,174],[158,184],[207,208],[257,156],[304,139],[354,159],[393,194],[442,132],[493,120],[540,151],[578,192],[635,143],[691,139],[742,177],[786,210],[838,178],[897,197],[944,240],[1000,220]];
+  const feet=top.map(([x,y],i)=>[x,332+(i%6)*4+Math.floor(x/90)]);
+  const cliff=top.concat(feet.slice().reverse());
+  sheet(g,(f,s,lw)=>poly(g,cliff,f,s,lw),'#eee8d8',p,6);
+  for(let i=0;i<top.length-1;i++){
+   const [x,y]=top[i],[X,Y]=top[i+1],base=feet[i][1],BASE=feet[i+1][1];
+   if(i%3===1)poly(g,[[x,y],[X,Y],[X-7,BASE],[x-3,base]],'#d0cabc',null);
+   line(g,x+3,y+8,x+1,base-6,'#b9b9ac',1.8);
+   if(i%2===0)line(g,x+6,base-27,X-9,BASE-19,'#c6c1b2',1.4)
+  }
+  // The uneven green cover sits on top of the chalk face instead of recolouring it.
+  sheet(g,(f,s,lw)=>poly(g,top.map(([x,y])=>[x,y-12]).concat(top.slice().reverse()),f,s,lw),p.bank,p,3);
+  const foam=[[0,341],[135,345],[261,338],[416,359],[590,351],[751,370],[1000,346],[1000,360],[751,380],[590,360],[416,368],[261,347],[135,354],[0,350]];
+  poly(g,foam,p.paper,null);
+  sheet(g,(f,s,lw)=>poly(g,[[0,361],[139,348],[271,379],[433,367],[600,390],[774,376],[1000,386],[1000,560],[0,560]],f,s,lw),p.water2,p,5);
+  for(let i=0;i<24;i++){let x=(i*83)%980,y=372+(i%4)*20;line(g,x,y,x+13+(i%3)*11,y,p.paper,1.3)}
+  // Foreground inlet/grass cutout has its own physical edge and a quiet inland trail.
+  sheet(g,(f,s,lw)=>poly(g,[[0,383],[70,360],[156,349],[236,368],[323,382],[420,436],[506,467],[623,497],[759,512],[859,526],[1000,517],[1000,560],[0,560]],f,s,lw),p.bank,p,6);
+  sheet(g,(f,s,lw)=>poly(g,[[0,438],[102,420],[182,422],[262,451],[336,471],[451,493],[557,521],[669,531],[782,546],[1000,552],[1000,560],[0,560]],f,s,lw),p.dark,p,3);
+  poly(g,[[15,484],[76,466],[143,459],[190,454],[240,467],[277,474],[308,480],[314,489],[271,486],[232,477],[187,467],[145,477],[81,483],[18,502]],p.stone,p.paper,1.8);
+  for(let i=0;i<14;i++){let x=20+(i*73)%378,y=535+(i%3)*7;line(g,x,y,x-5,y-15,p.mid,2);line(g,x,y,x+8,y-18,p.mid,2);if(i%4===0)circle(g,x+7,y-19,2.5,p.gold)}
+  for(const [x,y,z] of [[538,73,1],[615,89,.72],[700,58,.56]]){g.beginPath();g.moveTo(x-14*z,y);g.quadraticCurveTo(x-6*z,y-9*z,x,y);g.quadraticCurveTo(x+6*z,y-9*z,x+14*z,y);g.strokeStyle=p.dark;g.lineWidth=2.4*z;g.stroke()}
+ }
+
  function shapePath(g,kind,x,y,r){
   g.beginPath();if(kind==='round')g.arc(x,y,r,0,Math.PI*2);
   else if(kind==='ticket'){
@@ -158,8 +190,7 @@
   sheet(g,(f,s,lw)=>poly(g,[[0,0],[1000,0],[1000,360],[0,360]],f,s,lw),p.sky,p,3);
   sheet(g,(f,s,lw)=>poly(g,[[0,218],[184,173],[345,198],[510,145],[689,193],[850,137],[1000,166],[1000,360],[0,360]],f,s,lw),p.sky2,p,3);
   circle(g,826,84,53,p.gold,p.paper,2);cloud(g,162,92,1.1,p);cloud(g,392,56,.62,p);cloud(g,965,151,.72,p);
-  farRoofs(g,p);if(id==='towerbridge')towerBridge(g,p);else bigBen(g,p);
-  cutRiver(g,p);frontLeaves(g,p);paperTexture(g,1000,560,id==='towerbridge'?29:37);
+  if(id==='hiking'){sevenSisters(g,p)}else{farRoofs(g,p);if(id==='towerbridge')towerBridge(g,p);else bigBen(g,p);cutRiver(g,p);frontLeaves(g,p)}paperTexture(g,1000,560,id==='hiking'?53:id==='towerbridge'?29:37);
   const x={left:168,center:500,right:832}[o.position];
   // Motif is movable, always kept on the lower paper foreground so it never masks the landmark.
   drawSeal(g,x,491,59,o,true);

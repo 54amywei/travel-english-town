@@ -7,6 +7,7 @@
 const types=Object.freeze({
  'paper-landmarks':{title:'大本钟 · 原创纸艺',subtitle:'Westminster · London',names:['Earth-Online-landmarks-front.png','Earth-Online-landmarks-back.png']},
  'paper-towerbridge':{title:'伦敦塔桥 · 原创纸艺',subtitle:'River Thames · London',names:['Earth-Online-towerbridge-front.png','Earth-Online-towerbridge-back.png']},
+ 'paper-hiking':{title:'七姐妹白崖 · 原创纸艺',subtitle:'East Sussex · English Channel',names:['Earth-Online-hiking-front.png','Earth-Online-hiking-back.png']},
  'fountain':{title:'广场喷泉 · 探索明信片',subtitle:'Bloomsbury Square · London',names:['Earth-Online-Bloomsbury-Discovery.png']},
  'magic':{title:'9¾站台 · 魔法拍照',subtitle:'King’s Cross · London',names:['Earth-Online-Kings-Cross.png']}
 });
@@ -96,7 +97,7 @@ function render(){
  const n=memory.size,summary=mounted.querySelector('summary'),counter=mounted.querySelector('.eo-creation-count'),list=mounted.querySelector('.eo-creation-list'),clearButton=mounted.querySelector('.eo-creation-clear');
  counter.textContent=n+' 件';clearButton.hidden=!n;
  list.replaceChildren();if(!n){
-  list.append(el('p','eo-creation-empty','还没有作品。在大本钟或伦敦塔桥选择「原创纸艺」，也可以去广场喷泉观察、国王十字站台拍照。完成的作品会在这里出现。'));
+  list.append(el('p','eo-creation-empty','还没有作品。在大本钟、伦敦塔桥或七姐妹白崖选择「原创纸艺」，也可以去广场喷泉观察、国王十字站台拍照。完成的作品会在这里出现。'));
   if(createCallback){
    const next=button('去大本钟 · 创作第一张明信片','primary full');next.onclick=()=>createCallback('landmarks');list.append(next);
   }
