@@ -64,3 +64,6 @@
 
 /* During the brief page turn, prevent selecting the previous scene without dropping focus. */
 .eo-paper-host [aria-disabled=true]{opacity:.62;cursor:wait}
+
+/* Four destinations: preserve 44px targets on narrow handhelds. */
+.eo-paper-audio{margin:8px 0}.eo-paper-audio[hidden]{display:none!important}.eo-paper-audio .speakrow button{min-height:44px;flex:1}.eo-paper-audio .audio-status{font-size:11px;margin:4px 0}.eo-paper-controls{flex-wrap:wrap}.eo-paper-dots{justify-content:center;flex:1;min-width:0}.eo-paper-host .eo-paper-dot{flex:0 0 44px}

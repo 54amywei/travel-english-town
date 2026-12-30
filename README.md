@@ -805,3 +805,7 @@ The existing Heathrow baggage lesson gains an optional three-step rehearsal: rea
 ## V10.205 · Tube gateline study
 
 Original dimensioned gate cabinets replace blocks on the existing Tube platform, with angled yellow reader surfaces and neutral indicators. The existing tap vocabulary hotspot supports a fictional touch-in/out practice, including rejecting a different device. No fares, payment credentials or new stamps; walkway footprint unchanged. [TfL official touching in and out](https://tfl.gov.uk/fares/touching-in-and-out).
+
+## V10.206 · Seven Sisters paper study spread
+
+The existing paper study journal gains an original fourth spread of the Sussex chalk coast, with three observation hotspots, existing recorded British questions at normal/slow speeds, and a route to the same hiking lesson (one formal stamp only). No new photographs or third-party art. Paper landscape is illustrative, not navigation. [Seven Sisters cliff safety](https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/).
