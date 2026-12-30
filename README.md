@@ -838,3 +838,8 @@ Piccadilly line stop sequence: https://tfl.gov.uk/tube/timetable/piccadilly .
 ## V10.213 · Shambles Market craft stall
 
 One original near-stall display adds a turned wooden bowl with a real concave interior, unlit candle vessels and folded original greeting cards. Learners can approach from the current York Market lesson and return to the existing lesson/overview; normal and slow original English price question. These are illustrative artisan gifts, not actual merchant merchandise or commercial offers. No new formal stamp, collision or learner-data changes. Source: https://visityork.org/business-directory/shambles-market and https://visityork.org/business-directory/oakwood-turners and https://visityork.org/business-directory/wharfedale-candle-co .
+
+
+## V10.214 · West End study-ticket seat finder
+
+Existing theatre lesson now lets learners use two original practice tickets to choose Stalls or Dress Circle, then match row and seat in a compact illustrative seating diagram. Wrong levels and seats are explained; the original English seat and interval clips play at normal or slower speed. No real ticket, booking, actual theatre seating inventory or new formal stamp. Venue terms checked against https://www.delfontmackintosh.co.uk/theatres/sondheim-theatre . Original models and assets untouched.
