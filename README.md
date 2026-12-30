@@ -879,3 +879,7 @@ The existing optional Monet observation stop now includes a small original canva
 ## V10.222 · Poets’ Corner reading lecterns
 
 The existing original literary room gains sloped oak lecterns and curved open-book leaves for its Austen and Shakespeare titles. The dedicated author viewpoints move nearer to make the existing books and memorials easier to inspect; no new learning routes, footprints, original edition images or formal stamps. Memorial dates and burial places remain as verified from the Abbey's own pages: https://www.westminster-abbey.org/abbey-commemorations/commemorations/jane-austen and https://www.westminster-abbey.org/abbey-commemorations/commemorations/william-shakespeare .
+
+## V10.223 · Baker Street detective landmark
+
+The existing Baker Street street-level learning model replaces its simple generic bronze blocks with an original notebook-reading detective in a folded coat, short cape, hat and magnifier on a layered stone plinth. Not a scan or reproduction of London's actual sculpture, a film or an actor. The original footprint now blocks movement through the plinth while leaving both pavement approaches open; existing vocabulary and formal route unchanged. Context: https://www.visitlondon.com/things-to-do/sightseeing/london-attraction/sherlock-holmes-london .
