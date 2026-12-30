@@ -848,3 +848,8 @@ Existing theatre lesson now lets learners use two original practice tickets to c
 ## V10.215 · Help in England study notice
 
 The existing pharmacy / help lesson adds one framed original notice at the illustrated storefront, with a close-view/overview and return to existing English practice. Learners match two plain travel-safety situations to 999 (life-threatening emergency) and NHS 111 (urgent medical advice in England, not life-threatening). The existing help English recordings are available at normal and slow speed. This is a learning activity, not an actual pharmacy, diagnosis, phone call, or extra formal stamp. Official references: https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/ and https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/ .
+
+
+## V10.216 · Cambridge paper spread enrichment
+
+The existing second paper-journal spread now includes a layered original covered Gothic bridge inspired by St John's College Bridge of Sighs, paper river bend and four independent discovery points, with existing recorded British English lines at two speeds. King’s College/Turing, Bridge of Sighs/River Cam, and Trinity College/Newton link to existing optional science walks, while Punting returns to the existing formal lesson. The distinct landmarks form a study illustration, not a real geographical plan; the 26 formal stamps and five existing paper spreads are unchanged. Official context: https://www.joh.cam.ac.uk/about-us/our-history/the-bridge-of-sighs and https://www.trin.cam.ac.uk/news/john-rays-garden-reimagined/ .
