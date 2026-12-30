@@ -883,3 +883,6 @@ The existing original literary room gains sloped oak lecterns and curved open-bo
 ## V10.223 · Baker Street detective landmark
 
 The existing Baker Street street-level learning model replaces its simple generic bronze blocks with an original notebook-reading detective in a folded coat, short cape, hat and magnifier on a layered stone plinth. Not a scan or reproduction of London's actual sculpture, a film or an actor. The original footprint now blocks movement through the plinth while leaving both pavement approaches open; existing vocabulary and formal route unchanged. Context: https://www.visitlondon.com/things-to-do/sightseeing/london-attraction/sherlock-holmes-london .
+
+### V10.224 · Cambridge practice ticket office
+Original optional simulated punting booking board: compare guided/shared/private/self-hire sample trips, departure/return, total cost and party size; two missions, existing audio at normal and slow rates, independent of formal stamps. No real reservations or payments.
