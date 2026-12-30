@@ -956,3 +956,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.243 · Newton garden observation
 
 - A safe close-view shortcut to the original Newton apple-tree learning stop, with separated existing pronunciation and gravity lesson markers. The original drop experiment and completion gate remain unchanged. The garden is an interpretive scene; Newton’s gravity observation is associated with Woolsthorpe, not Cambridge.
+
+### V10.244 · West End from box office to seat
+
+- Makes the existing illuminated box office approachable from the original street and links its recorded vocabulary directly to the existing two-sample-ticket seat-finding exercise. Original theatre model, staff dialogue, ticket/quiz and stamp rules remain. Practice only, no real ticket or booking.

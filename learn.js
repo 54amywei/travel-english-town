@@ -546,6 +546,14 @@ window.openWord=(p)=>{
   phone.onclick=()=>{if(step===1)hint.textContent='Try again. 应使用进站时相同的卡或设备。';};
   reset.onclick=()=>{step=0;stage.textContent='Oxford Circus · 入站';hint.textContent='选择示例卡练习刷卡进站。';card.textContent='示例卡 · Touch in';card.disabled=false;phone.hidden=true;reset.hidden=true;};
  }
+ if(p.id==='boxoffice'){
+  // One contextual bridge into the existing two-ticket exercise; no new ticket, payment,
+  // seat map or stamp. Keep the current 3D position when the learner closes it.
+  const card=document.createElement('section');card.className='memory-card';
+  card.innerHTML='<div class="memory-label">WEST END · BOX OFFICE</div><p>从售票窗口领取教学样票，读懂楼层、排号和座号，再向引导员开口。</p><button class="secondary full" id="boxofficeSeat">🎟 领取练习票 · 找座位</button><small>仅研学练习，不是真实门票。</small>';
+  body.querySelector('#wordClose').before(card);
+  card.querySelector('#boxofficeSeat').onclick=()=>{openLesson('theatre');const lab=body.querySelector('#theatreSeatLab');if(lab){lab.open=true;focusLearningPart(lesson,'#theatreTicketTitle');}};
+ }
  if(p.id==='fountain')mountFountainDiscovery();
  body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
  if(hasRecorded&&!window.earthAudioData?.[file])prepare();
