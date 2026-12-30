@@ -2952,12 +2952,41 @@ for(let x of [2698.28,2700,2701.72]){
  box(x,.75,-.337,.12,.036,.035,'#c4a16c');
 }
 
+// Original tilted display editions corresponding to the three existing bookshop choices.
+// Each cover shares the teaching price and colour; no real title/cover reproduction.
 for(let i=0;i<3;i++){
- const x=2698.4+i*1.6,c=['#346451','#9b634c','#426d89'][i];
- box(x,1.24,-1.48,1.18,.18,1.44,'#f3e3c2');
- box(x,1.42,-1.48,1.23,.055,1.48,c);
- box(x,1.20,-.78,1.30,.32,.07,c);
- frontSign(x,1.37,-.72,['LONDON £8','POETRY £6','MAP £4'][i],.145,'#fff0d5');
+ const x=2698.4+i*1.6,c=['#346451','#9b634c','#426d89'][i],ink=['#d6c18b','#f0d5b2','#d6dce3'][i];
+ const P=(u,v,t=0)=>[x+u,1.43+v*.88+t*.72,-.80-v*.49+t*.42];
+ const quad=(u,v,U,V,t,col)=>face([P(u,v,t),P(U,v,t),P(U,V,t),P(u,V,t)],col);
+ const cover=(u,v,U,V,col)=>quad(u,v,U,V,.124,col);
+ // Three timber easels bear the back of the cover within the existing table.
+ for(const u of [-.40,.40]){
+  face([[x+u-.035,1.23,-.92],[x+u-.035,1.23,-1.86],P(u-.035,1.19,-.025)],'#73553e');
+  face([[x+u+.035,1.23,-.92],P(u+.035,1.19,-.025),[x+u+.035,1.23,-1.86]],'#967451');
+  face([[x+u-.035,1.23,-1.86],[x+u+.035,1.23,-1.86],P(u+.035,1.19,-.025),P(u-.035,1.19,-.025)],'#856244');
+ }
+ // Sloped cover, ivory page block and back board; near and far edges are genuine surfaces.
+ quad(-.60,0,.60,1.37,0,c);quad(-.58,.025,.58,1.345,.105,'#f3e3c2');
+ for(const [u,v,U,V] of [[-.58,.025,.58,.025],[.58,.025,.58,1.345],[.58,1.345,-.58,1.345],[-.58,1.345,-.58,.025]])face([P(u,v,0),P(U,V,0),P(U,V,.105),P(u,v,.105)],'#e5d5b1');
+ quad(-.61,-.018,.61,1.38,.12,c);
+ // Thin printed frame and distinctive original pictograms.
+ for(const [u,v,U,V] of [[-.52,.075,.52,.10],[-.52,1.26,.52,1.285],[-.52,.10,-.49,1.26],[.49,.10,.52,1.26]])cover(u,v,U,V,ink);
+ if(i===0){
+  cover(-.36,.22,.36,.25,ink);cover(-.13,.25,.13,.86,ink);
+  face([P(-.18,.87,.124),P(0,1.10,.124),P(.18,.87,.124)],ink);
+  cover(-.038,.68,.038,.78,c);cover(-.32,.28,-.19,.53,ink);cover(.21,.28,.34,.57,ink);
+ }else if(i===1){
+  face([P(-.30,.34,.124),P(.32,1.04,.124),P(.28,.71,.124),P(-.02,.44,.124)],ink);
+  face([P(-.30,.34,.125),P(-.01,.73,.125),P(.32,1.04,.125),P(-.26,.32,.125)],'#f9e7cf');
+  for(let j=0;j<3;j++)cover(-.32,.20+j*.055,.32-j*.08,.216+j*.055,ink);
+ }else{
+  for(const [u,v,U,V] of [[-.38,.23,-.09,.58],[-.38,.69,-.09,.98],[.03,.23,.36,.46],[.03,.59,.36,.98]])cover(u,v,U,V,'#7693a2');
+  cover(-.07,.18,-.015,1.05,ink);cover(-.42,.51,.42,.56,ink);
+  face([P(-.37,.25,.125),P(-.27,.22,.125),P(.33,.99,.125),P(.27,1.03,.125)],'#eedfc2');
+ }
+ // Price sits on the existing front display edge, separate from the tilted cover.
+ box(x,1.20,-.78,1.30,.23,.07,c);
+ frontSign(x,1.32,-.72,['LONDON £8','POETRY £6','MAP £4'][i],.145,'#fff0d5');
 }
 box(2695.3,.12,2.2,2.4,.92,1.1,'#5f4c3d');box(2695.3,1.04,2.2,2.55,.13,1.26,'#c5a67d');
 box(2695.7,1.17,2.13,.47,.28,.38,'#3c4648');box(2695.7,1.45,2.14,.45,.16,.36,'#78948d');
@@ -5624,7 +5653,7 @@ if(coastalFocus&&compactLayout){
  }
  if(currentScene==='nottingbook'){
   if(p.id==='nottingbook'){x=W*(portrait?.26:.35);y=H*(portrait?.33:.43);}
-  if(p.id==='nottinghill'){x=W*(portrait?.76:.71);y=H*(portrait?.56:.57);}
+  if(p.id==='nottinghill'){x=W*(portrait?.76:.71);y=H*(portrait?.33:.57);}
  }
  if(currentScene==='windsor'){
   if(p.english==='Windsor Castle'){x=W*(portrait?.24:.33);y=H*(portrait?.29:.43);}

@@ -931,3 +931,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.237 · Seven Sisters trail and safety signage
 
 - Refines the existing trail marker and coastal safety board with original timber geometry and readable English safety cues; the same lesson, paths, collision limits and stamps remain. Official reference: https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/ . Educational signs are not navigation.
+
+### V10.238 · Notting Hill travel bookshop
+
+- Replaces flat tabletop placeholders with original angled book covers and page-block detail matching the existing London guide, poetry and street-map choices; retains prices, travel bookshop task, original collision and all stamp rules. Moves the return marker to keep the book display legible.
