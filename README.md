@@ -886,3 +886,6 @@ The existing Baker Street street-level learning model replaces its simple generi
 
 ### V10.224 · Cambridge practice ticket office
 Original optional simulated punting booking board: compare guided/shared/private/self-hire sample trips, departure/return, total cost and party size; two missions, existing audio at normal and slow rates, independent of formal stamps. No real reservations or payments.
+
+### V10.225 · York wayfinding
+Original timber-framed street projecting shop signs: a wand symbol and tea-cup sign guide the existing left/right English route. Generic teaching props, not replicas of actual York businesses. Collision and formal lesson are unchanged.
