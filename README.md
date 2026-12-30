@@ -912,3 +912,7 @@ The existing simulated River Cam booking scene now has a grounded, readable, ori
 ### V10.232 · London square red double-decker
 
 The existing Bloomsbury Square vocabulary bus now uses our own detailed two-deck body geometry with separate round tyres, window reveals, entrance, mirrors, lamps and an illustrative Westminster destination panel. Nearby background labels no longer show through the opaque bus body. Original walking footprint, vocabulary interaction and routing remain intact. It is an original static study vehicle, not a measured reproduction or a real service listing. Design context: [London Transport Museum](https://www.ltmuseum.co.uk/sites/default/files/2025-02/London%20Transport%20Museum%20Venue%20Hire%20Brochure.pdf#page=14).
+
+### V10.233 · British Museum Great Court canopy
+
+The original Great Court study model now uses a continuous triangular steel-and-glass canopy connecting a circular, pale-stone Reading Room cornice to the outer rectangle. Shared triangular vertices, explicit corner angles and deduplicated mullions remove the old floating roof gap; the existing object positions, display cases, lesson, guide and walking bounds are unchanged. The new model is illustrative, not a measured reproduction or actual room layout. Architectural reference: [British Museum — Great Court shapes](https://www.britishmuseum.org/sites/default/files/2020-12/18%20gallery%20activity%20GC%20%28east%29%20shapes_access.pdf).

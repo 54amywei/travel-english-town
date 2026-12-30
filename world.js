@@ -812,17 +812,72 @@ function bakerTownhouse(x){
 bakerTownhouse(200);building(188,-9,9,6,7.5,'#b7a28a','#5f5146');building(212,-9,9,6,7.5,'#ac8c72','#6a4c3d');
 plaque(200,3.65,-5.45,4.22,.39,'#e8e6d4','BAKER STREET',.24,'#203930');lamp(195,0);tree(207,1,.9);person(203,-2,'#384954','#e5bb83','detective');box(200,-.02,9,44,.05,5,'#798482');for(let x=182;x<220;x+=4)box(x,.01,9,2.1,.025,.1,'#eadcc0');
 spot('directions',198.55,2.55,-4.8,'🔎','221B Baker Street','侦探问路');spot('door',200,1.5,-5,'','front door','正门',true);
-// British Museum Great Court, concentric glass canopy, cases and porcelain.
-district(300,'#e5e1d6');box(300,0,-12,25,6.6,.5,'#ddd7c9');for(let x=288;x<=312;x+=3)cyl(x,0,-10.9,.28,6.2,'#e6e1d3',12);
-// A continuous alternating triangular glazing mesh, not a floating row of isolated panes.
-for(let row=0;row<7;row++){let z=-12+row*3.4;let f=(x,zz)=>8.7+1.7*Math.cos((x-300)/15*Math.PI/2)*Math.cos((zz+2)/15*Math.PI/2);
- for(let i=0;i<14;i++){let x=284.6+i*2.2+(row%2)*1.1,a=[x,f(x,z),z],b=[x+2.2,f(x+2.2,z),z],c=[x+1.1,f(x+1.1,z+3.4),z+3.4],d=[x-1.1,f(x-1.1,z+3.4),z+3.4];
- face([a,b,c],'rgba(196,220,225,.56)','#e8eee8');face([a,c,d],'rgba(199,220,225,.42)','#e8eee8');
- // Solid slender mullions stay visible even in the WebGL fallback.
- for(let [u,v] of [[a,b],[a,c],[a,d]]){let dx=v[0]-u[0],dz=v[2]-u[2],m=Math.hypot(dx,dz)||1,ox=-dz/m*.035,oz=dx/m*.035;face([[u[0]+ox,u[1]-.018,u[2]+oz],[v[0]+ox,v[1]-.018,v[2]+oz],[v[0]-ox,v[1]-.018,v[2]-oz],[u[0]-ox,u[1]-.018,u[2]-oz]],'#c2c8c3')}
- }}
-
-cyl(300,0,-7,4.6,5.5,'#d1c8b6',32);cyl(300,5.5,-7,4.9,.38,'#e8e1d3',32);frontSign(300,4.58,-2.31,'GREAT COURT',.50,'#293d3d');
+// British Museum Great Court — an original ring-to-rectangle interpretation.
+// Close the former sky gap with a continuous triangular canopy that meets the
+// circular Reading Room cornice and the perimeter walls (not a measured survey).
+district(300,'#e5e1d6');
+{
+ const cx=300,cz=-7,half=21.1,zBack=-14.5,zFront=21.0,outerY=6.60,innerY=7.12;
+ // The court enclosure sits beyond the original walking bounds. The south
+ // side is deliberately open for the study view; its high beam supports the roof.
+ box(cx,0,zBack,42.5,outerY,.34,'#ddd7c9');
+ for(const side of [-1,1]){
+  const x=cx+side*21.23;
+  box(x,0,(zBack+zFront)/2,.30,outerY,zFront-zBack,'#ddd7c9');
+  box(x-side*.16,5.88,(zBack+zFront)/2,.35,.20,zFront-zBack,'#e9e3d6');
+  for(let z=zBack+2.05;z<zFront-1.0;z+=5.65){
+   box(x-side*.19,.16,z,.18,5.95,.31,'#e9e4d6');
+   box(x-side*.20,5.93,z,.46,.25,.66,'#d5cebd');
+   box(x-side*.18,3.08,z+1.80,.09,1.79,1.50,'#b5c3c2');
+   box(x-side*.26,3.08,z+1.80,.05,1.82,.085,'#eee7d8');
+   box(x-side*.26,3.90,z+1.80,.05,.075,1.50,'#eee7d8');
+  }
+ }
+ for(let x=cx-19;x<=cx+19;x+=3.8){cyl(x,0,zBack+.58,.27,6.02,'#e6e1d3',12);box(x,6.02,zBack+.58,.69,.20,.69,'#dfd8c9')}
+ box(cx,6.32,zBack+.35,42.35,.28,.45,'#eae3d5');
+ box(cx,6.37,zFront,42.4,.23,.30,'#d6dacf');
+ // Warm pale stone drum with an actual continuous upper cornice. Leave the
+ // existing task label and object locations where they were.
+ cyl(cx,0,cz,4.60,6.83,'#ddd5c1',36);
+ for(const [y,r,h,c] of [[.04,4.72,.20,'#c5bcab'],[.24,4.66,.11,'#e5dece'],[3.64,4.66,.13,'#e7e0d1'],[6.60,4.75,.18,'#cfc8b8'],[6.78,4.90,.22,'#ebe3d2'],[7.00,4.95,.12,'#d9d3c5']])cyl(cx,y,cz,r,h,c,36);
+ // Narrow original radial stone panels and window-like shallow recesses.
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6,dx=Math.cos(a),dz=Math.sin(a),x=cx+4.63*dx,z=cz+4.63*dz;
+  box(x,.36,z,.095,3.16,.22,'#d1c8b4',a);
+  box(x,5.04,z,.10,1.13,.56,'#bbc4bd',a);
+  box(cx+4.68*dx,5.04,cz+4.68*dz,.052,1.13,.045,'#e9e1d1',a);
+ }
+ frontSign(cx,4.58,-2.31,'GREAT COURT',.50,'#293d3d');
+ // Every roof cell is split once into two triangles sharing exact vertices.
+ // Include all rectangle-corner angles so the steel edge never cuts across a corner.
+ const angles=Array.from({length:24},(_,i)=>i*2*Math.PI/24);
+ for(const dx of [-half,half])for(const dz of [zBack-cz,zFront-cz])angles.push((Math.atan2(dz,dx)+2*Math.PI)%(2*Math.PI));
+ angles.sort((a,b)=>a-b);
+ const n=angles.length,levels=[0,.25,.50,.75,1],outer=(a)=>{
+  const u=Math.cos(a),v=Math.sin(a),dx=Math.abs(u)>1e-9?half/Math.abs(u):Infinity,dz=Math.abs(v)>1e-9?(v>0?zFront-cz:cz-zBack)/Math.abs(v):Infinity;
+  return Math.min(dx,dz);
+ };
+ const rings=levels.map(t=>angles.map(a=>{
+  const r=lerp(4.92,outer(a),t),y=lerp(innerY,outerY,t)+1.38*Math.sin(Math.PI*t);
+  return [cx+r*Math.cos(a),y,cz+r*Math.sin(a)];
+ }));
+ const edges=new Set();
+ function mullion(i,j,k,l){
+  const aa=i*n+j,bb=k*n+l,key=aa<bb?aa+':'+bb:bb+':'+aa;
+  if(edges.has(key))return;edges.add(key);
+  const u=rings[i][j],v=rings[k][l],dx=v[0]-u[0],dz=v[2]-u[2],m=Math.hypot(dx,dz)||1,ox=-dz/m*.038,oz=dx/m*.038;
+  face([[u[0]+ox,u[1]-.024,u[2]+oz],[v[0]+ox,v[1]-.024,v[2]+oz],[v[0]-ox,v[1]-.024,v[2]-oz],[u[0]-ox,u[1]-.024,u[2]-oz]],'#e0e0d7');
+ }
+ for(let i=0;i<levels.length-1;i++)for(let j=0;j<n;j++){
+  const k=(j+1)%n,a=rings[i][j],b=rings[i][k],c=rings[i+1][j],d=rings[i+1][k];
+  if((i+j)%2===0){
+   face([a,b,d],'rgba(211,228,230,.34)');face([a,d,c],'rgba(186,215,225,.27)');mullion(i,j,i+1,k);
+  }else{
+   face([a,b,c],'rgba(207,226,231,.30)');face([b,d,c],'rgba(223,235,230,.36)');mullion(i,k,i+1,j);
+  }
+  mullion(i,j,i,k);mullion(i+1,j,i+1,k);mullion(i,j,i+1,j);mullion(i,k,i+1,k);
+ }
+}
 // Original teaching replicas, not a reconstruction of the museum's actual Room 4 displays.
 function rosettaStudy(x,z){
  const y=1.24,profile=[[0,-.59,.60],[.29,-.63,.58],[.60,-.63,.65],[.89,-.65,.62],[1.08,-.59,.43],[1.23,-.56,.28],[1.39,-.47,.04],[1.52,-.35,-.12]];
