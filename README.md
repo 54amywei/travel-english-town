@@ -801,3 +801,7 @@ The optional family rehearsal now shows the actual selected fictional itinerary,
 ## V10.204 · Baggage reclaim field practice
 
 The existing Heathrow baggage lesson gains an optional three-step rehearsal: read a fictional arrival board, verify a matching fictional baggage tag (two bags share a colour), then choose and practise the missing-bag phrase. Existing British MP3s, formal course and stamps remain unchanged. No real flights, identifiers, data collection or storage. Reference: [Heathrow baggage reclaim](https://www.heathrow.com/arrivals/baggage-reclaim).
+
+## V10.205 · Tube gateline study
+
+Original dimensioned gate cabinets replace blocks on the existing Tube platform, with angled yellow reader surfaces and neutral indicators. The existing tap vocabulary hotspot supports a fictional touch-in/out practice, including rejecting a different device. No fares, payment credentials or new stamps; walkway footprint unchanged. [TfL official touching in and out](https://tfl.gov.uk/fares/touching-in-and-out).

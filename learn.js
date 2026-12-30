@@ -527,6 +527,14 @@ window.openWord=(p)=>{
  }
  normal.onclick=()=>{if(hasRecorded&&!window.earthAudioData?.[file])prepare();else listen(audioText)};
  slow.onclick=()=>listen(audioText,.67);
+ if(p.id==='tap'){
+  const panel=document.createElement('section');panel.className='memory-card tube-tap-practice';
+  panel.innerHTML='<small>TUBE · TOUCH IN / TOUCH OUT</small><p>认准黄色读卡区。地铁按实际规则使用同一张卡或同一设备进、出站；不是实际扣费。</p><div class="tube-tap-demo"><span class="tube-reader" aria-hidden="true"><i></i></span><div><b id="tapStage">Oxford Circus · 入站</b><p id="tapHint" role="status">选择示例卡练习刷卡进站。</p></div></div><button class="secondary full" id="tapCard">示例卡 · Touch in</button><button class="secondary full" id="tapPhone" hidden>另一台示例设备</button><button class="secondary full" id="tapReset" hidden>再练一次</button><a class="video-resource-link" href="https://tfl.gov.uk/fares/touching-in-and-out" target="_blank" rel="noopener noreferrer">TfL 官方进出站规则 ↗</a>';
+  body.querySelector('#wordClose').before(panel);const card=panel.querySelector('#tapCard'),phone=panel.querySelector('#tapPhone'),reset=panel.querySelector('#tapReset'),stage=panel.querySelector('#tapStage'),hint=panel.querySelector('#tapHint');let step=0;
+  card.onclick=()=>{if(step===0){step=1;stage.textContent='Baker Street · 出站';hint.textContent='✓ Touched in. 到站后请选择同一张示例卡。';card.textContent='同一张示例卡 · Touch out';phone.hidden=false;}else if(step===1){step=2;stage.textContent='✓ Journey complete';hint.textContent='进出站使用同一张卡。换另一设备可能造成两段未完成行程。';card.disabled=true;phone.hidden=true;reset.hidden=false;}};
+  phone.onclick=()=>{if(step===1)hint.textContent='Try again. 应使用进站时相同的卡或设备。';};
+  reset.onclick=()=>{step=0;stage.textContent='Oxford Circus · 入站';hint.textContent='选择示例卡练习刷卡进站。';card.textContent='示例卡 · Touch in';card.disabled=false;phone.hidden=true;reset.hidden=true;};
+ }
  if(p.id==='fountain')mountFountainDiscovery();
  body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
  if(hasRecorded&&!window.earthAudioData?.[file])prepare();

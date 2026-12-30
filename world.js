@@ -644,7 +644,40 @@ box(100,-.005,-10.0,30,.08,.20,'#343d43');
   if(x<112){box(b+.12,.26,Z,.20,2.64,1.86,'#313e47');box(b+.12,.24,Z,.32,.10,1.3,'#444e56')}
  }
 }
-for(let x=96;x<=104;x+=2){box(x,0,5,1.1,1.35,1.35,'#7d9290');box(x,1.37,5,.8,.12,.65,'#273e45');box(x,1.49,5,.32,.04,.28,'#81ad74')}
+// Original lesson gateline: raised yellow reader on an angled head, a recessed
+// indicator and brushed steel cabinet. Same footprint; illustrative, no fare transaction.
+for(let x=96;x<=104;x+=2){
+ const z=5,steel='#96aaa9',edge='#526b70',dark='#344c55';
+ // Low chamfered cabinet, elongated side panels and dark base.
+ const outline=[[-.43,-.675],[.43,-.675],[.55,-.53],[.55,.53],[.43,.675],[-.43,.675],[-.55,.53],[-.55,-.53]];
+ const at=(p,y)=>[x+p[0],y,z+p[1]],lower=outline.map(p=>at(p,.12)),upper=outline.map(p=>at(p,1.18));
+ box(x,0,z,.93,.12,1.19,edge);
+ for(let k=0;k<8;k++){const j=(k+1)%8;face([lower[k],lower[j],upper[j],upper[k]],shade(steel,[.75,.84,.90,.95,1.07,.96,.88,.81][k]));}
+ face(upper,'#b7c5c2');
+ for(let d of [-1,1]){
+  // inset service seam on long side, folded upper trim
+  const sx=x+d*.552;
+  face([[sx,.25,z-.43],[sx,.25,z+.43],[sx,1.01,z+.43],[sx,1.01,z-.43]],'#7c9698');
+  face([[sx+d*.002,.31,z-.40],[sx+d*.002,.31,z+.40],[sx+d*.002,.33,z+.40],[sx+d*.002,.33,z-.40]],'#b3c2bf');
+ }
+ // Sloping top: passenger-facing forward end lower than rear lip, reader on plane.
+ const pt=(u,v,w=0)=>[x+u,1.32+.16*(1-v)+w,z+.04+v*.57];
+ face([pt(-.46,0),pt(.46,0),pt(.46,1),pt(-.46,1)],dark);
+ face([[x-.46,1.18,z+.04],pt(-.46,0),pt(-.46,1),[x-.46,1.18,z+.61]],edge);
+ face([[x+.46,1.18,z+.04],[x+.46,1.18,z+.61],pt(.46,1),pt(.46,0)],edge);
+ face([[x-.46,1.18,z+.61],[x+.46,1.18,z+.61],pt(.46,1),pt(-.46,1)],'#48616a');
+ // Yellow circular target, not a real payment device or logo.
+ const disc=(r,col,h)=>face(Array.from({length:12},(_,i)=>{let a=i*Math.PI/6;return pt(.19+r*Math.cos(a),.52+(r/.57)*Math.sin(a),h)}),col);
+ disc(.203,'#293f46',.008);disc(.165,'#edca48',.014);disc(.121,'#f3dc72',.018);
+ face([pt(.13,.40,.021),pt(.25,.40,.021),pt(.25,.64,.021),pt(.13,.64,.021)],'#e5be37');
+ // Neutral direction/reader panel inset rather than unsupported green status light.
+ face([pt(-.35,.23,.009),pt(-.06,.23,.009),pt(-.06,.75,.009),pt(-.35,.75,.009)],'#203d47');
+ face([pt(-.27,.54,.014),pt(-.145,.54,.014),pt(-.145,.65,.014),pt(-.27,.65,.014)],'#d5e2d4');
+ face([pt(-.30,.52,.015),pt(-.205,.35,.015),pt(-.11,.52,.015)],'#d5e2d4');
+ // Low front casing, inset black slot and small neutral teaching indicator.
+ face([[x-.28,.79,z+.676],[x+.28,.79,z+.676],[x+.28,1.10,z+.676],[x-.28,1.10,z+.676]],'#526e75');
+ face([[x-.19,.97,z+.678],[x+.19,.97,z+.678],[x+.19,1.02,z+.678],[x-.19,1.02,z+.678]],'#263e45');
+}
 box(100,0,-4.5,.12,3.20,.12,'#6b6b64');
 box(100,3,-4.5,6.3,1.28,.16,'#20374e');
 frontSign(100,3.91,-4.39,'NORTHBOUND',.34);
