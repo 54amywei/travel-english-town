@@ -829,3 +829,8 @@ The study journal has a fifth original fold-up spread: triangular glass roof, th
 ## V10.211 · Seven Sisters paper postcard
 
 The coast spread now connects to a third original paper-cut postcard, from any of its three observation points or after passing the existing hiking course. The layered chalk and downland motif, waves and inland path are an illustrative landscape, not navigation. Learners choose a palette, seal shape, motif and position, then adapt the English example to write a message. The local front and back PNGs retain a Sussex keepsake stamp (not postage); the existing session-only works album holds the latest copy without granting formal stamps or check-ins. Source: [Seven Sisters Country Park, habitat and landscape](https://www.sevensisters.org.uk/nature/habitats-and-landscape/), [cliff safety](https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/). No media, identity or backend added.
+
+## V10.212 · Heathrow route finder
+
+The rail directory now displays example destinations beneath the three rail services; the existing course offers a compact original diagram and three traveller needs, with immediate feedback and existing normal/slow British English recordings. No live timetable or map: typical services only, always check the airport before real travel. No change to course/stamp rules. Reference: https://www.heathrow.com/transport-and-directions/by-rail-or-train and https://www.heathrow.com/customer-support/faq/travelling-to-and-from-heathrow-faqs .
+Piccadilly line stop sequence: https://tfl.gov.uk/tube/timetable/piccadilly .

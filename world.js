@@ -2318,7 +2318,13 @@ for(let x of [1814.25,1819.75]){box(x,0,6.37,.13,4.36,.14,'#667c84');box(x,0,6.3
 box(1817,1.25,6.35,6.1,3.0,.13,'#324b53');
 plaque(1817,3.45,6.52,5.82,.64,'#263e50','TRAINS TO LONDON',.28,'#f9e6b1');
  // Educational rail wayfinding only: no actual terminal assignment / live timetable.
- for(const [i,label,col] of [[0,'HEATHROW EXPRESS','#6d4673'],[1,'ELIZABETH LINE','#7053a5'],[2,'PICCADILLY LINE','#304b79']])plaque(1817,2.82-i*.48,6.52,5.62,.43,col,label,.25,'#f9f4e2');
+ for(const [i,label,col,to] of [[0,'HEATHROW EXPRESS','#6d4673','PADDINGTON'],[1,'ELIZABETH LINE','#7053a5','BOND STREET'],[2,'PICCADILLY LINE','#304b79','SOUTH KENSINGTON']]){
+ const y=2.78-i*.56;
+ box(1817,y-.012,6.50,5.68,.51,.10,'#8b9a9b');
+ box(1817,y+.017,6.57,5.56,.45,.047,col);
+ frontSign(1817,y+.302,6.607,label,.222,'#f9f4e2');
+ frontSign(1817,y+.092,6.607,to,.158,'#e0e8d9');
+}
 // Support the existing customs direction board, rather than leaving it floating over the walkway.
 for(let x of [1785.7,1790.3]){box(x,0,6.4,.13,3.47,.14,'#667c84');box(x,0,6.4,.48,.09,.46,'#829092')}
 plaque(1788,3.4,6.4,5.2,.7,'#224d54','CUSTOMS  ·  WAY OUT',.23);
