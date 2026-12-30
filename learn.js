@@ -1330,6 +1330,81 @@ const artStops={
  artsun:{title:'Sunflowers',zh:'向日葵',year:'1888',artist:'Vincent van Gogh',url:'https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers',hint:'观察花瓶、金黄色花瓣与深色花心。不同明暗的黄色有何效果？',question:'What can you see?',answers:['A ship and a sunset.','A vase of sunflowers.','A train and a station.'],correct:1,model:'I can see sunflowers in a vase.',next:'artmonet',nextLabel:'下一件作品 · 莫奈睡莲池'},
  artmonet:{title:'The Water-Lily Pond',zh:'睡莲池',year:'1899',artist:'Claude Monet',url:'https://www.nationalgallery.org.uk/paintings/claude-monet-the-water-lily-pond',hint:'观察弧形桥、绿叶、水面和淡粉色花朵。是怎样的光线与氛围？',question:'What is above the pond?',answers:['A clock tower.','A railway platform.','A bridge.'],correct:2,model:'I can see a bridge and water lilies.',next:null}
 };
+// Optional original light-and-colour studio within the existing National Gallery art walk.
+// A small generative illustration, not a reproduction of a Monet artwork. Local canvas only.
+function mountArtLightStudio(after){
+ const lab=document.createElement('details');lab.id='artLightStudio';lab.className='eo-art-light';after.after(lab);
+ lab.innerHTML='<summary><span class="eo-art-light-mark" aria-hidden="true">◒</span><span><b>光与色的小画室</b><small>同一片池塘 · 选择光线与倒影 · 创作英文纪念画</small></span></summary><div class="eo-art-light-body"><div class="memory-label">THE LIGHT STUDIO · YOUR OWN STUDY</div><p>莫奈曾反复观察同一座花园在不同时间与天气下的光线。试试用颜色改变你眼前的池塘，再说出你的感受。</p><canvas class="eo-art-light-canvas" id="artLightCanvas" width="1200" height="870" role="img" aria-label="原创水池光影习作"></canvas><div class="eo-art-light-controls"><div class="eo-art-light-label">01 · LIGHT / 光线</div><div class="eo-art-light-palette" role="group" aria-label="选择光线"></div><div class="eo-art-light-label">02 · WATER / 水面</div><div class="eo-art-light-water" role="group" aria-label="选择水面"><button type="button" data-art-water="still" aria-pressed="true"><b>Still water</b><small>静水</small></button><button type="button" data-art-water="ripples" aria-pressed="false"><b>Ripples</b><small>涟漪</small></button></div></div><div class="eo-art-light-words"><div class="memory-label">03 · SAY WHAT YOU SEE</div><h3 id="artLightPhrase" lang="en"></h3><p id="artLightTranslation"></p><small>上面两句按你的选择生成，请自己练读。先听这一句已有英式录音：</small><b lang="en">I like the colours and the light.</b><div class="speakrow"><button class="secondary" type="button" data-art-light-rate="0.92">🔊 英式范读</button><button class="secondary" type="button" data-art-light-rate="0.67">慢速跟读</button></div></div><button class="primary full" type="button" id="artLightSave">生成我的光影习作 PNG</button><div id="artLightOutput" aria-live="polite"></div><p class="eo-art-light-note">原创几何绘画习作，非莫奈原画或复刻。配色、水面和句子均在设备上处理；不上传、不另计章。<a href="https://www.nationalgallery.org.uk/paintings/claude-monet-the-water-lily-pond" target="_blank" rel="noopener noreferrer">国家美术馆 · 了解原作</a></p></div>';
+ const canvas=lab.querySelector('#artLightCanvas'),ctx=canvas.getContext('2d'),output=lab.querySelector('#artLightOutput'),paletteHost=lab.querySelector('.eo-art-light-palette');
+ const palettes=[
+ {key:'morning',en:'Morning',zh:'清晨',phrase:'The light is soft.',cn:'光线很柔和。',sky:'#e7e3c5',horizon:'#e3c997',sun:'#fbefd0',far:'#a6b996',mid:'#6e9283',dark:'#305d57',shore:'#728d64',water:'#7caaa3',deep:'#447683',glint:'#c9dac5',lily:'#567f58',bloom:'#f4d6c5',accent:'#d3b87f',ink:'#31564e'},
+ {key:'cloudy',en:'Overcast',zh:'阴天',phrase:'The colours are cool.',cn:'色彩偏冷。',sky:'#c7d2d3',horizon:'#b4c4cd',sun:'#e4e7dc',far:'#9baaa8',mid:'#70848c',dark:'#3d5267',shore:'#7a8d87',water:'#899eaf',deep:'#566e8f',glint:'#cbd6dc',lily:'#6b8990',bloom:'#ddd3e4',accent:'#b4a5c3',ink:'#405369'},
+ {key:'sunset',en:'Sunset',zh:'日落',phrase:'The colours are warm.',cn:'色彩偏暖。',sky:'#e5baa3',horizon:'#f0b87d',sun:'#ffe1a4',far:'#bc9a8c',mid:'#a17a79',dark:'#5e555d',shore:'#8d7b62',water:'#b1959a',deep:'#756985',glint:'#f0c3a1',lily:'#777b5f',bloom:'#f5cf9e',accent:'#d39b78',ink:'#654f52'}
+ ];
+ const waters={still:{en:'The water is still.',zh:'水面很平静。'},ripples:{en:'I can see ripples on the water.',zh:'我能看见水面上的涟漪。'}};
+ let palette=0,water='still',ownAudio=false;
+ paletteHost.innerHTML=palettes.map((p,i)=>'<button type="button" data-art-light="'+i+'" aria-pressed="'+(i===0)+'"><span class="eo-art-light-swatches" aria-hidden="true"><i style="background:'+p.sky+'"></i><i style="background:'+p.water+'"></i><i style="background:'+p.dark+'"></i></span><b>'+p.en+'</b><small>'+p.zh+'</small></button>').join('');
+ if(!ctx){lab.querySelector('#artLightSave').disabled=true;output.textContent='此设备暂不支持画布；仍可继续原艺术观察。';return;}
+ const rect=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)};
+ const oval=(x,y,rx,ry,col,rot=0)=>{ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot,0,Math.PI*2);ctx.fill()};
+ function draw(){
+  const p=palettes[palette];const g=ctx.createLinearGradient(0,58,0,280);g.addColorStop(0,p.sky);g.addColorStop(1,p.horizon);
+  rect(0,0,1200,870,'#f6efd9');ctx.fillStyle=p.ink;ctx.font='700 18px Georgia';ctx.letterSpacing='2px';ctx.fillText('EARTH ONLINE  /  ORIGINAL COLOUR STUDY',47,37);ctx.letterSpacing='0px';
+  ctx.save();ctx.beginPath();ctx.rect(45,55,1110,622);ctx.clip();rect(45,55,1110,622,g);
+  // Original asymmetrical garden horizon and reflections, not traced from the museum painting.
+  oval(320,174,57,57,p.sun);ctx.globalAlpha=.35;oval(320,174,77,77,p.sun);ctx.globalAlpha=1;
+  function hill(col,pts){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(45,320);for(const [a,b,c,d] of pts)ctx.quadraticCurveTo(a,b,c,d);ctx.lineTo(1155,370);ctx.lineTo(45,370);ctx.closePath();ctx.fill()}
+  hill(p.far,[[125,184,215,246],[320,196,400,251],[560,166,655,239],[805,167,925,237],[1030,174,1155,217]]);
+  hill(p.mid,[[110,230,200,289],[350,211,490,284],[590,243,711,282],[840,225,970,255],[1080,219,1155,267]]);
+  const wg=ctx.createLinearGradient(0,315,0,677);wg.addColorStop(0,p.water);wg.addColorStop(1,p.deep);rect(45,315,1110,362,wg);
+  // The sun and tree colours appear on the water as independent reflections.
+  for(let k=0;k<13;k++){ctx.globalAlpha=.21-k*.009;oval(320+Math.sin(k)*16,343+k*15,19+k*7,3+k*.6,p.sun)}ctx.globalAlpha=1;
+  let seed=52821;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  for(let k=0;k<115;k++){const x=45+rnd()*1110,y=325+rnd()*345,len=6+rnd()*48;ctx.globalAlpha=.12+rnd()*.18;rect(x,y,len*(water==='ripples'?1.8:.7),water==='ripples'?2.9:1.4,k%3===0?p.glint:k%3===1?p.dark:p.mid)}ctx.globalAlpha=1;
+  // Land forms and individual tree silhouettes frame an airy off-centre pond.
+  ctx.fillStyle=p.shore;ctx.beginPath();ctx.moveTo(45,268);ctx.quadraticCurveTo(173,305,282,297);ctx.quadraticCurveTo(236,323,177,349);ctx.quadraticCurveTo(95,387,45,365);ctx.closePath();ctx.fill();
+  ctx.fillStyle=p.shore;ctx.beginPath();ctx.moveTo(1155,249);ctx.quadraticCurveTo(1004,272,951,299);ctx.quadraticCurveTo(1005,325,1050,363);ctx.quadraticCurveTo(1125,395,1155,361);ctx.closePath();ctx.fill();
+  for(const [x,y,s] of [[96,270,1.0],[156,287,.72],[1058,291,.94],[1124,280,1.13]]){
+   rect(x-6*s,y-105*s,12*s,108*s,p.dark);
+   oval(x-24*s,y-90*s,39*s,67*s,p.dark,-.16);oval(x+22*s,y-92*s,31*s,53*s,p.mid,.19);oval(x,y-126*s,35*s,39*s,p.shore);
+   ctx.globalAlpha=.18;oval(x+7,y+46,18*s,36*s,p.dark,.1);ctx.globalAlpha=1;
+  }
+  // A small arched garden bridge in the distance, on the right. Original geometry.
+  ctx.strokeStyle=p.dark;ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(785,322);ctx.quadraticCurveTo(865,244,957,322);ctx.stroke();
+  ctx.strokeStyle=p.accent;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(785,303);ctx.quadraticCurveTo(865,225,957,303);ctx.stroke();
+  ctx.strokeStyle=p.dark;ctx.lineWidth=4;
+  for(let i=0;i<=7;i++){const u=i/7,x=785+172*u,y=322-156*u*(1-u);ctx.beginPath();ctx.moveTo(x,y-19);ctx.lineTo(x,y);ctx.stroke()}
+  ctx.globalAlpha=.27;ctx.strokeStyle=p.dark;ctx.lineWidth=5;ctx.setLineDash(water==='ripples'?[13,11]:[]);ctx.beginPath();ctx.moveTo(792,350);ctx.quadraticCurveTo(865,412,952,350);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  // Original lily pads and blossoms, spaced intentionally for readable depth.
+  const lilies=[[285,519,4],[168,590,8],[425,605,7],[625,495,4],[774,581,6],[1001,617,8],[886,420,3],[505,402,2],[131,447,4],[701,643,6],[352,463,3],[1070,481,5]];
+  for(let k=0;k<lilies.length;k++){const [x,y,z]=lilies[k],rx=9+z*4.6,ry=rx*.33;ctx.globalAlpha=.25;oval(x+3,y+4,rx+3,ry,p.dark);ctx.globalAlpha=1;oval(x,y,rx,ry,p.lily,-.045);
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+rx*.8,y-ry*.7);ctx.strokeStyle=p.water;ctx.lineWidth=2;ctx.stroke();
+   if(k%3!==2){const r=4+z*1.6;for(let i=0;i<5;i++){const a=(i/5)*Math.PI*2;oval(x+Math.cos(a)*r*.54,y-5+Math.sin(a)*r*.37,r*.63,r*.34,p.bloom,a)}oval(x,y-5,r*.23,r*.18,p.sun)}
+  }
+  ctx.restore();ctx.strokeStyle='#b9ac85';ctx.lineWidth=3;ctx.strokeRect(45,55,1110,622);
+  ctx.fillStyle=p.ink;ctx.font='700 38px Georgia';ctx.fillText('My quiet pond',48,729);ctx.font='600 21px system-ui';ctx.fillText(p.en.toUpperCase()+'  /  '+(water==='still'?'STILL WATER':'RIPPLES'),49,767);
+  ctx.font='27px Georgia';ctx.fillText(p.phrase,49,807);ctx.fillText(waters[water].en,49,839);
+  ctx.font='700 16px Georgia';ctx.textAlign='right';ctx.fillText('NATIONAL GALLERY STUDY',1153,729);ctx.textAlign='left';
+  canvas.setAttribute('aria-label',p.en+' · '+waters[water].en+' · 原创水池光影习作');
+  lab.querySelector('#artLightPhrase').textContent=p.phrase+' '+waters[water].en;lab.querySelector('#artLightTranslation').textContent=p.cn+waters[water].zh;
+  paletteHost.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===palette)));lab.querySelectorAll('[data-art-water]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.artWater===water)));
+  output.replaceChildren();
+ }
+ const stopOwn=()=>{if(ownAudio){ownAudio=false;stopAudio()}};
+ paletteHost.querySelectorAll('button').forEach(b=>b.onclick=()=>{stopOwn();palette=Number(b.dataset.artLight);draw()});
+ lab.querySelectorAll('[data-art-water]').forEach(b=>b.onclick=()=>{stopOwn();water=b.dataset.artWater;draw()});
+ lab.querySelectorAll('[data-art-light-rate]').forEach(b=>b.onclick=()=>{ownAudio=true;listen('I like the colours and the light.',Number(b.dataset.artLightRate))});
+ lab.addEventListener('toggle',()=>{if(!lab.open)stopOwn()});
+ lab.querySelector('#artLightSave').onclick=()=>{
+  if(!lab.isConnected||!lab.open)return;try{
+   const src=canvas.toDataURL('image/png');if(!src.startsWith('data:image/png;base64,iVBORw0KGgo'))throw Error('PNG');
+   const link=document.createElement('a');link.className='certificate-download';link.href=src;link.download='Earth-Online-Quiet-Pond.png';link.textContent='保存我的光影习作 PNG';const note=document.createElement('p');note.className='muted';note.textContent='已生成原创配色习作。改变选项后请重新生成，下载无需上传。';output.replaceChildren(link,note);
+   if(window.EarthCreatorAlbum)window.EarthCreatorAlbum.appendReturn(output,window.EarthCreatorAlbum.register('art-light',[src]),openCreatedWorks);
+  }catch(e){output.textContent='暂时无法生成图片；你可以继续观察或重新尝试。'}
+ };
+ draw();
+}
+
 const artSeen=new Set();
 function openArtWalk(id){
  const t=artStops[id];stopAudio();clearRecord();current=null;showLessonSheet();
@@ -1337,6 +1412,7 @@ function openArtWalk(id){
  document.querySelector('#lessonTitle').textContent='🎨 '+t.title+' · '+t.zh;
  body.innerHTML=`<section class="artwalk-card"><div class="memory-label">ART & COLOUR · OPTIONAL STUDY</div><div class="artwalk-stops">${Object.keys(artStops).map((key,i)=>`<button class="secondary ${key===id?'active':''}" data-art-stop="${key}"${key===id?' aria-current="step"':''} aria-label="${artStops[key].zh}${artSeen.has(key)?'，已完成':''}">${artSeen.has(key)?'✓ ':''}${i+1} · ${artStops[key].zh}</button>`).join('')}</div><div class="artwork-year">${t.year} · ${t.artist}</div><h3>${t.title}</h3><p>${t.hint}</p><button class="primary full" id="artLook">👁️ 进入 3D 观察 · 看作品细节</button><p><small>从真实馆藏作品汲取灵感的原创立体艺术观察室。原画可在官方馆藏欣赏。</small></p><a href="${t.url}" target="_blank" rel="noopener noreferrer">原画：National Gallery 官方馆藏</a></section>
  <section class="artwalk-card"><div class="memory-label">LOOK · THINK · SPEAK</div><h3>${t.question}</h3><p>先观察、开口描述，再选择正确答案。</p><button class="secondary full" id="artListen">🔊 What can you see in the painting?</button><button class="secondary full" id="artSlow">🐢 慢速范读 · 观察问题</button>${t.answers.map((a,i)=>`<button class="option" aria-pressed="false" data-art-choice="${i}">${a}</button>`).join('')}<p id="artResult" role="status">${artSeen.has(id)?'✓ 已完成 · '+t.answers[t.correct]:''}</p><div id="artSpeakBox" ${artSeen.has(id)?'':'hidden'}><div class="memory-label">SPEAK IN YOUR OWN WORDS</div><h3>${t.model}</h3><p>用上面的句型描述画面，再表达你喜欢什么。</p><button class="secondary full" id="artLike">🔊 I like the colours and the light.</button><button class="secondary full" id="artWho">🔊 Who painted this?</button><button class="primary full" id="artNext">${t.next?t.nextLabel:'✓ 完成艺术观察 · 返回正式美术馆任务'}</button></div><p id="audioStatus" class="audio-status" role="status">正在准备内置英式配音…</p><p class="muted">艺术观察支线 · 已完成 ${artSeen.size}/3；不会增加研学纪念章。</p><button class="secondary full" id="artFormal">← 返回国家美术馆正式英语任务 · 盖章</button></section>`;
+ if(id==='artmonet')mountArtLightStudio(body.querySelector('.artwalk-card'));
  const audio=['What can you see in the painting?','I like the colours and the light.','Who painted this?'];
  primeOptionalAudio(audio.map(p=>audioCatalog().packed?.[clipPath(p)]));
  document.querySelector('#artLook').onclick=()=>{closeLesson();goTo(id)};

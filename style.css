@@ -935,3 +935,24 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 .eo-speedys-note{font-size:11px;line-height:1.6;color:#58685f;margin:12px 0 0}.eo-speedys-note a{color:#315d49}.eo-speedys-success h3{font:700 22px Georgia,serif;margin:9px 0;color:#285c43}.eo-speedys-success p{font-size:14px;line-height:1.55}.eo-speedys-success button{margin:4px 0}
 @media(max-width:380px){.eo-speedys-body{padding:10px}.eo-speedys-picks button{padding:7px;column-gap:6px;grid-template-columns:26px 1fr}.eo-speedys-picks button i{width:25px;height:23px}.eo-speedys-caption{font-size:9px}}
 @media(orientation:landscape) and (max-height:500px){.eo-speedys-tray{max-height:185px}.eo-speedys-order{margin-top:7px}}
+
+/* V10.221 · original art light studio, only in the optional Monet gallery stop */
+.eo-art-light{border:1px solid #b7a68a;border-radius:16px;margin:10px 0 14px;overflow:hidden;background:#f7f0de;color:#29493e}
+.eo-art-light summary{padding:12px;min-height:58px;display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;background:#e9dec8}
+.eo-art-light summary::-webkit-details-marker{display:none}.eo-art-light summary:after{content:'+';margin-left:auto;font-size:22px;color:#3f6558}
+.eo-art-light[open] summary:after{content:'−'}.eo-art-light summary b{display:block;font-size:16px}.eo-art-light summary small{display:block;font-size:12px;color:#5a6d5f;margin-top:3px}
+.eo-art-light-mark{height:42px;width:42px;border-radius:9px;display:grid;place-items:center;font-size:29px;background:#49695b;color:#e9bd83;flex:0 0 42px}
+.eo-art-light-body{padding:13px}.eo-art-light-body>p{font-size:13px;line-height:1.6;margin:8px 0 12px}
+.eo-art-light-canvas{display:block;width:100%;height:auto;border:1px solid #c8bda0;border-radius:7px;box-shadow:0 3px 12px #594c3226}
+.eo-art-light-label{font-size:11px;letter-spacing:1.1px;margin:15px 0 6px;font-weight:750;color:#896b48}
+.eo-art-light-palette,.eo-art-light-water{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.eo-art-light-water{grid-template-columns:repeat(2,minmax(0,1fr))}
+.eo-art-light-palette button,.eo-art-light-water button{min-width:0;text-align:center;padding:8px 3px;min-height:60px;border-radius:9px;background:#fffae9;color:#29493e;border:1px solid #bdad92}
+.eo-art-light-palette b,.eo-art-light-water b{display:block;font-size:12px;line-height:1.3}.eo-art-light-palette small,.eo-art-light-water small{display:block;color:#536a5d;font-size:11px;margin-top:3px}
+.eo-art-light-swatches{display:flex;margin:0 auto 6px;justify-content:center;max-width:66px;height:15px;border-radius:10px;overflow:hidden;border:1px solid #a89c81}.eo-art-light-swatches i{flex:1}
+.eo-art-light-palette button[aria-pressed=true],.eo-art-light-water button[aria-pressed=true]{border:2px solid #537760;background:#e1ead8;box-shadow:inset 0 0 0 1px #fff5}
+.eo-art-light-words{border:1px solid #bcc3a7;background:#eceddc;margin:12px 0;padding:12px;border-radius:10px}
+.eo-art-light-words h3{font:700 20px/1.3 Georgia,serif;margin:6px 0;color:#31584b}.eo-art-light-words p{font-size:13px;margin:5px 0 10px}.eo-art-light-words small{display:block;color:#586c5c;font-size:12px;line-height:1.4}.eo-art-light-words b{display:block;font-size:14px;margin:5px 0}
+.eo-art-light button,.eo-art-light #artLightOutput a{min-height:44px}.eo-art-light #artLightOutput{margin-top:8px}.eo-art-light #artLightOutput p{font-size:12px;line-height:1.5}.eo-art-light-body .eo-art-light-note{font-size:11px;color:#596c5f;line-height:1.5}
+@media(max-width:380px){.eo-art-light-body{padding:10px}.eo-art-light-palette b{font-size:11px}}
+@media(orientation:landscape) and (max-height:500px){#lesson .eo-art-light-canvas{max-width:360px;margin:0 auto}}

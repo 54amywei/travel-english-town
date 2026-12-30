@@ -9,6 +9,7 @@ const types=Object.freeze({
  'paper-towerbridge':{title:'伦敦塔桥 · 原创纸艺',subtitle:'River Thames · London',names:['Earth-Online-towerbridge-front.png','Earth-Online-towerbridge-back.png']},
  'paper-hiking':{title:'七姐妹白崖 · 原创纸艺',subtitle:'East Sussex · English Channel',names:['Earth-Online-hiking-front.png','Earth-Online-hiking-back.png']},
  'fountain':{title:'广场喷泉 · 探索明信片',subtitle:'Bloomsbury Square · London',names:['Earth-Online-Bloomsbury-Discovery.png']},
+ 'art-light':{title:'光与色 · 原创配色习作',subtitle:'National Gallery · Colour study',names:['Earth-Online-Quiet-Pond.png']},
  'magic':{title:'9¾站台 · 魔法拍照',subtitle:'King’s Cross · London',names:['Earth-Online-Kings-Cross.png']}
 });
 const memory=new Map(),maxImage=8_000_000,maxTotal=20_000_000;
