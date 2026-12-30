@@ -916,3 +916,7 @@ The existing Bloomsbury Square vocabulary bus now uses our own detailed two-deck
 ### V10.233 · British Museum Great Court canopy
 
 The original Great Court study model now uses a continuous triangular steel-and-glass canopy connecting a circular, pale-stone Reading Room cornice to the outer rectangle. Shared triangular vertices, explicit corner angles and deduplicated mullions remove the old floating roof gap; the existing object positions, display cases, lesson, guide and walking bounds are unchanged. The new model is illustrative, not a measured reproduction or actual room layout. Architectural reference: [British Museum — Great Court shapes](https://www.britishmuseum.org/sites/default/files/2020-12/18%20gallery%20activity%20GC%20%28east%29%20shapes_access.pdf).
+
+### V10.234 · Museum wide-screen markers
+
+The opening Great Court view on desktop now separates the four existing court, guide, Rosetta Stone and porcelain cards so the guide no longer intercepts the porcelain vocabulary target. Existing mobile framing, learning paths and scene geometry are unchanged. Wide opening target sizes follow the 44 CSS pixel design aim in [W3C target size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced); this is not a site-wide compliance claim.

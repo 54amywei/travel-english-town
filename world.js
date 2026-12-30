@@ -5346,6 +5346,11 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
  }
  return Number(b[0].id===currentScene)-Number(a[0].id===currentScene)||(yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus?Number(a[0].npc===true)-Number(b[0].npc===true):0)
  }):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];
+ // Museum: desktop-only opening layout. Keep class state current on route change.
+ const museumDesktop=W>=1000&&H>=600&&!compactLayout&&cultureFocus&&currentScene==='museum'&&openingTurn<.30&&openingDistance<4&&!activeGuideFrame;
+ const museumCard=museumDesktop&&Math.abs(p.x-300)<20&&(p.id==='museum'||p.id==='stone'||p.id==='porcelain');
+ el.classList.toggle('museum-desktop-card',museumCard);
+
  if(isMarketGiftView()||isHelpBoardView()){el.style.display='none';return;}
  if(p.id!=='bus'&&occludedBySquareBus([p.x,p.y,p.z])){el.style.display='none';return;}
  if(p.id==='folklore-horseshoe'&&(currentScene!=='yorkalley'||Math.hypot(p.x-cam.x,p.z-cam.z)>6.8)){el.style.display='none';return;}
@@ -5428,6 +5433,16 @@ if(currentScene==='cafe'&&cultureFocus&&compactLayout&&!isPortrait()&&H<360&&!ac
  if(p.id==='cafe'){x=W*(p.npc?.42:.76);y=H*(p.npc?.46:.47);}
  if(p.id==='menu'){x=W*.57;y=H*.65;}
 }
+// Desktop Great Court: projected porcelain word was covered by the NPC card.
+ // Spread the four existing opening markers over separate spaces; the physical
+ // sign, exhibit and guide remain readable. Keep ordinary projections on pan,
+ // near walking, other routes and every compact/mobile window.
+ if(museumCard){
+  if(p.id==='museum'&&!p.npc){x=W*.50;y=H*.30;}
+  if(p.id==='museum'&&p.npc){x=W*.76;y=H*.39;}
+  if(p.id==='stone'){x=W*.30;y=H*.52;}
+  if(p.id==='porcelain'){x=W*.72;y=H*.54;}
+ }
 // Speedy's existing opening tasks must not cover the actual café worker or awning sign.
 if(currentScene==='speedys'&&cultureFocus&&compactLayout&&openingTurn<.30&&openingDistance<5){
  const tall=isPortrait(),short=H<510;

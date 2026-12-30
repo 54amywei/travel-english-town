@@ -993,3 +993,9 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 
 /* Notting Hill optional walk and bookshop controls share a 44px target. */
 .notting-card button{min-height:44px}
+
+/* Great Court wide opening card size; class is cleared outside that pose. */
+#world .hotspot.museum-desktop-card{min-width:44px;min-height:44px;width:max-content;max-width:180px;max-height:none;white-space:normal}
+#world .hotspot.museum-desktop-card.object{max-width:152px;min-height:44px}
+#world .hotspot.museum-desktop-card>span{min-width:0}
+#world .hotspot.museum-desktop-card .mini{white-space:normal}
