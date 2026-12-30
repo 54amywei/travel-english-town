@@ -546,6 +546,13 @@ window.openWord=(p)=>{
   phone.onclick=()=>{if(step===1)hint.textContent='Try again. 应使用进站时相同的卡或设备。';};
   reset.onclick=()=>{step=0;stage.textContent='Oxford Circus · 入站';hint.textContent='选择示例卡练习刷卡进站。';card.textContent='示例卡 · Touch in';card.disabled=false;phone.hidden=true;reset.hidden=true;};
  }
+ if(p.id==='menu'&&p.english==='sandwich menu'){
+  // Continue the existing café order from the scene menu rather than ending at a word card.
+  const card=document.createElement('section');card.className='memory-card';
+  card.innerHTML='<div class="memory-label">SPEEDY’S · CAFÉ COUNTER</div><p>看过菜单后，给 Rowan 点三明治和茶，再练习堂食或外带。</p><button class="secondary full" id="speedysOrderLink">☕ 开始点餐练习</button>';
+  body.querySelector('#wordClose').before(card);
+  card.querySelector('#speedysOrderLink').onclick=()=>{openLesson('speedys');const lab=body.querySelector('#speedysTrayLab');if(lab){lab.open=true;focusLearningPart(lesson,'#speedysTitle');}};
+ }
  if(p.id==='boxoffice'){
   // One contextual bridge into the existing two-ticket exercise; no new ticket, payment,
   // seat map or stamp. Keep the current 3D position when the learner closes it.

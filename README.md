@@ -960,3 +960,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.244 · West End from box office to seat
 
 - Makes the existing illuminated box office approachable from the original street and links its recorded vocabulary directly to the existing two-sample-ticket seat-finding exercise. Original theatre model, staff dialogue, ticket/quiz and stamp rules remain. Practice only, no real ticket or booking.
+
+### V10.245 · Speedy’s café menu to ordering
+
+- Connects the existing sandwich-menu pronunciation card to the original two-order exercise, including choosing the filling and eat-in or takeaway. The old 3D model, role-play, quiz, recorded clips and stamp gate remain unchanged. No new order, purchase, photo or personal data. Teaching reference: https://learnenglish.britishcouncil.org/free-resources/listening/a1/ordering-cafe .
