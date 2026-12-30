@@ -908,3 +908,7 @@ Original tubular luggage cart, round wheels and ribbed travel cases replace the 
 ### V10.231 · Cambridge punt landing
 
 The existing simulated River Cam booking scene now has a grounded, readable, original timber-trimmed ticket sign, with guided-tour and self-hire wording. The guide stands above the deck and the pole has a natural slant toward the boat; the portrait view includes the landing sign, bridge and moored punt. This is illustrative geometry and not an actual operator sign or ticket offer. The existing learning, safety boundaries, river-view and formal completion paths are unchanged. Reference: [Visit Cambridge — Punting](https://www.visitcambridge.org/place-categories/punting/).
+
+### V10.232 · London square red double-decker
+
+The existing Bloomsbury Square vocabulary bus now uses our own detailed two-deck body geometry with separate round tyres, window reveals, entrance, mirrors, lamps and an illustrative Westminster destination panel. Nearby background labels no longer show through the opaque bus body. Original walking footprint, vocabulary interaction and routing remain intact. It is an original static study vehicle, not a measured reproduction or a real service listing. Design context: [London Transport Museum](https://www.ltmuseum.co.uk/sites/default/files/2025-02/London%20Transport%20Museum%20Venue%20Hire%20Brochure.pdf#page=14).

@@ -370,8 +370,45 @@ for(const [x,z] of [[-5,4],[5,4],[-7,-4],[7,-4]]){
  face(rings.at(-1),'#d64b4f');
  obstacles.push([X-.70,X+.70,Z-.70,Z+.70]);
 }
-// double-decker London bus
-box(-12,.47,16,5.9,2.95,2.15,'#bc3236');box(-12,1.79,16,6.04,.12,2.22,'#a42f30');for(let x=-14.35;x<-9.5;x+=.84){for(let y of [.98,2.22])box(x,y,17.1,.65,.78,.04,'#799ca1')}box(-8.97,.85,16, .06,.92,1.8,'#7c9c9b');for(let x of [-14,-10]){box(x,0,16,.85,.65,2.28,'#384441');box(x,.15,17.15,.44,.42,.14,'#949e97')}frontSign(-12,3.27,17.14,'24 · WESTMINSTER',.22);obstacles.push([-15.2,-8.8,14.5,17.4]);
+// Original full-size London study bus, sharing our small Westminster bus geometry.
+// Reuse the existing footprint and vocabulary point; no real route number or livery.
+{
+ const X=-12,Z=16,start=faces.length;
+ westminsterBus(X,Z,false);
+ // Scale the static body to the existing local size; the wheels are separate
+ // circular meshes to avoid distorting them with the vertical body scaling.
+ for(const f of faces.slice(start)){
+  f.v=f.v.map(([x,y,z])=>[X+(x-X)*2.0,(y-2.25)*2.70,Z+(z-Z)*1.54]);
+  if(f.normals)f.normals=f.normals.map(([x,y,z])=>{let n=[x/2,y/2.7,z/1.54],m=Math.hypot(...n)||1;return n.map(v=>v/m)});
+ }
+ for(const d of [-1,1])for(const dx of [-1.88,1.88]){
+  const x=X+dx,y=.44,z=Z+d*.91,N=16;
+  const ring=(r,depth)=>Array.from({length:N},(_,i)=>[x+r*Math.cos(i*2*Math.PI/N),y+r*Math.sin(i*2*Math.PI/N),z+d*depth]);
+  const rows=[ring(.39,-.12),ring(.44,-.055),ring(.44,.13),ring(.39,.20)];
+  for(let j=0;j<3;j++)for(let i=0;i<N;i++){let k=(i+1)%N;face([rows[j][i],rows[j][k],rows[j+1][k],rows[j+1][i]],shade('#283335',.82+.15*Math.sin(i*2*Math.PI/N)))}
+  face(rows[3],'#283335');face(ring(.262,.212),'#a3adaa');face(ring(.12,.218),'#596667');
+  for(let i=0;i<6;i++){let a=i*Math.PI/3,xx=x+.176*Math.cos(a),yy=y+.176*Math.sin(a);face([[xx-.024,yy-.024,z+d*.222],[xx+.024,yy-.024,z+d*.222],[xx+.024,yy+.024,z+d*.222],[xx-.024,yy+.024,z+d*.222]],'#596667')}
+ }
+ // Side destination panel, an illustrative learning label rather than an actual service.
+ box(X-.2,2.08,Z+1.05,2.4,.24,.025,'#29383c');
+ frontSign(X-.2,2.20,Z+1.073,'WESTMINSTER',.147,'#f6daa0');
+ signs[signs.length-1].squareBusSign=true;
+ obstacles.push([-15.2,-8.8,14.5,17.4]);
+}
+// The world draws text and hotspots in a separate 2-D overlay. For this near
+// opaque bus only, reject a ray that travels through its solid body before
+// reaching a background sign/marker; don't hide any unrelated route globally.
+function occludedBySquareBus(p){
+ if(currentScene!==null||Math.hypot(cam.x+12,cam.z-16)>14)return false;
+ const from=[cam.x,cam.y,cam.z],bounds=[[-14.78,-9.22],[.43,3.23],[15.00,17.00]];
+ let lo=0,hi=1;
+ for(let i=0;i<3;i++){const delta=p[i]-from[i],a=bounds[i][0],b=bounds[i][1];
+  if(Math.abs(delta)<1e-8){if(from[i]<a||from[i]>b)return false;continue;}
+  const t=(a-from[i])/delta,u=(b-from[i])/delta;
+  lo=Math.max(lo,Math.min(t,u));hi=Math.min(hi,Math.max(t,u));if(lo>hi)return false;
+ }
+ return lo>0&&lo<.985&&hi>lo;
+}
 // Café terrace: original canvas parasols, timber bistro seats and cast-metal tables.
 for(const x of [-15.4,-10.8]){
  const z=-8.7;
@@ -566,10 +603,6 @@ box(5.2,0,-6.5,.11,2.85,.11,'#40514b');plaque(5.2,2.41,-6.5,1.8,.42,'#f0e6d2','G
 for(let x=-17;x<=17;x+=5){for(let z of [13.8]){cyl(x,0,z,.11,.92,'#42564d',10,.09);ball(x,.96,z,.13,'#42564d');}}
 for(let [x,z] of [[-8,11],[8,11],[-8,-5],[8,-5]]){cyl(x,0,z,.27,.79,'#3e574e',12);cyl(x,.79,z,.33,.12,'#34483d',12);box(x,.64,z+.27,.25,.10,.06,'#27382f');for(let k=0;k<12;k++){const a=k*Math.PI/6;cyl(x+.265*Math.cos(a),.10,z+.265*Math.sin(a),.018,.64,'#55675b',6);}obstacles.push([x-.33,x+.33,z-.33,z+.33]);}
 for(let [x,z] of [[-3.7,5],[3.7,5],[-3.7,-4],[3.7,-4]]){box(x,0,z,1.65,.48,.75,'#b0a58b');box(x,.43,z,1.65,.07,.75,'#c7bba1');box(x,.50,z,1.49,.012,.59,'#766c54');for(let j=0;j<5;j++){ball(x-.64+j*.32,.62,z,.24,'#637e4e');for(let k=0;k<4;k++){const a=k*Math.PI/2;ball(x-.64+j*.32+.075*Math.cos(a),.83,z+.075*Math.sin(a),.055,j%2?'#ddb56e':'#bf7d83');}ball(x-.64+j*.32,.84,z,.043,'#dfb358');}obstacles.push([x-.825,x+.825,z-.375,z+.375]);}
-// double decker tyres, headlamps, route board
-for(let x of [-14,-10]){cyl(x,.19,16,.42,.43,'#292f31',12);box(x,.13,17.15,.34,.34,.07,'#858d8f');}
-for(let z of [15.33,16.66]){box(-8.96,.86,z,.08,.28,.31,'#eac98d');box(-15.0,.78,z,.08,.28,.25,'#8e1b26');}
-box(-12,1.92,17.12,5.6,.1,.04,'#f6e5ca');
 // Soft contact shadows: flattened translucent geometry, so they follow the camera in 3D.
 function shadow(x,z,rx,rz){for(let k=0;k<3;k++){let v=[],a=1-k*.23;for(let i=0;i<20;i++){let t=2*Math.PI*i/20;v.push([x+rx*a*Math.cos(t),.026+k*.0004,z+rz*a*Math.sin(t)])}face(v,'rgba(56,54,42,0.09)')}}
 shadow(0,0,3.3,2.8);shadow(-6,9,1.05,.92);shadow(-12,16,3.3,1.4);
@@ -577,7 +610,7 @@ for(let [x,z] of [[-7,-7],[7,-7],[-8,5],[8,5],[-19,-2],[19,-2],[-14,13],[14,13]]
 for(let [x,z] of [[-11.5,-8.0],[2,-8.5],[10,11],[-3,10],[11.4,-8.4]])shadow(x,z,.38,.27);
 // phone box, café cup and museum object vocabulary
 function spot(id,x,y,z,emoji,english,zh,isWord=false){points.push({id,x,y,z,emoji,english,zh,isWord})}
-spot('museum',0,6.25,-10.8,'🏛️','Museum','博物馆');spot('cafe',-13,2.95,-7.1,'☕','Café','咖啡店');spot('hotel',14.4,1.5,-8.3,'🛎️','Hotel','酒店');spot('transport',14,4.9,8.5,'🚇','Tube','地铁问路');spot('airport',-19,4.7,5.8,'🛬','Heathrow (LHR)','希思罗机场入境');spot('shopping',-22,3,-8.5,'🛍️','Market','购物');spot('emergency',22,3,-8.5,'✚','Pharmacy','紧急求助');spot('fountain',0,2.85,0,'','fountain','喷泉',true);spot('phone',-6,3.17,9,'','phone box','电话亭',true);spot('bus',-12,3.86,16,'','double-decker bus','双层巴士',true);spot('bench',5,1.6,4,'','bench','长椅',true);spot('menu',-16,1.7,-8,'','menu','菜单',true);spot('street sign',5.2,3.2,-6.5,'','street sign','路牌',true);
+spot('museum',0,6.25,-10.8,'🏛️','Museum','博物馆');spot('cafe',-13,2.95,-7.1,'☕','Café','咖啡店');spot('hotel',14.4,1.5,-8.3,'🛎️','Hotel','酒店');spot('transport',14,4.9,8.5,'🚇','Tube','地铁问路');spot('airport',-19,4.7,5.8,'🛬','Heathrow (LHR)','希思罗机场入境');spot('shopping',-22,3,-8.5,'🛍️','Market','购物');spot('emergency',22,3,-8.5,'✚','Pharmacy','紧急求助');spot('fountain',0,2.85,0,'','fountain','喷泉',true);spot('phone',-6,3.17,9,'','phone box','电话亭',true);spot('bus',-12,3.73,16,'','double-decker bus','双层巴士',true);spot('bench',5,1.6,4,'','bench','长椅',true);spot('menu',-16,1.7,-8,'','menu','菜单',true);spot('street sign',5.2,3.2,-6.5,'','street sign','路牌',true);
 // Seven distinct miniature destinations. Stylised educational reconstructions, not exact floor plans.
 const district=(cx,ground='#d1c6ad')=>box(cx,-.14,0,48,.13,46,ground);
 function wallArt(x,y,z,w,h,colors){box(x,y,z,w+.23,h+.23,.14,'#b2884a');box(x,y+.115,z+.09,w,h,.09,'#e3d6b5');for(let i=0;i<colors.length;i++){let yy=y+.17+(h-.12)*i/colors.length;box(x,yy,z+.15,w-.13,(h-.12)/colors.length,.02,colors[i])}ball(x-.23,y+h*.58,z+.19,.22,'#e6c77a')}
@@ -1226,7 +1259,7 @@ function westminsterWheel(x,y,z,d){
  for(let j=0;j<3;j++)for(let i=0;i<n;i++){let k=(i+1)%n;face([rings[j][i],rings[j][k],rings[j+1][k],rings[j+1][i]],shade('#2d383b',.80+.20*Math.sin(i*2*Math.PI/n)))}
  face(rings[3],'#2d383b');face(circle(.110,z+d*.088),'#a6afac');face(circle(.048,z+d*.091),'#59686a');
 }
-function westminsterBus(x,z){
+function westminsterBus(x,z,includeWheels=true){
  const g=2.25,L=1.45,W=.675,red='#b53c3e',dark='#39474b',glass='#7f9eab',hi='#abc2c5',base='#7d2f32';
  // Chamfered plan ring with slightly narrowed shoulders and a gently curved roof cap.
  const ring=(y,l,w)=>[[-l+.09,-w],[l-.09,-w],[l,-w+.09],[l,w-.09],[l-.09,w],[-l+.09,w],[-l,w-.09],[-l,-w+.09]].map(([a,b])=>[x+a,g+y,z+b]);
@@ -1243,7 +1276,7 @@ function westminsterBus(x,z){
   box(x,g+.818,outer+d*.01,2.70,.067,.018,'#cc5b54');box(x,g+.165,outer+d*.009,2.6,.058,.022,base);
   // Dark wheel surrounds and actual original rounded tyre meshes with hubs.
   for(let dx of [-.94,.94]){
-   westminsterWheel(x+dx,g+.164,z+d*.56,d);
+   if(includeWheels)westminsterWheel(x+dx,g+.164,z+d*.56,d);
   }
   box(x+.08,g+.29,outer+d*.015,.045,.11,.018,'#b77a3a');
   box(x+1.31,g+.70,z+d*.65,.066,.105,.09,dark);ellipsoid(x+1.34,g+.80,z+d*.70,.065,.06,.048,dark,8,4);
@@ -5156,7 +5189,7 @@ const visible=f=>near(f)&&(!f.holidayOnly||holidayWeather());
 const floor=cpuGround.filter(visible);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
 const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...cpuAbove.filter(visible),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
 for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
-for(let s of signs){if(s.yorkWayfinding&&(currentScene!=='yorkalley'||cam.z<=s.p[2]+.8||Math.abs(Math.atan2(Math.sin(cam.yaw),Math.cos(cam.yaw)))>1.05))continue;if(isHelpBoardView()&&!(s.p[0]===20.45&&s.p[2]>-8.7&&s.p[2]<-8.5))continue;if(isMarketGiftView()&&!(s.p[0]>2002.9&&s.p[0]<2008.1&&s.p[2]>7.32&&s.p[2]<8.05&&['LOCAL GIFTS','WOODEN BOWL','CANDLES','CARDS'].includes(s.text)))continue;if(s.theatreLegacy&&gpu?.theatreActive&&Math.round(cam.x/100)===14)continue;if(s.holidayOnly&&!holidayWeather())continue;if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(gpu&&window.trinityAssetQA?.lod&&s===signs[TRINITY_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,maxSignSize);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
+for(let s of signs){if(s.squareBusSign&&cam.z<=17.075)continue;if(!s.squareBusSign&&occludedBySquareBus(s.p))continue;if(s.yorkWayfinding&&(currentScene!=='yorkalley'||cam.z<=s.p[2]+.8||Math.abs(Math.atan2(Math.sin(cam.yaw),Math.cos(cam.yaw)))>1.05))continue;if(isHelpBoardView()&&!(s.p[0]===20.45&&s.p[2]>-8.7&&s.p[2]<-8.5))continue;if(isMarketGiftView()&&!(s.p[0]>2002.9&&s.p[0]<2008.1&&s.p[2]>7.32&&s.p[2]<8.05&&['LOCAL GIFTS','WOODEN BOWL','CANDLES','CARDS'].includes(s.text)))continue;if(s.theatreLegacy&&gpu?.theatreActive&&Math.round(cam.x/100)===14)continue;if(s.holidayOnly&&!holidayWeather())continue;if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(gpu&&window.trinityAssetQA?.lod&&s===signs[TRINITY_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,maxSignSize);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
 if(started){for(let i=0;i<festiveLights.length;i++){if(festiveLights[i].holidayOnly&&!holidayWeather())continue;if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if(holidayWeather()&&!reducedMotion.matches&&[0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
 if(started&&currentScene==='hiking'&&!reducedMotion.matches){ctx.save();for(let i=0;i<12;i++){let xx=((i*131.7+last*.032*(i%3+1))%(W+80))-40,yy=H*(.22+(i%7)*.074);ctx.strokeStyle='rgba(229,247,245,'+(.12+(i%3)*.055)+')';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+17,yy+Math.sin(last*.002+i)*3,xx+35,yy-.8);ctx.stroke()}ctx.restore()}
 if(paintMarkers)renderMarkers();}
@@ -5259,6 +5292,7 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
  return Number(b[0].id===currentScene)-Number(a[0].id===currentScene)||(yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus?Number(a[0].npc===true)-Number(b[0].npc===true):0)
  }):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];
  if(isMarketGiftView()||isHelpBoardView()){el.style.display='none';return;}
+ if(p.id!=='bus'&&occludedBySquareBus([p.x,p.y,p.z])){el.style.display='none';return;}
  if(p.id==='folklore-horseshoe'&&(currentScene!=='yorkalley'||Math.hypot(p.x-cam.x,p.z-cam.z)>6.8)){el.style.display='none';return;}
  if(currentScene==='nottingbook'&&p.english==='Portobello Road'&&p.x===2704&&Math.cos(cam.yaw)<-.35){el.style.display='none';return;}
  if(!memoryWords.checked&&archiveWords.has(p.id)){el.style.display='none';return;}
