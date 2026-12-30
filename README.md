@@ -898,3 +898,6 @@ Seven existing York opening markers are distributed off the central alley and ph
 
 ### V10.228 · Notting Hill street observation
 An original blue townhouse door, distinct from the fictional travel bookshop, with panelled wood, cream pilasters, brass fittings and small planters. The existing photo marker plays the recorded polite photo request. Better mobile framing and preparation of existing Notting Hill voice clips; optional citywalk/bookshop progress and formal stamps unchanged.
+
+### V10.229 · A landscape King’s Cross keepsake
+The existing 9¾ photo task produces a consistent original 1500×1000 landscape card with a dedicated 3D composition instead of a letterboxed viewport screenshot. The live camera and buffers are restored, and the original local download, session-only album and formal stamps remain unchanged.

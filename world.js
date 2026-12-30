@@ -5099,17 +5099,17 @@ function cpuNearby(){
 // The WebGL surface preserves its drawing buffer. Only reuse an unchanged
 // static scene for a decorative overlay tick; direct captures and benchmark
 // always call the full renderer, and Canvas fallback still renders all faces.
-function render(repaintGeometry=true){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(gpu&&repaintGeometry){try{gpu.render()}catch(e){console.warn('WebGL renderer fallback',e.message);activateFallback(gpu.surface)}}if(!gpu){let sky=ctx.createLinearGradient(0,0,0,H);const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));sky.addColorStop(0,festive?'#384c70':'#83aac1');sky.addColorStop(.66,festive?'#bcc4c7':'#e1e7df');sky.addColorStop(1,festive?'#c9c9c2':'#c7c6b7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+function render(repaintGeometry=true,paintMarkers=true,maxSignSize=25){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(gpu&&repaintGeometry){try{gpu.render()}catch(e){console.warn('WebGL renderer fallback',e.message);activateFallback(gpu.surface)}}if(!gpu){let sky=ctx.createLinearGradient(0,0,0,H);const festive=((cam.x>775&&cam.x<850)||(cam.x>1475&&cam.x<1525)||(cam.x>1975&&cam.x<2025)||(cam.x>2175&&cam.x<2225));sky.addColorStop(0,festive?'#384c70':'#83aac1');sky.addColorStop(.66,festive?'#bcc4c7':'#e1e7df');sky.addColorStop(1,festive?'#c9c9c2':'#c7c6b7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 ctx.fillStyle='#fff9';for(let i=0;i<7;i++){let xx=((i*193+80-(cam.yaw*W*.24))%(W+280)+W+280)%(W+280)-140,yy=30+(i%3)*45;ctx.beginPath();ctx.ellipse(xx,yy,65,14,0,0,7);ctx.ellipse(xx+30,yy-8,42,19,0,0,7);ctx.fill()}
 cpuNearby();const near=f=>f.v.some(p=>Math.abs(p[0]-cam.x)<45);
 const visible=f=>near(f)&&(!f.holidayOnly||holidayWeather());
 const floor=cpuGround.filter(visible);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
 const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...cpuAbove.filter(visible),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
 for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
-for(let s of signs){if(s.yorkWayfinding&&(currentScene!=='yorkalley'||cam.z<=s.p[2]+.8||Math.abs(Math.atan2(Math.sin(cam.yaw),Math.cos(cam.yaw)))>1.05))continue;if(isHelpBoardView()&&!(s.p[0]===20.45&&s.p[2]>-8.7&&s.p[2]<-8.5))continue;if(isMarketGiftView()&&!(s.p[0]>2002.9&&s.p[0]<2008.1&&s.p[2]>7.32&&s.p[2]<8.05&&['LOCAL GIFTS','WOODEN BOWL','CANDLES','CARDS'].includes(s.text)))continue;if(s.theatreLegacy&&gpu?.theatreActive&&Math.round(cam.x/100)===14)continue;if(s.holidayOnly&&!holidayWeather())continue;if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(gpu&&window.trinityAssetQA?.lod&&s===signs[TRINITY_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
+for(let s of signs){if(s.yorkWayfinding&&(currentScene!=='yorkalley'||cam.z<=s.p[2]+.8||Math.abs(Math.atan2(Math.sin(cam.yaw),Math.cos(cam.yaw)))>1.05))continue;if(isHelpBoardView()&&!(s.p[0]===20.45&&s.p[2]>-8.7&&s.p[2]<-8.5))continue;if(isMarketGiftView()&&!(s.p[0]>2002.9&&s.p[0]<2008.1&&s.p[2]>7.32&&s.p[2]<8.05&&['LOCAL GIFTS','WOODEN BOWL','CANDLES','CARDS'].includes(s.text)))continue;if(s.theatreLegacy&&gpu?.theatreActive&&Math.round(cam.x/100)===14)continue;if(s.holidayOnly&&!holidayWeather())continue;if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(gpu&&window.trinityAssetQA?.lod&&s===signs[TRINITY_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,maxSignSize);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
 if(started){for(let i=0;i<festiveLights.length;i++){if(festiveLights[i].holidayOnly&&!holidayWeather())continue;if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if(holidayWeather()&&!reducedMotion.matches&&[0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
 if(started&&currentScene==='hiking'&&!reducedMotion.matches){ctx.save();for(let i=0;i<12;i++){let xx=((i*131.7+last*.032*(i%3+1))%(W+80))-40,yy=H*(.22+(i%7)*.074);ctx.strokeStyle='rgba(229,247,245,'+(.12+(i%3)*.055)+')';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+17,yy+Math.sin(last*.002+i)*3,xx+35,yy-.8);ctx.stroke()}ctx.restore()}
-renderMarkers();}
+if(paintMarkers)renderMarkers();}
  // Recalculate hotspots independently of 3D geometry when a stationary
  // scene's controls appear, disappear or change their footprint.
 // An opt-in seasonal layer for ordinary streets. The original York and Windsor lessons retain their own setting.
@@ -5844,6 +5844,27 @@ window.closeRouteMap=(restoreFocus=false)=>{
  window.EarthDiscoveryMap?.stopAudio?.();map.hidden=true;window.syncModalFocus();button.setAttribute('aria-expanded','false');if(restoreFocus)button.focus({preventScroll:true});
 };
 window.goTo=(id)=>{if(ambientRowan)window.rowanHide();if(clockObservation)exitClockObservation(false);clearManualInput();if(!started)begin();currentScene=id;const p=framing(id);rememberOpeningPose(id,p);setZoom(openingPose.zoom);if(Math.abs(cam.x-p[0])>50||isPortrait()||['immigration','baggage','airporttrain'].includes(id)){cam.x=p[0];cam.z=p[1];cam.yaw=p[2];cam.pitch=p[3];cam.y=p[4];dest=null;}else dest={x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4]};document.querySelector('#locName').textContent=(id==='immigration'?'希思罗机场 LHR':id==='baggage'?'希思罗 · 行李':id==='airporttrain'?'希思罗 · 铁路':id==='hotellobby'?'Hotel reception · 酒店大堂':id==='nottingbook'?'Notting Hill · Travel Books':id==='nottinghill'?'Notting Hill · 诺丁山':id==='windsor'?'Windsor Castle · 温莎城堡':id==='magicplatform'?'King’s Cross · 9¾ 站台':id==='camriver'?'River Cam · Bridge of Sighs':id==='camturing'?'King’s College · Alan Turing':id==='camnewton'?'Trinity College · Newton':id==='poetscorner'?'Westminster Abbey · 诗人角':id==='poetsausten'?'Poets’ Corner · 简·奥斯汀':id==='poetsshakespeare'?'Poets’ Corner · 莎士比亚与文学':id==='artchair'?'National Gallery · 梵高椅子':id==='artsun'?'National Gallery · 向日葵':id==='artmonet'?'National Gallery · 莫奈睡莲池':window.lessons?.[id]?.en)||'Bloomsbury Square';window.closeRouteMap();sceneTools(id);window.syncSceneRail(true);dirty=true};
+// Render a consistent souvenir composition from the original 3D scene,
+// independent of the phone's aspect ratio. The live camera, buffers, zoom,
+// input state and marker positions are restored before returning.
+window.captureMagicScene=()=>{
+ if(currentScene!=='magicplatform')throw Error('Return to the station first.');
+ const saved={W,H,F,dpr,canvasWidth:canvas.width,canvasHeight:canvas.height,cam:{...cam}};
+ const cap=document.createElement('canvas');cap.width=1404;cap.height=710;
+ const g=cap.getContext('2d');
+ try{
+  W=cap.width;H=cap.height;dpr=1;F=840;canvas.width=W;canvas.height=H;
+  Object.assign(cam,{x:2300.65,z:3.9,y:1.80,yaw:0,pitch:.025});
+  render(true,false,48);
+  g.fillStyle='#a6b2b1';g.fillRect(0,0,W,H);
+  if(gpu)g.drawImage(gpu.surface,0,0,W,H);
+  g.drawImage(canvas,0,0,W,H);
+  return cap;
+ }finally{
+  W=saved.W;H=saved.H;F=saved.F;dpr=saved.dpr;canvas.width=saved.canvasWidth;canvas.height=saved.canvasHeight;
+  Object.assign(cam,saved.cam);render(true,true);dirty=true;
+ }
+};
 window.magicApproach=()=>{if(currentScene!=='magicplatform')window.goTo('magicplatform');setZoom(1);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=2300;cam.z=4.8;cam.y=1.83;cam.yaw=0;cam.pitch=.035;dest=null;dirty=true;}else{dest={x:2300,z:4.8,yaw:0,pitch:.035,eye:1.83};dirty=true;}};
 document.querySelector('#bookReturn').onclick=()=>window.openLesson('nottingbook');
 function setClockFace(side){if(!clockObservation)return;clockObservation.side=(side+4)%4;const a=clockObservation.side*Math.PI/2;const d=isPortrait()?6.1:5.8;Object.assign(cam,{x:900+d*Math.sin(a),y:ASTRA_CLOCK_Y,z:ASTRA_CLOCK_Z+d*Math.cos(a),yaw:-a,pitch:isPortrait()?.125:.015});dest=null;setZoom(1.03);dirty=true;}

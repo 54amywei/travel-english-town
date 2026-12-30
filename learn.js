@@ -1465,7 +1465,7 @@ function openMagicPlatform(restarted=false){
  document.querySelector('#lessonTitle').textContent='🚂 国王十字 · 魔法行李拍照';
  body.innerHTML=`<section class="magic-card"><div class="memory-label">A MAGICAL STUDY TOUR · OPTIONAL</div><h3>Welcome to King's Cross!</h3><p>Rowan 带你寻找大厅砖墙边的 9¾ 拍照装置。这里是真实车站里的趣味打卡点，不是可登车的站台。根据真实打卡点设计的原创3D场景，请勿在现实中冲撞墙面。</p><div class="magic-steps" aria-label="任务进度"><span class="${magicStage>=0?'here':''}">① 问路</span><span class="${magicStage>=1?'here':''}">② 走近行李车</span><span class="${magicStage>=2?'here':''}">③ 拍照</span></div><a class="ref" href="https://www.kingscross.co.uk/harry-potters-platform-9-34" target="_blank" rel="noopener noreferrer">King’s Cross · 官方拍照点介绍</a><p class="resource-note"><a href="https://www.bilibili.com/bangumi/media/md28221973/" target="_blank" rel="noopener noreferrer">▶ B站正版《哈利·波特与魔法石》</a><br><small>拓展观影，自愿选择；可能需要会员或家长陪同。站内英语任务无需打开视频。</small></p></section>
  <section class="magic-card"><div class="memory-label">MISSION ${Math.min(magicStage+1,3)} / 3</div>
- ${magicStage===0?`<h3>Excuse me…</h3><p>向工作人员询问站台在哪里。先说给自己听，再选出恰当的英语！</p><button class="secondary full" id="magicListen">🔊 英式范读 · Where is the platform?</button><button class="option" data-magic-answer="1">Where is the platform?</button><button class="option" data-magic-answer="0">Where is baggage reclaim?</button>`:magicStage===1?`<h3>Follow the brick wall.</h3><p>找到了！走近真实车站启发的原创行李车。拖动视角观察箱子、围巾和 9¾ 站牌，点击「继续任务」进入拍照口语。</p><button class="primary full" id="magicWalk">🚶 走近行李车 · 第一人称视角</button>`:magicStage===2?`<h3>A photo, please!</h3><p>站在行李车旁，礼貌地请别人帮忙拍照。先开口，再选择正确短句。</p><button class="secondary full" id="magicListen">🔊 英式范读 · Could you take a photo for me?</button><button class="secondary full" id="magicSlow">🐢 慢速跟读</button><button class="option" data-magic-answer="1">Could you take a photo for me?</button><button class="option" data-magic-answer="0">Is there a direct train?</button>`:`<h3>Well done, traveller!</h3><p>生成一张原创 3D 国王十字站台明信片，留作英语学习纪念。由当前3D学习场景生成，不含姓名或头像；成品暂存在本次作品册，刷新清空。</p><button class="primary full" id="magicCapture">📷 生成我的魔法站台明信片</button><div id="magicPreview"></div><button class="secondary full" id="magicRepeat">再玩一次</button>`}
+ ${magicStage===0?`<h3>Excuse me…</h3><p>向工作人员询问站台在哪里。先说给自己听，再选出恰当的英语！</p><button class="secondary full" id="magicListen">🔊 英式范读 · Where is the platform?</button><button class="option" data-magic-answer="1">Where is the platform?</button><button class="option" data-magic-answer="0">Where is baggage reclaim?</button>`:magicStage===1?`<h3>Follow the brick wall.</h3><p>找到了！走近真实车站启发的原创行李车。拖动视角观察箱子、围巾和 9¾ 站牌，点击「继续任务」进入拍照口语。</p><button class="primary full" id="magicWalk">🚶 走近行李车 · 第一人称视角</button>`:magicStage===2?`<h3>A photo, please!</h3><p>站在行李车旁，礼貌地请别人帮忙拍照。先开口，再选择正确短句。</p><button class="secondary full" id="magicListen">🔊 英式范读 · Could you take a photo for me?</button><button class="secondary full" id="magicSlow">🐢 慢速跟读</button><button class="option" data-magic-answer="1">Could you take a photo for me?</button><button class="option" data-magic-answer="0">Is there a direct train?</button>`:`<h3>Well done, traveller!</h3><p>生成一张原创 3D 国王十字站台明信片，留作英语学习纪念。用当前原创学习场景的站台取景生成横版纪念明信片，不含姓名或头像；成品暂存在本次作品册，刷新清空。</p><button class="primary full" id="magicCapture">📷 生成我的魔法站台明信片</button><div id="magicPreview"></div><button class="secondary full" id="magicRepeat">再玩一次</button>`}
  <p id="audioStatus" class="audio-status" role="status">正在准备内置英式音频…</p><p id="magicResult" role="status"></p><button class="secondary full" id="magicFormal">🚆 返回国王十字正式火车英语任务 · 盖章</button><small>文化支线不另计研学纪念章，26 章与结业证书条件不变。</small></section>`;
  const phrase=magicStage===0?magicAsk:magicPhoto;
  const packed=audioCatalog().packed?.[clipPath(phrase)];
@@ -1481,14 +1481,21 @@ function openMagicPlatform(restarted=false){
  if(magicStage>0||restarted){const target=body.querySelector('.magic-card + .magic-card h3');focusLearningPart(lesson,'.magic-card + .magic-card h3',true,'MISSION '+Math.min(magicStage+1,3)+' / 3 · '+target.textContent)}
 }
 function makeMagicPostcard(){
- // Capture the original scene, including its canvas signs. No pupil data or external images.
- const sc=document.querySelector('#scene'),gpu=document.querySelector('.gpu-scene');
- window.worldDebug.render();const c=document.createElement('canvas');c.width=840;c.height=1000;const g=c.getContext('2d');
- g.fillStyle='#f7efdb';g.fillRect(0,0,840,1000);g.strokeStyle='#a98a50';g.lineWidth=5;g.strokeRect(14,14,812,972);
- g.fillStyle='#25493c';g.font='bold 28px Georgia';g.fillText('EARTH ONLINE · LONDON',35,62);
- const cap=document.createElement('canvas');cap.width=sc.width;cap.height=sc.height;const cg=cap.getContext('2d');cg.fillStyle='#b7c4cc';cg.fillRect(0,0,cap.width,cap.height);if(gpu)cg.drawImage(gpu,0,0,cap.width,cap.height);cg.drawImage(sc,0,0,cap.width,cap.height);
- const scale=Math.min(770/cap.width,755/cap.height),cw=cap.width*scale,ch=cap.height*scale;g.fillStyle='#2f3f41';g.fillRect(35,87,770,755);g.drawImage(cap,420-cw/2,87+(755-ch)/2,cw,ch);
- g.fillStyle='#24493e';g.font='bold 34px Georgia';g.fillText('Platform 9¾ · King’s Cross',35,895,770);g.font='22px sans-serif';g.fillText('Could you take a photo for me?',35,935,770);g.font='15px sans-serif';g.fillText('Original 3D learning scene · Not a real photograph',35,966,770);
+ // A fixed landscape souvenir, using only the original station geometry.
+ const cap=window.captureMagicScene();
+ const c=document.createElement('canvas');c.width=1500;c.height=1000;const g=c.getContext('2d');
+ g.fillStyle='#f8f2e4';g.fillRect(0,0,1500,1000);
+ g.strokeStyle='#9b8050';g.lineWidth=3;g.strokeRect(24,24,1452,952);
+ g.fillStyle='#24483d';g.font='bold 26px Georgia';g.fillText('EARTH ONLINE',48,70);
+ g.textAlign='right';g.font='18px sans-serif';g.fillText('UNITED KINGDOM  /  LONDON',1452,70);g.textAlign='left';
+ g.drawImage(cap,48,91);g.strokeStyle='#9b8050';g.lineWidth=2;g.strokeRect(48,91,1404,710);
+ g.fillStyle='#24483d';g.font='bold 47px Georgia';g.fillText('King’s Cross · Platform 9¾',48,867,1110);
+ g.font='27px sans-serif';g.fillText('Could you take a photo for me?',48,913,1100);
+ g.fillStyle='#667165';g.font='17px sans-serif';g.fillText('Original 3D study scene · English learning keepsake',48,948,1120);
+ // An original study emblem, not a postal stamp or licensed logo.
+ g.strokeStyle='#9b8050';g.lineWidth=2;g.beginPath();g.arc(1375,885,63,0,Math.PI*2);g.stroke();
+ g.beginPath();g.arc(1375,885,55,0,Math.PI*2);g.stroke();g.fillStyle='#24483d';g.textAlign='center';
+ g.font='bold 31px Georgia';g.fillText('9¾',1375,884);g.font='13px sans-serif';g.fillText('STUDY',1375,904);g.textAlign='left';
  const img=document.createElement('img');img.src=c.toDataURL('image/png');img.alt='国王十字站台原创研学明信片';const a=document.createElement('a');a.href=img.src;a.download='Earth-Online-Kings-Cross.png';a.className='certificate-download';a.textContent='下载站台明信片 PNG';const dest=document.querySelector('#magicPreview');dest.replaceChildren(img,a);if(window.EarthCreatorAlbum)window.EarthCreatorAlbum.appendReturn(dest,window.EarthCreatorAlbum.register('magic',[img.src]),openCreatedWorks);document.querySelector('#magicResult').textContent='✓ 明信片已生成，可保存或下载。';
 }
 
