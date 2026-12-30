@@ -901,3 +901,6 @@ An original blue townhouse door, distinct from the fictional travel bookshop, wi
 
 ### V10.229 · A landscape King’s Cross keepsake
 The existing 9¾ photo task produces a consistent original 1500×1000 landscape card with a dedicated 3D composition instead of a letterboxed viewport screenshot. The live camera and buffers are restored, and the original local download, session-only album and formal stamps remain unchanged.
+
+### V10.230 · Rail station trolley and direct 9¾ route
+Original tubular luggage cart, round wheels and ribbed travel cases replace the old block stack in the formal station. The existing Magic platform marker now leads directly to the existing optional 9¾ learning activity; formal rail, vocabulary, collision, photo keepsake and certificate remain independent.
