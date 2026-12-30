@@ -821,3 +821,7 @@ Optional original bridge mechanism study inside the existing Tower Bridge lesson
 ## V10.209 · Cambridge tangible computational-thinking table
 
 The five generic blocks on the existing King’s College study desk are replaced by an original sloped timber 3×3 command board with two raised blocked tiles, a cursor token, goal flag and direction tiles matching the existing English direction exercise. A reversible near viewpoint and original college panorama share the existing science story and do not count a formal stamp. This is a learning prop, not an actual Turing machine or archive object. Historical context: [King’s College Turing Digital Archive](https://turingarchive.kings.cam.ac.uk/about-alan-turing). Same obstacles, lesson paths and assets.
+
+## V10.210 · Museum paper study spread
+
+The study journal has a fifth original fold-up spread: triangular glass roof, the central circular Reading Room, and a separate original porcelain study motif. Three touch points reuse existing British English recordings at normal and slow speeds; routes return to the existing museum or Reading Room course, preserving all 26 formal stamps. The scene is an illustrative montage, not actual exhibit placement or access guidance. [British Museum's Great Court education guide](https://www.britishmuseum.org/sites/default/files/2020-12/18%20gallery%20activity%20GC%20%28east%29%20shapes_access.pdf#page=1). No new media, student data or lessons.
