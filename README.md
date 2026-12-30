@@ -904,3 +904,7 @@ The existing 9¾ photo task produces a consistent original 1500×1000 landscape 
 
 ### V10.230 · Rail station trolley and direct 9¾ route
 Original tubular luggage cart, round wheels and ribbed travel cases replace the old block stack in the formal station. The existing Magic platform marker now leads directly to the existing optional 9¾ learning activity; formal rail, vocabulary, collision, photo keepsake and certificate remain independent.
+
+### V10.231 · Cambridge punt landing
+
+The existing simulated River Cam booking scene now has a grounded, readable, original timber-trimmed ticket sign, with guided-tour and self-hire wording. The guide stands above the deck and the pole has a natural slant toward the boat; the portrait view includes the landing sign, bridge and moored punt. This is illustrative geometry and not an actual operator sign or ticket offer. The existing learning, safety boundaries, river-view and formal completion paths are unchanged. Reference: [Visit Cambridge — Punting](https://www.visitcambridge.org/place-categories/punting/).

@@ -975,7 +975,28 @@ function timberPunt(x,z){
  }
 }
 for(const [x,z] of [[598,1],[603,-6]])timberPunt(x,z);
-person(598,3,'#476a69','#d6a878','guide');box(599,.3,3,.07,4.7,.07,'#c9aa75');plaque(608,1.45,8,4.6,.8,'#38594d','CAMBRIDGE PUNTING',.23);
+// The guide stands on the raised stern platform, not through the boat floor.
+{
+ const first=faces.length;
+ person(598,3,'#476a69','#d6a878','guide');
+ for(const f of faces.slice(first))f.v=f.v.map(([x,y,z])=>[x,y+.37,z]);
+ // An original tapered pole beside the guide; the lower end is in the water,
+ // with the upper end slanting in toward the boat rather than floating upright.
+ jointTube([599.35,.035,3.08],[598.71,4.42,2.98],.043,.035,'#c9aa75',10);
+ // The existing River Cam task is now grounded by a legible landing sign.
+ // Mount the post in the low bank curb, outside the original walking bounds.
+ const sx=606.78,sz=8;
+ box(sx,.1,sz,.22,1.8,.22,'#6d5843');
+ box(sx,.30,sz,.34,.12,.34,'#9d9177');
+ box(sx,1.30,sz,2.03,1.30,.13,'#bca378');
+ box(sx,1.38,sz+.083,1.87,1.14,.04,'#38594d');
+ frontSign(sx,2.24,sz+.12,'PUNT TICKETS',.23,'#f8eed5');
+ frontSign(sx,1.94,sz+.12,'GUIDED TOUR',.16,'#f4ddb1');
+ frontSign(sx,1.70,sz+.12,'SELF-HIRE',.16,'#f4ddb1');
+ // Small brass direction arrow, part of the sign rather than a new route.
+ box(sx-.16,1.48,sz+.12,.25,.045,.025,'#bca378');
+ face([[sx+.09,1.40,sz+.14],[sx+.30,1.505,sz+.14],[sx+.09,1.61,sz+.14]],'#bca378');
+}
 // Original illustrative landing and continuous walking bank, inspired by the
 // city's designated punt stations. This is a learning space, not a map.
 // Extend the river surface to the edge of the model and give the foreground
@@ -999,7 +1020,7 @@ box(604.48,1.29,22.03,6.10,.12,.13,'#826547');
 box(604.25,.96,17.04,5.55,.11,.13,'#826547');
 box(601.53,.96,19.55,.13,.11,5.02,'#826547');
 for(let x of [601.8,607.1])for(let z of [17.23,21.87])cyl(x,0,z,.12,.40,'#6a513a',10);
-spot('punting',608,2.7,8,'🛶','River Cam','剑桥撑篙船');spot('punt',598,2.5,1,'','punt','撑篙船',true);spot('pole',599,4.1,3,'','pole','撑篙',true);
+spot('punting',606.78,2.72,8,'🛶','River Cam','剑桥撑篙船');spot('punt',598,2.5,1,'','punt','撑篙船',true);spot('pole',598.76,4.1,3,'','pole','撑篙',true);
 // King's Cross-inspired historic iron-and-glass train shed (original study model, not a survey).
 district(700,'#b1aaa0');
 const railArc=(i,den=12)=>{let a=Math.PI*i/den;return[700-15*Math.cos(a),7.15+7.3*Math.sin(a)]};
@@ -5339,7 +5360,7 @@ if(compactLayout&&!isPortrait()&&H<360&&currentScene==='camriver'&&isAtOpeningPo
 if(camFocus&&compactLayout){
  const portrait=isPortrait();
  if(currentScene==='punting'){
-  if(p.id==='punting'&&!p.npc){x=W*(portrait?.75:.66);y=H*(portrait?.33:.49);}
+  if(p.id==='punting'&&!p.npc){x=W*.75;y=H*(portrait?.30:.49);}
   if(p.id==='punting'&&p.npc){x=W*(portrait?.25:.35);y=H*(portrait?.45:.38);}
   // In a short landscape canvas, both words previously sat under the
   // D-pad or bottom route rail. Place them in the two central clear bands.
@@ -5660,7 +5681,7 @@ function lens(){F=(isPortrait()?Math.min(H*.84,W*1.42):Math.min(H*.89,W*.90))*zo
 let qualityMode='auto',renderScale=1,renderSamples=[],frameProbe=null,slowFrames=0,frameCount=0,autoIdleSince=null;
 function cancelBenchmark(){if(!frameProbe)return false;const b=frameProbe;frameProbe=null;b.resolve(null);return true;}
 function frameMode(){return isPortrait()?'portrait':W<951&&H<510?'compact-landscape':'wide'}
-function defaultSceneZoom(id){return id==='rail'&&isPortrait()?.90:id==='hotellobby'&&isPortrait()?.80:id==='camriver'&&isPortrait()?.84:id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.78:id==='museum'&&!isPortrait()?1.24:!isPortrait()&&W<951&&H<510&&['landmarks','towerbridge'].includes(id)?.83:1}
+function defaultSceneZoom(id){return id==='rail'&&isPortrait()?.90:id==='punting'&&isPortrait()?.84:id==='hotellobby'&&isPortrait()?.80:id==='camriver'&&isPortrait()?.84:id==='windsor'&&isPortrait()?.76:id==='hiking'&&isPortrait()?.78:id==='museum'&&!isPortrait()?1.24:!isPortrait()&&W<951&&H<510&&['landmarks','towerbridge'].includes(id)?.83:1}
 function rememberOpeningPose(id,p){openingPose={id,mode:frameMode(),x:p[0],z:p[1],yaw:p[2],pitch:p[3],eye:p[4],zoom:defaultSceneZoom(id)}}
 function isAtOpeningPose(){
  const p=openingPose;if(!p||p.id!==currentScene||Math.abs(zoom-p.zoom)>.001)return false;
@@ -5813,7 +5834,7 @@ document.querySelectorAll('[data-move]').forEach(el=>{
 window.addEventListener('pointerup',e=>{endPointer(e);stopPad(e)});
 window.addEventListener('pointercancel',e=>{endPointer(e);stopPad(e)});
 const targets={hotellobby:[2800,6.55,0],nottingbook:[2700,5.8,0],camriver:[600,7.4,0],camturing:[2600,30,0],camnewton:[1207,7.1,0],poetscorner:[2500,12.7,0],poetsausten:[2490,2.65,0],poetsshakespeare:[2510,2.65,0],artchair:[2390,5.3,0],artsun:[2400,5.3,0],artmonet:[2410,5.3,0],magicplatform:[2300,8.4,0],windsor:[2200,20,0],nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1817,19.0,0],yorkalley:[1500,12,0],readingroom:[1600,8.3,0],speedys:[1700,11,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1201.2,16,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,21,0],gallery:[400,6.2,0],rail:[702,18,0],punting:[605.1,20.6,-.18],museum:[300,19.8,0],cafe:[-13,2.1,0],hotel:[13,2.0,0],transport:[100,13.8,0],airport:[1794,12.5,0],emergency:[22.5,5.2,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-23.25,20.8,0],hiking:[1900,18.5,0],directions:[200,13.5,0],help:[20,0,0]};
-const mobileViews={hotellobby:[2800,6.55,0,.13,2.15],rental:[-23.25,20.8,0,.015,2.25],emergency:[22.5,5.2,0,-.06,2.15],cafe:[-13,2.1,0,-.07,2.05],museum:[300,19.8,0,-.065,2.3],hotel:[13,2.0,0,-.075,2.05],transport:[101.5,19.5,0,-.055,2.05],directions:[198.65,14.8,0,-.055,2.1],nottingbook:[2700,5.8,0,.05,2.05],punting:[605.1,20.6,-.18,.095,2.35],camriver:[600,7.4,0,.02,1.58],camturing:[2600,30,0,.035,2.35],camnewton:[1207,10.6,0,.015,2.25],poetscorner:[2500,12.7,0,-.12,2.65],poetsausten:[2490,2.65,0,.155,2.55],poetsshakespeare:[2510,2.65,0,.155,2.55],artchair:[2390,5.3,0,.035,2.45],artsun:[2400,5.3,0,.035,2.45],artmonet:[2410,6.3,0,.035,2.45],magicplatform:[2301,12.6,0,.025,2.05],windsor:[2202.5,25,0,-.11,3.25],nottinghill:[2102.4,18.5,0,.045,2.3],yorkmarket:[2000,21.5,0,-.09,2.35],hiking:[1900,22.7,0,.17,3.65],shopping:[1300.8,8.8,0,.04,2.15],christmas:[800,20.5,0,-.02,2.45],restaurant:[500,12,0,.005,2.35],yorkalley:[1500,10,0,.065,2.05],gallery:[400,5.0,0,.012,2.15],bakerplatform:[1102,18,0,.025,2.20],speedys:[1700,11,0,-.07,2.05],rail:[703.5,21.5,0,.015,2.15],immigration:[1794,11.5,0,.04,2.05],baggage:[1809,14.8,0,.07,2.05],airporttrain:[1817,19,0,.025,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1202.5,21,0,-.07,2.20],theatre:[1402,20,0,-.10,2.15],readingroom:[1600,8.3,0,-.07,2.4]};
+const mobileViews={hotellobby:[2800,6.55,0,.13,2.15],rental:[-23.25,20.8,0,.015,2.25],emergency:[22.5,5.2,0,-.06,2.15],cafe:[-13,2.1,0,-.07,2.05],museum:[300,19.8,0,-.065,2.3],hotel:[13,2.0,0,-.075,2.05],transport:[101.5,19.5,0,-.055,2.05],directions:[198.65,14.8,0,-.055,2.1],nottingbook:[2700,5.8,0,.05,2.05],punting:[605.1,20.6,-.12,.095,2.35],camriver:[600,7.4,0,.02,1.58],camturing:[2600,30,0,.035,2.35],camnewton:[1207,10.6,0,.015,2.25],poetscorner:[2500,12.7,0,-.12,2.65],poetsausten:[2490,2.65,0,.155,2.55],poetsshakespeare:[2510,2.65,0,.155,2.55],artchair:[2390,5.3,0,.035,2.45],artsun:[2400,5.3,0,.035,2.45],artmonet:[2410,6.3,0,.035,2.45],magicplatform:[2301,12.6,0,.025,2.05],windsor:[2202.5,25,0,-.11,3.25],nottinghill:[2102.4,18.5,0,.045,2.3],yorkmarket:[2000,21.5,0,-.09,2.35],hiking:[1900,22.7,0,.17,3.65],shopping:[1300.8,8.8,0,.04,2.15],christmas:[800,20.5,0,-.02,2.45],restaurant:[500,12,0,.005,2.35],yorkalley:[1500,10,0,.065,2.05],gallery:[400,5.0,0,.012,2.15],bakerplatform:[1102,18,0,.025,2.20],speedys:[1700,11,0,-.07,2.05],rail:[703.5,21.5,0,.015,2.15],immigration:[1794,11.5,0,.04,2.05],baggage:[1809,14.8,0,.07,2.05],airporttrain:[1817,19,0,.025,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1202.5,21,0,-.07,2.20],theatre:[1402,20,0,-.10,2.15],readingroom:[1600,8.3,0,-.07,2.4]};
 function framing(id){if(id==='hotellobby'&&!isPortrait())return [2800,6.55,0,.13,2.35];let p=targets[id]||[0,18,0];if(!isPortrait()&&W<951&&H<510){if(id==='rental')return [-23.25,20.8,0,.015,2.35];if(id==='yorkalley')return [1500,8.7,0,.015,2.25];if(id==='emergency')return [22.5,5.2,0,-.04,2.35];if(id==='christmas')return [800,19,0,-.03,2.45];if(id==='gallery')return [400,6.2,0,-.015,2.15];if(id==='rail')return [702,19,0,-.04,2.35];if(id==='theatre')return [1402,19,0,-.10,2.35];if(id==='magicplatform')return [2301,12.6,0,.02,2.35];if(id==='hiking')return [1900,23,0,.12,3.65];if(id==='nottinghill')return [2100,20,0,-.08,2.3];if(id==='windsor')return [2202.5,25,0,-.12,3.25];if(id==='punting')return [605.1,20.6,-.18,.08,2.55];if(id==='cambridgecollege')return [1201.5,15,0,.02,2.35];if(id==='landmarks')return [900,20,0,-.20,2.35];if(id==='towerbridge')return [1000,21,0,-.18,2.5];}return (isPortrait()||['camriver','camturing','camnewton'].includes(id))&&mobileViews[id]?mobileViews[id]:[...p,.02,2.35]}
 function sceneTools(id){const lobbyToggle=document.querySelector('#hotelLobbyToggle'),inLobby=id==='hotellobby';lobbyToggle.hidden=id!=='hotel'&&!inLobby;lobbyToggle.textContent=inLobby?'返回外景':'进入大堂';lobbyToggle.setAttribute('aria-label',inLobby?'返回酒店外景':'进入酒店大堂');document.querySelector('#hotelLobbyLesson').hidden=!inLobby;document.querySelector('#clockObserve').hidden=id!=='landmarks'||!gpu||!window.astraBigBenQA;document.querySelector('#world').classList.toggle('york-alley-focus',id==='yorkalley');document.querySelector('#world').classList.toggle('coastal-focus',['hiking','nottinghill','nottingbook','windsor'].includes(id));document.querySelector('#world').classList.toggle('station-focus',['rail','theatre','magicplatform','bakerplatform','rental','emergency','christmas'].includes(id));document.querySelector('#world').classList.toggle('airport-focus',['immigration','baggage','airporttrain'].includes(id));document.querySelector('#world').classList.toggle('town-focus',['hotel','transport','directions','cafe','speedys','museum','readingroom'].includes(id));const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#magicReturn').hidden=id!=='magicplatform';document.querySelector('#artReturn').hidden=!['artchair','artsun','artmonet'].includes(id);document.querySelector('#bookReturn').hidden=id!=='nottingbook';document.querySelector('#camReturn').hidden=!['camriver','camturing','camnewton'].includes(id);document.querySelector('#camReturn').setAttribute('aria-label','继续剑桥科学任务');const camMove=document.querySelector('#camMove');camMove.hidden=!['camriver','camturing','yorkmarket','emergency'].includes(id);camMove.textContent=id==='emergency'?'近看求助牌':id==='yorkmarket'?'近看礼品':id==='camturing'?'近看指令桌':'向桥靠近';camMove.setAttribute('aria-label',id==='emergency'?'近看英国求助信息牌':id==='yorkmarket'?'近看约克集市手作礼品':id==='camturing'?'切换图灵指令桌近景':'靠近叹息桥');camMove.dataset.near='false';document.querySelector('#poetsReturn').hidden=!['poetscorner','poetsausten','poetsshakespeare'].includes(id);document.querySelector('#sceneTools').hidden=!started;}
 // Keep the destination rail aligned with the actual 3D place, not the open lesson.
