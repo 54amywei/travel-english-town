@@ -853,3 +853,9 @@ The existing pharmacy / help lesson adds one framed original notice at the illus
 ## V10.216 · Cambridge paper spread enrichment
 
 The existing second paper-journal spread now includes a layered original covered Gothic bridge inspired by St John's College Bridge of Sighs, paper river bend and four independent discovery points, with existing recorded British English lines at two speeds. King’s College/Turing, Bridge of Sighs/River Cam, and Trinity College/Newton link to existing optional science walks, while Punting returns to the existing formal lesson. The distinct landmarks form a study illustration, not a real geographical plan; the 26 formal stamps and five existing paper spreads are unchanged. Official context: https://www.joh.cam.ac.uk/about-us/our-history/the-bridge-of-sighs and https://www.trin.cam.ac.uk/news/john-rays-garden-reimagined/ .
+
+
+## V10.217 · York paper discovery: window, street, and crafts
+
+The existing third journal spread gains original colored tracery inspired by York Minster’s heart-shaped west-window stonework and three miniature illustrated market crafts (wooden bowl, unlit candle and card). The three independently selectable points use existing British English clips at normal and slower speeds; Minster and Market link to the same existing formal lesson, the Shambles to its existing alley lesson. The Market lesson offers the existing close-view original craft stall. Illustrative artwork, not an exact window reproduction, physical shop, actual stock, or geographic layout. No added stamps, third-party assets or audio.
+References: https://yorkminster.org/discover/stories/story/creating-one-of-the-kingdoms-greatest-churches/ and https://visityork.org/business-directory/shambles-market .
