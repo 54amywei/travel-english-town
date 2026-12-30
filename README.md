@@ -935,3 +935,8 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.238 · Notting Hill travel bookshop
 
 - Replaces flat tabletop placeholders with original angled book covers and page-block detail matching the existing London guide, poetry and street-map choices; retains prices, travel bookshop task, original collision and all stamp rules. Moves the return marker to keep the book display legible.
+
+### V10.239 · Windsor Christmas broadcast display
+
+- Original shallow radio and television reliefs and a date strip replace the generic Christmas Broadcast sign. The existing optional lesson preserves Sandringham (1957), Windsor (1982, 2021), English audio, and the 26-stamp gate.
+- Royal Household reference: https://www.royal.uk/the-christmas-broadcast ; the model is an interpretive educational display, not historic equipment or a real Windsor fixture.

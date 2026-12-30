@@ -3415,11 +3415,35 @@ plaque(2212,.75,.20,5.1,.60,'#324c42','ST GEORGE’S CHAPEL',.24);
 // Visitor-facing decorative courtyard, not a recreation of the White Drawing Room.
 for(let x of [2188.9,2191.0]){box(x,0,3.2,.6,1.72,.6,'#a59b84');cyl(x,1.72,3.2,.06,1.55,'#425747',12);box(x,3.05,3.2,.36,.4,.36,'#e6c78b');box(x,3.47,3.2,.45,.11,.45,'#404c45')}
 winterTree(2193.5,2.6,4.3);giftPair(2192,3.6);giftPair(2194.4,3.7);holidayString(2212,.39,5.6,8.7);wreath(2212,2.28,.21,.40);
-for(const [x,z,col,title,w,textSize] of [[2196.65,5.10,'#2b4944','WINDSOR CASTLE',3.18,.225],[2203.2,3.33,'#674745','CHRISTMAS BROADCAST',2.76,.155]]){
+for(const [x,z,col,title,w,textSize] of [[2196.65,5.10,'#2b4944','WINDSOR CASTLE',3.18,.225]]){
  for(const u of [-w*.36,w*.36])box(x+u,0,z,.09,.96,.09,'#68635a');
  plaque(x,.86,z,w,.42,col,title,textSize,'#f2ddab');
 }
-person(2204,5.0,'#5a625b','#d0ad83','local');
+// Interpretive broadcast display, not historic equipment or an actual Windsor facility.
+// The original optional lesson explains the distinct Sandringham and Windsor locations.
+{
+ const x=2203.2,z=3.33;
+ for(const dx of [-1.01,1.01])box(x+dx,0,z,.095,1.63,.12,'#68635a');
+ box(x,.76,z,2.78,1.23,.105,'#624938');
+ box(x+.0,.83,z+.064,2.61,.94,.025,'#e1d2b3');
+ plaque(x,1.81,z+.04,2.78,.34,'#674745','CHRISTMAS BROADCAST',.153,'#f2ddab');
+ // Shallow original reliefs keep the familiar courtyard footprint.
+ const rz=z+.125;
+ box(x-.82,1.19,rz,.83,.44,.13,'#76543b');
+ box(x-.82,1.35,rz+.078,.71,.19,.025,'#aa8656');
+ for(let j=0;j<5;j++)box(x-1.12+j*.10,1.37,rz+.098,.045,.14,.012,'#5c4633');
+ box(x-.85,1.24,rz+.079,.51,.055,.016,'#d7c69d');
+ // Televised message: unbranded retro cabinet, empty screen, two knobs.
+ box(x+.25,1.13,rz,1.05,.54,.15,'#72503a');
+ box(x+.12,1.20,rz+.085,.65,.39,.025,'#293c3e');
+ box(x+.12,1.24,rz+.102,.56,.31,.018,'#6f9391');
+ for(const y of [1.23,1.43])box(x+.68,y,rz+.097,.12,.12,.035,'#c7aa70');
+ frontSign(x-.82,1.06,z+.10,'RADIO',.106,'#4b4540');
+ frontSign(x+.25,1.06,z+.10,'TELEVISION',.106,'#4b4540');
+ // Timeline clues are dates only: the existing lesson distinguishes 1957 from Windsor.
+ frontSign(x,.91,z+.10,'1957   /   1982   /   2021',.102,'#4b4540');
+}
+person(2205.5,5.0,'#5a625b','#d0ad83','local');
 spot('windsor',2200,4.4,-5.8,'🏰','Windsor Castle','温莎城堡');
 spot('windsor',2203,2.2,3.34,'🎄','Christmas Broadcast','女王圣诞致辞');
 spot('windsor',2212,3.1,.20,'✦','St George’s Chapel','圣乔治礼拜堂');
@@ -5661,6 +5685,9 @@ if(coastalFocus&&compactLayout){
   if(p.english==='St George’s Chapel'){x=W*(portrait?.76:.72);y=H*(portrait?.42:.48);}
  }
 }
+// Keep the broadcast learning target clear and reachable while learners approach
+// its relief exhibit; do not pin it when they turn away or pass the display.
+if(currentScene==='windsor'&&p.english==='Christmas Broadcast'&&compactLayout&&isPortrait()&&!activeGuideFrame&&Math.abs(cam.yaw)<.30&&Math.abs(cam.x-2203.2)<4&&cam.z>8&&cam.z<20){x=W*.74;y=H*.30;}
 // In a close, forward inspection of the new teaching sign, keep the
 // sea vocabulary card above the physical panel rather than over its words.
 if(currentScene==='hiking'&&p.id==='channel'&&compactLayout&&isPortrait()&&!activeGuideFrame&&Math.abs(cam.yaw)<.30&&Math.abs(cam.x-1903.59)<1.9&&cam.z>13&&cam.z<18){x=W*.71;y=H*.31;}
