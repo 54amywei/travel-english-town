@@ -843,3 +843,8 @@ One original near-stall display adds a turned wooden bowl with a real concave in
 ## V10.214 · West End study-ticket seat finder
 
 Existing theatre lesson now lets learners use two original practice tickets to choose Stalls or Dress Circle, then match row and seat in a compact illustrative seating diagram. Wrong levels and seats are explained; the original English seat and interval clips play at normal or slower speed. No real ticket, booking, actual theatre seating inventory or new formal stamp. Venue terms checked against https://www.delfontmackintosh.co.uk/theatres/sondheim-theatre . Original models and assets untouched.
+
+
+## V10.215 · Help in England study notice
+
+The existing pharmacy / help lesson adds one framed original notice at the illustrated storefront, with a close-view/overview and return to existing English practice. Learners match two plain travel-safety situations to 999 (life-threatening emergency) and NHS 111 (urgent medical advice in England, not life-threatening). The existing help English recordings are available at normal and slow speed. This is a learning activity, not an actual pharmacy, diagnosis, phone call, or extra formal stamp. Official references: https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/ and https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/ .
