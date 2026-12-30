@@ -2007,7 +2007,32 @@ spot('yorkalley',1300,2.72,12.56,'','Back to the Shambles','返回约克古巷')
 for(let x of [1291,1296,1304,1309])obstacles.push([x-2.27,x+2.27,-9.84,-8.24]);
 for(let x of [1291,1296,1304,1309]){box(x,.8,-9.55,4.5,4.45,.42,'#755334');for(let y of [1.0,2.15,3.25,4.37]){box(x,y,-9.1,4.52,.12,.95,'#a37b49');for(let j=0;j<5;j++){let xx=x-1.65+j*.78;box(xx,y+.15,-8.72,.46,.48+(j%3)*.12,.34,['#594337','#4b6553','#8b4644','#c3a46d'][j%4]);box(xx,y+.46,-8.53,.23,.04,.03,'#d9b774')}}}
 box(1300,0,-2,5.0,1.22,1.8,'#714c36');box(1300,1.23,-2,5.15,.16,1.9,'#a67b52');
-for(let i=0;i<6;i++){let x=1297.9+i*.81;box(x,1.4,-1.9,.6,.12,.35,'#d1b483');box(x,1.55,-1.94,.07,.43,.07,'#5d3b2b')}
+// Original unbranded souvenir display: three angled velvet-lined trays,
+// individually shaped wooden wands, and blank sample price cards. The counter
+// and its collision footprint are unchanged. No film prop or branded design.
+function wandDisplay(x,wood,grip,felting,variant){
+ const y=1.40,z=-2.02,pt=(u,h,v)=>[x+u,y+h-v*.67,z+v];
+ // Sloping rectangular tray with thickness, rear support and shallow rim.
+ const corners=[[-.72,-.54],[.72,-.54],[.72,.54],[-.72,.54]];
+ const lo=corners.map(([u,v])=>pt(u,.40,v)),hi=corners.map(([u,v])=>pt(u,.49,v));
+ for(let i=0;i<4;i++)face([lo[i],lo[(i+1)%4],hi[(i+1)%4],hi[i]],'#755538');
+ face(hi,'#d5b78a');
+ const inside=[[-.64,-.46],[.64,-.46],[.64,.46],[-.64,.46]].map(([u,v])=>pt(u,.503,v));
+ face(inside,felting);
+ for(let i=0;i<4;i++)jointTube(hi[i],hi[(i+1)%4],.024,.024,'#b69664',6);
+ box(x,1.395,-2.40,1.18,.47,.27,'#775439');
+ // The handle and shaft rise above the felt and taper to a blunt small tip.
+ const a=pt(-.55,.58,.23),b=pt(-.20,.58,.10),c=pt(.06,.58,-.015),e=pt(.54,.58,-.23);
+ jointTube(a,b,.073,.059,grip,8);jointTube(b,c,.054,.042,wood,8);jointTube(c,e,.042,.014,wood,8);
+ const at=t=>a.map((q,i)=>lerp(q,b[i],t));
+ for(let t of [.14,.32,.50,.68])jointTube(at(t),at(t+.035),.078-.016*t,.075-.016*t,variant===1?'#cfb17a':shade(grip,.73),6);
+ // Blank ivory sample label, no real product price or claim.
+ const card=[[-.27,.38],[.27,.38],[.27,.49],[-.27,.49]].map(([u,v])=>pt(u,.526,v));
+ face(card,'#f2e5c8');
+}
+wandDisplay(1298.45,'#be9470','#765032','#465b46',0);
+wandDisplay(1300,'#af7e50','#46362c','#693e3d',1);
+wandDisplay(1301.55,'#d3b180','#7d5635','#35484b',2);
 for(let x of [1294,1306]){cyl(x,1.15,-6.5,.38,.75,'#374e55',12,.23);cyl(x,1.90,-6.5,.24,.10,'#a47e4d',12,.30)}
 for(let x of [1294,1300,1306]){box(x,4.5,-6.0,.35,.62,.36,'#d2ac66');roof(x,5.12,-6,.55,.55,.22,'#5b4435')}
 frontSign(1300,5.79,-9.6,'THE SHOP THAT MUST NOT BE NAMED',.36,'#ecce8a');
@@ -5621,7 +5646,13 @@ if(yorkFocus&&compactLayout){
  }
  if(currentScene==='shopping'){
   if(p.id==='shopping'&&!p.npc){x=W*(portrait?.24:.32);y=H*(portrait?.40:.43);}
-  if(p.id==='shopping'&&p.npc){x=W*(portrait?.76:.72);y=H*(portrait?.60:.45);}
+  if(p.id==='shopping'&&p.npc){
+   x=W*(portrait?.76:.72);y=H*(portrait?.60:.45);
+   // At the original portrait approach the low card intersects the tool row
+   // on 375x667, and hides the display on taller phones. Keep it above the
+   // counter alongside the existing lesson, without changing roaming labels.
+   if(portrait&&openingTurn<.30&&openingDistance<2&&!activeGuideFrame)y=H*.40;
+  }
   if(p.id==='fc4'){x=W*(portrait?.28:.45);y=H*(portrait?.55:.64);}
  }
  if(currentScene==='yorkmarket'){

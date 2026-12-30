@@ -923,3 +923,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 
 ### V10.235 · Museum ceramics comparison case
 - Original central display contrasts a celadon-coloured bowl, open-neck blue-and-white vase and shallow blue-and-white dish on an angled stand; not a replica of a specific item. The existing porcelain observation, right exhibit, route, collision, speech and formal stamps are unchanged.
+
+### V10.236 · York souvenir counter
+- Replace six flat-looking wand sticks with three original tapered wooden wands on inclined velvet-lined teaching trays. Existing shopping lesson, simulated prices, shopkeeper, original countertop and collision remain unchanged.
+- At the original portrait approach, move the shopkeeper marker above the counter to avoid the tool row on narrow phones. Free roaming retains existing markers.
