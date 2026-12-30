@@ -778,3 +778,8 @@ Original low-poly café façade modelled in Blender: burgundy scalloped awning, 
 ## V10.199 · Car hire reception kiosk
 
 Original dimensional reception counter with recessed workstations, blank practice documents and key tray. Preserves the car, collision grid, original course and 26 independent stamps.
+
+## V10.200 · York tavern menu and table setting
+- Original menu case on the existing tavern frontage uses the ordering vocabulary; a closer authored opening view brings the existing dining tables into focus. One table has an illustrative fish-and-chips meal and the next table an ordering menu. No copied menu, restaurant prices or dietary assurances.
+- Preserves the existing walking footprint, lesson, audio, roleplay, quizzes and 26-stamp gate.
+- Cultural reference: [Visit York, Fish & Chips](https://visityork.org/business-directory/category/eat-drink/fish-chips). Food-allergy questions should always be confirmed with staff; no dish is represented as allergen-free.
