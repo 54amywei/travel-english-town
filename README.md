@@ -952,3 +952,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.242 · Hotel luggage storage
 
 - Replaces the loose lobby suitcases with an original reception-adjacent luggage-storage alcove, rounded cases and blank tags. The existing hotel vocabulary and recorded pronunciation are directly reachable from the object; no extra formal chapter, storage booking or personal data. Actual bag storage depends on hotel availability: https://www.premierinn.com/gb/en/faq/hotel-facilities.html .
+
+### V10.243 · Newton garden observation
+
+- A safe close-view shortcut to the original Newton apple-tree learning stop, with separated existing pronunciation and gravity lesson markers. The original drop experiment and completion gate remain unchanged. The garden is an interpretive scene; Newton’s gravity observation is associated with Woolsthorpe, not Cambridge.
