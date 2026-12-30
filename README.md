@@ -940,3 +940,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 
 - Original shallow radio and television reliefs and a date strip replace the generic Christmas Broadcast sign. The existing optional lesson preserves Sandringham (1957), Windsor (1982, 2021), English audio, and the 26-stamp gate.
 - Royal Household reference: https://www.royal.uk/the-christmas-broadcast ; the model is an interpretive educational display, not historic equipment or a real Windsor fixture.
+
+### V10.240 · King’s Cross ticket counter
+
+- Gives the existing station staff dialogue a dimensional ticket counter, generic payment reader, paper practice ticket and single/return board. The central passage and official departure-board study remain, and a near portrait label preserves the original rail staff interaction. No real fares, transactions or station replica. National Rail: https://www.nationalrail.co.uk/tickets-railcards-and-offers/buying-a-ticket/ .

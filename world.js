@@ -1254,6 +1254,29 @@ for(let x of [688,712]){
  for(let d of [-1,1]){box(x+d*.96,0,6,.11,.46,.57,'#52666c');box(x+d*.96,.66,6.01,.065,.06,.55,'#a5b3b1');box(x+d*.96,.48,6.24,.06,.19,.06,'#778e90');}
  obstacles.push([x-1.33,x+1.33,5.59,6.36]);
 }
+// Original station ticket counter for the existing return-ticket dialogue.
+// No real fares, operator brand, booking flow or changes to the staff hotspot.
+{
+ const x=697.15,z=2.96;
+ box(x,0,z,2.38,.91,.66,'#3d6263');
+ box(x,.05,z+.335,2.19,.78,.045,'#527778');
+ box(x,.90,z,2.55,.12,.78,'#cfb68e');
+ box(x,.09,z+.365,2.34,.085,.07,'#314c50');
+ for(const dx of [-.93,.93])box(x+dx,.15,z+.37,.063,.65,.025,'#83a2a0');
+ plaque(x,.46,z+.394,1.76,.28,'#26484c','TICKETS',.20,'#f3e2bd');
+ // Generic blank card reader and a little paper ticket. No machine simulation.
+ box(x+.78,1.02,z-.056,.27,.115,.25,'#434c4e');
+ box(x+.78,1.142,z-.056,.21,.02,.18,'#7e9a9b');
+ box(x-.76,1.022,z+.115,.51,.027,.27,'#ede1c7');
+ for(let j=0;j<3;j++)box(x-.76,1.05,z+.045+j*.055,.32,.008,.012,'#b49867');
+ // A mounted destination board stands behind the staff desk, to one side.
+ const bx=x-.82,bz=1.32;
+ box(bx,0,bz,.115,2.41,.13,'#4c6468');
+ box(bx,2.19,bz,1.42,.53,.10,'#39585b');
+ frontSign(bx,2.56,bz+.065,'SINGLE',.145,'#f4d49f');
+ frontSign(bx,2.33,bz+.065,'RETURN',.145,'#f4d49f');
+ obstacles.push([x-1.29,x+1.29,z-.40,z+.40],[bx-.09,bx+.09,bz-.09,bz+.09]);
+}
 person(697,2,'#394e73','#a26f50','rail');
 // Keep the original interactive rail employee reachable, but prevent clipping.
 obstacles.push([696.52,697.48,1.70,2.32]);spot('rail',700,3,-8.7,'🚆','King’s Cross','火车去约克与剑桥');spot('timetable',705,4,-8.7,'','departure board','发车信息屏',true);
@@ -5613,6 +5636,9 @@ if(stationFocus&&compactLayout){
  }
  if(currentScene==='magicplatform'&&p.id==='magicplatform'){x=W*(portrait?.26:.34);y=H*(portrait?.34:.45);}
 }
+// Retain the original staff dialogue as learners approach the new ticket
+// counter, rather than hiding its label under the main station marker.
+if(currentScene==='rail'&&compactLayout&&isPortrait()&&p.npc&&p.id==='rail'&&!activeGuideFrame&&Math.abs(cam.yaw)<.30&&Math.abs(cam.x-697.15)<4.5&&cam.z>4.0&&cam.z<22){x=W*.25;y=H*.30;}
 // When the learner walks up to the station trolley, the vocabulary card
 // sits beside the cases, not across the actual handle and suitcase fronts.
 if(currentScene==='rail'&&compactLayout&&Math.abs(cam.yaw)<.30&&cam.z>-1&&cam.z<9&&Math.abs(cam.x-710)<4&&p.id==='luggage'){
