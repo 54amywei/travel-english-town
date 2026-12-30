@@ -2672,8 +2672,23 @@ box(1900,.78,8.2,23,.08,.08,'#5c6649');box(1900,.39,8.2,23,.06,.06,'#627052');
 const CHANNEL_TUFTS=faces.length;
 for(let j=0;j<160;j++){let x=1879+(j*7.37)%42,z=6.2+(j*3.57)%15;if(z>10.3&&z<13.4)continue;let h=.13+(j%5)*.029;face([[x,0,z],[x+.10,0,z+.04],[x+.06,h,z-.02]],j%2?'#718850':'#b1aa69');}
 const CHANNEL_TUFT_END=faces.length;
-box(1896,0,11,.12,2.1,.13,'#675d46');box(1896,1.54,11.1,2.25,.55,.12,'#355849');frontSign(1896,1.81,11.22,'SOUTH DOWNS WAY',.15,'#f0e5c8');
-box(1904,0,10.8,.17,1.8,.16,'#675d46');plaque(1904,1.64,10.91,2.6,.51,'#40594d','KEEP TO THE PATH',.17);
+// Original study signage: a timber fingerpost and an illustrated coast-safety panel.
+// Educational cues, not real direction arrows or a scale representation of a safe distance.
+box(1896,0,11,.16,2.13,.16,'#736445');
+box(1896,1.55,11.1,2.34,.55,.13,'#355849');
+box(1896,1.60,11.18,2.18,.45,.045,'#456c54');
+frontSign(1896,1.91,11.23,'SOUTH DOWNS',.16,'#f0e5c8');
+frontSign(1896,1.72,11.23,'FOOTPATH',.16,'#f0e5c8');
+for(const x of [1902.41,1904.77])box(x,0,10.8,.17,2.30,.17,'#736445');
+box(1903.59,1.16,10.91,3.02,1.18,.12,'#40594d');
+box(1903.59,1.23,11.00,2.88,1.04,.045,'#eee6d0');
+box(1903.59,2.01,11.04,2.82,.25,.035,'#40594d');
+frontSign(1903.59,2.13,11.08,'CLIFF SAFETY',.18,'#fff6de');
+face([[1902.41,1.43,11.081],[1902.83,1.43,11.081],[1902.62,1.86,11.081]],'#bd613a');
+face([[1902.59,1.51,11.085],[1902.65,1.51,11.085],[1902.64,1.73,11.085],[1902.60,1.73,11.085]],'#fff6de');
+frontSign(1903.77,1.78,11.08,'KEEP TO THE PATH',.145,'#304e42');
+frontSign(1903.77,1.58,11.08,'AT LEAST 5 m',.15,'#304e42');
+frontSign(1903.77,1.40,11.08,'FROM EDGE & BASE',.12,'#304e42');
 person(1902,11.5,'#3d665f','#c8a077','traveller');npc('hiking',1902,11.5,'Coast guide','地理与徒步英语');
 spot('hiking',1900,4.8,-7,'🌊','Seven Sisters','白崖与海峡');spot('chalk',1895,5.0,-8,'','chalk cliffs','白垩岩',true);spot('channel',1905,1.0,0,'','English Channel','英吉利海峡',true);spot('path',1896,2.08,11.2,'','footpath','步道',true);
 
@@ -5599,7 +5614,7 @@ if(coastalFocus&&compactLayout){
   if(p.id==='hiking'&&p.npc){x=W*(portrait?.76:.71);y=H*(portrait?.33:.50);}
   if(p.id==='chalk'){x=W*(portrait?.22:.50);y=H*(portrait?.46:.30);}
   if(p.id==='channel'){x=W*(portrait?.25:.57);y=H*(portrait?.58:.68);}
-  if(p.id==='path'){x=W*(portrait?.72:.75);y=H*(portrait?.56:.70);}
+  if(p.id==='path'){x=W*(portrait?.65:.27);y=H*(portrait?.56:.68);}
  }
  if(currentScene==='nottinghill'){
   // The composite bookshop is left of the blue entrance in the opening camera.
@@ -5617,6 +5632,9 @@ if(coastalFocus&&compactLayout){
   if(p.english==='St George’s Chapel'){x=W*(portrait?.76:.72);y=H*(portrait?.42:.48);}
  }
 }
+// In a close, forward inspection of the new teaching sign, keep the
+// sea vocabulary card above the physical panel rather than over its words.
+if(currentScene==='hiking'&&p.id==='channel'&&compactLayout&&isPortrait()&&!activeGuideFrame&&Math.abs(cam.yaw)<.30&&Math.abs(cam.x-1903.59)<1.9&&cam.z>13&&cam.z<18){x=W*.71;y=H*.31;}
 // Desktop opening: use the open wall/paving space instead of stacking five
 // projected cards over the vanishing point, physical signs and street guide.
 // Only the existing visible markers in the normal forward view are relocated.

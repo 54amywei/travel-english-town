@@ -927,3 +927,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.236 · York souvenir counter
 - Replace six flat-looking wand sticks with three original tapered wooden wands on inclined velvet-lined teaching trays. Existing shopping lesson, simulated prices, shopkeeper, original countertop and collision remain unchanged.
 - At the original portrait approach, move the shopkeeper marker above the counter to avoid the tool row on narrow phones. Free roaming retains existing markers.
+
+### V10.237 · Seven Sisters trail and safety signage
+
+- Refines the existing trail marker and coastal safety board with original timber geometry and readable English safety cues; the same lesson, paths, collision limits and stamps remain. Official reference: https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/ . Educational signs are not navigation.
