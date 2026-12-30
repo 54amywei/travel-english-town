@@ -895,3 +895,6 @@ Extend four optional listening/stress exercises to six, with original breakfast 
 
 ### V10.227 · Clear York desktop wayfinding
 Seven existing York opening markers are distributed off the central alley and physical signboards in wide, tall desktop views. The guides, destinations and folklore remain clickable, with no clipped long titles. The mobile layout, 3D geometry, audio, and formal stamps are unchanged.
+
+### V10.228 · Notting Hill street observation
+An original blue townhouse door, distinct from the fictional travel bookshop, with panelled wood, cream pilasters, brass fittings and small planters. The existing photo marker plays the recorded polite photo request. Better mobile framing and preparation of existing Notting Hill voice clips; optional citywalk/bookshop progress and formal stamps unchanged.
