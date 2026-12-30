@@ -70,3 +70,10 @@
 
 /* Five spreads retain distinct reachable 44px page controls at every width. */
 @container(max-width:420px){.eo-paper-controls{display:grid;grid-template-columns:1fr 1fr;gap:5px}.eo-paper-dots{grid-column:1/-1;grid-row:1;flex-wrap:wrap;justify-content:center;order:0}.eo-paper-nav{grid-row:2}.eo-paper-next{grid-column:2}}
+
+/* First London spread: actionable paper hinges, isolated from chapter progress. */
+.eo-paper-london-action{padding:9px 11px;margin:6px 0 0;border:1px solid #b6ad8d;background:#f8efdb;border-radius:10px;color:#395649}
+.eo-paper-london-action[hidden]{display:none!important}
+.eo-paper-london-action button{width:100%;min-height:44px;font-size:13px!important;font-weight:700;text-align:center;white-space:normal}
+.eo-paper-london-action button[aria-pressed=true]{background:#d9e7df;border-color:#598174;color:#254d40}
+.eo-paper-london-action p{font-size:12px;line-height:1.5;margin:5px 0 3px}.eo-paper-london-action small{font-size:10px;line-height:1.45}.eo-paper-london-action a{color:#346151}
