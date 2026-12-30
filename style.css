@@ -863,3 +863,5 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 #airportRouteFeedback{margin:7px 0;min-height:24px;font-size:12px;line-height:1.45;color:#405b50}.airport-route-phrase{padding:10px;background:#edf1e8;border-radius:9px;margin:8px 0}.airport-route-phrase strong,.airport-route-phrase small{display:block;margin:2px 0}.airport-route-phrase .speakrow button,.airport-route-result button,#airportRouteNext{min-height:44px}.airport-route-result{border:1px solid #9cb09b;background:#eff3e8;border-radius:9px;padding:12px}.airport-route-result button{margin-top:7px}
 
 #airportRouteNext:disabled{background:#dbe2d7!important;border-color:#c6d1c3!important;color:#596f60!important;box-shadow:none!important;cursor:not-allowed}
+
+.market-gifts{background:#fffaf0;border-color:#d5c6a4}.market-gifts #marketLook,.market-gifts .speakrow button{min-height:44px}.market-gift-phrase{margin:10px 0 7px;border-radius:9px;background:#edf0e6;padding:10px;color:#284d41}.market-gift-phrase strong,.market-gift-phrase small{display:block;line-height:1.5}.market-gift-phrase .speakrow{margin-top:6px}.market-gifts small{color:#596b5c}

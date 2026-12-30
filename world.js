@@ -2443,6 +2443,45 @@ const minsterStone='#c5bda8',minsterTrim='#e2d7bd',minsterShade='#a69a85';
 box(2000,0,-11.06,20,.22,1.25,'#9f9988');box(2000,.22,-11.28,19,.24,1.1,minsterTrim);
 for(let x of [1980,1986,2014,2020]){building(x,-13,6,6,6.6+(Math.abs(x)%4)*.55,'#92705f','#394b42','#d2c2a6','#525954');}
 for(let x of [1985,2014])tree(x,-6,.81);
+// Original craft examples for the near gift-stall observation, inspired by the
+// kinds of artisan crafts found at the market, not a specific real trader.
+function yorkGiftBowl(x,y,z){
+ const n=16,profile=[[0,.20],[.05,.24],[.14,.36],[.29,.45],[.35,.47],[.365,.43],[.32,.40],[.20,.30],[.125,.16],[.115,.035]];
+ const rings=profile.map(([h,r])=>Array.from({length:n},(_,i)=>{const a=i*Math.PI*2/n;return[x+r*Math.cos(a),y+h,z+r*Math.sin(a)]}));
+ for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++){
+  const k=(i+1)%n,col=['#a77544','#b88953','#c79a63','#a77b4d','#e2b982','#b88d5b','#a87d4b','#986d40','#936337'][j];
+  face([rings[j][i],rings[j][k],rings[j+1][k],rings[j+1][i]],shade(col,.93+.07*Math.cos(i*Math.PI*2/n)));
+ }
+ for(let i=0;i<n;i++){const k=(i+1)%n;face([rings.at(-1)[i],rings.at(-1)[k],[x,y+.115,z]],'#9a7148')}
+ // two understated turned grooves, no photo textures.
+ for(const [h,r] of [[.088,.291],[.254,.427]])for(let i=0;i<n;i++){
+  const a=i*Math.PI*2/n,b=(i+1)*Math.PI*2/n;
+  face([[x+r*Math.cos(a),y+h,z+r*Math.sin(a)],[x+r*Math.cos(b),y+h,z+r*Math.sin(b)],[x+(r+.004)*Math.cos(b),y+h+.012,z+(r+.004)*Math.sin(b)],[x+(r+.004)*Math.cos(a),y+h+.012,z+(r+.004)*Math.sin(a)]],'#875f3c');
+ }
+}
+function yorkGiftCandle(x,y,z,r,h,c){
+ cyl(x,y,z,r,h,c,12,r);cyl(x,y+h,z,r*.95,.027,'#e8ddbe',12,r*.95);
+ cyl(x,y+h+.027,z,.017,.041,'#786b50',6,.012);
+ // small unbranded warm paper label.
+ box(x,y+h*.30,z+r*.985,r*1.15,h*.38,.014,'#e2cfac');
+}
+function yorkCraftCard(x,y,z,w,h,kind){
+ // Leaning folded original paper art on a shallow wood stand; geometric skyline,
+ // foliage and print borders are original, not merchant designs.
+ const a=.24;const P=(u,v)=>[x+u,y+v,z-v*a];
+ face([P(-w/2,0),P(w/2,0),P(w/2,h),P(-w/2,h)],'#efe3c7');
+ face([P(w/2,0),P(w/2,h),[x+w/2,y,z-h*a-.10]],'#c5b895');
+ const inr=w*.38,lo=.10*h,hi=.86*h;
+ const F=(u,v)=>{let p=P(u,v);p[2]+=.012;return p};
+ face([F(-inr,lo),F(inr,lo),F(inr,hi),F(-inr,hi)],kind===0?'#96aeb0':'#b6bf97');
+ if(kind===0){
+  for(const u of [-.26,.12]){const l=u*w,r=(u+.14)*w,top=h*(u<0?.65:.75);face([F(l,h*.24),F(r,h*.24),F(r,top),F(l,top)],'#d7c9a6');face([F(l,top),F(r,top),F((l+r)/2,top+h*.12)],'#6d7866')}
+  face([F(-w*.33,h*.24),F(w*.33,h*.24),F(w*.33,h*.33),F(-w*.33,h*.33)],'#786856');
+ }else for(let k=0;k<5;k++){
+  let u=(k-2)*w*.12,v=h*(.35+k%2*.15);
+  face([F(u-w*.065,v),F(u,v+h*.22),F(u+w*.065,v),F(u,v-h*.08)],k%2?'#566b4c':'#789064');
+ }
+}
 // Open-air stalls, pitched canvas, baskets and original wayfinding board.
 for(let side of [-1,1])for(let j=0;j<3;j++){
  const x=2000+side*(5.5+j*.15),z=6.5-j*6,col=['#69423d','#3d5d51','#82704f'][j];
@@ -2458,7 +2497,23 @@ for(let side of [-1,1])for(let j=0;j<3;j++){
  // The three existing traders sell different goods, not identical balls in baskets.
  for(let k=0;k<3;k++){
   const xx=x-1.55+k*1.50;
-  if(j===0){for(let m=0;m<3;m++){const gx=xx-.30+m*.30,gz=z+.23+(m%2)*.34,hh=.23+.08*(m%2),cc=['#a5674d','#a3b19d','#d5c39a'][m];box(gx,.93,gz,.25,hh,.27,cc);box(gx,.93+hh,gz,.27,.035,.29,'#e4d7b6');box(gx,.93+hh+.036,gz,.048,.013,.30,'#7b5440');box(gx,.93+hh+.036,gz,.26,.013,.042,'#7b5440');}}
+  if(j===0&&side===1){
+   // A curated display: low open bowl, unlit candles, folded greeting cards.
+   // Keep the original locked stall footprint and tabletop top at .93.
+   if(k===0){
+    box(xx,.93,z+.39,1.13,.11,1.18,'#d5bd8b');yorkGiftBowl(xx,1.04,z+.38);
+    frontSign(xx,1.00,z+1.00,'WOODEN BOWL',.105,'#413e33');
+   }else if(k===1){
+    box(xx,.93,z+.27,1.26,.11,1.03,'#d6c6a3');
+    yorkGiftCandle(xx-.32,1.04,z+.42,.21,.44,'#b98d64');yorkGiftCandle(xx+.19,1.04,z+.47,.24,.33,'#879c8b');
+    yorkGiftCandle(xx+.34,1.04,z-.02,.19,.51,'#ded1b6');
+    frontSign(xx,1.00,z+.94,'CANDLES',.115,'#413e33');
+   }else{
+    box(xx,.93,z+.39,1.12,.12,1.16,'#b7976e');box(xx,1.05,z+.01,1.0,.11,.72,'#76583d');
+    yorkCraftCard(xx-.26,1.16,z+.40,.45,.62,0);yorkCraftCard(xx+.25,1.16,z+.39,.45,.54,1);
+    box(xx,1.05,z+.78,.98,.065,.22,'#a47e55');frontSign(xx,1.00,z+1.00,'CARDS',.115,'#413e33');
+   }
+  }else if(j===0){for(let m=0;m<3;m++){const gx=xx-.30+m*.30,gz=z+.23+(m%2)*.34,hh=.23+.08*(m%2),cc=['#a5674d','#a3b19d','#d5c39a'][m];box(gx,.93,gz,.25,hh,.27,cc);box(gx,.93+hh,gz,.27,.035,.29,'#e4d7b6');box(gx,.93+hh+.036,gz,.048,.013,.30,'#7b5440');box(gx,.93+hh+.036,gz,.26,.013,.042,'#7b5440');}}
   else if(j===1){for(let m=0;m<3;m++){const gx=xx-.32+m*.32,gz=z+.25+(m%2)*.32,cc=['#d8c7a8','#d7e0cb','#99aaa4'][m];cyl(gx,.93,gz,.13,.035,'#8e8065',8,.13);cyl(gx,.965,gz,.082,.20,cc,8,.105);cyl(gx,1.168,gz,.079,.012,'#71503b',8);box(gx+.112,1.03,gz,.066,.095,.045,cc);}}
   else{box(xx,.93,z+.36,1.05,.18,.70,'#896943');for(let m=0;m<5;m++){let gx=xx-.35+(m%3)*.34,gz=z+.20+Math.floor(m/3)*.29;ball(gx,1.20,gz,.12,['#a96244','#b6a15e','#66834f'][(k+m)%3]);box(gx,1.30,gz,.025,.065,.03,'#536840');}}
  }
@@ -4885,7 +4940,7 @@ const visible=f=>near(f)&&(!f.holidayOnly||holidayWeather());
 const floor=cpuGround.filter(visible);for(const f of floor)polygon(clip(f.v.map(view)),f.c,f.stroke);
 const guide=guidePose?guideMeshFaces.map(f=>({...f,v:f.v.map(p=>guideVertex(p,f.rowanPart).map((v,i)=>v+guideTranslation(guidePose)[i]))})):[];const sorted=[...cpuAbove.filter(visible),...guide].map(f=>{let v=f.v.map(view);return{...f,v,d:v.reduce((s,p)=>s+p[2],0)/v.length,max:Math.max(...v.map(p=>p[2]))}}).filter(f=>f.max>.22).sort((a,b)=>b.d-a.d);
 for(let f of sorted)polygon(clip(f.v),f.c,f.stroke);}
-for(let s of signs){if(s.theatreLegacy&&gpu?.theatreActive&&Math.round(cam.x/100)===14)continue;if(s.holidayOnly&&!holidayWeather())continue;if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(gpu&&window.trinityAssetQA?.lod&&s===signs[TRINITY_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
+for(let s of signs){if(isMarketGiftView()&&!(s.p[0]>2002.9&&s.p[0]<2008.1&&s.p[2]>7.32&&s.p[2]<8.05&&['LOCAL GIFTS','WOODEN BOWL','CANDLES','CARDS'].includes(s.text)))continue;if(s.theatreLegacy&&gpu?.theatreActive&&Math.round(cam.x/100)===14)continue;if(s.holidayOnly&&!holidayWeather())continue;if(astraReady()&&s===signs[ASTRA_PLAQUE_SIGN])continue;if(gpu&&window.trinityAssetQA?.lod&&s===signs[TRINITY_PLAQUE_SIGN])continue;if(currentScene==='rental'&&Math.hypot(cam.x-framing('rental')[0],cam.z-framing('rental')[1])<4&&Math.abs(cam.yaw)<.3&&s.text!=='CAR HIRE · PICK UP')continue;if(Math.abs(s.p[0]-cam.x)>54)continue;let v=view(s.p);if(v[2]<1||v[2]>52)continue;let [x,y]=project(v);let fs=clamp(F*s.size/v[2],5,25);if(guidePose){const gv=view([guidePose.x,1.57,guidePose.z]);if(gv[2]>.2){const [gx,gy]=project(gv);if(Math.abs(x-gx)<fs*s.text.length*.28+F*.37/gv[2]&&Math.abs(y-gy)<F*.4/gv[2])continue;}}ctx.font='700 '+fs+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=s.color;ctx.fillText(s.text,x,y)}
 if(started){for(let i=0;i<festiveLights.length;i++){if(festiveLights[i].holidayOnly&&!holidayWeather())continue;if(Math.abs(festiveLights[i][0]-cam.x)>48)continue;let v=view(festiveLights[i]);if(v[2]<1)continue;let [x,y]=project(v);let r=Math.max(3,Math.min(13,F*.17/v[2]));let g=ctx.createRadialGradient(x,y,0,x,y,r*2.3);g.addColorStop(0,'rgba(255,216,131,.40)');g.addColorStop(1,'rgba(255,216,131,0)');ctx.fillStyle=g;ctx.fillRect(x-r*2.3,y-r*2.3,r*4.6,r*4.6)}if(holidayWeather()&&!reducedMotion.matches&&[0,200,500,800,900,1000,1200,1400,1500,1700,2000,2200].includes(Math.round(cam.x/100)*100)){ctx.fillStyle='rgba(252,249,236,.73)';for(let i=0;i<44;i++){let speed=.016+(i%4)*.006,xx=((i*137.3+Math.sin(last*.00045+i)*24)%W+W)%W,yy=(i*71.5+last*speed)%(H-100);ctx.beginPath();ctx.arc(xx,yy,1+(i%4)*.35,0,6.283);ctx.fill()}}}
 if(started&&currentScene==='hiking'&&!reducedMotion.matches){ctx.save();for(let i=0;i<12;i++){let xx=((i*131.7+last*.032*(i%3+1))%(W+80))-40,yy=H*(.22+(i%7)*.074);ctx.strokeStyle='rgba(229,247,245,'+(.12+(i%3)*.055)+')';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+17,yy+Math.sin(last*.002+i)*3,xx+35,yy-.8);ctx.stroke()}ctx.restore()}
 renderMarkers();}
@@ -4896,6 +4951,7 @@ const memoryWords=document.querySelector('#memoryWords');
 const archiveWords=new Set(['fc1','fc2','fc3','fc4','fc6']);
 function holidayWeather(){return memoryWords.checked||currentScene==='christmas'||currentScene==='windsor'}
 memoryWords.addEventListener('change',()=>{dirty=true});
+function isMarketGiftView(){return currentScene==='yorkmarket'&&Math.hypot(cam.x-2005.5,cam.z-(isPortrait()?13.15:12.65))<.65&&Math.abs(cam.yaw)<.15&&document.querySelector('#camMove').dataset.near==='true';}
 function renderMarkers(){
 markerDirty=false;
  const bar=document.querySelector('#clockObservationBar');
@@ -4984,6 +5040,7 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
  }
  return Number(b[0].id===currentScene)-Number(a[0].id===currentScene)||(yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus?Number(a[0].npc===true)-Number(b[0].npc===true):0)
  }):rankedHotspots).forEach(([p,i])=>{let el=hotspotEls[i];
+ if(isMarketGiftView()){el.style.display='none';return;}
  if(p.id==='folklore-horseshoe'&&(currentScene!=='yorkalley'||Math.hypot(p.x-cam.x,p.z-cam.z)>6.8)){el.style.display='none';return;}
  if(currentScene==='nottingbook'&&p.english==='Portobello Road'&&p.x===2704&&Math.cos(cam.yaw)<-.35){el.style.display='none';return;}
  if(!memoryWords.checked&&archiveWords.has(p.id)){el.style.display='none';return;}
@@ -5525,7 +5582,7 @@ window.addEventListener('pointercancel',e=>{endPointer(e);stopPad(e)});
 const targets={hotellobby:[2800,6.55,0],nottingbook:[2700,5.8,0],camriver:[600,7.4,0],camturing:[2600,30,0],camnewton:[1207,7.1,0],poetscorner:[2500,12.7,0],poetsausten:[2490,7.1,0],poetsshakespeare:[2510,7.1,0],artchair:[2390,5.3,0],artsun:[2400,5.3,0],artmonet:[2410,5.3,0],magicplatform:[2300,8.4,0],windsor:[2200,20,0],nottinghill:[2100,15,0],yorkmarket:[2000,19,0],airporttrain:[1817,19.0,0],yorkalley:[1500,12,0],readingroom:[1600,8.3,0],speedys:[1700,11,0],towerbridge:[1000,17,0],bakerplatform:[1100,8,0],cambridgecollege:[1201.2,16,0],shopping:[1300,11,0],theatre:[1400,13,0],landmarks:[900,18,0],christmas:[800,21,0],gallery:[400,6.2,0],rail:[702,18,0],punting:[605.1,20.6,-.18],museum:[300,19.8,0],cafe:[-13,2.1,0],hotel:[13,2.0,0],transport:[100,13.8,0],airport:[1794,12.5,0],emergency:[22.5,5.2,0],restaurant:[500,12,0],immigration:[1794,12.5,0],baggage:[1808,12.5,0],rental:[-23.25,20.8,0],hiking:[1900,18.5,0],directions:[200,13.5,0],help:[20,0,0]};
 const mobileViews={hotellobby:[2800,6.55,0,.13,2.15],rental:[-23.25,20.8,0,.015,2.25],emergency:[22.5,5.2,0,-.06,2.15],cafe:[-13,2.1,0,-.07,2.05],museum:[300,19.8,0,-.065,2.3],hotel:[13,2.0,0,-.075,2.05],transport:[101.5,19.5,0,-.055,2.05],directions:[200,13.5,0,-.055,2.1],nottingbook:[2700,5.8,0,.05,2.05],punting:[605.1,20.6,-.18,.095,2.35],camriver:[600,7.4,0,.02,1.58],camturing:[2600,30,0,.035,2.35],camnewton:[1207,10.6,0,.015,2.25],poetscorner:[2500,12.7,0,-.12,2.65],poetsausten:[2490,7.1,0,.06,2.55],poetsshakespeare:[2510,7.1,0,.06,2.55],artchair:[2390,5.3,0,.035,2.45],artsun:[2400,5.3,0,.035,2.45],artmonet:[2410,6.3,0,.035,2.45],magicplatform:[2301,12.6,0,.025,2.05],windsor:[2202.5,25,0,-.11,3.25],nottinghill:[2099,21,0,-.10,2.3],yorkmarket:[2000,21.5,0,-.09,2.35],hiking:[1900,22.7,0,.17,3.65],shopping:[1300.8,8.8,0,.04,2.15],christmas:[800,20.5,0,-.02,2.45],restaurant:[500,12,0,.005,2.35],yorkalley:[1500,10,0,.065,2.05],gallery:[400,5.0,0,.012,2.15],bakerplatform:[1102,18,0,.025,2.20],speedys:[1700,11,0,-.07,2.05],rail:[702,20,0,-.035,2.15],immigration:[1794,11.5,0,.04,2.05],baggage:[1809,14.8,0,.07,2.05],airporttrain:[1817,19,0,.025,2.05],towerbridge:[1000,21,0,-.19,2.50],landmarks:[900,20,0,-.15,2.35],cambridgecollege:[1202.5,21,0,-.07,2.20],theatre:[1402,20,0,-.10,2.15],readingroom:[1600,8.3,0,-.07,2.4]};
 function framing(id){if(id==='hotellobby'&&!isPortrait())return [2800,6.55,0,.13,2.35];let p=targets[id]||[0,18,0];if(!isPortrait()&&W<951&&H<510){if(id==='rental')return [-23.25,20.8,0,.015,2.35];if(id==='emergency')return [22.5,5.2,0,-.04,2.35];if(id==='christmas')return [800,19,0,-.03,2.45];if(id==='gallery')return [400,6.2,0,-.015,2.15];if(id==='rail')return [702,19,0,-.04,2.35];if(id==='theatre')return [1402,19,0,-.10,2.35];if(id==='magicplatform')return [2301,12.6,0,.02,2.35];if(id==='hiking')return [1900,23,0,.12,3.65];if(id==='nottinghill')return [2100,20,0,-.08,2.3];if(id==='windsor')return [2202.5,25,0,-.12,3.25];if(id==='punting')return [605.1,20.6,-.18,.08,2.55];if(id==='cambridgecollege')return [1201.5,15,0,.02,2.35];if(id==='landmarks')return [900,20,0,-.20,2.35];if(id==='towerbridge')return [1000,21,0,-.18,2.5];}return (isPortrait()||['camriver','camturing','camnewton'].includes(id))&&mobileViews[id]?mobileViews[id]:[...p,.02,2.35]}
-function sceneTools(id){const lobbyToggle=document.querySelector('#hotelLobbyToggle'),inLobby=id==='hotellobby';lobbyToggle.hidden=id!=='hotel'&&!inLobby;lobbyToggle.textContent=inLobby?'返回外景':'进入大堂';lobbyToggle.setAttribute('aria-label',inLobby?'返回酒店外景':'进入酒店大堂');document.querySelector('#hotelLobbyLesson').hidden=!inLobby;document.querySelector('#clockObserve').hidden=id!=='landmarks'||!gpu||!window.astraBigBenQA;document.querySelector('#world').classList.toggle('coastal-focus',['hiking','nottinghill','nottingbook','windsor'].includes(id));document.querySelector('#world').classList.toggle('station-focus',['rail','theatre','magicplatform','bakerplatform','rental','emergency','christmas'].includes(id));document.querySelector('#world').classList.toggle('airport-focus',['immigration','baggage','airporttrain'].includes(id));document.querySelector('#world').classList.toggle('town-focus',['hotel','transport','directions','cafe','speedys','museum','readingroom'].includes(id));const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#magicReturn').hidden=id!=='magicplatform';document.querySelector('#artReturn').hidden=!['artchair','artsun','artmonet'].includes(id);document.querySelector('#bookReturn').hidden=id!=='nottingbook';document.querySelector('#camReturn').hidden=!['camriver','camturing','camnewton'].includes(id);const camMove=document.querySelector('#camMove');camMove.hidden=!['camriver','camturing'].includes(id);camMove.textContent=id==='camturing'?'近看指令桌':'向桥靠近';camMove.setAttribute('aria-label',id==='camturing'?'切换图灵指令桌近景':'靠近叹息桥');camMove.dataset.near='false';document.querySelector('#poetsReturn').hidden=!['poetscorner','poetsausten','poetsshakespeare'].includes(id);document.querySelector('#sceneTools').hidden=!started;}
+function sceneTools(id){const lobbyToggle=document.querySelector('#hotelLobbyToggle'),inLobby=id==='hotellobby';lobbyToggle.hidden=id!=='hotel'&&!inLobby;lobbyToggle.textContent=inLobby?'返回外景':'进入大堂';lobbyToggle.setAttribute('aria-label',inLobby?'返回酒店外景':'进入酒店大堂');document.querySelector('#hotelLobbyLesson').hidden=!inLobby;document.querySelector('#clockObserve').hidden=id!=='landmarks'||!gpu||!window.astraBigBenQA;document.querySelector('#world').classList.toggle('coastal-focus',['hiking','nottinghill','nottingbook','windsor'].includes(id));document.querySelector('#world').classList.toggle('station-focus',['rail','theatre','magicplatform','bakerplatform','rental','emergency','christmas'].includes(id));document.querySelector('#world').classList.toggle('airport-focus',['immigration','baggage','airporttrain'].includes(id));document.querySelector('#world').classList.toggle('town-focus',['hotel','transport','directions','cafe','speedys','museum','readingroom'].includes(id));const has=Boolean(window.photoInfo?.[id]);document.querySelector('#livePhoto').hidden=!has;document.querySelector('#magicReturn').hidden=id!=='magicplatform';document.querySelector('#artReturn').hidden=!['artchair','artsun','artmonet'].includes(id);document.querySelector('#bookReturn').hidden=id!=='nottingbook';document.querySelector('#camReturn').hidden=!['camriver','camturing','camnewton'].includes(id);document.querySelector('#camReturn').setAttribute('aria-label','继续剑桥科学任务');const camMove=document.querySelector('#camMove');camMove.hidden=!['camriver','camturing','yorkmarket'].includes(id);camMove.textContent=id==='yorkmarket'?'近看礼品':id==='camturing'?'近看指令桌':'向桥靠近';camMove.setAttribute('aria-label',id==='yorkmarket'?'近看约克集市手作礼品':id==='camturing'?'切换图灵指令桌近景':'靠近叹息桥');camMove.dataset.near='false';document.querySelector('#poetsReturn').hidden=!['poetscorner','poetsausten','poetsshakespeare'].includes(id);document.querySelector('#sceneTools').hidden=!started;}
 // Keep the destination rail aligned with the actual 3D place, not the open lesson.
 function sceneRailId(){return ({hotellobby:'hotel',nottingbook:'nottinghill',artsun:'artchair',artmonet:'artchair',poetsausten:'poetscorner',poetsshakespeare:'poetscorner',camturing:'camriver',camnewton:'camriver',airport:'immigration',help:'emergency'})[currentScene]||currentScene;}
 window.syncSceneRail=(reveal=false)=>{
@@ -5599,7 +5656,8 @@ document.querySelector('#clockNextFace').onclick=()=>setClockFace((clockObservat
 document.querySelector('#hotelLobbyToggle').onclick=()=>{if(currentScene==='hotel')window.goTo('hotellobby');else if(currentScene==='hotellobby')window.goTo('hotel')};
 document.querySelector('#hotelLobbyLesson').onclick=()=>{if(currentScene==='hotellobby')window.openLesson('hotel')};
 document.querySelector('#camReturn').onclick=()=>window.openLesson(currentScene);
-document.querySelector('#camMove').onclick=e=>{if(currentScene==='camturing'){const b=e.currentTarget;if(b.dataset.near==='true'){window.goTo('camturing');return;}clearManualInput();const x=2598,z=isPortrait()?12.70:12.00;if(!canWalk(x,z)){window.notify?.('请从学院外景靠近观察桌。');return;}Object.assign(cam,{x,z,y:2.90,yaw:0,pitch:isPortrait()?.35:.40});dest=null;setZoom(isPortrait()?.98:1.12);b.dataset.near='true';b.textContent='回远景';b.setAttribute('aria-label','返回国王学院远景');dirty=true;return;}if(currentScene!=='camriver')return;setZoom(1);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=600;cam.z=-3.3;cam.y=1.58;cam.yaw=0;cam.pitch=-.18;dest=null;}else dest={x:600,z:-3.3,yaw:0,pitch:-.18,eye:1.58};dirty=true;};
+window.lookAtMarketGifts=()=>{if(currentScene!=='yorkmarket')window.goTo('yorkmarket');clearManualInput();const x=2005.50,z=isPortrait()?13.15:12.65;if(!canWalk(x,z)){window.notify?.('请从集市步道观察礼品。');return false;}Object.assign(cam,{x,z,y:2.36,yaw:0,pitch:isPortrait()?.24:.25});dest=null;setZoom(isPortrait()?.88:1.02);const b=document.querySelector('#camMove');b.dataset.near='true';b.textContent='回全景';b.setAttribute('aria-label','返回约克集市全景');const r=document.querySelector('#camReturn');r.hidden=false;r.setAttribute('aria-label','继续约克集市英语任务');dirty=true;return true;};
+document.querySelector('#camMove').onclick=e=>{if(currentScene==='yorkmarket'){if(e.currentTarget.dataset.near==='true'){window.goTo('yorkmarket');return;}window.lookAtMarketGifts();return;}if(currentScene==='camturing'){const b=e.currentTarget;if(b.dataset.near==='true'){window.goTo('camturing');return;}clearManualInput();const x=2598,z=isPortrait()?12.70:12.00;if(!canWalk(x,z)){window.notify?.('请从学院外景靠近观察桌。');return;}Object.assign(cam,{x,z,y:2.90,yaw:0,pitch:isPortrait()?.35:.40});dest=null;setZoom(isPortrait()?.98:1.12);b.dataset.near='true';b.textContent='回远景';b.setAttribute('aria-label','返回国王学院远景');dirty=true;return;}if(currentScene!=='camriver')return;setZoom(1);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=600;cam.z=-3.3;cam.y=1.58;cam.yaw=0;cam.pitch=-.18;dest=null;}else dest={x:600,z:-3.3,yaw:0,pitch:-.18,eye:1.58};dirty=true;};
 document.querySelector('#poetsReturn').onclick=()=>window.openLesson(currentScene);document.querySelector('#artReturn').onclick=()=>window.openLesson(currentScene);document.querySelector('#magicReturn').onclick=()=>window.openLesson('magicplatform');
 document.querySelector('#zoomIn').onclick=()=>setZoom(zoom*1.16);document.querySelector('#zoomOut').onclick=()=>setZoom(zoom/1.16);
 document.querySelector('#recenter').onclick=()=>currentScene?window.goTo(currentScene):document.querySelector('#reset').click();

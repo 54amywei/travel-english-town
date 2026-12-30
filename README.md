@@ -834,3 +834,7 @@ The coast spread now connects to a third original paper-cut postcard, from any o
 
 The rail directory now displays example destinations beneath the three rail services; the existing course offers a compact original diagram and three traveller needs, with immediate feedback and existing normal/slow British English recordings. No live timetable or map: typical services only, always check the airport before real travel. No change to course/stamp rules. Reference: https://www.heathrow.com/transport-and-directions/by-rail-or-train and https://www.heathrow.com/customer-support/faq/travelling-to-and-from-heathrow-faqs .
 Piccadilly line stop sequence: https://tfl.gov.uk/tube/timetable/piccadilly .
+
+## V10.213 · Shambles Market craft stall
+
+One original near-stall display adds a turned wooden bowl with a real concave interior, unlit candle vessels and folded original greeting cards. Learners can approach from the current York Market lesson and return to the existing lesson/overview; normal and slow original English price question. These are illustrative artisan gifts, not actual merchant merchandise or commercial offers. No new formal stamp, collision or learner-data changes. Source: https://visityork.org/business-directory/shambles-market and https://visityork.org/business-directory/oakwood-turners and https://visityork.org/business-directory/wharfedale-candle-co .
