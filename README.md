@@ -948,3 +948,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.241 · Heathrow route directory
 
 - Refines the three existing routes into a colour-and-node teaching schematic, including Paddington on the Elizabeth line. The original route task and audio remain; the near portrait label stays accessible. No live timetable, fare or terminal directions implied. Official reference: https://www.heathrow.com/transport-and-directions/by-rail-or-train .
+
+### V10.242 · Hotel luggage storage
+
+- Replaces the loose lobby suitcases with an original reception-adjacent luggage-storage alcove, rounded cases and blank tags. The existing hotel vocabulary and recorded pronunciation are directly reachable from the object; no extra formal chapter, storage booking or personal data. Actual bag storage depends on hotel availability: https://www.premierinn.com/gb/en/faq/hotel-facilities.html .

@@ -4357,12 +4357,36 @@ function reception(emit, detail='mobile') {
  cyl(X-5.0,.06,3.13,.62,.45,wood,20,.51);cyl(X-5.0,.51,3.13,.8,.10,'#b2956e',24);
  B(-5.14,.615,3.1,.34,.06,.42,'#9a5745',-.17);B(-4.70,.615,3.25,.21,.04,.16,'#ddcba6');
  O(-5.80,-4.20,2.33,3.93);
- // Two ordinary suitcases sit out of the main circulation path.
- for(const [x,z,w,h,c] of [[4.80,1.5,.68,.89,'#7a5750'],[5.75,1.40,.59,.74,'#526d69']]){
-   B(x,.11,z,w,h,.43,c);B(x,.12,z+.23,w*.80,h*.81,.04,shade(c,1.18));
-   for(let dx of [-w*.3,w*.3]){B(x+dx,.03,z,.10,.11,.15,dark);B(x+dx,.19,z+.26,.035,h*.72,.026,shade(c,.7));}
-   B(x-.17,h+.11,z,.06,.28,.06,dark);B(x+.17,h+.11,z,.06,.28,.06,dark);B(x,h+.36,z,.40,.06,.08,dark);
-   O(x-w*.5,x+w*.5,z-.24,z+.24);
+ // Original luggage-storage teaching alcove next to reception, not an
+ // actual hotel policy or a place to leave bags unattended. Reuses the
+ // existing luggage storage vocabulary/audio, without an extra lesson.
+ {
+   const x=-4.25,z=-5.32;
+   B(x,.35,z,1.92,.11,.72,wood);
+   for(const dx of [-.86,.86])for(const dz of [-.26,.26])B(x+dx,.04,z+dz,.10,.32,.10,trim);
+   for(const dx of [-.86,.86]){
+     B(x+dx,.20,z-.30,.08,1.77,.09,trim);
+     B(x+dx,.20,z+.28,.08,.11,.09,trim);
+   }
+   B(x,1.46,z-.30,1.90,.13,.10,wood);
+   B(x,1.61,z-.278,1.91,.41,.09,'#324f48');
+   S(x,1.86,z-.215,'LUGGAGE STORAGE',.117,'#f7e3b6');
+   S(x,1.68,z-.215,'ASK RECEPTION',.095,'#f0dfba');
+   // Two rounded original cases, front seam, wheels, handles, blank claim tags.
+   for(const [dx,w,h,c] of [[-.49,.71,.89,'#7a5750'],[.43,.60,.74,'#526d69']]){
+    const a=x+dx,y=.47,depth=.45,r=.07;
+    const profile=[[-w/2+r,0],[w/2-r,0],[w/2,r],[w/2,h-r],[w/2-r,h],[-w/2+r,h],[-w/2,h-r],[-w/2,r]];
+    const front=profile.map(([u,v])=>[X+a+u,y+v,z+depth/2]),back=profile.map(([u,v])=>[X+a+u,y+v,z-depth/2]);
+    face(front,c);face([...back].reverse(),shade(c,.78));
+    for(let i=0;i<8;i++){let j=(i+1)%8;face([front[i],front[j],back[j],back[i]],shade(c,i===4?1.13:.88));}
+    for(let i=-1;i<=1;i++)B(a+i*w*.23,y+.10,z+.236,.026,h-.23,.021,shade(c,1.16));
+    for(let u of [-w*.30,w*.30])B(a+u,y-.07,z,.095,.10,.15,dark);
+    for(let u of [-.15,.15])B(a+u,y+h,z,.045,.18,.05,dark);
+    B(a,y+h+.16,z,.35,.065,.08,dark);
+    B(a+w*.26,y+h-.18,z+.242,.10,.14,.023,'#dfc79b');
+   }
+   O(x-.98,x+.98,z-.36,z+.36);
+   spot('hotel-luggage',X+x,1.94,z+.16,'','luggage storage','行李寄存',true);
  }
  // Two warm sconce fixtures plus a shaded central pendant, built geometry only.
  for(let x of [-3.65,3.65]){
@@ -5526,6 +5550,15 @@ if(compactLayout&&currentScene==='directions'&&Math.abs(cam.yaw)<.30&&cam.z>5.0&
  const portrait=isPortrait(),near=cam.z<10;
  if(p.id==='statue'){x=W*(portrait?.23:.28);y=H*(portrait?.35:.62);}
  if(p.id==='directions'&&!p.npc){if(near){x=W*(portrait?.77:.70);y=H*(portrait?.37:.50);}else if(portrait){x=W*.64;y=H*.60;}}
+}
+// Show the existing hotel vocabulary at its physical luggage alcove;
+// keep it clear of the receptionist and desk while viewing the room.
+if(p.id==='hotel-luggage'){
+ if(currentScene!=='hotellobby'){el.style.display='none';return;}
+ if(compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.32){
+   if(openingDistance<2){x=W*(isPortrait()?.23:.225);y=H*(isPortrait()?.27:.38);}
+   else if(isPortrait()&&Math.abs(cam.x-2795.75)<2.1&&cam.z>-4.0&&cam.z<4.8){x=W*.74;y=H*.30;}
+ }
 }
 // In the short hotel lobby opening, keep the receptionist clear of the tool row.
 if(currentScene==='hotellobby'&&compactLayout&&!isPortrait()&&H<360&&!activeGuideFrame&&openingTurn<.30&&openingDistance<2&&p.npc&&p.id==='hotel'){
