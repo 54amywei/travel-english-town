@@ -813,3 +813,7 @@ The existing paper study journal gains an original fourth spread of the Sussex c
 ## V10.207 · Rosetta Stone observation
 
 The existing museum lab now offers two selectable objects without adding a formal stamp. An original schematic of the stone highlights three inscription zones, lets the learner observe each and unlocks a short English inference about the same decree. Abstract marks are not transcription or a scan. Reference: [British Museum family exploration guide, p. 9](https://www.britishmuseum.org/sites/default/files/2024-06/Museum_explorers_Ancient_Egypt.pdf#page=9). Original porcelain viewing and role-play remain intact. No new assets, data, or audio.
+
+## V10.208 · Tower Bridge bascule exploration
+
+Optional original bridge mechanism study inside the existing Tower Bridge lesson. Two hinged bascules lift, a boat passes, and the deck closes, with explanatory bilingual states and the original British MP3 for asking to cross. The upper walkway stays still, reset and reduced motion work, and the associated role-play/course retains its existing stamp. Illustrative, not a navigation or bridge-control interface. Reference: [Tower Bridge official bridge mechanism](https://www.towerbridge.org.uk/stories/how-does-tower-bridge-work). No assets, accounts or new lessons.

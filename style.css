@@ -820,3 +820,37 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 .baggage-lab{background:#fffaf0;border:1px solid #c9bb93;border-radius:12px;margin:9px 0;padding:10px;color:#234b42}.baggage-lab summary{display:list-item;min-height:44px;cursor:pointer;padding:4px 2px;line-height:1.45}.baggage-lab summary small{display:block;font-size:11px;color:#626f60;padding-left:17px}.baggage-lab-body{padding:7px 1px}.bag-step{font-size:11px;color:#826238;letter-spacing:.06em}.bag-arrivals{background:#263e50;color:#e9f2e8;padding:12px;border-radius:8px;font-family:system-ui}.bag-arrivals>b,.bag-arrivals>small{display:block;letter-spacing:.04em}.bag-arrivals>small{font-size:10px;color:#f8df9d;margin:5px 0}.bag-arrivals>div{display:flex;justify-content:space-between;border-top:1px solid #6f8290;padding:6px 4px;font-variant-numeric:tabular-nums}.bag-claim{border:1px dashed #ac9974;display:grid;gap:3px;background:#eee4cd;padding:10px;border-radius:5px}.bag-claim b{font:700 24px ui-monospace,monospace}.bag-claim span{font-size:11px}.bag-desk{display:flex;align-items:center;gap:10px;background:#264c57;color:#fff4d8;border-radius:6px;padding:10px}.bag-desk>span{background:#f2e8c4;color:#264c57;border-radius:50%;width:38px;min-width:38px;height:38px;display:grid;place-items:center;font:700 26px Georgia,serif}.bag-desk small{display:block;font-size:11px}.bag-options{display:grid;gap:5px;margin-top:10px}.bag-choice{display:flex;align-items:center;gap:8px;text-align:left;min-height:48px;white-space:normal;width:100%}.bag-choice span{overflow-wrap:anywhere;min-width:0}.bag-choice svg{flex-shrink:0}.bag-choice.bag-correct{background:#d6e7d7;border-color:#446d50;color:#234b42}.bag-choice.bag-wrong{background:#f6dfd2;border-color:#b87856;color:#733d2d}.bag-listen{display:flex;flex-wrap:wrap;gap:6px}.bag-listen button{flex:1;min-height:44px}.bag-phrase{font-weight:700;color:#234b42}.bag-lab-complete{padding:6px 0}.bag-lab-complete button,#bagNext{min-height:44px}
 
 .tube-tap-practice .tube-tap-demo{display:flex;align-items:center;gap:12px;margin:10px 0;background:#e4e7df;border:1px solid #b6c3bc;border-radius:8px;padding:11px;color:#234b42}.tube-reader{display:grid;place-items:center;width:69px;height:69px;min-width:69px;background:#536e76;border:5px solid #b4c5c2;border-radius:14px;box-shadow:inset 0 -4px 0 #344d55}.tube-reader i{display:block;border-radius:50%;width:39px;height:39px;border:4px solid #314953;background:#edca48;box-shadow:inset 0 0 0 6px #f4dc78}.tube-tap-demo p{font-size:12px;margin:4px 0}.tube-tap-practice button{min-height:44px}
+
+/* Tower Bridge engineering exploration: self-contained optional learning diagram. */
+.eo-bascule-lab{border:1px solid #c8d3c7;border-radius:13px;background:#f6f5ea;margin:9px 0;color:#23473e;overflow:hidden}
+.eo-bascule-lab summary{display:flex;gap:9px;align-items:center;min-height:54px;padding:10px 12px;cursor:pointer;list-style:none}
+.eo-bascule-lab summary::-webkit-details-marker{display:none}
+.eo-bascule-lab summary::after{content:'＋';margin-left:auto;font-size:19px;color:#4d7665}
+.eo-bascule-lab[open] summary::after{content:'−'}
+.eo-bascule-lab summary b{font:700 15px/1.35 system-ui,sans-serif;display:block}
+.eo-bascule-lab summary small{display:block;font:12px/1.4 system-ui,sans-serif;color:#59756b;margin-top:3px}
+.eo-bascule-icon{font:700 20px/38px Georgia;color:#efe5c5;background:#37675d;width:38px;min-width:38px;text-align:center;border-radius:10px}
+.eo-bascule-body{padding:0 11px 12px}
+.eo-bascule-kicker{letter-spacing:.1em;font:700 10px/1.5 system-ui;color:#936f40}
+.eo-bascule-body h3,.eo-bascule-body h4{font:700 17px/1.3 Georgia,serif;margin:5px 0;color:#23473e}
+.eo-bascule-body p{font:13px/1.5 system-ui,sans-serif;color:#45635a;margin:5px 0 9px}
+.eo-bascule-stage{margin:0;border:1px solid #a6b5a6;border-radius:12px;background:#e9ddc4;overflow:hidden}
+.eo-bascule-stage svg{display:block;width:100%;max-height:300px;height:auto}
+.eo-bascule-stage figcaption{font:11px/1.5 system-ui,sans-serif;text-align:center;padding:6px 4px;color:#4c6b61}
+.eo-bascule-stage [data-pivot]{transform-origin:0 0;transition:transform .7s cubic-bezier(.2,.72,.2,1)}
+.eo-bascule-stage [data-boat]{transform-origin:0 0;transition:transform .8s ease}
+.eo-bascule-status{margin-top:8px;background:#ede8d9;border:1px solid #d9ceb2;padding:9px 11px;border-radius:10px;min-height:90px}
+.eo-bascule-status small{display:block;font:700 10px/1.4 system-ui;letter-spacing:.11em;color:#8b6f48}
+.eo-bascule-status strong{display:block;font:700 16px/1.45 Georgia,serif;color:#244b42;margin:4px 0}
+.eo-bascule-status p{margin:2px 0}
+.eo-bascule-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}
+.eo-bascule-actions button{min-height:44px;font:650 12px/1.4 system-ui,sans-serif;white-space:normal;border:1px solid #37675d;color:white;background:#37675d;border-radius:8px;padding:7px 4px}
+.eo-bascule-actions button:disabled{background:#eeeede;color:#5b7063;border-color:#c6cfc1;opacity:1}
+.eo-bascule-actions button.is-complete::after{content:' ✓';color:#30634f}
+.eo-bascule-reading{border-top:1px solid #c8d3c7;padding:10px 0 4px;margin-top:10px}
+.eo-bascule-reading .speakrow{margin:7px 0 10px}
+.eo-bascule-body [data-bridge-reset]{min-height:44px;margin-top:5px}
+.eo-bascule-lab [hidden]{display:none!important}
+.eo-bascule-note{font-size:11px!important;margin:9px 0 0!important}
+@media (prefers-reduced-motion:reduce){.eo-bascule-stage [data-pivot],.eo-bascule-stage [data-boat]{transition:none}}
+@media (max-height:450px) and (min-width:600px){.eo-bascule-stage svg{max-height:220px}}
