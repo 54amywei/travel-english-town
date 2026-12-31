@@ -4434,6 +4434,8 @@ function reception(emit, detail='mobile') {
    O(x-.98,x+.98,z-.36,z+.36);
    spot('hotel-luggage',X+x,1.94,z+.16,'','luggage storage','行李寄存',true);
  }
+ // Original breakfast notice: discover the existing three-part hotel day.
+ spot('hotel-breakfast',X-4.95,2.84,-7.18,'','Breakfast','早餐牌',true);
  // Two warm sconce fixtures plus a shaded central pendant, built geometry only.
  for(let x of [-3.65,3.65]){
    B(x,2.88,-7.34,.19,.43,.10,gold);
@@ -4460,7 +4462,7 @@ function reception(emit, detail='mobile') {
  }
 }
 
-const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.id==='folklore-horseshoe'?'<span>🔎 Look closer</span>':p.id==='hotel-lift'?'<span>Lift</span> ↗':p.id==='help-notice'?'<span>Help notice</span> ↗':p.id==='rail-directory'?'<span>Route board</span> ↗':p.id.startsWith('gift-')?'<span>'+({ 'gift-bowl':'Bowl','gift-candle':'Candle','gift-card':'Card'}[p.id]||p.english)+'</span> ↗':p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);if(p.id==='hotel-lift'||p.id==='help-notice'||p.id==='rail-directory'||p.id.startsWith('gift-'))el.style.minHeight='44px';el.onclick=()=>{if(!started)begin();if(p.id==='hotel-lift'){if(currentScene==='hotellobby')window.openHotelLift?.();return;}if(p.id==='help-notice'){if(currentScene==='emergency'&&window.lookAtHelpBoard?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id==='rail-directory'){if(currentScene==='airporttrain'&&window.lookAtAirportDirectory?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id.startsWith('gift-')){if(currentScene==='yorkmarket'&&isMarketGiftView())window.openMarketGift?.(p.id);return;}if(p.isWord)window.openWord(p);else {// Opening the gravity activity from its own garden should preserve the observation camera.
+const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.id==='folklore-horseshoe'?'<span>🔎 Look closer</span>':p.id==='hotel-lift'?'<span>Lift</span> ↗':p.id==='hotel-breakfast'?'<span>Breakfast</span> ↗':p.id==='help-notice'?'<span>Help notice</span> ↗':p.id==='rail-directory'?'<span>Route board</span> ↗':p.id.startsWith('gift-')?'<span>'+({ 'gift-bowl':'Bowl','gift-candle':'Candle','gift-card':'Card'}[p.id]||p.english)+'</span> ↗':p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);if(p.id==='hotel-lift'||p.id==='hotel-breakfast'||p.id==='help-notice'||p.id==='rail-directory'||p.id.startsWith('gift-'))el.style.minHeight='44px';el.onclick=()=>{if(!started)begin();if(p.id==='hotel-lift'){if(currentScene==='hotellobby')window.openHotelLift?.();return;}if(p.id==='hotel-breakfast'){if(currentScene==='hotellobby')window.openHotelBreakfast?.();return;}if(p.id==='help-notice'){if(currentScene==='emergency'&&window.lookAtHelpBoard?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id==='rail-directory'){if(currentScene==='airporttrain'&&window.lookAtAirportDirectory?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id.startsWith('gift-')){if(currentScene==='yorkmarket'&&isMarketGiftView())window.openMarketGift?.(p.id);return;}if(p.isWord)window.openWord(p);else {// Opening the gravity activity from its own garden should preserve the observation camera.
 if(!p.npc&&!(currentScene==='camnewton'&&p.id==='camnewton'))window.goTo(p.id);window.openLesson(p.id);if(p.npc)window.enterNPC?.(p)}};lab.append(el);return el});
 
 // ROWAN: original field-guide fox, reusable independent 3D mesh.
@@ -5614,6 +5616,13 @@ if(p.id==='hotel-lift'){
  if(currentScene!=='hotellobby'){el.style.display='none';return;}
  if(compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.30&&openingDistance<2){x=W*(isPortrait()?.76:.68);y=H*(isPortrait()?.27:H<360?.66:.38);}
 }
+// The breakfast notice belongs only to the original hotel lobby, near the left wall.
+if(p.id==='hotel-breakfast'){
+ if(currentScene!=='hotellobby'){el.style.display='none';return;}
+ if(!activeGuideFrame&&Math.abs(cam.yaw)<.30&&openingDistance<2){
+  x=W*(isPortrait()?.23:.22);y=H*(isPortrait()?.48:H<360?.63:.52);
+ }
+}
 // In the short hotel lobby opening, keep the receptionist clear of the tool row.
 if(currentScene==='hotellobby'&&compactLayout&&!isPortrait()&&H<360&&!activeGuideFrame&&openingTurn<.30&&openingDistance<2&&p.npc&&p.id==='hotel'){
  x=W*.39;y=H*.43;
@@ -5906,7 +5915,7 @@ if(pictureFocus&&compactLayout){
    if(p.id==='tower-bridge'){x=W*(isPortrait()?.5:.32);y=H*(isPortrait()?.34:.40);}
  }
 }
-let airportSize=p.id==='hotel-lift'?[48,24]:null;
+let airportSize=p.id==='hotel-lift'?[48,24]:p.id==='hotel-breakfast'?[64,24]:null;
 // Keep the existing painting vocabulary accessible on the opening and near
 // manual viewpoints in a short landscape gallery. Only place the real anchor
 // while it projects into view, and never overlap controls or mandatory lessons.
@@ -6102,6 +6111,11 @@ if(marketPick&&isMarketGiftView()){
 if(currentScene==='airporttrain'&&p.id==='rail-directory'&&compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.3&&openingDistance<5){
  const hw=68,hh=24,ax=W*(isPortrait()?.5:.50),ay=H*(isPortrait()?.56:.56),fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<145&&Math.abs(q[1]-yy)<55);
  const xs=[ax,W*.25,W*.38,W*.63,W*.75],ys=[ay,H*.3,H*.4,H*.48,H*.63,H*.71];for(const r of blocked){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}let best=null,cost=Infinity;for(const xx of xs)for(const yy of ys){if(!fits(xx,yy))continue;let d=(xx-ax)**2+(yy-ay)**2;if(d<cost){cost=d;best=[xx,yy]}}if(best){[x,y]=best;airportSize=[hw,hh];}
+}
+if(p.id==='hotel-breakfast'&&currentScene==='hotellobby'&&compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.3&&openingDistance<2){
+ const hw=64,hh=24,ax=x,ay=y;
+ const fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<125&&Math.abs(q[1]-yy)<55);
+ if(!fits(x,y)){let best=null,cost=Infinity;for(const xx of [ax,W*.20,W*.24,W*.33,W*.45])for(const yy of [ay,H*.38,H*.48,H*.55,H*.61,H*.68,H*.72]){if(!fits(xx,yy))continue;const dd=(xx-ax)**2+(yy-ay)**2;if(dd<cost){cost=dd;best=[xx,yy]}}if(best)[x,y]=best;}
 }
 if(p.id==='hotel-lift'&&currentScene==='hotellobby'&&compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.3&&openingDistance<2){
  const hw=48,hh=24,ax=x,ay=y;

@@ -1410,16 +1410,24 @@ const hotelBreakfastSteps=[
  {title:'Breakfast table · 点一杯茶',prompt:'You are at breakfast and would like tea. What do you say?',phrase:'Could I have a cup of tea, please?',zh:'请给我一杯茶好吗？',choices:['Could I have the bill, please?','I have a booking.','Could I have a cup of tea, please?'],correct:2,note:'Enjoy your breakfast! 结束餐饮后，你还可以回前台询问退房时间。'}
 ];
 function hotelBreakfastCard(id){return id==='hotel'?'<section class="breakfast-card"><div class="memory-label">HOTEL DAY · 三段情境任务</div><h3>从入住到早餐</h3><p>这是虚构酒店的日常小挑战，不需要真实房号、护照或姓名。先尝试，再听已有的英式范句。</p><div class="hotel-board" aria-label="模拟酒店早餐信息"><span>BREAKFAST</span><b>07:00 – 10:00</b><small>GROUND FLOOR · 教学示例</small><span>INCLUDED · 已含早餐</span></div><button id="breakfastStart" class="primary full">开始酒店日常练习</button><div id="breakfastTask"></div></section>':''}
+// The existing wall notice opens the original hotel day practice without adding a chapter.
+window.openHotelBreakfast=()=>{
+ openLesson('hotel');const start=body.querySelector('#breakfastStart');if(!start)return;
+ start.click();
+ // Synchronously align the first question so its heading is not buried in the lesson.
+ const title=body.querySelector('#breakfastTask .breakfast-step h3'),head=lesson.querySelector('.sheethead');
+ if(title&&head)lesson.scrollTop+=title.getBoundingClientRect().top-Math.max(lesson.getBoundingClientRect().top,head.getBoundingClientRect().bottom)-8;
+};
 function bindBreakfast(){
  const start=body.querySelector('#breakfastStart'),task=body.querySelector('#breakfastTask');if(!start||!task)return;
  let idx=0,done=0;
  function render(){
   const step=hotelBreakfastSteps[idx];
-  if(!step){task.innerHTML='<div class="breakfast-done" role="status">✓ Hotel day · '+done+'/3 完成！这是一项可选训练，不增加正式研学纪念章。<br>继续原酒店入住任务即可盖章。</div><button class="secondary full" id="breakfastAgain">再练一次</button>';task.querySelector('#breakfastAgain').onclick=()=>{idx=0;done=0;stopAudio();render()};focusLearningPart(lesson,'#breakfastTask .breakfast-done');return;}
-  task.innerHTML=`<div class="breakfast-step"><small>STEP ${idx+1}/3</small><h3>${step.title}</h3><p>${step.prompt}</p><button id="breakfastListen" class="secondary full" disabled>🔊 听英式范句</button><p id="breakfastAudio" class="audio-status" role="status">正在准备音频…</p><button id="breakfastRetry" class="secondary full" hidden>重新准备音频</button>${step.choices.map((a,i)=>`<button class="option" data-breakfast-choice="${i}">${a}</button>`).join('')}<p id="breakfastFeedback" role="status"></p><div id="breakfastResult" hidden><p><b>${step.phrase}</b><br>${step.zh}</p><p>${step.note}</p><button class="primary full" id="breakfastNext">${idx===2?'完成酒店日常':'下一段'}</button></div></div>`;
-  const btn=task.querySelector('#breakfastListen'),status=task.querySelector('#breakfastAudio'),retry=task.querySelector('#breakfastRetry'),result=task.querySelector('#breakfastResult');let passed=false;
-  async function ready(){retry.hidden=true;status.textContent='正在准备音频…';try{const f=clipPath(step.phrase);if(!f)throw Error('clip');if(!window.earthAudioData?.[f]){const p=audioCatalog().packed?.[f];if(!p)throw Error('pack');await loadAudioPack(p);}if(!window.earthAudioData?.[f])throw Error('asset');if(!btn.isConnected)return;btn.disabled=false;status.textContent='内置英式音频已就绪 · 点击播放'}catch{if(btn.isConnected){status.textContent='音频加载失败，可以先阅读练习或重试。';retry.hidden=false}}}
-  ready();retry.onclick=ready;btn.onclick=()=>listen(step.phrase,.92);
+  if(!step){task.innerHTML='<div class="breakfast-done" role="status">✓ Hotel day · '+done+'/3 完成！这是一项可选训练，不增加正式研学纪念章。<br>继续原酒店入住任务即可盖章。</div><button class="primary full" id="breakfastRole">继续原酒店入住对话 →</button><button class="secondary full" id="breakfastAgain">再练一次</button>';task.querySelector('#breakfastRole').onclick=()=>{stopAudio();startRolePlay()};task.querySelector('#breakfastAgain').onclick=()=>{idx=0;done=0;stopAudio();render()};focusLearningPart(lesson,'#breakfastTask .breakfast-done');return;}
+  task.innerHTML=`<div class="breakfast-step"><small>STEP ${idx+1}/3</small><h3>${step.title}</h3><p>${step.prompt}</p><div class="speakrow"><button id="breakfastListen" class="secondary" disabled>🔊 听英式范句</button><button id="breakfastSlow" class="secondary" disabled>慢速跟读</button></div><p id="breakfastAudio" class="audio-status" role="status">正在准备音频…</p><button id="breakfastRetry" class="secondary full" hidden>重新准备音频</button>${step.choices.map((a,i)=>`<button class="option" data-breakfast-choice="${i}">${a}</button>`).join('')}<p id="breakfastFeedback" role="status"></p><div id="breakfastResult" hidden><p><b>${step.phrase}</b><br>${step.zh}</p><p>${step.note}</p><button class="primary full" id="breakfastNext">${idx===2?'完成酒店日常':'下一段'}</button></div></div>`;
+  const btn=task.querySelector('#breakfastListen'),slow=task.querySelector('#breakfastSlow'),status=task.querySelector('#breakfastAudio'),retry=task.querySelector('#breakfastRetry'),result=task.querySelector('#breakfastResult');let passed=false;
+  async function ready(){retry.hidden=true;status.textContent='正在准备音频…';try{const f=clipPath(step.phrase);if(!f)throw Error('clip');if(!window.earthAudioData?.[f]){const p=audioCatalog().packed?.[f];if(!p)throw Error('pack');await loadAudioPack(p);}if(!window.earthAudioData?.[f])throw Error('asset');if(!btn.isConnected||lesson.hidden)return;btn.disabled=false;slow.disabled=false;status.textContent='内置英式音频已就绪 · 点击播放'}catch{if(btn.isConnected){status.textContent='音频加载失败，可以先阅读练习或重试。';retry.hidden=false}}}
+  ready();retry.onclick=ready;btn.onclick=()=>listen(step.phrase,.92);slow.onclick=()=>listen(step.phrase,.67);
   task.querySelectorAll('[data-breakfast-choice]').forEach(b=>b.onclick=()=>{
    if(passed)return;
    if(+b.dataset.breakfastChoice!==step.correct){task.querySelector('#breakfastFeedback').textContent='Try again. 看看情境提示，再选择。';return}

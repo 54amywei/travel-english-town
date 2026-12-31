@@ -1046,3 +1046,6 @@ The existing statue vocabulary card now includes two spatial listening clues. Ta
 
 ### V10.267 · Read the original Baker Street exit sign
 The original Way out hotspot now lets learners read the right-pointing sign, select left/right, hear the existing station-staff recording at two speeds, and enter the original station role-play. The illustrative sign is not real-world navigation; no additional stamp, assets, or personal information. Reference: [TfL London Underground signs manual](https://foi.tfl.gov.uk/FOI-0092-2526/lu-signs-manual.pdf).
+
+### V10.268 · Hotel breakfast notice to the original hotel day
+The existing lobby breakfast notice opens the original three-part practice in place. Learners ask about inclusion, breakfast time, and tea; each uses the existing British recording at two rates, and the original hotel dialogue remains the only stamp pathway. All information refers to the fictional study example; actual hotel breakfast times vary (see https://www.premierinn.com/gb/en/hotels/england/north-yorkshire/pickering/pickering.html).
