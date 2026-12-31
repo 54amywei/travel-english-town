@@ -964,3 +964,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.245 · Speedy’s café menu to ordering
 
 - Connects the existing sandwich-menu pronunciation card to the original two-order exercise, including choosing the filling and eat-in or takeaway. The old 3D model, role-play, quiz, recorded clips and stamp gate remain unchanged. No new order, purchase, photo or personal data. Teaching reference: https://learnenglish.britishcouncil.org/free-resources/listening/a1/ordering-cafe .
+
+### V10.246 · Art relief closer looking
+
+- The existing Art Walk observation button now places the viewer at an oblique close view of each original chair, sunflower and pond relief. The chair gains an authored woven seat detail; the observation prompts emphasise colour and depth. The original quiz, recorded audio, studio and 26-stamp gate are preserved. No external image or recording added. Teaching reference: https://www.nationalgallery.org.uk/learning/teachers-and-schools/teaching-english-and-drama/how-to-read-a-painting .

@@ -3671,7 +3671,12 @@ for(let i=0;i<3;i++)artPlane(2388,1.89+i*.40,2392,1.92+i*.40,-5.73,'#d59b77');
 const cch=2390,cz=-5.37,och='#d6ad49';
 for(let dx of [-.74,.74])for(let dz of [-.34,.34])jointTube([cch+dx,1.98,cz+dz],[cch+dx*.85,3.02,cz+dz],.10,.13,och,12);
 box(cch,2.95,cz,1.77,.18,.92,'#c1973a');
+// Original rush-seat teaching relief: alternating over/under strips show woven texture from the oblique observation angle.
 for(let k=-7;k<=7;k++)jointTube([cch-.86,3.15,cz+k*.054],[cch+.86,3.15,cz+k*.054],.023,.023,'#e7cb75',7);
+for(let k=-8;k<=8;k++)for(let j=-6;j<=7;j++){
+ const x=cch+k*.098,z=cz+(j-.5)*.054,y=3.15+((k+j)%2===0?.022:-.012);
+ face([[x-.018,y+.015,z-.026],[x+.018,y+.015,z-.026],[x+.018,y+.015,z+.026],[x-.018,y+.015,z+.026]],(k+j)%2===0?'#e9cc83':'#c4a458');
+}
 for(let dx of [-.72,.72])jointTube([cch+dx,3.0,cz-.36],[cch+dx*.9,4.55,cz-.43],.08,.10,och,12);
 for(let y of [3.7,4.15,4.47])jointTube([cch-.69,y,cz-.42],[cch+.69,y+.02,cz-.42],.095,.095,och,10);
 plaque(2390,1.02,-5.92,4.4,.42,'#e6dcc2','VAN GOGH’S CHAIR · STUDY',.16,'#29463c');
@@ -6245,6 +6250,18 @@ window.goTo=(id)=>{if(ambientRowan)window.rowanHide();if(clockObservation)exitCl
 // Render a consistent souvenir composition from the original 3D scene,
 // independent of the phone's aspect ratio. The live camera, buffers, zoom,
 // input state and marker positions are restored before returning.
+// The existing Art Look button now offers a deliberately oblique close view of the authored relief.
+window.inspectArt=(id)=>{
+ if(!['artchair','artsun','artmonet'].includes(id))return false;
+ window.goTo(id);clearManualInput();
+ const centre={artchair:2390,artsun:2400,artmonet:2410}[id],offset=id==='artmonet'?2.25:-2.25;
+ const x=centre+offset,z=isPortrait()?2.1:1.25,eye=id==='artchair'?4.12:3.42;
+ if(!canWalk(x,z))return false;
+ const dz=z+5.4,yaw=Math.atan2(-offset,dz),pitch=-Math.atan2((isPortrait()?2.65:3.18)-eye,Math.hypot(offset,dz));
+ Object.assign(cam,{x,z,y:eye,yaw,pitch});dest=null;
+ setZoom(isPortrait()?(id==='artmonet'?.79:.90):.96);
+ dirty=true;markerDirty=true;return true;
+};
 window.captureMagicScene=()=>{
  if(currentScene!=='magicplatform')throw Error('Return to the station first.');
  const saved={W,H,F,dpr,canvasWidth:canvas.width,canvasHeight:canvas.height,cam:{...cam}};
