@@ -1011,3 +1011,7 @@ The original 3D station board and the word-card exercise share the same fictiona
 ### V10.259 · Seven Sisters coast-safety rehearsal
 
 The existing footpath hotspot now opens an original illustrated route-choice and sign-reading rehearsal. It retains the official park minimum-distance guidance, existing recorded British dialogue, progress and all 26 formal stamps. The diagram is not a scaled map or actual walking route. [Official cliff safety](https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/).
+
+### V10.260 · Car hire agreement rehearsal
+
+Original fuel-policy stand in the rental kiosk opens a clearly illustrative rental-summary rehearsal: automatic transmission, full-to-full fuel, and asking about insurance. Existing recorded British phrases; no actual rental, contract or added formal stamp. [BVRLA rental tips](https://www.bvrla.co.uk/home/consumer-advice/rental-top-tips).

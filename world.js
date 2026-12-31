@@ -1507,6 +1507,12 @@ obstacles.push([23.36,24.04,-7.22,-6.75]);shadow(23.7,-7,.38,.27);
  box(X,1.01,7.36,.40,.035,.23,'#94846b');
  box(X,1.055,7.34,.17,.045,.10,'#394648',.12);
  box(X+.10,1.066,7.35,.10,.02,.035,'#b5b9b0',.12);
+ // A new compact original study summary stands beside the key tray. No changes to collision.
+ box(X+1.62,.99,7.39,.62,.045,.34,'#40594d');
+ box(X+1.62,1.02,7.32,.53,.58,.08,'#d4c4a0');
+ box(X+1.62,1.06,7.365,.46,.49,.014,'#f4edda');
+ frontSign(X+1.62,1.43,7.379,'FUEL POLICY',.072,'#304945');
+ frontSign(X+1.62,1.27,7.379,'FULL TO FULL',.061,'#304945');
  // Back wall has a small generic wayfinding header, with a softly shaded display.
  box(X,1.65,6.44,3.85,.48,.08,'#c8d1bd');
  frontSign(X,1.94,6.50,'COLLECT YOUR KEYS',.19,'#304945');
@@ -1521,6 +1527,7 @@ obstacles.push([23.36,24.04,-7.22,-6.75]);shadow(23.7,-7,.38,.27);
 }
 person(-25.1,9.4,'#435c71','#c69670','station');
 spot('rental',-24,2.6,8.1,'🚗','Car hire','租车交接');
+spot('hire-terms',-22.38,1.53,7.4,'','fuel policy','燃油规则',true);
 npc('rental',-25.1,9.4,'Hire staff','租车工作人员 · 对话');
 // Original unbranded parked compact car, with a tapered body and sloping glazing.
 const hireCarX=-23.0,hireCarZ=10.15;
@@ -5557,7 +5564,7 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
  if(p.id==='folklore-horseshoe'&&(currentScene!=='yorkalley'||Math.hypot(p.x-cam.x,p.z-cam.z)>6.8)){el.style.display='none';return;}
  if(currentScene==='nottingbook'&&p.english==='Portobello Road'&&p.x===2704&&Math.cos(cam.yaw)<-.35){el.style.display='none';return;}
  if(!memoryWords.checked&&archiveWords.has(p.id)){el.style.display='none';return;}
- el.classList.toggle('rail-short-card',(railShort&&['rail','magicplatform','timetable','luggage'].includes(p.id))||(collegeShort&&['cambridgecollege','apple-tree','camnewton'].includes(p.id)));el.classList.toggle("airport-word-compact",ordinaryAirport&&H<300&&p.id==="fc1");const windsorShort=coastalFocus&&compactLayout&&!isPortrait()&&H<300&&currentScene==="windsor"&&!activeGuideFrame&&isAtOpeningPose()&&["Windsor Castle","Christmas Broadcast","St George’s Chapel"].includes(p.english);el.classList.toggle("windsor-short-card",windsorShort);if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);
+ el.classList.toggle('rail-short-card',(railShort&&['rail','magicplatform','timetable','luggage'].includes(p.id))||(collegeShort&&['cambridgecollege','apple-tree','camnewton'].includes(p.id)));el.classList.toggle("airport-word-compact",ordinaryAirport&&H<300&&p.id==="fc1");const windsorShort=coastalFocus&&compactLayout&&!isPortrait()&&H<300&&currentScene==="windsor"&&!activeGuideFrame&&isAtOpeningPose()&&["Windsor Castle","Christmas Broadcast","St George’s Chapel"].includes(p.english);el.classList.toggle("windsor-short-card",windsorShort);if(serviceFocus&&currentScene!=='christmas'&&p.id!==currentScene&&!(currentScene==='rental'&&p.id==='hire-terms')){el.style.display='none';return;}if(currentScene==='hotel'&&compactLayout&&p.id!=='hotel'){el.style.display='none';return;}if(airportFocus&&!isPortrait()&&compactLayout&&p.english==='Welcome to London'){el.style.display='none';return;}if((currentScene==='airporttrain'&&['baggage','carousel','immigration','fc1'].includes(p.id))||(currentScene==='immigration'&&['baggage','carousel','airporttrain','customs'].includes(p.id))||(currentScene==='baggage'&&['immigration','airporttrain','fc1'].includes(p.id))){el.style.display='none';return;}if(['artchair','artsun','artmonet','poetscorner','poetsausten','poetsshakespeare'].includes(currentScene)&&p.id===currentScene){el.style.display='none';return;}if(Math.abs(p.x-cam.x)>60){if(el.style.display!=='none')el.style.display='none';return;}let v=view([p.x,p.y,p.z]);if(v[2]<1.5||v[2]>58){el.hidden=true;el.style.display='none';return;}let [x,y]=project(v);
  if(p.id==='folklore-horseshoe'){y+=Math.max(52,Math.min(84,F*.43/v[2]+26));}
  // In the square opening view keep the Museum task just above its physical lettering.
 if(compactLayout&&currentScene===null&&openingTurn<.30&&openingDistance<5&&p.id==='museum'&&p.english==='Museum'){
@@ -5752,6 +5759,7 @@ if(serviceFocus&&compactLayout){
  if(currentScene==='rental'||currentScene==='emergency'){
   const rentalShort=currentScene==='rental'&&!portrait&&H<360&&!activeGuideFrame&&isAtOpeningPose();
   if(p.id===currentScene&&!p.npc){x=W*(portrait?(currentScene==='rental'?.76:.25):rentalShort?.76:.66);y=H*(portrait?.33:rentalShort?.51:currentScene==='rental'?.35:.49);}
+  if(currentScene==='rental'&&p.id==='hire-terms'){x=W*(portrait?.71:.73);y=H*(portrait?.56:rentalShort?.29:.57);}
   if(p.id===currentScene&&p.npc){x=W*(portrait?(currentScene==='rental'?.25:.76):rentalShort?.42:.34);y=H*(currentScene==='rental'?(portrait?.39:rentalShort?.48:H<510?.36:.37):portrait?.45:.55);}
  }
  if(currentScene==='christmas'){
