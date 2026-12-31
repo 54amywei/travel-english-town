@@ -1029,3 +1029,25 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 
 /* Selected original craft object, local learning context only. */
 #marketGiftPicked{border-bottom:1px solid #c7d4c5;margin:0 0 9px;padding:0 0 8px;scroll-margin-top:12px}#marketGiftPicked[hidden]{display:none}#marketGiftPicked b,#marketGiftPicked span{display:block;line-height:1.45}#marketGiftPicked b{font-size:17px;color:#315345}#marketGiftPicked span{font-size:14px}#marketGiftPicked:focus-visible{outline:2px solid #b28045;outline-offset:3px}
+
+/* Original spatial reading board in the existing Baker Street statue card. */
+.eo-baker-clue .eo-baker-step h3{font:700 19px/1.25 Georgia,serif;margin:4px 0;color:#204c42}
+.eo-baker-step>small,.eo-baker-result small{color:#6b674f;display:block;font-size:11px}
+.eo-baker-step p{margin:5px 0;font-size:13px;line-height:1.4}
+.eo-baker-step .speakrow button,.eo-baker-clue .full{min-height:44px}
+.eo-baker-plan{background:#e9e4d5;border:1px solid #c9bda0;border-radius:10px;padding:8px;margin:9px 0;overflow:hidden}
+.eo-baker-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(22px,.4fr) minmax(0,1fr);gap:0;align-items:stretch;background:#c7b693}
+.eo-baker-block button,.eo-baker-shop{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;border:1px solid #836a50;border-radius:0;background:#bc9b7b;min-height:78px;color:#294c42;padding:4px 2px;line-height:1.1;text-align:center}
+.eo-baker-block button{cursor:pointer;min-width:44px}
+.eo-baker-block button:focus-visible{outline:3px solid #126b69;outline-offset:-3px;z-index:1}
+.eo-baker-block button:hover{background:#dfc9a6}
+.eo-baker-arch,.eo-baker-round{display:block;width:18px;height:24px;background:#31554c;border:2px solid #f6ead0;border-radius:10px 10px 1px 1px}
+.eo-baker-round{border-radius:2px;background:#765947}
+.eo-baker-block button b,.eo-baker-shop b{font-size:14px}.eo-baker-block small{font-size:10px;color:#163c33}
+.eo-baker-shop{background:#d6c49c;color:#443d2e}
+.eo-baker-shop span{color:#87523d;font-size:14px}
+.eo-baker-alley{font-size:8px;letter-spacing:.08em;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;background:#ede8da;color:#665c46}
+.eo-baker-road{display:flex;justify-content:space-around;align-items:center;height:32px;background:#6e7976;color:#fcf2d5;border-block:3px dashed #e6d9b4;font-size:11px}
+.eo-baker-south{background:#c7b693}.eo-baker-plan>small{display:block;font-size:9px;text-align:center;margin-top:6px;color:#6b674f}
+.eo-baker-result{background:#e0ecd9;border-radius:9px;padding:10px;color:#244c3f}
+#bakerClueFeedback{font:13px/1.4 system-ui;color:#285446;min-height:20px}

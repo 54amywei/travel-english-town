@@ -567,6 +567,38 @@ window.openWord=(p)=>{
   reset.onclick=()=>{step=0;lastTap=-Infinity;stage.textContent='Oxford Circus · 入站';hint.textContent='点黄色读卡区，或使用下方示例卡。';card.textContent='示例卡 · Touch in';card.disabled=false;phone.hidden=true;reset.hidden=true;renderReader();reader.focus({preventScroll:true});};
   renderReader();
  }
+ if(p.id==='statue'&&p.english==='detective statue'){
+  // Original spatial clue board: discover the statue, then distinguish two
+  // directions before entering the existing formal Baker Street dialogue.
+  // Not a real street map or location claim.
+  const card=document.createElement('section');card.className='memory-card eo-baker-clue';
+  card.innerHTML='<div class="memory-label">BAKER STREET · DETECTIVE NOTES</div><p>帮 Rowan 读懂行人的英语线索，点击示意街区中正确的字母。两条线索是不同的教学情境。</p><div id="bakerClueTask"></div><p id="bakerClueFeedback" role="status" aria-live="polite"></p><button type="button" class="secondary full" id="bakerClueReset" hidden>再练一次</button><small>原创教学示意，不是伦敦实际地图或路线，不额外盖章。</small>';
+  body.querySelector('#wordClose').before(card);
+  const task=card.querySelector('#bakerClueTask'),feedback=card.querySelector('#bakerClueFeedback'),reset=card.querySelector('#bakerClueReset');
+  const tasks=[
+   {en:'The entrance is next to the shop.',hint:'入口在店铺的哪个位置？',correct:'A',good:'✓ Next to · 紧挨着店铺。',retry:'再看与店铺相邻、同一侧的门。'},
+   {en:'across the road',hint:'另一条线索：目的地在马路的哪边？以店铺为参照。',correct:'C',good:'✓ Across the road · 在马路对面。实际过街请走安全通道。',retry:'找在道路另一侧、正对店铺的门。'}
+  ];
+  let step=0,advancedAt=-Infinity,owns=false;
+  function stopOwn(){if(owns){owns=false;stopAudio()}}
+  function draw(focus=false){
+   if(step===tasks.length){
+    task.innerHTML='<div class="eo-baker-result"><b>✓ Clues found!</b><p>Excuse me, where is 221B Baker Street?</p><small>接下来向行人开口询问，完成原有研学任务才盖章。</small><button type="button" class="primary full" id="bakerClueRole">继续原版侦探问路 →</button></div>';reset.hidden=false;
+    task.querySelector('#bakerClueRole').onclick=()=>{stopOwn();openLesson('directions');startRolePlay()};
+    if(focus)focusLearningPart(lesson,'#bakerClueRole');return;
+   }
+   const q=tasks[step];
+   task.innerHTML='<div class="eo-baker-step"><small>CLUE '+(step+1)+' / 2</small><h3 id="bakerClueTitle" tabindex="-1" lang="en">'+q.en+'</h3><p>'+q.hint+'</p><div class="speakrow"><button type="button" class="secondary" data-baker-rate="0.92">🔊 听线索</button><button type="button" class="secondary" data-baker-rate="0.67">慢速跟读</button></div><small class="eo-baker-audio" role="status">准备英式范读…</small></div><div class="eo-baker-plan" role="group" aria-label="原创研学示意街区：上排 A 门紧邻店铺，B 门与店铺之间隔着小巷；下排 C 门位于店铺对面的马路另一侧"><div class="eo-baker-block"><button type="button" data-baker-door="A"><span class="eo-baker-arch" aria-hidden="true"></span><b>A</b><small>Door</small></button><div class="eo-baker-shop"><span aria-hidden="true">◈ ◈</span><b>SHOP</b><small>店铺</small></div><span class="eo-baker-alley" aria-label="小巷">ALLEY</span><button type="button" data-baker-door="B"><span class="eo-baker-round" aria-hidden="true"></span><b>B</b><small>Door</small></button></div><div class="eo-baker-road"><span>←</span><b>ROAD · 马路</b><span>→</span></div><div class="eo-baker-block eo-baker-south"><span></span><button type="button" data-baker-door="C"><span class="eo-baker-arch" aria-hidden="true"></span><b>C</b><small>Door</small></button><span></span><span></span></div><small>STUDY MAP · NOT TO SCALE</small></div>';
+   const buttons=[...task.querySelectorAll('[data-baker-rate]')],status=task.querySelector('.eo-baker-audio'),file=clipPath(q.en),pack=audioCatalog().packed?.[file];
+   const ready=()=>{if(status.isConnected){buttons.forEach(b=>b.disabled=false);status.textContent=window.earthAudioData?.[file]?'英式范读已就绪':'音频未就绪，请点击重试';}};
+   buttons.forEach(b=>b.onclick=()=>{owns=true;listen(q.en,Number(b.dataset.bakerRate))});
+   if(file&&!window.earthAudioData?.[file]&&pack){buttons.forEach(b=>b.disabled=true);loadAudioPack(pack).then(ready).catch(ready)}else ready();
+   task.querySelectorAll('[data-baker-door]').forEach(b=>b.onclick=e=>{if(!b.isConnected||e.detail>1||performance.now()-advancedAt<300)return;stopOwn();if(b.dataset.bakerDoor!==q.correct){feedback.textContent='Try again. '+q.retry;return;}feedback.textContent=q.good;advancedAt=performance.now();step++;draw(true)});
+   if(focus)focusLearningPart(lesson,'#bakerClueTitle');
+  }
+  reset.onclick=()=>{stopOwn();step=0;advancedAt=-Infinity;feedback.textContent='';reset.hidden=true;draw(true)};
+  draw();
+ }
  if(p.id==='menu'&&p.english==='sandwich menu'){
   // Continue the existing café order from the scene menu rather than ending at a word card.
   const card=document.createElement('section');card.className='memory-card';

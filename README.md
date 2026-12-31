@@ -1040,3 +1040,6 @@ Tower Bridge: when an in-model touch advances to the next moving arrow, ensure t
 
 ### V10.265 · Operate the hotel lift from the lobby
 The original hotel lobby lift now has an original floor indicator and call buttons. Its dedicated 3D Lift label opens the existing floor-card and breakfast exercise directly rather than sending learners through unrelated lesson content. UK first floor is one level above street level; ground floor is street level. [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/first-floor). The existing two recordings are fetched lazily after a correct choice, with readiness/retry feedback. Original hotel lesson, luggage-storage exercise, camera and 26-stamp rules remain unchanged; no real hotel access, booking or additional stamp.
+
+### V10.266 · Detective notes at the original Baker Street statue
+The existing statue vocabulary card now includes two spatial listening clues. Tap doors on an original, clearly fictional street diagram to distinguish "next to the shop" and "across the road"; use the existing recorded phrases at normal and slow speeds, then begin the original Baker Street dialogue. No real navigation, personal data, audio or new formal stamp. Teaching reference: [British Council role-play in real-world situations](https://africa.teachingenglish.org.uk/sites/default/files/role-play.pdf).
