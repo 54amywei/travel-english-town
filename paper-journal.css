@@ -81,3 +81,9 @@
 /* Keep vertical journal scroll and pinch zoom native; horizontal swipe only on artwork. */
 .eo-paper-stage{touch-action:pan-y pinch-zoom}
 .eo-paper-stage .eo-paper-hint{pointer-events:none}
+
+/* Keep the selected location's original English exercise visible, with a direct return to its illustration. */
+.eo-paper-discovery-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.eo-paper-discovery-head span{font-size:11px;font-weight:750;letter-spacing:.65px;color:#916536;overflow-wrap:normal}
+.eo-paper-host .eo-paper-back-map{flex:0 0 auto;min-height:44px;min-width:70px;margin:0;padding:5px 8px;background:transparent;color:#3a6352;border:1px solid #c0b393;border-radius:8px;font-size:12px;font-weight:650}
+.eo-paper-discover h3:focus{outline:2px solid #b59060;outline-offset:3px;border-radius:3px}

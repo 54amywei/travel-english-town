@@ -1100,3 +1100,7 @@ The existing atlas map now identifies the selected place and its learning topic 
 
 ### V10.284 · Rail coach visibility and fallback observation
 Closing the retained railway lesson now cancels the optional coach renderer and releases its GPU resources, including an interrupted asynchronous model load. The existing fallback diagram highlights the selected aisle, seat, window, or overhead luggage rack with a matching bilingual label. Original rail lesson, choice outcomes, model and progress remain unchanged.
+
+## V10.285 · Paper journal landmark-to-English focus
+
+An explicit tap on a paper landmark now reveals its existing English phrase when it would otherwise fall below the lesson viewport. Its original exercise identifies the selected landmark and offers a compact return to the selected illustration marker. Page turning, original audio, optional paper bridge operation, creation and the formal 26-stamp certificate are unchanged. Accessibility reference: [W3C WAI Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html). No new lessons, images, storage or third-party assets.
