@@ -553,6 +553,14 @@ window.openWord=(p)=>{
   body.querySelector('#wordClose').before(card);
   card.querySelector('#speedysOrderLink').onclick=()=>{openLesson('speedys');const lab=body.querySelector('#speedysTrayLab');if(lab){lab.open=true;focusLearningPart(lesson,'#speedysTitle');}};
  }
+ if((p.id==='punt'&&p.english==='punt')||(p.id==='pole'&&p.english==='pole')){
+  // Connect the existing boat vocabulary to the already implemented ticket board.
+  // This is a rehearsal only: no booking, payment, extra progression or new scene.
+  const card=document.createElement('section');card.className='memory-card';
+  card.innerHTML='<div class="memory-label">CAMBRIDGE · RIVER CAM</div><p>认出撑篙船和长篙之后，试着为 Rowan 选有向导的游船，问价格、时长和救生衣。</p><button class="secondary full" id="puntBookingLink">🛶 去购票亭 · 练习预订</button><small>教学样票，不是真实预订。</small>';
+  body.querySelector('#wordClose').before(card);
+  card.querySelector('#puntBookingLink').onclick=()=>{openLesson('punting');const lab=body.querySelector('#puntBookingLab');if(lab){lab.open=true;focusLearningPart(lesson,'#puntTitle');}};
+ }
  if(p.id==='boxoffice'){
   // One contextual bridge into the existing two-ticket exercise; no new ticket, payment,
   // seat map or stamp. Keep the current 3D position when the learner closes it.

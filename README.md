@@ -984,3 +984,6 @@ The existing paper postcard preview now offers three directly tappable placement
 
 ### V10.251 · New Zealand time zone discovery
 A compact original New Year observation uses the device clock and named Auckland/Shanghai time zones, with a minute-level countdown only around the 2027 transition. No data collection, new formal chapter or false claim of actual trip.
+
+### V10.252 · River Cam word-to-booking bridge
+The two existing punt and pole word cards now lead directly to the original simulated ticket board. The learner can discover the boat, compare the trip options and practice an existing conversation. No extra scene, formal stamp, geometry, live booking or payment.
