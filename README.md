@@ -998,3 +998,6 @@ Touch the bridge deck, the passing ship, and the raised bridge to enact the orig
 The yellow simulated card reader is now an accessible direct touch target in the existing vocabulary practice. It shares the original same-card Touch in / Touch out state, wrong-device feedback, and restart; no actual payment or additional stamp.
 
 In compact nonportrait tall viewports the previously hidden pole word now sits in a separate accessible band; normal phone portrait and short landscape projections are unchanged.
+
+### V10.256 · From the Reading Room to Rowan’s reading corner
+Explore the existing bookshelf or dome word card, then open the original optional ten-minute reading corner in place. Learners choose when to start, pause, reset, or leave; no automatic timer, reading count or new stamp.

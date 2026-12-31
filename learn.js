@@ -583,6 +583,23 @@ window.openWord=(p)=>{
   body.querySelector('#wordClose').before(card);
   card.querySelector('#boxofficeSeat').onclick=()=>{openLesson('theatre');const lab=body.querySelector('#theatreSeatLab');if(lab){lab.open=true;focusLearningPart(lesson,'#theatreTicketTitle');}};
  }
+ if(p.id==='bookshelf'||p.id==='dome'){
+  // Connect the original Reading Room vocabulary to Rowan's existing optional
+  // reading corner, preserving camera and explicit start/stop of local timer.
+  const card=document.createElement('section');card.className='memory-card';
+  card.innerHTML='<div class="memory-label">ROUND READING ROOM · ROWAN’S READING CORNER</div><p>认识'+(p.id==='bookshelf'?'圆形书架':'蓝色穹顶')+'后，挑一页英文书，或复习本场景词汇。和 Rowan 安静读一会儿。</p><button type="button" class="secondary full" id="readingCornerEntry">📖 去阅读角 · 自选十分钟</button><small>仅打开阅读角，不自动开始计时或额外盖章。</small>';
+  body.querySelector('#wordClose').before(card);
+  card.querySelector('#readingCornerEntry').onclick=()=>{
+   openLesson('readingroom');const lab=body.querySelector('.rowan-focus');if(!lab)return;
+   lab.addEventListener('toggle',()=>{
+    if(!lab.open||lesson.hidden||!lab.isConnected)return;
+    focusLearningPart(lesson,'.rowan-focus summary',true);
+    const title=lab.querySelector('summary'),head=lesson.querySelector('.sheethead');
+    if(title&&head)lesson.scrollTop+=title.getBoundingClientRect().top-head.getBoundingClientRect().bottom-8;
+   },{once:true});
+   lab.open=true;
+  };
+ }
  if(p.id==='fountain')mountFountainDiscovery();
  body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
  if(hasRecorded&&!window.earthAudioData?.[file])prepare();
