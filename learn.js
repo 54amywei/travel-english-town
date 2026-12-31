@@ -107,39 +107,50 @@ const clockTasks=[
  {tag:'04 · DISCOVER',prompt:'Which part is actually called Big Ben? 大本钟这个名称最初指哪一部分？',choices:['The tower. · 钟塔','The Great Bell. · 塔内大钟','The river. · 泰晤士河'],a:1,hint:'听到的报时来自塔内，而钟塔正式名称是 Elizabeth Tower。',reply:'The Great Bell is called Big Ben. 大本钟原指塔内的大钟。'}
 ];
 let clockStep=0,clockCorrect=false,clockDone=false,clockStarted=false,clockMinutes=360;
-function clockDrawing(hour,min){
+function clockDrawing(hour,min,interactive=false){
  const h=hour%12,m=min%60,rad=(deg)=>deg*Math.PI/180,position=(deg,length)=>[100+length*Math.sin(rad(deg)),100-length*Math.cos(rad(deg))];
  const hourEnd=position(h*30+m*.5,41),minEnd=position(m*6,62);
- const markers=Array.from({length:12},(_,i)=>{const [x,y]=position(i*30,77);return '<text x="'+x.toFixed(2)+'" y="'+(y+4).toFixed(2)+'" text-anchor="middle">'+clockRoman[i]+'</text>'}).join('');
+ const markers=Array.from({length:12},(_,i)=>{if(interactive&&i%3===0)return '';const [x,y]=position(i*30,77);return '<text x="'+x.toFixed(2)+'" y="'+(y+4).toFixed(2)+'" text-anchor="middle">'+clockRoman[i]+'</text>'}).join('');
  const ticks=Array.from({length:60},(_,i)=>{const [a,b]=position(i*6,i%5===0?87:90),[c,d]=position(i*6,93);return '<line x1="'+a.toFixed(2)+'" y1="'+b.toFixed(2)+'" x2="'+c.toFixed(2)+'" y2="'+d.toFixed(2)+'" stroke-width="'+(i%5===0?1.6:.65)+'"/>'}).join('');
  const hourDescription=m===0?'短针指向 '+clockRoman[h]:'短针在 '+clockRoman[h]+' 和 '+clockRoman[(h+1)%12]+' 之间';
  return '<svg class="clock-dial" viewBox="0 0 200 200" role="img" aria-label="教学钟面：长针指向 '+clockRoman[m/5]+'；'+hourDescription+'"><circle cx="100" cy="100" r="97" fill="#9b8250"/><circle cx="100" cy="100" r="94.5" fill="#f0e5c9" stroke="#29483e" stroke-width="2"/><g stroke="#9a8153">'+ticks+'</g><g fill="#29483e" font-family="Georgia,serif" font-size="11" font-weight="bold">'+markers+'</g><line x1="100" y1="100" x2="'+hourEnd[0].toFixed(2)+'" y2="'+hourEnd[1].toFixed(2)+'" stroke="#274a42" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="100" x2="'+minEnd[0].toFixed(2)+'" y2="'+minEnd[1].toFixed(2)+'" stroke="#9b4d3f" stroke-width="3.6" stroke-linecap="round"/><circle cx="100" cy="100" r="4.4" fill="#a58a53"/></svg>';
 }
+function clockQuarterKeys(){return '<div class="clock-quarter-keys" role="group" aria-label="点选罗马数字，设置长针">'+[0,15,30,45].map((m,i)=>'<button type="button" class="clock-quarter-key" data-clock-minute="'+m+'" data-quarter="'+i+'" aria-label="将长针设到 '+clockRoman[i*3]+'" aria-pressed="'+(clockMinutes%60===m)+'">'+clockRoman[i*3]+'</button>').join('')+'</div>';}
 function clockLabContent(){
  if(clockDone)return '<div class="clock-finish" aria-live="polite"><div class="memory-label">FIELD NOTE COMPLETE · 4/4</div><h3>你是伦敦时间小侦探！</h3><p>你读懂了三种时刻，还分清了 Big Ben 大钟与 Elizabeth Tower 钟塔。</p><ul><li>It’s quarter past three.（3:15）</li><li>It’s half past five.（5:30）</li><li>It’s quarter to eight.（7:45）</li></ul><p><b>家长小任务：</b> 请孩子任选一句读给你听，再在家找一只钟，自己设置一个新时刻，请家人猜时间。这里只记录本页挑战完成，不评定口语水平。</p><button type="button" class="secondary full" id="clockTryAgain">再玩一次</button></div>';
  const t=clockTasks[clockStep],isSet=clockStep===2,isFact=clockStep===3,h=isSet?Math.floor(clockMinutes/60)%12:t.h,m=isSet?clockMinutes%60:t.m;
- return '<div class="clock-header"><small>'+t.tag+'</small><b>'+clockStep+'/4 已完成</b></div><h4>'+t.prompt+'</h4>'+(isSet?'<div class="clock-set-view"><div class="clock-side">':'')+(!isFact?'<div class="clock-visual" id="clockDial">'+clockDrawing(h,m)+'</div><p class="clock-legend"><span>●</span> 短针 = hour hand　<span>●</span> 长针 = minute hand</p><small>原创教学钟面，与伦敦实时钟表无关。</small>':'<div class="clock-fact-icon" aria-hidden="true">🔔</div>')+
- (isSet?'</div><div class="clock-set"><button type="button" class="secondary" data-clock-adjust="60" '+(clockCorrect?'disabled':'')+'>小时 +1</button><button type="button" class="secondary" data-clock-adjust="15" '+(clockCorrect?'disabled':'')+'>分钟 +15</button><button type="button" class="secondary" data-clock-adjust="-15" '+(clockCorrect?'disabled':'')+'>分钟 −15</button><button type="button" class="primary" id="clockCheck" '+(clockCorrect?'disabled':'')+'>检查时间</button></div></div>':'<div class="clock-options">'+t.choices.map((s,i)=>'<button type="button" class="secondary'+(clockCorrect&&i===t.a?' clock-right':'')+'" data-clock-answer="'+i+'" '+(clockCorrect?'disabled':'')+'>'+s+'</button>').join('')+'</div>')+
+ return '<div class="clock-header"><small>'+t.tag+'</small><b>'+clockStep+'/4 已完成</b></div><h4>'+t.prompt+'</h4>'+(isSet?'<div class="clock-set-view"><div class="clock-side">':'')+(!isFact?'<div class="clock-visual'+(isSet&&!clockCorrect?' clock-touch':'')+'"><div id="clockDial">'+clockDrawing(h,m,isSet&&!clockCorrect)+'</div>'+(isSet&&!clockCorrect?clockQuarterKeys():'')+'</div><p class="clock-legend"><span>●</span> 短针 = hour hand　<span>●</span> 长针 = minute hand</p><small>原创教学钟面，与伦敦实时钟表无关。</small>':'<div class="clock-fact-icon" aria-hidden="true">🔔</div>')+
+ (isSet?'</div><div class="clock-set"><p class="clock-touch-hint">点钟面 XII、III、VI、IX 移动长针；也可用下方按键调节两根针。</p><button type="button" class="secondary" data-clock-adjust="-60" '+(clockCorrect?'disabled':'')+'>小时 −1</button><button type="button" class="secondary" data-clock-adjust="60" '+(clockCorrect?'disabled':'')+'>小时 +1</button><button type="button" class="secondary" data-clock-adjust="15" '+(clockCorrect?'disabled':'')+'>分钟 +15</button><button type="button" class="secondary" data-clock-adjust="-15" '+(clockCorrect?'disabled':'')+'>分钟 −15</button><button type="button" class="primary" id="clockCheck" '+(clockCorrect?'disabled':'')+'>检查时间</button></div></div>':'<div class="clock-options">'+t.choices.map((s,i)=>'<button type="button" class="secondary'+(clockCorrect&&i===t.a?' clock-right':'')+'" data-clock-answer="'+i+'" '+(clockCorrect?'disabled':'')+'>'+s+'</button>').join('')+'</div>')+
  '<div id="clockMessage" role="status" aria-live="polite">'+(clockCorrect?'✓ '+t.reply+'<br>先试着读给家人听。':'先观察，再作答。')+'</div><button type="button" id="clockAdvance" class="primary full" '+(clockCorrect?'':'disabled')+'>'+(clockStep===3?'完成观察手记':'下一项')+'</button>';
 }
 function clockLab(){
  return '<details class="clock-lab" id="clockLab" '+(clockStarted?'open':'')+'><summary>🕰️ 课本探究 · 大本钟时间小侦探</summary><p>在3D钟塔外观察形状，再利用原创罗马数字钟面，练习约定时间。可随时退出，不额外盖章。</p><button class="secondary full" id="observeClockFromLesson">🔎 在3D模型中观察真实比例钟面</button><p class="resource-note">三维教学模型固定为10:10，并不显示伦敦实时钟表。</p><div id="clockLabBody">'+clockLabContent()+'</div><p class="clock-origin">知识小卡：Elizabeth Tower 的大钟面共有四面；Big Ben 严格来说是塔内的大钟，按整点报时，其余四口小钟按每刻钟报时（正常运行时）。</p><div class="clock-links"><a href="https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/great-clock-facts/" target="_blank" rel="noopener noreferrer">英国议会 · 大钟面原理 ↗</a><a href="https://www.parliament.uk/about/living-heritage/building/palace/big-ben/building-clock-tower/constructing-the-most-accurate-clock-in-the-world/" target="_blank" rel="noopener noreferrer">英国议会 · 五口钟如何报时 ↗</a><a href="https://learnenglishkids.britishcouncil.org/how-tell-time" target="_blank" rel="noopener noreferrer">British Council · 读钟练习（选看） ↗</a></div></details>';
 }
 function bindClockLab(){
- const observe=body.querySelector('#observeClockFromLesson');if(observe){observe.disabled=window.worldDebug?.renderer!=='WebGL (depth-buffered)'||!window.astraBigBenQA;observe.onclick=()=>{closeLesson();window.openClockObservation?.(true);};}
+ const observe=body.querySelector('#observeClockFromLesson');if(observe){observe.disabled=window.worldDebug?.renderer!=='WebGL (depth-buffered)'||!window.astraBigBenQA;observe.onclick=()=>{if(!observe.isConnected||lesson.hidden||observe.disabled)return;closeLesson();window.openClockObservation?.(true);};}
  const d=body.querySelector('#clockLab'),mount=body.querySelector('#clockLabBody');if(!mount)return;
+ const active=(el)=>d.isConnected&&d.open&&!lesson.hidden&&mount.contains(el)&&!el.disabled;
  const say=(msg)=>{const el=mount.querySelector('#clockMessage');if(el)el.textContent=msg};
  function render(){mount.innerHTML=clockLabContent();bind()}
  function showStep(){mount.querySelector('.clock-header,.clock-finish .memory-label')?.scrollIntoView({block:'start',behavior:'auto'})}
  function correct(){clockCorrect=true;render();mount.querySelector('#clockAdvance')?.focus({preventScroll:true})}
- function bind(){
-  const reset=mount.querySelector('#clockTryAgain');if(reset){reset.onclick=()=>{clockStep=0;clockCorrect=false;clockDone=false;clockMinutes=360;render();showStep();mount.querySelector('[data-clock-answer]')?.focus({preventScroll:true})};return}
-  const t=clockTasks[clockStep];mount.querySelectorAll('[data-clock-answer]').forEach(b=>b.onclick=()=>{clockStarted=true;if(Number(b.dataset.clockAnswer)===t.a)correct();else say('Try again. '+t.hint)});
-  mount.querySelectorAll('[data-clock-adjust]').forEach(b=>b.onclick=()=>{clockStarted=true;clockMinutes=(clockMinutes+Number(b.dataset.clockAdjust)+720)%720;mount.querySelector('#clockDial').innerHTML=clockDrawing(Math.floor(clockMinutes/60),clockMinutes%60);say('继续观察两根针，再检查。')});
-  const check=mount.querySelector('#clockCheck');if(check)check.onclick=()=>{if(clockMinutes===465)correct();else say('Try again. Quarter to eight：八点还差一刻钟。')};
-  mount.querySelector('#clockAdvance')?.addEventListener('click',()=>{if(!clockCorrect)return;clockCorrect=false;if(++clockStep>=clockTasks.length)clockDone=true;render();showStep();(mount.querySelector('#clockTryAgain')||mount.querySelector('[data-clock-answer]')||mount.querySelector('[data-clock-adjust]'))?.focus({preventScroll:true})});
+ function adjust(delta,minute){
+  clockStarted=true;
+  clockMinutes=minute===undefined?(clockMinutes+delta+720)%720:Math.floor(clockMinutes/60)*60+minute;
+  mount.querySelector('#clockDial').innerHTML=clockDrawing(Math.floor(clockMinutes/60),clockMinutes%60,true);
+  mount.querySelectorAll('[data-clock-minute]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.clockMinute)===clockMinutes%60)));
+  say('继续观察两根针，再检查。');
  }
- d.addEventListener('toggle',()=>{if(d.open)clockStarted=true});bind();
+ function bind(){
+  const reset=mount.querySelector('#clockTryAgain');if(reset){reset.onclick=()=>{if(!active(reset)||!clockDone)return;clockStep=0;clockCorrect=false;clockDone=false;clockMinutes=360;render();showStep();mount.querySelector('[data-clock-answer]')?.focus({preventScroll:true})};return}
+  const step=clockStep,t=clockTasks[step],valid=(el)=>active(el)&&clockStep===step&&!clockDone;
+  mount.querySelectorAll('[data-clock-answer]').forEach(b=>b.onclick=()=>{if(!valid(b)||clockCorrect)return;clockStarted=true;if(Number(b.dataset.clockAnswer)===t.a)correct();else say('Try again. '+t.hint)});
+  mount.querySelectorAll('[data-clock-adjust]').forEach(b=>b.onclick=()=>{if(valid(b)&&!clockCorrect)adjust(Number(b.dataset.clockAdjust))});
+  mount.querySelectorAll('[data-clock-minute]').forEach(b=>b.onclick=()=>{if(valid(b)&&!clockCorrect)adjust(0,Number(b.dataset.clockMinute))});
+  const check=mount.querySelector('#clockCheck');if(check)check.onclick=()=>{if(!valid(check)||clockCorrect)return;if(clockMinutes===465)correct();else say('Try again. Quarter to eight：八点还差一刻钟。')};
+  const advance=mount.querySelector('#clockAdvance');advance?.addEventListener('click',()=>{if(!valid(advance)||!clockCorrect)return;clockCorrect=false;if(++clockStep>=clockTasks.length)clockDone=true;render();showStep();(mount.querySelector('#clockTryAgain')||mount.querySelector('[data-clock-answer]')||mount.querySelector('[data-clock-adjust]'))?.focus({preventScroll:true})});
+ }
+ d.addEventListener('toggle',()=>{if(d.isConnected&&d.open&&!lesson.hidden)clockStarted=true});bind();
 }
 function bindExtras(id){if(id==='yorkalley'){body.querySelector('#folkloreSeek')?.addEventListener('click',()=>{closeLesson();window.seekYorkFolklore?.()});body.querySelector('#folkloreRead')?.addEventListener('click',()=>openYorkFolklore(true));}if(id==='landmarks')bindClockLab();if(id==='hotel'){bindBreakfast();body.querySelector('#hotelLobbyEnter')?.addEventListener('click',()=>{closeLesson();window.goTo('hotellobby')});}if(id==='hiking'){body.querySelector('#seaBreeze')?.addEventListener('click',playSea);body.querySelector('#coastWeather')?.addEventListener('click',()=>{stopSea();listen('Is it windy today? Should we check the tide times?',.87)});}
 

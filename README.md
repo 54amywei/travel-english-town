@@ -1088,3 +1088,6 @@ The existing six-region illustrated discovery map links all 26 original formal l
 
 ### V10.280 · Formal lesson action integrity
 Formal lesson controls accept clicks only for their currently rendered lesson, phase and step. Replaced or stale controls cannot advance another reading/role-play step or record another quiz answer. The quiz also requires an unanswered question before scoring and an answered question before moving on. Existing phrases, questions, normal/slow audio, optional activities, scoring requirements, and all 26 stamp identities are unchanged. This is a client-side interaction correctness fix, not a security or anti-tampering claim.
+
+### V10.281 · Clock face interaction
+Existing Big Ben time study: select one of four Roman quarter markers to set the minute hand directly; original adjustment keys and answer gate remain, with backward hour adjustment and stale control protection. No new formal lesson, media or storage.
