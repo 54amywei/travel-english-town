@@ -1058,3 +1058,6 @@ The existing original tavern menu case is now a direct entry to the existing sim
 
 - Restores the original Art Walk finish-to-gallery button behavior after the independent R31 regression identified changed completion routing in V10.269. The separate primary creative action opens the same existing light studio; both choices remain visible after correct Monet observation. No additional stamps or content.
 - In compact landscape after rotating from the hotel exterior into the lobby, the receptionist now has wider separation from the luggage marker; original breakfast, lift, receptionist and luggage controls remain reachable. Independent R103 detected a layout timeout; local portrait-to-landscape revisit and six viewport tests verified the four targets.
+
+### V10.271 · Cambridge instruction trace
+The existing King’s College 3×3 English directions puzzle now visually matches the original sloped study desk. Successful directions leave numbered visited cells and a bounded trace of executed English commands; blocked moves do not enter the trace. Reset, repeated attempts, optional science route and 26 formal stamps remain unchanged. The existing near-desk return opens the original puzzle at its heading. No added chapter, recording, data collection or assets. Reference: https://teachcomputing.org/curriculum/key-stage-1/programming-a-robot-algorithms .
