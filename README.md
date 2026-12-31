@@ -968,3 +968,7 @@ The opening Great Court view on desktop now separates the four existing court, g
 ### V10.246 · Art relief closer looking
 
 - The existing Art Walk observation button now places the viewer at an oblique close view of each original chair, sunflower and pond relief. The chair gains an authored woven seat detail; the observation prompts emphasise colour and depth. The original quiz, recorded audio, studio and 26-stamp gate are preserved. No external image or recording added. Teaching reference: https://www.nationalgallery.org.uk/learning/teachers-and-schools/teaching-english-and-drama/how-to-read-a-painting .
+
+### V10.247 · York timber street
+
+- The existing Shambles-inspired street now has individual masonry and limewash building bays, visible timber supports below the projecting upper floors and quieter mortar tones. Original stylised geometry, not an exact survey of York. The walking footprint, shop signs, directions dialogue, folklore object, original photographs and 26-stamp rules remain unchanged. Architectural reference: https://historicengland.org.uk/listing/heritage-gateway/results/record/8962707c-eed5-4e59-beb1-dce060dc26ba/MYO4556 .

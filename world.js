@@ -2111,10 +2111,30 @@ spot('theatre',1400,4.15,-5.8,'🎭','Les Misérables','伦敦西区音乐剧');
 // Photo-reference additions: York alley, Round Reading Room, and Speedy's-inspired cafe.
 district(1500,'#a29a86');cobbles(1500,-14,18,8,['#9d9789','#b6ae9d','#b0aa9c','#837e75']);
 for(const d of [-1,1]){
-  const x=1500+d*5.5;box(x,0,-1,6.5,7.6,28,d===1?'#756455':'#9b896e');
-  for(let y=.3;y<7.5;y+=.38){box(x-d*3.28,y,-1,.04,.025,28,'#c0ac93');for(let z=-14.4+(Math.round(y*100)%2)*.46;z<12.6;z+=.92)box(x-d*3.29,y,z,.037,.31,.025,'#bdad94')}
+  const x=1500+d*5.5;
+  // Distinct authored building bays on the same continuous footprint. Old
+  // lower masonry is mixed brick and muted sandstone; the jettied plaster
+  // panels carry subtly varied limewash, rather than one uniform corridor.
+  const spans=[[-15,-9.3],[-9.3,-3.6],[-3.6,2.35],[2.35,7.9],[7.9,13]];
+  const masonry=d===1?['#806655','#90745d','#68594b','#816b55','#8f795e']:['#9e8a6d','#88725b','#a38d73','#826d57','#a99478'];
+  const limewash=d===1?['#d2c3a7','#e2d3b9','#c4b69b','#e6d7bb','#d1c1a2']:['#e7d8b8','#cbbda2','#e9dcc4','#d6c9ac','#e0d0af'];
+  spans.forEach(([lo,hi],i)=>{
+   box(x,0,(lo+hi)/2,6.5,7.6,hi-lo,masonry[i]);
+   const u=Math.max(lo,-14.9),v=Math.min(hi,12.9);
+   box(x-d*.5,3.4,(u+v)/2,6.35,3.6,v-u,limewash[i]);
+   // Exposed joist ends and shaped timber brackets underneath the jetty.
+   // Above the walking envelope; no new collision or invisible obstruction.
+   const wall=1500+d*2.25,outer=wall-d*.51;
+   for(const z of [lo+.33,hi-.32]){
+    const poly=[[wall,2.87],[wall,3.42],[outer,3.42],[outer,3.30],[wall-d*.29,3.16],[wall-d*.11,2.87]];
+    const p=(i,depth)=>[poly[i][0],poly[i][1],z+depth],n=poly.length;
+    for(let j=1;j<n-1;j++){face([p(0,-.083),p(j,-.083),p(j+1,-.083)],'#594435');face([p(0,.083),p(j+1,.083),p(j,.083)],'#72573d')}
+    for(let j=0;j<n;j++)face([p(j,-.083),p((j+1)%n,-.083),p((j+1)%n,.083),p(j,.083)],j===2?'#9d7951':'#4b392d');
+   }
+  });
+  for(let y=.3;y<7.5;y+=.38){box(x-d*3.28,y,-1,.04,.025,28,d===1?'#a28c73':'#b8a184');for(let z=-14.4+(Math.round(y*100)%2)*.46;z<12.6;z+=.92)box(x-d*3.29,y,z,.037,.31,.025,d===1?'#aa9479':'#b7a388')}
   // Overhanging upper timber-framed facade, casement windows and side beams.
-  box(x-d*.5,3.4,-1,6.35,3.6,27.8,'#e2d5b8');for(let z=-14;z<=12;z+=1.65){box(x-d*3.72,3.4,z,.16,3.63,.15,'#4f4034');
+  for(let z=-14;z<=12;z+=1.65){box(x-d*3.72,3.4,z,.16,3.63,.15,'#4f4034');
     box(x-d*3.77,4.2,z+.7,.05,1.75,.85,'#354a48');box(x-d*3.80,4.25,z+.7,.05,1.64,.06,'#b2a28b');box(x-d*3.84,5.04,z+.7,.05,.055,.84,'#b2a28b')}
   for(let yy of [3.45,6.95])box(x-d*3.7,yy,-1,.15,.2,28,'#473e33');
   for(let z of [-10,-4,2,8]){box(x-d*3.55,0,z,.13,3.57,.14,'#433c33');}
