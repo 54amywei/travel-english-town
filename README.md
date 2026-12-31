@@ -1043,3 +1043,6 @@ The original hotel lobby lift now has an original floor indicator and call butto
 
 ### V10.266 · Detective notes at the original Baker Street statue
 The existing statue vocabulary card now includes two spatial listening clues. Tap doors on an original, clearly fictional street diagram to distinguish "next to the shop" and "across the road"; use the existing recorded phrases at normal and slow speeds, then begin the original Baker Street dialogue. No real navigation, personal data, audio or new formal stamp. Teaching reference: [British Council role-play in real-world situations](https://africa.teachingenglish.org.uk/sites/default/files/role-play.pdf).
+
+### V10.267 · Read the original Baker Street exit sign
+The original Way out hotspot now lets learners read the right-pointing sign, select left/right, hear the existing station-staff recording at two speeds, and enter the original station role-play. The illustrative sign is not real-world navigation; no additional stamp, assets, or personal information. Reference: [TfL London Underground signs manual](https://foi.tfl.gov.uk/FOI-0092-2526/lu-signs-manual.pdf).
