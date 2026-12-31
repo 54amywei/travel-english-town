@@ -1097,3 +1097,6 @@ The existing fictional farm shop illustration is now a directly selectable shelf
 
 ### V10.283 · New Zealand atlas orientation
 The existing atlas map now identifies the selected place and its learning topic directly in a descriptive, focusable card link. Direct selection preserves the visible map; the detail link, list and previous/next controls reveal the selected card in narrow or short viewports. Re-selecting the current pin preserves the revealed phrase. Existing eight destination prompts, artwork, sources, arrival and shop exercises are unchanged; no data or formal stamps.
+
+### V10.284 · Rail coach visibility and fallback observation
+Closing the retained railway lesson now cancels the optional coach renderer and releases its GPU resources, including an interrupted asynchronous model load. The existing fallback diagram highlights the selected aisle, seat, window, or overhead luggage rack with a matching bilingual label. Original rail lesson, choice outcomes, model and progress remain unchanged.

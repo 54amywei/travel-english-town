@@ -71,36 +71,44 @@ function createRenderer(canvas,asset){
   return {draw,dispose};
  }catch(e){dispose();throw e}
 }
-const fallbackMarkup='<svg viewBox="0 0 260 156" role="img" aria-label="原创车厢示意：左右两排座位和中央过道，行李架在上方" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="9" width="240" height="138" rx="14" fill="#e9ddc3" stroke="#647e72" stroke-width="2"/><rect x="104" y="19" width="52" height="118" rx="7" fill="#c9c7b3"/><path d="M130 27v102" stroke="#e9ddc3" stroke-width="2" stroke-dasharray="5 6"/><g fill="#27695c" stroke="#184840" stroke-width="1.4"><rect x="29" y="27" width="26" height="31" rx="7"/><rect x="64" y="27" width="26" height="31" rx="7"/><rect x="170" y="27" width="26" height="31" rx="7"/><rect x="205" y="27" width="26" height="31" rx="7"/><rect x="29" y="67" width="26" height="31" rx="7"/><rect x="64" y="67" width="26" height="31" rx="7"/><rect x="170" y="67" width="26" height="31" rx="7"/><rect x="205" y="67" width="26" height="31" rx="7"/><rect x="29" y="107" width="26" height="22" rx="7"/><rect x="64" y="107" width="26" height="22" rx="7"/><rect x="170" y="107" width="26" height="22" rx="7"/><rect x="205" y="107" width="26" height="22" rx="7"/></g><g stroke="#658a9a" stroke-width="4" stroke-linecap="round"><path d="M16 34v22m0 14v22m0 14v22M244 34v22m0 14v22m0 14v22"/></g><text x="130" y="80" text-anchor="middle" fill="#183e36" font-size="11" font-weight="700">aisle</text></svg>';
+const fallbackMarkup='<svg viewBox="0 0 260 156" role="img" aria-label="原创车厢示意：左右两排座位和中央过道，行李架在上方" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="9" width="240" height="138" rx="14" fill="#e9ddc3" stroke="#647e72" stroke-width="2"/><rect x="104" y="19" width="52" height="118" rx="7" fill="#c9c7b3"/><path d="M130 27v102" stroke="#e9ddc3" stroke-width="2" stroke-dasharray="5 6"/><g fill="#27695c" stroke="#184840" stroke-width="1.4"><rect x="29" y="27" width="26" height="31" rx="7"/><rect x="64" y="27" width="26" height="31" rx="7"/><rect x="170" y="27" width="26" height="31" rx="7"/><rect x="205" y="27" width="26" height="31" rx="7"/><rect x="29" y="67" width="26" height="31" rx="7"/><rect x="64" y="67" width="26" height="31" rx="7"/><rect x="170" y="67" width="26" height="31" rx="7"/><rect x="205" y="67" width="26" height="31" rx="7"/><rect x="29" y="107" width="26" height="22" rx="7"/><rect x="64" y="107" width="26" height="22" rx="7"/><rect x="170" y="107" width="26" height="22" rx="7"/><rect x="205" y="107" width="26" height="22" rx="7"/></g><g stroke="#658a9a" stroke-width="4" stroke-linecap="round"><path d="M16 34v22m0 14v22m0 14v22M244 34v22m0 14v22m0 14v22"/></g><g stroke="#8b8060" stroke-width="3" stroke-dasharray="5 3"><path d="M23 23v110M237 23v110"/></g><g data-rail-mark="0" fill="#f4d18a" fill-opacity=".35" stroke="#966522" stroke-width="2"><rect x="105" y="19" width="50" height="118" rx="7"/></g><g data-rail-mark="1" hidden fill="none" stroke="#edc875" stroke-width="4"><rect x="29" y="67" width="26" height="31" rx="7"/><rect x="64" y="67" width="26" height="31" rx="7"/><rect x="170" y="67" width="26" height="31" rx="7"/><rect x="205" y="67" width="26" height="31" rx="7"/></g><g data-rail-mark="2" hidden fill="none" stroke="#e6ad4f" stroke-width="5" stroke-linecap="round"><path d="M16 34v22m0 14v22m0 14v22M244 34v22m0 14v22m0 14v22"/></g><g data-rail-mark="3" hidden fill="none" stroke="#a96522" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 3"><path d="M23 23v110M237 23v110"/></g><text x="130" y="80" text-anchor="middle" fill="#183e36" font-size="11" font-weight="700">aisle</text></svg>';
 function mount(host,onContinue){
  if(!host||host.querySelector('[data-eo-rail-coach]'))return null;
  const doc=host.ownerDocument,win=doc.defaultView||root,section=doc.createElement('details');section.className='eo-rail-coach';section.setAttribute('data-eo-rail-coach','');
- section.innerHTML='<summary><span class="eo-rail-emblem" aria-hidden="true">▰</span><span class="eo-rail-title"><b>走进英国铁路车厢</b><small>看看座位、窗景和行李架，试着安排自己的乘车位置</small></span><span aria-hidden="true">›</span></summary><div class="eo-rail-content"><div class="eo-rail-stage"><canvas role="img" aria-label="原创英国铁路车厢学习模型"></canvas><div class="eo-rail-diagram" hidden>'+fallbackMarkup+'<p>设备暂不支持 3D · 使用示意图继续</p></div><span class="eo-rail-mode" role="status">准备 3D 观察</span></div><div class="eo-rail-views" role="group" aria-label="选择车厢观察视角"></div><p class="eo-rail-observation" aria-live="polite"></p><p class="eo-rail-caption">原创示意车厢，不代表实际车型、班次、座位或实时预订。</p><div class="eo-rail-task"><small>YOUR SEAT · YOUR BAG</small><h4>你选哪种座位？</h4><div class="eo-rail-pref" role="group" aria-label="选择座位偏好"><button type="button" data-seat="window" aria-pressed="false">Window seat<br>靠窗座</button><button type="button" data-seat="aisle" aria-pressed="false">Aisle seat<br>靠过道座</button></div><h4>小背包放在哪里？</h4><div class="eo-rail-bag" role="group" aria-label="选择小背包位置"><button type="button" data-bag="rack" aria-pressed="false">Luggage rack<br>行李架</button><button type="button" data-bag="aisle" aria-pressed="false">In the aisle<br>放在过道</button></div><p class="eo-rail-feedback" role="status">先选择你的座位，然后找到行李的位置。</p><div class="eo-rail-recap" hidden><small>READY TO TRAVEL</small><p class="eo-rail-phrase" lang="en"></p><p lang="en">Where can I put my bag?</p><p>试着向工作人员说出你的座位偏好，再问行李放在哪里。</p><button type="button" class="eo-rail-continue">继续原有铁路英语对话 →</button></div></div></div>';
+ section.innerHTML='<summary><span class="eo-rail-emblem" aria-hidden="true">▰</span><span class="eo-rail-title"><b>走进英国铁路车厢</b><small>看看座位、窗景和行李架，试着安排自己的乘车位置</small></span><span aria-hidden="true">›</span></summary><div class="eo-rail-content"><div class="eo-rail-stage"><canvas role="img" aria-label="原创英国铁路车厢学习模型"></canvas><div class="eo-rail-diagram" hidden>'+fallbackMarkup+'<p class="eo-rail-diagram-label">过道 · Aisle</p></div><span class="eo-rail-mode" role="status">准备 3D 观察</span></div><div class="eo-rail-views" role="group" aria-label="选择车厢观察视角"></div><p class="eo-rail-observation" aria-live="polite"></p><p class="eo-rail-caption">原创示意车厢，不代表实际车型、班次、座位或实时预订。</p><div class="eo-rail-task"><small>YOUR SEAT · YOUR BAG</small><h4>你选哪种座位？</h4><div class="eo-rail-pref" role="group" aria-label="选择座位偏好"><button type="button" data-seat="window" aria-pressed="false">Window seat<br>靠窗座</button><button type="button" data-seat="aisle" aria-pressed="false">Aisle seat<br>靠过道座</button></div><h4>小背包放在哪里？</h4><div class="eo-rail-bag" role="group" aria-label="选择小背包位置"><button type="button" data-bag="rack" aria-pressed="false">Luggage rack<br>行李架</button><button type="button" data-bag="aisle" aria-pressed="false">In the aisle<br>放在过道</button></div><p class="eo-rail-feedback" role="status">先选择你的座位，然后找到行李的位置。</p><div class="eo-rail-recap" hidden><small>READY TO TRAVEL</small><p class="eo-rail-phrase" lang="en"></p><p lang="en">Where can I put my bag?</p><p>试着向工作人员说出你的座位偏好，再问行李放在哪里。</p><button type="button" class="eo-rail-continue">继续原有铁路英语对话 →</button></div></div></div>';
+ const sheet=host.closest('#lesson');
  const stage=section.querySelector('.eo-rail-stage'),diagram=section.querySelector('.eo-rail-diagram'),status=section.querySelector('.eo-rail-mode'),viewBar=section.querySelector('.eo-rail-views'),note=section.querySelector('.eo-rail-observation'),recap=section.querySelector('.eo-rail-recap'),feedback=section.querySelector('.eo-rail-feedback');
- let canvas=stage.querySelector('canvas'),renderer=null,activeGL=null,resizer=null,index=0,generation=0,queued=false,seat='',bag='',removed=false;
- const viewBtns=views.map((v,i)=>{let b=doc.createElement('button');b.type='button';b.innerHTML='<span>'+v.zh+'</span><small>'+v.en+'</small>';b.setAttribute('aria-pressed',String(i===0));b.setAttribute('aria-label',v.zh+' · '+v.en);b.onclick=()=>{choose(i);stage.scrollIntoView({block:'center',behavior:'instant'})};viewBar.append(b);return b});
+ let canvas=stage.querySelector('canvas'),renderer=null,activeGL=null,resizer=null,index=0,generation=0,frame=0,seat='',bag='',removed=false;
+ const active=()=>!removed&&section.isConnected&&section.open&&!sheet?.hidden;
+ const viewBtns=views.map((v,i)=>{let b=doc.createElement('button');b.type='button';b.innerHTML='<span>'+v.zh+'</span><small>'+v.en+'</small>';b.setAttribute('aria-pressed',String(i===0));b.setAttribute('aria-label',v.zh+' · '+v.en);b.onclick=()=>{if(!active())return;choose(i);stage.scrollIntoView({block:'center',behavior:'instant'})};viewBar.append(b);return b});
  function releaseGL(lose=true){renderer?.dispose();renderer=null;const gl=activeGL;activeGL=null;if(lose&&gl&&!gl.isContextLost()){try{gl.getExtension('WEBGL_lose_context')?.loseContext()}catch{}}}
- const showFallback=()=>{releaseGL();canvas.hidden=true;diagram.hidden=false;status.textContent='学习示意图';section.dataset.renderer='diagram'};
- function update(){note.textContent=views[index].note;viewBtns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));if(renderer&&section.open)drawSoon()}
+ const showFallback=()=>{if(!active())return;resizer?.disconnect();resizer=null;releaseGL();canvas.hidden=true;diagram.hidden=false;status.textContent='学习示意图 · 点击切换';section.dataset.renderer='diagram'};
+ function update(){const view=views[index];note.textContent=view.note;viewBtns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  diagram.querySelectorAll('[data-rail-mark]').forEach(mark=>{mark.toggleAttribute('hidden',Number(mark.dataset.railMark)!==index)});
+  diagram.querySelector('.eo-rail-diagram-label').textContent=view.zh+' · '+view.en+(index===3?'（座位上方）':'');
+  diagram.querySelector('svg').setAttribute('aria-label','原创车厢示意 · 已标出'+view.zh);
+  if(renderer&&active())drawSoon()
+ }
  function choose(i){index=i;update()}
- function drawSoon(){if(queued||!renderer||!section.open)return;queued=true;win.requestAnimationFrame(()=>{queued=false;if(renderer&&section.open){try{if(renderer.draw(index)){status.textContent='3D 观察 · 点击切换';section.dataset.renderer='webgl2'}}catch{showFallback()}}})}
+ function drawSoon(){if(frame||!renderer||!active())return;frame=win.requestAnimationFrame(()=>{frame=0;if(renderer&&active()){try{if(renderer.draw(index)){status.textContent='3D 观察 · 点击切换';section.dataset.renderer='webgl2'}}catch{showFallback()}}})}
  function resetRenderer(){
-  ++generation;queued=false;
+  ++generation;if(frame)win.cancelAnimationFrame(frame);frame=0;
   resizer?.disconnect();resizer=null;
   releaseGL();
   // Drop the old canvas and its context on collapse/reopen, rather than keeping a GPU scene alive.
   const next=doc.createElement('canvas');next.setAttribute('role','img');next.setAttribute('aria-label','原创英国铁路车厢学习模型');canvas.replaceWith(next);canvas=next;section.dataset.renderer='idle';diagram.hidden=true;
  }
  async function open(){
+  if(!active())return;
   const token=++generation;canvas.hidden=false;diagram.hidden=true;status.textContent='正在准备 3D 模型…';section.dataset.renderer='loading';
   // Fail cheaply when WebGL2 is unavailable; still use accessible schematic/learning choices.
   try{activeGL=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'low-power'})}catch{}if(!activeGL){showFallback();return}
-  try{const asset=await fetchAsset();if(token!==generation||!section.open||removed)return;
+  try{const asset=await fetchAsset();if(token!==generation||!active())return;
    renderer=createRenderer(canvas,asset);
-   const source=canvas;canvas.addEventListener('webglcontextlost',e=>{if(token!==generation||source!==canvas||removed)return;e.preventDefault();showFallback()},{once:true});
+   const source=canvas;canvas.addEventListener('webglcontextlost',e=>{if(token!==generation||source!==canvas||!active())return;e.preventDefault();showFallback()},{once:true});
    if(win.ResizeObserver){resizer=new win.ResizeObserver(()=>drawSoon());resizer.observe(canvas)}
    drawSoon();
-  }catch{if(token===generation&&section.open&&!removed)showFallback()}
+  }catch{if(token===generation&&active())showFallback()}
  }
  function updateTask(){
   recap.hidden=!(seat&&bag==='rack');
@@ -109,11 +117,16 @@ function mount(host,onContinue){
   else if(bag==='rack')feedback.textContent='正确，请记得选择你喜欢的座位。';
   else feedback.textContent='已选择座位，接下来为小背包找位置。';
  }
- section.querySelectorAll('[data-seat]').forEach(b=>b.onclick=()=>{seat=b.dataset.seat;section.querySelectorAll('[data-seat]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));choose(seat==='window'?2:1);updateTask()});
- section.querySelectorAll('[data-bag]').forEach(b=>b.onclick=()=>{bag=b.dataset.bag;section.querySelectorAll('[data-bag]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));choose(bag==='rack'?3:0);updateTask()});
- const cont=recap.querySelector('.eo-rail-continue');cont.hidden=typeof onContinue!=='function';if(!cont.hidden)cont.onclick=()=>{if(seat&&bag==='rack')onContinue()};
- section.addEventListener('toggle',()=>{if(section.open)open();else{resetRenderer();status.textContent='准备 3D 观察';}});
- const watch=new win.MutationObserver(()=>{if(!section.isConnected){removed=true;resetRenderer();watch.disconnect()}});watch.observe(host,{childList:true});
+ section.querySelectorAll('[data-seat]').forEach(b=>b.onclick=()=>{if(!active())return;seat=b.dataset.seat;section.querySelectorAll('[data-seat]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));choose(seat==='window'?2:1);updateTask()});
+ section.querySelectorAll('[data-bag]').forEach(b=>b.onclick=()=>{if(!active())return;bag=b.dataset.bag;section.querySelectorAll('[data-bag]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));choose(bag==='rack'?3:0);updateTask()});
+ const cont=recap.querySelector('.eo-rail-continue');cont.hidden=typeof onContinue!=='function';if(!cont.hidden)cont.onclick=()=>{if(active()&&seat&&bag==='rack')onContinue()};
+ function suspend(){if(section.open)section.open=false;if(section.dataset.renderer!=='idle'){resetRenderer();status.textContent='准备 3D 观察'}}
+ section.dataset.renderer='idle';
+ section.addEventListener('toggle',()=>{if(active()&&section.dataset.renderer==='idle')open();else if(!active())suspend()});
+ // Closing the lesson hides its retained DOM instead of removing it. Release
+ // the optional coach's context immediately and cancel any pending model draw.
+ const watch=new win.MutationObserver(()=>{if(!section.isConnected){removed=true;suspend();watch.disconnect()}else if(sheet?.hidden)suspend()});
+ watch.observe(host,{childList:true});if(sheet)watch.observe(sheet,{attributes:true,attributeFilter:['hidden']});
  update();host.append(section);return section;
 }
 root.EarthRailCoach={mount};
