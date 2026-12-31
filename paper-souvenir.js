@@ -211,7 +211,7 @@
  }
  function markup(){
   let options={};for(let [k,v] of Object.entries(PALETTES))options[k]=v.name;
-  return '<fieldset class="paper-souvenir-options" data-paper-options hidden><legend>纸艺工坊 · Make it yours</legend><p>选纸色、剪影和图案，再摆放到前景。它们会印到正反两面。</p><div class="paper-souvenir-grid">'+selectBlock('palette','1 · 纸色',options)+selectBlock('shape','2 · 剪影形状',SHAPES)+selectBlock('motif','3 · 原创图案',MOTIFS)+selectBlock('position','4 · 图案位置',POSITIONS)+'</div><canvas data-paper-preview width="750" height="420" role="img" aria-label="你的剪纸风景和纪念图案预览"></canvas><p class="paper-souvenir-hint">这是数字研学纪念图案，不是正式盖章、邮票或寄送。纸艺模式不加入头像或昵称。</p></fieldset>';
+  return '<fieldset class="paper-souvenir-options" data-paper-options hidden><legend>纸艺工坊 · Make it yours</legend><p>选纸色、剪影和图案，再摆放到前景。它们会印到正反两面。</p><div class="paper-souvenir-grid">'+selectBlock('palette','1 · 纸色',options)+selectBlock('shape','2 · 剪影形状',SHAPES)+selectBlock('motif','3 · 原创图案',MOTIFS)+selectBlock('position','4 · 图案位置',POSITIONS)+'</div><div class="paper-souvenir-stage"><canvas data-paper-preview width="750" height="420" role="img" aria-label="你的剪纸风景和纪念图案预览"></canvas><button type="button" class="paper-place" data-paper-place="left" aria-label="把纪念图案摆在左侧" aria-pressed="false"><span aria-hidden="true">＋</span></button><button type="button" class="paper-place" data-paper-place="center" aria-label="把纪念图案摆在中间" aria-pressed="false"><span aria-hidden="true">＋</span></button><button type="button" class="paper-place" data-paper-place="right" aria-label="把纪念图案摆在右侧" aria-pressed="false"><span aria-hidden="true">＋</span></button></div><p class="paper-placement-hint" role="status">直接点画面下方的圆圈，移动纪念图案。</p><p class="paper-souvenir-hint">这是数字研学纪念图案，不是正式盖章、邮票或寄送。纸艺模式不加入头像或昵称。</p></fieldset>';
  }
  function read(rootNode){
   let value={};for(const k of ['palette','motif','shape','position'])value[k]=rootNode.querySelector('[data-paper-choice="'+k+'"]')?.value;
@@ -224,10 +224,18 @@
   const update=()=>{
    const active=rootNode.querySelector('[name=pcStyle]:checked')?.value==='paper';panel.hidden=!active;
    if(identity){if(active)identity.checked=false;identity.disabled=active;identity.closest('.postcard-identity')?.classList.toggle('paper-hidden-identity',active)}
-   if(active){const o=read(rootNode);drawFront(preview.getContext('2d'),preview.width,preview.height,id,o)}
+   if(active){const o=read(rootNode);drawFront(preview.getContext('2d'),preview.width,preview.height,id,o);
+    panel.querySelectorAll('[data-paper-place]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.paperPlace===o.position)));
+    panel.querySelector('.paper-placement-hint').textContent='图案'+POSITIONS[o.position]+'。点画面下方的圆圈可移动。';
+   }
   };
   rootNode.querySelectorAll('[name=pcStyle]').forEach(control=>control.addEventListener('change',update));
   panel.querySelectorAll('[data-paper-choice]').forEach(control=>control.addEventListener('change',()=>{update();invalidate?.()}));
+  const position=panel.querySelector('[data-paper-choice="position"]');
+  panel.querySelectorAll('[data-paper-place]').forEach(button=>button.addEventListener('click',()=>{
+   const next=button.dataset.paperPlace;if(!position||!own(POSITIONS,next)||position.value===next)return;
+   position.value=next;position.dispatchEvent(new Event('change',{bubbles:true}));
+  }));
   // Existing radio changes already invalidate the existing preview through bindPostcard.
   update();
  }

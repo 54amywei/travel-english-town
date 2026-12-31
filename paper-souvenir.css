@@ -12,3 +12,14 @@
 .postcard-studio [data-paper-preview]{display:block;width:100%;height:auto;border:1px solid #c8b98e;border-radius:8px;box-shadow:0 3px 11px #334b2e22}
 .postcard-studio .paper-souvenir-options .paper-souvenir-hint{font-size:12px;color:#647362;margin:9px 0 0}
 @media(max-width:350px){.postcard-studio .paper-souvenir-grid{grid-template-columns:1fr}}
+
+/* The position controls overlay the real preview, but never become part of its exported image. */
+.postcard-studio .paper-souvenir-stage{position:relative}
+.postcard-studio .paper-place{position:absolute;top:87.68%;transform:translate(-50%,-50%);width:clamp(44px,13%,94px);height:clamp(44px,23%,94px);border:1.5px dashed #fff7df;background:#233f3e55;color:#fff9e9;border-radius:50%;display:grid;place-items:center;padding:0;font-size:20px;line-height:1;box-shadow:0 0 0 1px #263e3d88;touch-action:manipulation}
+.postcard-studio .paper-place[data-paper-place=left]{left:16.8%}
+.postcard-studio .paper-place[data-paper-place=center]{left:50%}
+.postcard-studio .paper-place[data-paper-place=right]{left:83.2%}
+.postcard-studio .paper-place[aria-pressed=true]{border:2px solid #f4d78d;background:transparent;box-shadow:0 0 0 1px #263e3dbb}
+.postcard-studio .paper-place[aria-pressed=true] span{visibility:hidden}
+.postcard-studio .paper-place:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.postcard-studio .paper-souvenir-options .paper-placement-hint{margin:7px 0 0;color:#35584a;font-size:12px}

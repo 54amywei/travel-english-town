@@ -978,3 +978,6 @@ The existing paper-art book supports deliberate horizontal single-finger swipes 
 
 ### V10.249 · Rosetta Stone direct observation
 Tap the three inscription regions or their numbered markers to observe the scripts. Viewed markers remain highlighted and the original accessible buttons and existing question/staff dialogue are retained. No new lesson or asset.
+
+### V10.250 · Paper souvenir direct placement
+The existing paper postcard preview now offers three directly tappable placement controls for the selected original motif. The native position select stays synchronized; the preview and two-face PNG pipeline remain unchanged. No new scene, data or progression.
