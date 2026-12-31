@@ -561,6 +561,17 @@ window.openWord=(p)=>{
   body.querySelector('#wordClose').before(card);
   card.querySelector('#puntBookingLink').onclick=()=>{openLesson('punting');const lab=body.querySelector('#puntBookingLab');if(lab){lab.open=true;focusLearningPart(lesson,'#puntTitle');}};
  }
+ if(p.id==='carousel'&&p.english==='baggage carousel'){
+  // Discover the belt, then enter the original baggage-reclaim rehearsal in place.
+  const card=document.createElement('section');card.className='memory-card';
+  card.innerHTML='<div class="memory-label">HEATHROW · BAGGAGE RECLAIM</div><p>看屏幕找到转盘、核对行李牌。如果行李没有到达，离开大厅前向航空公司工作人员求助。</p><button type="button" class="secondary full" id="carouselPractice">🧳 去取行李 · 实战练习</button><small>教学示例，不是真实航班。</small>';
+  body.querySelector('#wordClose').before(card);
+  card.querySelector('#carouselPractice').onclick=()=>{
+   openLesson('baggage');const lab=body.querySelector('#baggageLab');if(!lab)return;
+   lab.addEventListener('toggle',()=>{if(lab.open&&!lesson.hidden&&lab.isConnected)focusLearningPart(lesson,'#bagTitle',true);},{once:true});
+   lab.open=true;
+  };
+ }
  if(p.id==='boxoffice'){
   // One contextual bridge into the existing two-ticket exercise; no new ticket, payment,
   // seat map or stamp. Keep the current 3D position when the learner closes it.

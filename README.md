@@ -987,3 +987,6 @@ A compact original New Year observation uses the device clock and named Auckland
 
 ### V10.252 · River Cam word-to-booking bridge
 The two existing punt and pole word cards now lead directly to the original simulated ticket board. The learner can discover the boat, compare the trip options and practice an existing conversation. No extra scene, formal stamp, geometry, live booking or payment.
+
+### V10.253 · Discover and reclaim baggage
+The existing carousel vocabulary card opens the original three-step baggage exercise in place, including reading a sample arrivals screen, matching the bag tag, and asking airline staff for help. No live flight, personal document, additional stamp or 3D geometry changes.
