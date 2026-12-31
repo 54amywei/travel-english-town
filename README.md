@@ -1091,3 +1091,6 @@ Formal lesson controls accept clicks only for their currently rendered lesson, p
 
 ### V10.281 · Clock face interaction
 Existing Big Ben time study: select one of four Roman quarter markers to set the minute hand directly; original adjustment keys and answer gate remain, with backward hour adjustment and stale control protection. No new formal lesson, media or storage.
+
+### V10.282 · New Zealand market shelf
+The existing fictional farm shop illustration is now a directly selectable shelf, with integrated original produce price tags, accessible selection state and a complete bunch-of-pak-choy phrase. Re-selecting the active crate preserves quantity/quote; changing product or reset retains existing behavior. No real payment, new scene, storage or formal stamps.
