@@ -637,6 +637,25 @@ window.openWord=(p)=>{
   card.querySelector('#departureSlow').onclick=()=>listen('Which platform does the train leave from?',.67);
   reset.onclick=()=>{step=0;advancedAt=-Infinity;feedback.textContent='';reset.hidden=true;draw(true)};draw();
  }
+ if(p.id==='path'&&p.english==='footpath'){
+  // Read the original 3D footpath and safety panel before choosing a route.
+  // An original diagram, not real directions, live terrain or a scaled map.
+  const card=document.createElement('section');card.className='memory-card eo-coast-practice';
+  card.innerHTML='<div class="memory-label">SEVEN SISTERS · COAST SAFETY</div><p>看过 3D 场景里的步道及安全牌后，帮 Rowan 选择安全的观景路线。</p><div id="coastTask"></div><p id="coastFeedback" role="status" aria-live="polite"></p><div class="speakrow"><button class="secondary" type="button" id="coastAsk">🔊 听问路</button><button class="secondary" type="button" id="coastReply">🔊 听安全提示</button></div><button type="button" id="coastReset" class="secondary full" hidden>再练一次</button><a class="video-resource-link" href="https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/" target="_blank" rel="noopener noreferrer">Seven Sisters Country Park · 官方悬崖安全提醒 ↗</a>';
+  body.querySelector('#wordClose').before(card);
+  const task=card.querySelector('#coastTask'),feedback=card.querySelector('#coastFeedback'),reset=card.querySelector('#coastReset');let step=0,advancedAt=-Infinity;
+  const diagram='<svg viewBox="0 0 300 135" role="img" aria-label="非比例研学示意：海岸悬崖边缘、远离边缘的内陆步道"><rect width="300" height="135" rx="10" fill="#8ba56e"/><path d="M0 0H300V24Q240 46 190 28T80 38T0 28Z" fill="#77aeb9"/><path d="M0 28Q45 40 80 38T190 28T300 24V43Q240 65 190 47T80 57T0 47Z" fill="#f1e7d2"/><path d="M5 45Q40 57 80 54T190 44T295 40" stroke="#a64b32" stroke-width="3" stroke-dasharray="5 4" fill="none"/><path d="M-5 111Q65 82 129 104T305 96" stroke="#d8c399" stroke-width="16" fill="none"/><text x="152" y="18" font-size="11" text-anchor="middle" fill="#123d4e">ENGLISH CHANNEL</text><text x="158" y="70" font-size="12" text-anchor="middle" fill="#632c1b" font-weight="bold">CLIFF EDGE</text><text x="150" y="127" font-size="12" text-anchor="middle" fill="#244b32" font-weight="bold">INLAND FOOTPATH</text></svg>';
+  function draw(focus=false){
+   if(step===2){task.innerHTML='<div class="eo-coast-done"><b>✓ Walk safely with Rowan</b><p>Which way is the safe footpath?<br>安全步道怎么走？</p><small>沿标示步道行走，远离崖边及崖脚，遵守现场警示；出发前确认天气和潮汐。练习不额外盖章。</small></div>';reset.hidden=false;if(focus)reset.focus({preventScroll:true});return}
+   const choices=step===0?['Cliff edge · 悬崖边','Inland footpath · 内陆步道']:['At least 5 metres · 至少 5 米','1 metre · 1 米'];
+   task.innerHTML='<div class="eo-coast-kicker">STEP '+(step+1)+'/2</div><h3 id="coastTitle" tabindex="-1">'+(step===0?'Which way is the safe footpath?':'Read the safety sign')+'</h3><p>'+(step===0?'选择远离崖边的路线。':'安全牌提示与崖边及崖脚至少保持多远？')+'</p>'+(step===0?'<div class="eo-coast-map">'+diagram+'<small>原创教学示意 · 非比例地图，不是实地路线</small></div>':'<div class="eo-coast-sign"><b>CLIFF SAFETY</b><strong>KEEP TO THE PATH</strong><strong>AT LEAST 5 m</strong><span>FROM EDGE &amp; BASE</span></div>')+'<div class="eo-coast-options">'+choices.map((c,i)=>'<button type="button" class="secondary full" data-coast-choice="'+i+'">'+c+'</button>').join('')+'</div>';
+   task.querySelectorAll('[data-coast-choice]').forEach(btn=>btn.onclick=e=>{if(!btn.isConnected||e.detail>1||performance.now()-advancedAt<300)return;if(+btn.dataset.coastChoice!==(step===0?1:0)){feedback.textContent='Try again. '+(step===0?'请沿远离崖边的步道走。':'请读安全牌上的 AT LEAST 5 m。');return}feedback.textContent=step===0?'✓ Stay on the footpath. 留在步道上。':'✓ At least five metres. 至少五米仍须遵守现场警示。';advancedAt=performance.now();step++;draw(true)});
+   if(focus)focusLearningPart(lesson,'#coastTitle');
+  }
+  card.querySelector('#coastAsk').onclick=()=>listen('Which way is the safe footpath?',.92);
+  card.querySelector('#coastReply').onclick=()=>listen('Stay on the path and keep at least five metres from the cliff edge and base.',.67);
+  reset.onclick=()=>{step=0;advancedAt=-Infinity;feedback.textContent='';reset.hidden=true;draw(true)};draw();
+ }
  if(p.id==='fountain')mountFountainDiscovery();
  body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
  if(hasRecorded&&!window.earthAudioData?.[file])prepare();

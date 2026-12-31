@@ -1007,3 +1007,7 @@ At the existing luggage alcove, use the vocabulary word card to rehearse politel
 
 ### V10.258 · Read the King’s Cross study departure board
 The original 3D station board and the word-card exercise share the same fictional service rows: time, destination and platform. Learners select a service, match its platform, and hear the existing recorded question. These are educational examples, not live information, tickets, real trips or extra formal stamps.
+
+### V10.259 · Seven Sisters coast-safety rehearsal
+
+The existing footpath hotspot now opens an original illustrated route-choice and sign-reading rehearsal. It retains the official park minimum-distance guidance, existing recorded British dialogue, progress and all 26 formal stamps. The diagram is not a scaled map or actual walking route. [Official cliff safety](https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/).
