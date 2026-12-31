@@ -1052,3 +1052,9 @@ The existing lobby breakfast notice opens the original three-part practice in pl
 
 ### V10.269 · From looking to creating at the gallery
 The existing optional Monet-inspired relief observation now leads directly from the correct English observation to the existing light studio. The original studio is placed after the observation, with its controls, colours, original recorded English and local illustration export unchanged. The original formal gallery lesson remains directly available; no new learning stamp, photo or assets. Educational reference: https://www.nationalgallery.org.uk/learning/teachers-and-schools/teaching-english-and-drama/how-to-read-a-painting?viewPage=2 .
+
+### V10.270 · York tavern menu to ordering
+The existing original tavern menu case is now a direct entry to the existing simulated ordering and receipt. After the practice payment, a direct continuation leads to the unchanged restaurant role-play. Menu prices, simulated payment, English clips, cleared receipts and all 26 formal stamps remain unchanged; no real order, payment, food allergy guarantee or new assets. Teaching reference: https://www.teachingenglish.org.uk/professional-development/teachers/planning-lessons-and-courses/role-play .
+
+- Restores the original Art Walk finish-to-gallery button behavior after the independent R31 regression identified changed completion routing in V10.269. The separate primary creative action opens the same existing light studio; both choices remain visible after correct Monet observation. No additional stamps or content.
+- In compact landscape after rotating from the hotel exterior into the lobby, the receptionist now has wider separation from the luggage marker; original breakfast, lift, receptionist and luggage controls remain reachable. Independent R103 detected a layout timeout; local portrait-to-landscape revisit and six viewport tests verified the four targets.

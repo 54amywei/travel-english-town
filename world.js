@@ -1024,7 +1024,7 @@ for(let x of [498,502]){
 // The waiting staff has a narrow physical footprint, not an invisible barrier across the aisle.
 obstacles.push([501.66,502.34,-1.25,-.77]);
 
-lamp(495,3);person(502,-1,'#386052','#ca976e','waiter');spot('restaurant',500,3.0,-3.8,'🍽️','York tavern','约克魔法小巷用餐');spot('wand',507,3.1,-3.8,'','wand','魔杖',true);
+lamp(495,3);person(502,-1,'#386052','#ca976e','waiter');spot('restaurant',500,3.0,-3.8,'🍽️','York tavern','约克魔法小巷用餐');spot('tavern-menu',498.45,1.93,-4.10,'','Menu','点餐菜单',true);spot('wand',507,3.1,-3.8,'','wand','魔杖',true);
 // Cambridge river, college silhouette and punt with pole.
 district(600,'#88a36c');box(600,.01,-1,13,.025,37,'#558d8b');
 for(let x of [591.5,608.5])box(x,0,-15,6,1.2,3,'#b4a78b');for(let x of [592,608]){box(x,1.2,-15,6,7,4,'#bdac8a');roof(x,8.2,-15,6.3,4.4,2,'#6b6a57');for(let d of [-1,1]){box(x+d*1.3,3,-12.9,.75,2.15,.04,'#536a6b');cyl(x+d*2.5,8,-14.9,.2,1.9,'#a08e6a',8,.04)}}
@@ -4462,7 +4462,7 @@ function reception(emit, detail='mobile') {
  }
 }
 
-const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.id==='folklore-horseshoe'?'<span>🔎 Look closer</span>':p.id==='hotel-lift'?'<span>Lift</span> ↗':p.id==='hotel-breakfast'?'<span>Breakfast</span> ↗':p.id==='help-notice'?'<span>Help notice</span> ↗':p.id==='rail-directory'?'<span>Route board</span> ↗':p.id.startsWith('gift-')?'<span>'+({ 'gift-bowl':'Bowl','gift-candle':'Candle','gift-card':'Card'}[p.id]||p.english)+'</span> ↗':p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);if(p.id==='hotel-lift'||p.id==='hotel-breakfast'||p.id==='help-notice'||p.id==='rail-directory'||p.id.startsWith('gift-'))el.style.minHeight='44px';el.onclick=()=>{if(!started)begin();if(p.id==='hotel-lift'){if(currentScene==='hotellobby')window.openHotelLift?.();return;}if(p.id==='hotel-breakfast'){if(currentScene==='hotellobby')window.openHotelBreakfast?.();return;}if(p.id==='help-notice'){if(currentScene==='emergency'&&window.lookAtHelpBoard?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id==='rail-directory'){if(currentScene==='airporttrain'&&window.lookAtAirportDirectory?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id.startsWith('gift-')){if(currentScene==='yorkmarket'&&isMarketGiftView())window.openMarketGift?.(p.id);return;}if(p.isWord)window.openWord(p);else {// Opening the gravity activity from its own garden should preserve the observation camera.
+const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.id==='folklore-horseshoe'?'<span>🔎 Look closer</span>':p.id==='hotel-lift'?'<span>Lift</span> ↗':p.id==='hotel-breakfast'?'<span>Breakfast</span> ↗':p.id==='tavern-menu'?'<span>Menu</span> ↗':p.id==='help-notice'?'<span>Help notice</span> ↗':p.id==='rail-directory'?'<span>Route board</span> ↗':p.id.startsWith('gift-')?'<span>'+({ 'gift-bowl':'Bowl','gift-candle':'Candle','gift-card':'Card'}[p.id]||p.english)+'</span> ↗':p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);if(p.id==='hotel-lift'||p.id==='hotel-breakfast'||p.id==='tavern-menu'||p.id==='help-notice'||p.id==='rail-directory'||p.id.startsWith('gift-'))el.style.minHeight='44px';el.onclick=()=>{if(!started)begin();if(p.id==='hotel-lift'){if(currentScene==='hotellobby')window.openHotelLift?.();return;}if(p.id==='hotel-breakfast'){if(currentScene==='hotellobby')window.openHotelBreakfast?.();return;}if(p.id==='tavern-menu'){if(currentScene==='restaurant')window.openTavernMenu?.();return;}if(p.id==='help-notice'){if(currentScene==='emergency'&&window.lookAtHelpBoard?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id==='rail-directory'){if(currentScene==='airporttrain'&&window.lookAtAirportDirectory?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id.startsWith('gift-')){if(currentScene==='yorkmarket'&&isMarketGiftView())window.openMarketGift?.(p.id);return;}if(p.isWord)window.openWord(p);else {// Opening the gravity activity from its own garden should preserve the observation camera.
 if(!p.npc&&!(currentScene==='camnewton'&&p.id==='camnewton'))window.goTo(p.id);window.openLesson(p.id);if(p.npc)window.enterNPC?.(p)}};lab.append(el);return el});
 
 // ROWAN: original field-guide fox, reusable independent 3D mesh.
@@ -5616,6 +5616,13 @@ if(p.id==='hotel-lift'){
  if(currentScene!=='hotellobby'){el.style.display='none';return;}
  if(compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.30&&openingDistance<2){x=W*(isPortrait()?.76:.68);y=H*(isPortrait()?.27:H<360?.66:.38);}
 }
+// The original tavern menu case is a direct route into the existing receipt exercise.
+if(p.id==='tavern-menu'){
+ if(currentScene!=='restaurant'){el.style.display='none';return;}
+ if(!activeGuideFrame&&openingTurn<.30&&openingDistance<3){
+  x=W*(isPortrait()?.23:.30);y=H*(isPortrait()?.57:.64);
+ }
+}
 // The breakfast notice belongs only to the original hotel lobby, near the left wall.
 if(p.id==='hotel-breakfast'){
  if(currentScene!=='hotellobby'){el.style.display='none';return;}
@@ -5625,7 +5632,9 @@ if(p.id==='hotel-breakfast'){
 }
 // In the short hotel lobby opening, keep the receptionist clear of the tool row.
 if(currentScene==='hotellobby'&&compactLayout&&!isPortrait()&&H<360&&!activeGuideFrame&&openingTurn<.30&&openingDistance<2&&p.npc&&p.id==='hotel'){
- x=W*.39;y=H*.43;
+ // On rotation from portrait, a wider reception/luggage separation leaves
+ // room for font and touch-target differences. Keep the original four labels.
+ x=W*(W>=760?.45:.43);y=H*.43;
 }
 // Keep the original station and baggage tasks accessible while the nearby 3D subject is in the opening frame.
 if(compactLayout&&['transport','baggage'].includes(currentScene)&&openingTurn<.30&&openingDistance<5){
@@ -5915,7 +5924,7 @@ if(pictureFocus&&compactLayout){
    if(p.id==='tower-bridge'){x=W*(isPortrait()?.5:.32);y=H*(isPortrait()?.34:.40);}
  }
 }
-let airportSize=p.id==='hotel-lift'?[48,24]:p.id==='hotel-breakfast'?[64,24]:null;
+let airportSize=p.id==='hotel-lift'?[48,24]:p.id==='hotel-breakfast'?[64,24]:p.id==='tavern-menu'?[51,24]:null;
 // Keep the existing painting vocabulary accessible on the opening and near
 // manual viewpoints in a short landscape gallery. Only place the real anchor
 // while it projects into view, and never overlap controls or mandatory lessons.
@@ -6116,6 +6125,11 @@ if(p.id==='hotel-breakfast'&&currentScene==='hotellobby'&&compactLayout&&!active
  const hw=64,hh=24,ax=x,ay=y;
  const fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<125&&Math.abs(q[1]-yy)<55);
  if(!fits(x,y)){let best=null,cost=Infinity;for(const xx of [ax,W*.20,W*.24,W*.33,W*.45])for(const yy of [ay,H*.38,H*.48,H*.55,H*.61,H*.68,H*.72]){if(!fits(xx,yy))continue;const dd=(xx-ax)**2+(yy-ay)**2;if(dd<cost){cost=dd;best=[xx,yy]}}if(best)[x,y]=best;}
+}
+if(p.id==='tavern-menu'&&currentScene==='restaurant'&&compactLayout&&!activeGuideFrame&&openingTurn<.30&&openingDistance<3){
+ const hw=51,hh=24,ax=x,ay=y;
+ const fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<110&&Math.abs(q[1]-yy)<50);
+ if(!fits(x,y)){let best=null,cost=Infinity;for(const xx of [ax,W*.21,W*.28,W*.37,W*.45])for(const yy of [ay,H*.40,H*.48,H*.55,H*.63,H*.68,H*.72]){if(!fits(xx,yy))continue;const dd=(xx-ax)**2+(yy-ay)**2;if(dd<cost){cost=dd;best=[xx,yy]}}if(best)[x,y]=best;}
 }
 if(p.id==='hotel-lift'&&currentScene==='hotellobby'&&compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.3&&openingDistance<2){
  const hw=48,hh=24,ax=x,ay=y;
