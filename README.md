@@ -1032,3 +1032,8 @@ Tower Bridge: when an in-model touch advances to the next moving arrow, ensure t
 - The original wooden bowl, candles and greeting cards at the Shambles Market teaching stall are directly selectable; choose and ask the existing recorded question, with no real quote, transaction or extra stamp. The original wayfinding course remains unchanged.
 - [Visit York: Shambles Market](https://visityork.org/business-directory/shambles-market) provides cultural context, not confirmation of specific stock.
 - Also fixed a Reading Room wide-screen issue: the direct reading-corner entry now aligns within the actual visible lesson sheet rather than an offscreen desktop header, and the existing dome vocabulary remains visible at the wide opening pose.
+
+### V10.264 · Read the Heathrow rail directory
+
+- Directly inspect the existing original three-line teaching directory from the public walking area, then open the existing route-selection scenarios. The sample routes, original dialogue, recording and 26 stamps are retained; not live navigation, schedules or ticket sales.
+- Official travel context: [Heathrow rail options](https://www.heathrow.com/transport-and-directions/by-rail-or-train).
