@@ -1085,3 +1085,6 @@ The original Hamlet book now has a directly tappable in-scene marker at the exis
 
 ### V10.279 · Complete regional discovery navigation
 The existing six-region illustrated discovery map links all 26 original formal lessons and six existing geographic cultural extensions. The other two global study resources remain on the full 34-entry list. London keeps the four highlights with two native expandable groups for everyday/transport and additional art/literature. Region and group stamp counts read the existing canonical state, not new data. The suggested next lesson is still directly available when its route is in a closed group. No new lessons, stamp identities, map assets, or recordings. Disclosure reference: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ .
+
+### V10.280 · Formal lesson action integrity
+Formal lesson controls accept clicks only for their currently rendered lesson, phase and step. Replaced or stale controls cannot advance another reading/role-play step or record another quiz answer. The quiz also requires an unanswered question before scoring and an answered question before moving on. Existing phrases, questions, normal/slow audio, optional activities, scoring requirements, and all 26 stamp identities are unchanged. This is a client-side interaction correctness fix, not a security or anti-tampering claim.
