@@ -981,3 +981,6 @@ Tap the three inscription regions or their numbered markers to observe the scrip
 
 ### V10.250 · Paper souvenir direct placement
 The existing paper postcard preview now offers three directly tappable placement controls for the selected original motif. The native position select stays synchronized; the preview and two-face PNG pipeline remain unchanged. No new scene, data or progression.
+
+### V10.251 · New Zealand time zone discovery
+A compact original New Year observation uses the device clock and named Auckland/Shanghai time zones, with a minute-level countdown only around the 2027 transition. No data collection, new formal chapter or false claim of actual trip.

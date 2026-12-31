@@ -79,8 +79,31 @@
 .mm-receipt{background:#fffdf4;border:1px dashed #a6956e;border-radius:9px;padding:10px;text-align:center;font-size:13px;color:#38574b}.mm-receipt strong{display:block;color:#244c3e;font-size:16px}
 .mm-hidden[hidden]{display:none!important}
 @media(max-width:350px){.mm-body{padding:8px}.mm-row{padding:6px}.mm-step{grid-template-columns:44px 25px 44px}}
-</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10250" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
+
+/* A compact time-zone observation for the 2027 study route, using the device clock only. */
+.newyear{margin:12px 0 0;padding:14px 16px;border:1px solid #b9cfbf;background:#fffdf5;border-radius:17px}
+.ny-top{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ny-top strong{color:#285b4c;font-size:12px;letter-spacing:.04em}.ny-top a{font-size:11px;display:inline-flex;align-items:center;min-height:44px}
+.ny-title{font:bold 22px/1.3 Georgia,"Songti SC",serif;color:#24483e;margin:0 0 6px}
+.ny-clocks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.ny-clock{min-width:0;background:#e8eee3;padding:9px 10px;border-radius:10px}
+.ny-clock:last-child{background:#e8eff0}.ny-clock b,.ny-clock time,.ny-clock small{display:block}
+.ny-clock b{font-size:12px}.ny-clock time{color:#183b3a;font:bold 23px/1.4 Georgia,serif;font-variant-numeric:tabular-nums}.ny-clock small{font-size:11px;color:#496862}
+.newyear p{color:#496862;font-size:12px;margin:5px 0}.newyear .ny-sentence{font:600 16px/1.4 Georgia,serif;color:#2a5e50}
+.ny-count{font-size:13px;font-weight:800;color:#81531d}.newyear [hidden]{display:none!important}
+</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10251" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
 <header class="hero"><span class="tag">全新研学 · 筹备中</span><div class="eyebrow">AOTEAROA · NEW ZEALAND</div><h1>探索新西兰，<br>发现世界的另一面</h1><p>从行前英语与独立规划，到发现地热、冰川和星空。跟着 Rowan 一点点探索新西兰。</p><div class="hero-links"><a class="jump" href="#route-atlas">双岛研学图鉴 ↓</a><a class="jump secondary" href="#arrival">入境练习 ↓</a><a class="jump" href="#market">逛本地小店 ↓</a></div><svg viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#9cbec1" d="M0 150 160 44 224 95 322 28 400 113 480 37 590 104 650 25 800 149V200H0Z"/><path fill="#e7e6d2" d="m160 44 64 51-50-9-21 18-20-19-37 3zm162-16 78 85-52-34-28 17-26-35-32 13zm158 9 110 67-83-34-18 20-29-32-31 17zm170-12 150 124-89-60-20 17-35-36-30 11Z"/><path fill="#486c69" d="M0 136 125 118 226 153 343 136 458 152 562 113 689 132 800 123V200H0Z"/><path fill="#6ea8ac" d="M0 174Q160 156 305 178T580 164T800 175V200H0Z"/><path stroke="#d2ded0" stroke-width="2" fill="none" opacity=".65" d="M80 182h173m65 7h164m106-9h162"/></svg></header>
+<section class="newyear" aria-labelledby="nyTitle">
+ <div class="ny-top"><strong>TIME ZONES · 世界同一刻</strong><a href="https://www.govt.nz/browse/recreation-and-the-environment/daylight-saving/" target="_blank" rel="noopener noreferrer">时区依据 ↗</a></div>
+ <h2 class="ny-title" id="nyTitle">Kia ora, 2027! 新西兰研学新篇章</h2>
+ <p class="ny-count" id="nyCount" hidden></p>
+ <div class="ny-clocks" id="nyClocks" hidden>
+  <div class="ny-clock"><b>🇳🇿 Auckland · 奥克兰</b><time id="nyAuckland">--:--</time><small id="nyAucklandDate"></small></div>
+  <div class="ny-clock"><b>🇨🇳 Beijing · 北京</b><time id="nyBeijing">--:--</time><small id="nyBeijingDate"></small></div>
+ </div>
+ <p class="ny-sentence">When Auckland welcomes 2027, it is still 7 p.m. on New Year's Eve in Beijing.</p>
+ <p>跨年这一天，奥克兰当地 1 月 1 日零点 = 北京 12 月 31 日 19:00（新西兰夏令时）。新西兰是较早迎来新年的国家之一。时钟按设备时间示意。</p>
+</section>
 
 <section class="atlas" id="route-atlas" aria-labelledby="atlas-title">
 <div class="kicker">2027 / ROUTE PREVIEW</div>
@@ -183,7 +206,7 @@
 <article class="lesson"><strong>02 · 问徒步路线</strong><p class="en">Could you tell me where this trail starts?</p><div>请问这条步道从哪里开始？</div></article>
 <article class="lesson"><strong>03 · 看天气与开放状态</strong><p class="en">Is the track open today?</p><div>这条步道今天开放吗？</div></article>
 <h2>行前资料</h2><div class="srcs"><a href="https://www.immigration.govt.nz/visas/visitor-visa/" rel="noopener">签证 · Immigration NZ ↗</a><a href="https://www.customs.govt.nz/travel-to-and-from-new-zealand/travel-by-air/on-your-arrival" rel="noopener">入境 · NZ Customs ↗</a><a href="https://www.newzealand.com/int/trips-and-driving-itineraries/" rel="noopener">旅游局 · 官方路线 ↗</a><a href="https://www.doc.govt.nz/hooker-valley-track/" rel="noopener">自然保护部 · 步道 ↗</a></div>
-<a class="uk" href="index.html?v=10250">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
+<a class="uk" href="index.html?v=10251">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
 (() => {
 'use strict';
 const questions=[
@@ -268,6 +291,41 @@ buttons.forEach(([minus,plus],i)=>{el(minus).addEventListener('click',()=>{if(qt
 el('mmCheckout').addEventListener('click',()=>{if(!valid())return;el('mmShopkeeper').textContent='That’ll be '+(sum()/100).toFixed(2)+' dollars, please.';el('mmPay').hidden=false;el('mmReceipt').hidden=true;document.querySelectorAll('[data-mm-answer]').forEach(b=>b.setAttribute('aria-pressed','false'));el('mmFeedback').textContent='选择一句最适合的英语。';el('mmPay').scrollIntoView({block:'nearest',behavior:'auto'})});
 document.querySelectorAll('[data-mm-answer]').forEach(b=>b.addEventListener('click',()=>{if(el('mmPay').hidden||!valid())return;document.querySelectorAll('[data-mm-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const ok=b.dataset.mmAnswer==='0';el('mmFeedback').textContent=ok?'Exactly! Can I pay by card, please? 是礼貌的刷卡询问。':'Try again. 你正在结账，不是在机场或酒店。';el('mmReceipt').hidden=!ok;el('mmReceiptText').textContent=ok?'You bought '+qty[0]+' '+(qty[0]===1?'bunch':'bunches')+' of pak choy and '+qty[1]+' apples. Total: '+currency(sum())+'. Balance: '+currency(budget-sum())+'.':''}));
 el('mmReset').addEventListener('click',()=>{qty[0]=1;qty[1]=1;render()});render();
+})();
+</script>
+
+<script>
+(function(){
+ "use strict";
+ const el=id=>document.getElementById(id), target=Date.parse("2027-01-01T00:00:00+13:00"),
+ start=target-24*60*60*1000, end=target+48*60*60*1000;
+ let timer=null, formats;
+ try{
+  formats=["Pacific/Auckland","Asia/Shanghai"].map(timeZone=>new Intl.DateTimeFormat("en-GB",{timeZone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}));
+ }catch{return}
+ function paint(epoch){
+  const date=new Date(epoch);if(!Number.isFinite(date.getTime()))return;
+  try{
+   ["Auckland","Beijing"].forEach((name,i)=>{
+    const parts=Object.fromEntries(formats[i].formatToParts(date).map(p=>[p.type,p.value]));
+    const time=el("ny"+name);
+    time.textContent=parts.hour+":"+parts.minute;
+    time.dateTime=date.toISOString();
+    el("ny"+name+"Date").textContent=parts.year+"-"+parts.month+"-"+parts.day;
+   });
+   el("nyClocks").hidden=false;
+   const count=el("nyCount");count.hidden=epoch<start||epoch>=end;
+   if(epoch>=start&&epoch<target){
+    const mins=Math.ceil((target-epoch)/60000);
+    count.textContent="奥克兰迎接 2027 倒计时 · "+Math.floor(mins/60)+" 小时 "+(mins%60)+" 分钟";
+   }else if(epoch>=target&&epoch<end){
+    count.textContent="Happy New Year! 奥克兰已进入 2027 年。";
+   }else count.textContent="";
+  }catch{el("nyClocks").hidden=true;el("nyCount").hidden=true}
+ }
+ function stop(){if(timer!==null){clearTimeout(timer);timer=null}}
+ function tick(){stop();if(document.hidden)return;const now=Date.now();paint(now);timer=setTimeout(tick,Math.max(100,60000-now%60000+25))}
+ document.addEventListener("visibilitychange",tick);window.addEventListener("pagehide",stop);window.addEventListener("pageshow",tick);tick();
 })();
 </script>
 </body></html>
