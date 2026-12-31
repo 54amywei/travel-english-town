@@ -1094,3 +1094,6 @@ Existing Big Ben time study: select one of four Roman quarter markers to set the
 
 ### V10.282 · New Zealand market shelf
 The existing fictional farm shop illustration is now a directly selectable shelf, with integrated original produce price tags, accessible selection state and a complete bunch-of-pak-choy phrase. Re-selecting the active crate preserves quantity/quote; changing product or reset retains existing behavior. No real payment, new scene, storage or formal stamps.
+
+### V10.283 · New Zealand atlas orientation
+The existing atlas map now identifies the selected place and its learning topic directly in a descriptive, focusable card link. Direct selection preserves the visible map; the detail link, list and previous/next controls reveal the selected card in narrow or short viewports. Re-selecting the current pin preserves the revealed phrase. Existing eight destination prompts, artwork, sources, arrival and shop exercises are unchanged; no data or formal stamps.
