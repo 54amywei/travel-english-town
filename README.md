@@ -1064,3 +1064,6 @@ The existing King’s College 3×3 English directions puzzle now visually matche
 
 ### V10.272 · Notting Hill book display discovery
 The three existing original angled book covers (London walking guide, poems and map) now have a close-view interaction in the pre-existing Notting Hill bookshop. Selecting a cover invokes the same existing book-choice exercise: incorrect editions prompt another look, the walking guide is £8 in the fictional £10 exercise. Existing price and practice-payment steps, audio, re-entry and original formal task remain unchanged. No real shop stock or sale, external assets or new stamps. Context: https://www.visitlondon.com/things-to-do/place/31113492-the-notting-hill-bookshop .
+
+### V10.273 · Windsor broadcast discovery
+The existing Christmas Broadcast display now leads directly to the existing historical timeline instead of resetting the courtyard camera and opening the introductory hero. The timeline heading receives focus and stays visible beneath the lesson header. Existing castle and chapel entries, original Happy Christmas audio, two history questions, and continuation to the formal Christmas lesson remain unchanged. See https://www.royal.uk/christmas-broadcast-1957 and https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ . No new media or stamp.
