@@ -1073,3 +1073,6 @@ The existing National Gallery model now has a near view of its original ship-and
 
 ### V10.275 · Austen memorial discovery
 The existing original Jane Austen memorial in the literary learning room now provides a directly tappable marker in its own view. It opens the existing English memorial clue without resetting the camera; nearby placement protects model lettering and the reading lectern. The original literary route, audio, three observation questions and formal London landmark lesson remain available. Official context: https://www.westminster-abbey.org/abbey-commemorations/commemorations/jane-austen . The instructional plaque is not an exact model of the real tablet. No new media, activities or stamps.
+
+### V10.276 · King’s Cross photo viewpoint continuity
+The existing optional Platform 9¾ walk now keeps a closer view of the original stationary photo trolley and both station signs. The on-location marker opens the existing stage without jumping back to the entrance, while the existing Continue task control is unchanged. Detached previous answer and approach controls cannot skip a stage. The original English dialogue, fixed 1500 × 1000 anonymous postcard, session album and formal train lesson remain intact. Context: https://www.kingscross.co.uk/harry-potters-platform-9-34 . No real ticket, new media, learner data, music or stamp.
