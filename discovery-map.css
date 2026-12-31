@@ -68,3 +68,16 @@
 }
 #mapList .eo-discovery .eo-discovery-slow{background:#fffdf3}
 #mapList .eo-discovery-audio-status{font-size:11px;line-height:1.35;color:#526754;margin:4px 0 0;overflow-wrap:anywhere;min-height:15px}
+
+/* Keep the original four London highlights visible, with additional existing
+   route groups progressively disclosed instead of stacking all London routes. */
+#mapList .eo-discovery .eo-discovery-next-route{margin:0 0 8px;}
+#mapList .eo-discovery-group{grid-column:1/-1;min-width:0;border:1px solid #d4d6b9;border-radius:8px;background:#f4f1e4}
+#mapList .eo-discovery-group-summary{min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;cursor:pointer;font-size:12px;font-weight:750;color:#315847;list-style:none}
+#mapList .eo-discovery-group-summary::-webkit-details-marker{display:none}
+#mapList .eo-discovery-group-summary:after{content:'＋';flex:none;color:#527365;font-size:16px}
+#mapList .eo-discovery-group[open] .eo-discovery-group-summary:after{content:'−'}
+#mapList .eo-discovery-group-summary:focus-visible{outline:3px solid #b47735;outline-offset:1px;border-radius:7px}
+#mapList .eo-discovery-group-summary>span{flex:1;min-width:0}
+#mapList .eo-discovery-group-count{font-size:10px;color:#526b5c;font-weight:600;text-align:right;line-height:1.4;max-width:50%;overflow-wrap:anywhere}
+#mapList .eo-discovery-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 6px 6px}

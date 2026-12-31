@@ -7,11 +7,15 @@
 
   const places = [
     {id:'york', name:'约克', en:'York', x:69, y:15, hint:'在古老城墙、哥特式教堂和小巷中发现故事。', phrase:'Where is the wand shop?', translation:'魔杖店在哪里？',
-      routes:[['yorkalley','古街探秘'],['yorkmarket','集市与大教堂'],['shopping','纪念品购物'],['restaurant','小巷点餐']]},
+      routes:[['yorkalley','古街探秘'],['yorkmarket','集市与大教堂'],['shopping','纪念品购物'],['restaurant','小巷点餐'],['christmas','圣诞魔法回忆']]},
     {id:'cambridge', name:'剑桥', en:'Cambridge', x:75, y:39, hint:'沿康河观察桥梁、学院与牛顿的苹果树。', phrase:'A guided tour, please.', translation:'我想参加一次导览。', routes:[['punting','康河撑篙'],['cambridgecollege','学院与牛顿'],['camriver','科学探索']]},
     {id:'windsor', name:'温莎', en:'Windsor', x:22, y:54, hint:'从伦敦西侧出发，看看城堡、圆塔与王室文化。', phrase:'Can I take photographs?', translation:'这里可以拍照吗？', routes:[['windsor','城堡研学']]},
-    {id:'heathrow', name:'希思罗', en:'Heathrow', x:22, y:76, hint:'旅程开始：入境、领取行李，再乘铁路前往伦敦。', phrase:'I’m here on holiday.', translation:'我来这里度假。', routes:[['immigration','机场入境'],['baggage','行李海关'],['airporttrain','机场铁路']]},
-    {id:'london', name:'伦敦', en:'London', x:76, y:64, hint:'泰晤士河两岸，课本中的地标与真实生活口语相遇。', phrase:'Could you take a photo for me?', translation:'可以帮我拍张照片吗？', routes:[['landmarks','大本钟'],['towerbridge','伦敦塔桥'],['museum','大英博物馆'],['gallery','国家美术馆']]},
+    {id:'heathrow', name:'希思罗', en:'Heathrow', x:22, y:76, hint:'旅程开始：入境、领取行李，再乘铁路前往伦敦。', phrase:'I’m here on holiday.', translation:'我来这里度假。', routes:[['immigration','机场入境'],['baggage','行李海关'],['airporttrain','机场铁路'],['rental','英国自驾准备']]},
+    {id:'london', name:'伦敦', en:'London', x:76, y:64, hint:'泰晤士河两岸，课本中的地标与真实生活口语相遇。', phrase:'Could you take a photo for me?', translation:'可以帮我拍张照片吗？', routes:[['landmarks','大本钟'],['towerbridge','伦敦塔桥'],['museum','大英博物馆'],['gallery','国家美术馆']],
+      groups:[
+        {id:'daily',title:'日常生活与交通',routes:[['hotel','酒店入住'],['transport','地铁出行'],['bakerplatform','贝克街站台'],['directions','街头问路'],['cafe','咖啡点单'],['speedys','Speedy’s 咖啡馆'],['rail','国王十字铁路'],['emergency','求助与药店']]},
+        {id:'culture',title:'更多人文艺术',routes:[['readingroom','圆形阅览室'],['theatre','伦敦西区剧场'],['nottinghill','诺丁山漫步'],['magicplatform','9¾ 魔法拍照点'],['artchair','艺术观察室'],['poetscorner','诗人角文学']]}
+      ]},
     {id:'coast', name:'七姐妹白崖', en:'Seven Sisters', x:74, y:87, hint:'到英格兰东南海岸看白垩岩，感受英吉利海峡。', phrase:'Is that the English Channel?', translation:'那是英吉利海峡吗？', routes:[['hiking','白崖与海峡']]}
   ];
   const byId = new Map(places.map(p => [p.id,p]));
@@ -149,7 +153,7 @@
     const links=make('div','eo-discovery-links');
     links.setAttribute('role','group');
     links.setAttribute('aria-label','进入此地区的既有研学场景');
-    detail.append(detailHead,subtitle,progress,quote,links,next);
+    detail.append(detailHead,subtitle,progress,quote,next,links);
     card.append(top,field,note,detail);
     mapList.prepend(card);
     const heading=panel.querySelector('#mapTitle');
@@ -167,7 +171,8 @@
       phrase.textContent=p.phrase;
       translation.textContent=p.translation;
       links.replaceChildren();
-      for(const [route,title] of p.routes){
+      function appendRoutes(list,container){
+      for(const [route,title] of list){
         const target=routeButton(mapList,route);
         if(!target)continue;
         const b=make('button','eo-discovery-route');
@@ -182,7 +187,21 @@
           // Dispatch through the original route; it already owns goTo and modal focus.
           routeButton(mapList,route)?.click();
         });
-        links.append(b);
+        container.append(b);
+      }}
+      appendRoutes(p.routes,links);
+      for(const group of p.groups||[]){
+        const disclosure=make('details','eo-discovery-group');
+        disclosure.dataset.eoGroup=group.id;
+        const summary=make('summary','eo-discovery-group-summary');
+        const name=make('span','',group.title);
+        const count=make('small','eo-discovery-group-count',group.routes.length+' 个地点');
+        summary.append(name,count);
+        const grid=make('div','eo-discovery-group-grid');
+        appendRoutes(group.routes,grid);
+        disclosure.append(summary,grid);
+        disclosure.addEventListener('toggle',refresh);
+        links.append(disclosure);
       }
       refresh();
       if(user){
@@ -206,9 +225,16 @@
         const status=b.querySelector('.eo-discovery-route-status');
         if(status.textContent!==text)status.textContent=text;
         if(b.dataset.eoStatus!==(state||''))b.dataset.eoStatus=state||'';
-        if(['earned','next','pending'].includes(state)){total++;if(state==='earned')earned++;if(state==='next')visibleNext=true}
+        if(['earned','next','pending'].includes(state)){total++;if(state==='earned')earned++;if(state==='next'&&(!b.closest('details')||b.closest('details').open))visibleNext=true}
       }
-      const label=total?'本区域所列正式站 · '+earned+'/'+total+' 已盖章':'探索支线 · 不计正式印章';
+      for(const group of links.querySelectorAll('details[data-eo-group]')){
+        const rows=[...group.querySelectorAll('[data-eo-route]')],formal=rows.filter(b=>['earned','next','pending'].includes(b.dataset.eoStatus));
+        const earnedCount=formal.filter(b=>b.dataset.eoStatus==='earned').length,hasNext=rows.some(b=>b.dataset.eoStatus==='next');
+        const note=group.querySelector('.eo-discovery-group-count');
+        const text=rows.length+' 个地点'+(formal.length?' · '+earnedCount+'/'+formal.length+' 已盖章':'')+(hasNext?' · 下一站':'');
+        if(note.textContent!==text)note.textContent=text;
+      }
+      const label=total?'本区域正式站 · '+earned+'/'+total+' 已盖章':'探索支线 · 不计正式印章';
       if(progress.textContent!==label)progress.textContent=label;
       const recommended=mapList.querySelector('button[data-id][data-study-state="next"]');
       const show=Boolean(recommended&&!visibleNext);
