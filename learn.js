@@ -1565,7 +1565,7 @@ window.openTuringPuzzle=()=>{openCamWalk('camturing');focusLearningPart(lesson,'
 const poetsStops={
  poetscorner:{title:'Poets’ Corner',zh:'威斯敏斯特教堂诗人角',hint:'进入原创哥特式室内教学空间，寻找石柱、拱顶和彩色玻璃。真实诗人角位于教堂南耳堂，是英国文学纪念地。',clue:'Ask a member of staff: Could you show me on the map?',phrase:'Could you show me on the map?',zhPhrase:'能在地图上指给我看吗？',question:'You want directions inside the Abbey. What could you say?',answers:['Could you show me on the map?','Could I have the bill, please?','Can I pay by card?'],correct:0,explain:'Use a polite question to find a place. 在建筑内用礼貌问路句。',next:'poetsausten',nextLabel:'寻找简·奥斯汀'},
  poetsausten:{title:'Jane Austen',zh:'简·奥斯汀纪念地',hint:'走近原创教学铭牌，寻找 JANE AUSTEN 与 1967。她埋葬于温彻斯特大教堂，1967 年在威斯敏斯特诗人角设立纪念牌。不要把纪念地当作墓地。',clue:'Read the label: She is remembered here, but buried in Winchester Cathedral.',phrase:'I used to see this in a textbook. Now I’m here!',zhPhrase:'我以前在课本里看到它，现在我来到这里了！',question:'Where is Jane Austen buried?',answers:['Westminster Abbey.','Winchester Cathedral.','King’s Cross station.'],correct:1,explain:'Memorial = 纪念物；buried = 安葬。Jane Austen is remembered at Westminster Abbey.',next:'poetsshakespeare',nextLabel:'走向文学书籍与莎士比亚'},
- poetsshakespeare:{title:'Books & writers',zh:'文学线索与书籍',hint:'观察两个原创书籍模型。莎士比亚也受到诗人角纪念，他埋葬在 Stratford-upon-Avon。简·奥斯汀的《傲慢与偏见》初版于 1813 年。这里的书籍模型用于文学学习。',clue:'Pride and Prejudice · Jane Austen · 1813. Hamlet · William Shakespeare.',phrase:'What a beautiful room!',zhPhrase:'多么漂亮的房间！',question:'Who wrote Pride and Prejudice?',answers:['William Shakespeare.','Isaac Newton.','Jane Austen.'],correct:2,explain:'Describe your visit: I saw Jane Austen’s memorial. I want to read Pride and Prejudice. 试着用英文说出来。',next:null,nextLabel:'完成文学观察 · 返回正式伦敦地标任务'}
+ poetsshakespeare:{title:'Books & writers',zh:'文学线索与书籍',hint:'在右侧书台寻找 HAMLET 和作者名，再通过「简·奥斯汀」返回左侧书台比较 PRIDE & PREJUDICE 的作者。莎士比亚也受到诗人角纪念，他埋葬在 Stratford-upon-Avon 的 Holy Trinity Church。《傲慢与偏见》初版于 1813 年。这里是原创文学学习书台。',clue:'Pride and Prejudice · Jane Austen · 1813. Hamlet · William Shakespeare.',phrase:'What a beautiful room!',zhPhrase:'多么漂亮的房间！',question:'Who wrote Pride and Prejudice?',answers:['William Shakespeare.','Isaac Newton.','Jane Austen.'],correct:2,explain:'Describe your visit: I saw Jane Austen’s memorial. I want to read Pride and Prejudice. 试着用英文说出来。',next:null,nextLabel:'完成文学观察 · 返回正式伦敦地标任务'}
 };
 // Confirmed optional observation questions stay consistent on repeat visits.
 function markCultureAnswer(attribute,correct){
@@ -1577,6 +1577,7 @@ function markCultureAnswer(attribute,correct){
  });
 }
 const poetsDone=new Set();
+window.openShakespeareBook=()=>{openPoetsWalk('poetsshakespeare');focusLearningPart(lesson,'#poetsClueHeading',true);};
 window.openAustenMemorial=()=>{openPoetsWalk('poetsausten');focusLearningPart(lesson,'#poetsClueHeading',true);};
 function openPoetsWalk(id){
  const t=poetsStops[id];stopAudio();clearRecord();current=null;showLessonSheet();
