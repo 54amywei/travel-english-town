@@ -600,6 +600,26 @@ window.openWord=(p)=>{
    lab.open=true;
   };
  }
+ if(p.id==='hotel-luggage'&&p.english==='luggage storage'){
+  // Original contextual role rehearsal at the existing luggage alcove; no
+  // actual custody, personal information, booking, fee or new chapter.
+  const card=document.createElement('section');card.className='memory-card eo-storage-practice';
+  card.innerHTML='<div class="memory-label">HOTEL · LEFT LUGGAGE</div><p>已退房，下午还想去博物馆。先询问酒店是否可以寄存，再核对工作人员给的教学示例记录。</p><div id="storageTask"></div><p id="storageFeedback" role="status" aria-live="polite"></p><button type="button" id="storageReset" class="secondary full" hidden>重新练习</button><p class="muted">是否能寄存、保管时间和费用以酒店现场为准；本卡仅供英语文字练习，不生成真实寄存凭证。</p>';
+  body.querySelector('#wordClose').before(card);
+  const task=card.querySelector('#storageTask'),feedback=card.querySelector('#storageFeedback'),reset=card.querySelector('#storageReset');let step=0,advancedAt=-Infinity;
+  const questions=[
+   {title:'Ask at reception',zh:'离开之前，你会先怎样礼貌询问？',choices:['Where is the breakfast room?','I’d like a return ticket.','Could you store my luggage until four this afternoon?'],answer:2,good:'✓ 可以先确认是否提供寄存服务，以及是否有费用。'},
+   {title:'Check the collection time',zh:'工作人员提供了以下教学样例。最迟应该几点回来？',choices:['10:00 · 早上十点','16:00 · 下午四点','18:00 · 傍晚六点'],answer:1,good:'✓ 16:00 即下午四点。可说：I’ll collect my luggage by four.'}
+  ];
+  function draw(focus=false){
+   if(step===2){task.innerHTML='<div class="eo-storage-done"><b>✓ Ready to explore</b><p>I’ll collect my luggage by four.<br>我会在四点前取回行李。</p><small>先确认实际寄存安排，再放心出发。不额外盖章。</small></div>';reset.hidden=false;if(focus)reset.focus({preventScroll:true});return}
+   const q=questions[step];task.innerHTML='<div class="eo-storage-kicker">STEP '+(step+1)+'/2</div><h3 id="storageTitle" tabindex="-1">'+q.title+'</h3><p>'+q.zh+'</p>'+(step===1?'<div class="eo-storage-ticket" aria-label="教学示例寄存记录，一件行李，下午四点前领取"><small>STORAGE SLIP · SAMPLE</small><strong>1 bag</strong><span>COLLECT BY</span><b>16:00</b><em>教学样例 · No real booking</em></div>':'')+'<div class="eo-storage-choices">'+q.choices.map((t,i)=>'<button class="option" type="button" data-storage-choice="'+i+'">'+t+'</button>').join('')+'</div>';
+   task.querySelectorAll('[data-storage-choice]').forEach(btn=>btn.onclick=e=>{if(!btn.isConnected||e.detail>1||performance.now()-advancedAt<300)return;if(+btn.dataset.storageChoice!==q.answer){feedback.textContent='Try again. '+(step===0?'先问前台是否可以寄存。':'请看 COLLECT BY 的时间。');return}feedback.textContent=q.good;advancedAt=performance.now();step++;draw(true)});
+   if(focus)focusLearningPart(lesson,'#storageTitle');
+  }
+  reset.onclick=()=>{step=0;advancedAt=-Infinity;feedback.textContent='';reset.hidden=true;draw(true)};
+  draw();
+ }
  if(p.id==='fountain')mountFountainDiscovery();
  body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
  if(hasRecorded&&!window.earthAudioData?.[file])prepare();

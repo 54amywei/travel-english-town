@@ -1001,3 +1001,6 @@ In compact nonportrait tall viewports the previously hidden pole word now sits i
 
 ### V10.256 · From the Reading Room to Rowan’s reading corner
 Explore the existing bookshelf or dome word card, then open the original optional ten-minute reading corner in place. Learners choose when to start, pause, reset, or leave; no automatic timer, reading count or new stamp.
+
+### V10.257 · Ask about hotel luggage storage
+At the existing luggage alcove, use the vocabulary word card to rehearse politely asking at reception and read an illustrative collection-time slip. No real luggage custody, new formal chapter, payment, guest details or extra stamp; existing recorded word audio retained, new lines are labelled reading practice.
