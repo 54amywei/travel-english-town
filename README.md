@@ -990,3 +990,6 @@ The two existing punt and pole word cards now lead directly to the original simu
 
 ### V10.253 · Discover and reclaim baggage
 The existing carousel vocabulary card opens the original three-step baggage exercise in place, including reading a sample arrivals screen, matching the bag tag, and asking airline staff for help. No live flight, personal document, additional stamp or 3D geometry changes.
+
+### V10.254 · Touch the Tower Bridge model
+Touch the bridge deck, the passing ship, and the raised bridge to enact the original bascule experiment. The existing controls, motion-reduction setting, spoken prompt, quiz and 26-stamp gate remain unchanged. Original educational model, not real operation.

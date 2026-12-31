@@ -999,3 +999,15 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 #world .hotspot.museum-desktop-card.object{max-width:152px;min-height:44px}
 #world .hotspot.museum-desktop-card>span{min-width:0}
 #world .hotspot.museum-desktop-card .mini{white-space:normal}
+
+/* V10.254: a real-size native touch target follows the currently actionable part of the original bridge diagram. */
+.eo-bascule-visual{position:relative;width:min(100%,420px);aspect-ratio:7/5;margin-inline:auto}
+.eo-bascule-visual svg{width:100%;height:100%;max-height:none}
+.eo-bascule-visual .eo-bascule-touch{position:absolute;left:50%;top:57.5%;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0;border:2px solid #fff2d3;border-radius:50%;background:#24594f;color:#fff5d7;font:800 24px/1 system-ui,sans-serif;box-shadow:0 2px 8px #263d4590;touch-action:manipulation;cursor:pointer;z-index:1}
+.eo-bascule-stage[data-phase="1"] .eo-bascule-touch{left:68%;top:80%}
+.eo-bascule-stage[data-phase="2"] .eo-bascule-touch{left:50%;top:45%}
+.eo-bascule-visual .eo-bascule-touch:disabled{opacity:0;pointer-events:none}
+.eo-bascule-visual .eo-bascule-touch[hidden]{display:none}
+.eo-bascule-visual .eo-bascule-touch:focus-visible{outline:3px solid #e2af59;outline-offset:3px}
+.eo-bascule-stage [data-bridge-touch-hint]{font-weight:750;color:#24594f}
+@media (max-height:450px) and (min-width:600px){.eo-bascule-visual{width:min(100%,308px)}}
