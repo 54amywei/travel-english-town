@@ -91,7 +91,8 @@
 .ny-clock b{font-size:12px}.ny-clock time{color:#183b3a;font:bold 23px/1.4 Georgia,serif;font-variant-numeric:tabular-nums}.ny-clock small{font-size:11px;color:#496862}
 .newyear p{color:#496862;font-size:12px;margin:5px 0}.newyear .ny-sentence{font:600 16px/1.4 Georgia,serif;color:#2a5e50}
 .ny-count{font-size:13px;font-weight:800;color:#81531d}.newyear [hidden]{display:none!important}
-</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10260" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
+.ny-postcard{border-top:1px solid #ccd9c9;margin-top:12px;padding-top:8px}.ny-postcard summary{cursor:pointer;min-height:44px;color:#234c43;font-weight:700;display:flex;flex-direction:column;justify-content:center;gap:4px}.ny-postcard summary small{color:#6f796a;font-weight:400;font-size:11px}.ny-goals{display:grid;gap:7px;margin:10px 0}.ny-goals button{min-height:48px;border:1px solid #c2cfc0;background:#f5f4ec;color:#234c43;border-radius:9px;text-align:left;padding:8px 9px;font:inherit;cursor:pointer;display:grid;gap:1px}.ny-goals button[aria-pressed=true]{border:2px solid #315d4b;background:#e7efe1;padding:7px 8px}.ny-goals b{font-size:13px}.ny-goals span{font-size:12px;color:#4d6557}.ny-card-copy{padding:10px 9px;background:#eee9d8;border-radius:8px;color:#234c43;margin:9px 0}.ny-card-copy b{font:600 16px/1.35 Georgia,serif}.ny-postcard #nyMakeCard,.ny-card-save{display:flex;width:100%;justify-content:center;align-items:center;min-height:44px;border:0;border-radius:9px;background:#285648;color:#fffdf5;font-weight:700;text-decoration:none;font-size:13px;cursor:pointer;box-sizing:border-box}.ny-postcard #nyCardImage{display:block;width:100%;height:auto;max-width:100%;margin:10px auto;border-radius:5px}.ny-card-save{margin:7px 0}.ny-card-note{font-size:11px!important}.ny-postcard[open] summary{margin-bottom:8px}.ny-postcard summary span::after{content:" ＋";color:#6d785f}.ny-postcard[open] summary span::after{content:" −"}.ny-postcard button:focus-visible,.ny-postcard summary:focus-visible,.ny-card-save:focus-visible{outline:3px solid #b77731;outline-offset:2px}
+</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10261" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
 <header class="hero"><span class="tag">全新研学 · 筹备中</span><div class="eyebrow">AOTEAROA · NEW ZEALAND</div><h1>探索新西兰，<br>发现世界的另一面</h1><p>从行前英语与独立规划，到发现地热、冰川和星空。跟着 Rowan 一点点探索新西兰。</p><div class="hero-links"><a class="jump" href="#route-atlas">双岛研学图鉴 ↓</a><a class="jump secondary" href="#arrival">入境练习 ↓</a><a class="jump" href="#market">逛本地小店 ↓</a></div><svg viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#9cbec1" d="M0 150 160 44 224 95 322 28 400 113 480 37 590 104 650 25 800 149V200H0Z"/><path fill="#e7e6d2" d="m160 44 64 51-50-9-21 18-20-19-37 3zm162-16 78 85-52-34-28 17-26-35-32 13zm158 9 110 67-83-34-18 20-29-32-31 17zm170-12 150 124-89-60-20 17-35-36-30 11Z"/><path fill="#486c69" d="M0 136 125 118 226 153 343 136 458 152 562 113 689 132 800 123V200H0Z"/><path fill="#6ea8ac" d="M0 174Q160 156 305 178T580 164T800 175V200H0Z"/><path stroke="#d2ded0" stroke-width="2" fill="none" opacity=".65" d="M80 182h173m65 7h164m106-9h162"/></svg></header>
 <section class="newyear" aria-labelledby="nyTitle">
  <div class="ny-top"><strong>TIME ZONES · 世界同一刻</strong><a href="https://www.govt.nz/browse/recreation-and-the-environment/daylight-saving/" target="_blank" rel="noopener noreferrer">时区依据 ↗</a></div>
@@ -103,6 +104,21 @@
  </div>
  <p class="ny-sentence">When Auckland welcomes 2027, it is still 7 p.m. on New Year's Eve in Beijing.</p>
  <p>跨年这一天，奥克兰当地 1 月 1 日零点 = 北京 12 月 31 日 19:00（新西兰夏令时）。新西兰是较早迎来新年的国家之一。时钟按设备时间示意。</p>
+ <details class="ny-postcard" id="nyPostcard">
+  <summary><span>写给 2027 年的自己 · 英语研学明信片</span><small>选心愿，生成并保存原创 PNG</small></summary>
+  <p>在新年里，你最想实现哪个研学心愿？先读一句英文，再把它变成自己的纪念明信片。无需填写姓名或上传照片。</p>
+  <div class="ny-goals" role="group" aria-label="选择新年英语研学心愿">
+   <button type="button" data-ny-goal="0" aria-pressed="true"><b>Speak with confidence</b><span>更勇敢地开口说英语</span></button>
+   <button type="button" data-ny-goal="1" aria-pressed="false"><b>Explore a new place</b><span>探索世界的新地方</span></button>
+   <button type="button" data-ny-goal="2" aria-pressed="false"><b>Learn from nature</b><span>向大自然学习</span></button>
+  </div>
+  <div class="ny-card-copy"><b id="nyGoalPhrase">In 2027, I want to speak English with confidence.</b><p id="nyGoalZh">2027 年，我想更自信地说英语。</p></div>
+  <button type="button" id="nyMakeCard">生成我的研学明信片</button>
+  <p id="nyCardStatus" role="status" aria-live="polite">选择后在设备内生成，不会上传。</p>
+  <canvas id="nyCardCanvas" width="1200" height="800" hidden></canvas><img id="nyCardImage" width="1200" height="800" alt="原创新西兰 2027 研学明信片" hidden>
+  <a id="nySaveCard" class="ny-card-save" download="earth-online-2027-new-zealand.png" hidden>↓ 保存高清 PNG</a>
+  <p class="ny-card-note">灵感来自特卡波湖与南岛山景，为原创插画，不是现场照片。<a href="https://www.newzealand.com/nz/lake-tekapo/" target="_blank" rel="noopener noreferrer">了解 Lake Tekapo / Takapō ↗</a></p>
+ </details>
 </section>
 
 <section class="atlas" id="route-atlas" aria-labelledby="atlas-title">
@@ -206,7 +222,7 @@
 <article class="lesson"><strong>02 · 问徒步路线</strong><p class="en">Could you tell me where this trail starts?</p><div>请问这条步道从哪里开始？</div></article>
 <article class="lesson"><strong>03 · 看天气与开放状态</strong><p class="en">Is the track open today?</p><div>这条步道今天开放吗？</div></article>
 <h2>行前资料</h2><div class="srcs"><a href="https://www.immigration.govt.nz/visas/visitor-visa/" rel="noopener">签证 · Immigration NZ ↗</a><a href="https://www.customs.govt.nz/travel-to-and-from-new-zealand/travel-by-air/on-your-arrival" rel="noopener">入境 · NZ Customs ↗</a><a href="https://www.newzealand.com/int/trips-and-driving-itineraries/" rel="noopener">旅游局 · 官方路线 ↗</a><a href="https://www.doc.govt.nz/hooker-valley-track/" rel="noopener">自然保护部 · 步道 ↗</a></div>
-<a class="uk" href="index.html?v=10260">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
+<a class="uk" href="index.html?v=10261">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
 (() => {
 'use strict';
 const questions=[
@@ -326,6 +342,55 @@ el('mmReset').addEventListener('click',()=>{qty[0]=1;qty[1]=1;render()});render(
  function stop(){if(timer!==null){clearTimeout(timer);timer=null}}
  function tick(){stop();if(document.hidden)return;const now=Date.now();paint(now);timer=setTimeout(tick,Math.max(100,60000-now%60000+25))}
  document.addEventListener("visibilitychange",tick);window.addEventListener("pagehide",stop);window.addEventListener("pageshow",tick);tick();
+})();
+</script>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),canvas=$('nyCardCanvas'),preview=$('nyCardImage'),save=$('nySaveCard'),status=$('nyCardStatus'),goals=[
+ {en:'In 2027, I want to speak English with confidence.',zh:'2027 年，我想更自信地说英语。',lines:['Speak English','with confidence.'],tag:'01 / SPEAK',sky:['#214c55','#a4cbbd'],lake:'#488c90',accent:'#eebc75'},
+ {en:'In 2027, I want to explore a new place.',zh:'2027 年，我想探索世界的新地方。',lines:['Explore a','new place.'],tag:'02 / EXPLORE',sky:['#284a65','#c8d8ca'],lake:'#669eaa',accent:'#efbe79'},
+ {en:'In 2027, I want to learn from nature.',zh:'2027 年，我想向大自然学习。',lines:['Learn from','nature.'],tag:'03 / DISCOVER',sky:['#254f4d','#c3d5a7'],lake:'#569a89',accent:'#ddae69'}
+ ];let selected=0;const buttons=[...document.querySelectorAll('[data-ny-goal]')];
+ function invalidate(){preview.hidden=true;preview.removeAttribute('src');save.hidden=true;save.removeAttribute('href');status.textContent='已选心愿，点击生成。'}
+ function select(n){if(!Number.isInteger(n)||!goals[n])return;selected=n;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));$('nyGoalPhrase').textContent=goals[n].en;$('nyGoalZh').textContent=goals[n].zh;invalidate()}
+ buttons.forEach(b=>b.onclick=()=>select(Number(b.dataset.nyGoal)));
+ function create(){
+  try{
+   const t=goals[selected],g=canvas.getContext('2d');if(!g)throw Error('canvas unavailable');g.clearRect(0,0,1200,800);
+   const poly=(points,fill)=>{g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill()};
+   const line=(points,stroke,w)=>{g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.lineWidth=w;g.strokeStyle=stroke;g.stroke()};
+   const text=(s,x,y,size,col,font='Georgia, serif')=>{g.font=font.startsWith('bold')?font.replace('bold', 'bold '+size+'px'):size+'px '+font;g.fillStyle=col;g.fillText(s,x,y)};
+   g.fillStyle='#f7efdc';g.fillRect(0,0,1200,800);g.strokeStyle='#b5a487';g.lineWidth=2;g.strokeRect(21,21,1158,758);
+   // Original layered alpine landscape in a large quiet editorial frame.
+   g.save();g.beginPath();g.rect(52,52,1096,468);g.clip();
+   const sky=g.createLinearGradient(0,52,0,480);sky.addColorStop(0,t.sky[0]);sky.addColorStop(1,t.sky[1]);g.fillStyle=sky;g.fillRect(52,52,1096,468);
+   g.fillStyle=t.accent;g.beginPath();g.arc(924,154,54,0,Math.PI*2);g.fill();
+   for(const [x,y,r] of [[184,99,2],[348,133,2],[713,89,2],[981,99,2],[1050,140,1.5],[784,160,1.5],[1066,86,2]]){g.fillStyle='#f9efcf';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+   poly([[40,365],[245,180],[365,276],[510,137],[658,275],[780,172],[940,283],[1125,186],[1180,365],[1180,520],[40,520]],'#7f9994');
+   poly([[245,180],[365,276],[319,253],[274,261],[257,230],[213,245]],'#f3eee1');
+   poly([[510,137],[658,275],[585,237],[550,251],[517,206],[481,223],[448,216]],'#f9f4e6');
+   poly([[780,172],[940,283],[842,240],[790,251],[756,219],[725,218]],'#efeadd');
+   poly([[40,386],[174,322],[311,353],[458,323],[596,367],[781,328],[930,355],[1180,320],[1180,520],[40,520]],'#416b64');
+   poly([[40,393],[234,378],[404,396],[607,381],[809,397],[1000,377],[1180,396],[1180,520],[40,520]],t.lake);
+   for(const [x,y,w] of [[99,416,180],[327,448,166],[632,422,206],[856,463,183],[156,490,222],[719,492,94]])line([[x,y],[x+w,y]],'#d0e4d1',2);
+   poly([[42,484],[164,465],[302,481],[437,520],[42,520]],'#315b4c');
+   poly([[1180,478],[1053,464],[955,485],[887,520],[1180,520]],'#385d4e');
+   for(let i=0;i<19;i++){const x=71+i*15,y=489-(i%3)*8;line([[x,y+15],[x-8,y-11]],'#e0c38d',1.5)}
+   for(let i=0;i<11;i++){const x=1003+i*11,y=487-(i%4)*3;line([[x,y+12],[x+7,y-7]],'#d8bd89',1.5)}
+   text('KIA ORA, 2027',78,110,27,'#fff9e9','bold Georgia, serif');
+   text('AOTEAROA / NEW ZEALAND',80,136,13,'#f6edce','Arial, sans-serif');
+   g.restore();
+   text('MY STUDY WISH',56,574,16,'#58756a','bold Arial, sans-serif');
+   text(t.lines[0],54,636,55,'#234c43','bold Georgia, serif');text(t.lines[1],54,698,55,'#234c43','bold Georgia, serif');
+   g.strokeStyle='#bcaa8c';g.lineWidth=1;g.beginPath();g.moveTo(832,550);g.lineTo(832,740);g.stroke();
+   g.fillStyle='#e8dfc8';g.fillRect(868,552,264,80);g.strokeStyle='#b6a187';g.strokeRect(875,559,250,66);
+   text(t.tag,886,590,16,'#345d50','bold Arial, sans-serif');text('EARTH ONLINE',886,613,15,'#345d50','Georgia, serif');
+   text('2027 STUDY JOURNAL',869,676,14,'#677967','Arial, sans-serif');text('Inspired by the South Island',869,702,14,'#677967','Georgia, serif');
+   text('ORIGINAL ILLUSTRATION  /  STUDY POSTCARD',55,751,12,'#746b55','Arial, sans-serif');
+   const href=canvas.toDataURL('image/png');if(!href.startsWith('data:image/png;base64,'))throw Error('export');
+   preview.alt='2027 研学明信片：'+t.en;preview.src=href;save.href=href;save.download='earth-online-2027-nz-'+(selected+1)+'.png';preview.hidden=false;save.hidden=false;status.textContent='已生成 1200 × 800 PNG，点击保存，手机也可长按图片；不会上传。';
+  }catch{preview.hidden=true;preview.removeAttribute('src');save.hidden=true;save.removeAttribute('href');status.textContent='当前设备无法生成图片，仍可阅读英文心愿。'}
+ }
+ $('nyMakeCard').onclick=create;
 })();
 </script>
 </body></html>

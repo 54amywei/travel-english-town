@@ -1015,3 +1015,9 @@ The existing footpath hotspot now opens an original illustrated route-choice and
 ### V10.260 · Car hire agreement rehearsal
 
 Original fuel-policy stand in the rental kiosk opens a clearly illustrative rental-summary rehearsal: automatic transmission, full-to-full fuel, and asking about insurance. Existing recorded British phrases; no actual rental, contract or added formal stamp. [BVRLA rental tips](https://www.bvrla.co.uk/home/consumer-advice/rental-top-tips).
+
+### V10.261 · 2027 New Zealand study-wish postcard
+
+The existing countdown now includes a compact optional English wish postcard: choose speaking, exploring, or nature, then locally generate and save an original 1200×800 NZ alpine-lake illustration. No input fields, identity, uploads, storage or stamps; all original UK progress and NZ exercises retained. [Lake Tekapo / Takapō](https://www.newzealand.com/nz/lake-tekapo/).
+
+Tower Bridge: when an in-model touch advances to the next moving arrow, ensure the new focus target remains visible below the sticky lesson header. Verified independently reported 649×715 case without changing ordinary controls or progress.

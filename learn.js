@@ -966,8 +966,8 @@ function mountBasculeLab(after){
   const prompts=[['↑','抬起桥面 · Raise','点桥面上的箭头 · Raise'],['→','让船通行 · Pass','点小船旁的箭头 · Pass'],['↓','放下桥面 · Lower','点抬起桥面旁的箭头 · Lower'],['','已完成','✓ 桥面复位 · Bridge closed']];
   touch.hidden=step===3;touch.disabled=busy||step===3;touch.textContent=prompts[step][0];touch.setAttribute('aria-label',prompts[step][1]);touchHint.textContent=busy?'观察模型移动…':prompts[step][2];
  }
- function advance(i,fromVisual=false){if(busy||step!==i||i>=3)return;stopOwn();step++;const token=++transitionToken;busy=!matchMedia('(prefers-reduced-motion: reduce)').matches;draw();
- const settle=()=>{if(token!==transitionToken||!lab.isConnected)return;busy=false;draw();if(lab.open&&(!document.activeElement||document.activeElement===document.body||lab.contains(document.activeElement))){const dest=(fromVisual&&step<3?touch:buttons[step])||$('[data-bridge-listen]');dest?.focus({preventScroll:true})}};
+ function advance(i,fromVisual=false){if(busy||step!==i||i>=3)return;const originFocus=document.activeElement;stopOwn();step++;const token=++transitionToken;busy=!matchMedia('(prefers-reduced-motion: reduce)').matches;draw();
+ const settle=()=>{if(token!==transitionToken||!lab.isConnected)return;busy=false;draw();if(lab.open&&!lesson.hidden&&(!document.activeElement||document.activeElement===document.body||lab.contains(document.activeElement)||(fromVisual&&document.activeElement===originFocus))){const dest=(fromVisual&&step<3?touch:buttons[step])||$('[data-bridge-listen]');if(fromVisual&&step<3&&dest===touch){focusLearningPart(lesson,'#basculeLab [data-bridge-touch]')}else dest?.focus({preventScroll:true})}};
  if(busy)setTimeout(settle,850);else settle();}
  buttons.forEach((b,i)=>b.onclick=()=>advance(i));touch.onclick=()=>advance(step,true);
  $('[data-bridge-reset]').onclick=()=>{stopOwn();transitionToken++;busy=false;step=0;draw();buttons[0].focus({preventScroll:true})};
