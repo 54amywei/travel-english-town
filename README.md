@@ -1004,3 +1004,6 @@ Explore the existing bookshelf or dome word card, then open the original optiona
 
 ### V10.257 · Ask about hotel luggage storage
 At the existing luggage alcove, use the vocabulary word card to rehearse politely asking at reception and read an illustrative collection-time slip. No real luggage custody, new formal chapter, payment, guest details or extra stamp; existing recorded word audio retained, new lines are labelled reading practice.
+
+### V10.258 · Read the King’s Cross study departure board
+The original 3D station board and the word-card exercise share the same fictional service rows: time, destination and platform. Learners select a service, match its platform, and hear the existing recorded question. These are educational examples, not live information, tickets, real trips or extra formal stamps.

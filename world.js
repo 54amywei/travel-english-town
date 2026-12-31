@@ -1157,8 +1157,16 @@ for(let d of [-1,1]){let x=700+d*15;
 plaque(700,4.8,-13.47,12,1.2,'#233c4c','KING’S CROSS  ·  DEPARTURES',.42);
 for(let d of [-1,1])box(700+d*4.08,0,-9,.24,2.15,.25,'#546365');
 box(700,2,-9,9.02,2.40,.22,'#475858');box(700,2.10,-8.85,8.8,2.20,.045,'#213744');
-frontSign(700,3.87,-8.80,'YORK     DIRECT',.31,'#f4c96c');frontSign(700,3.28,-8.80,'CAMBRIDGE     DIRECT',.28,'#f4c96c');frontSign(700,2.66,-8.80,'CHECK PLATFORM DISPLAY',.20,'#f2f1e6');
-frontSign(700,2.30,-8.80,'STUDY BOARD',.13,'#b7c7c5');
+// The same two fictional services power the 3D board and the accessible
+// reading exercise. No real-time schedules or platform assignments.
+window.earthRailStudyBoard=Object.freeze([
+ Object.freeze({time:'10:30',destination:'York',platform:'4'}),
+ Object.freeze({time:'10:45',destination:'Cambridge',platform:'7'})
+]);
+frontSign(700,3.98,-8.80,'STUDY DEPARTURES · NOT LIVE',.19,'#b7c7c5');
+frontSign(696.9,3.58,-8.80,'TIME',.17,'#c5d0ce');frontSign(700,3.58,-8.80,'DESTINATION',.17,'#c5d0ce');frontSign(703.1,3.58,-8.80,'PLAT.',.17,'#c5d0ce');
+window.earthRailStudyBoard.forEach((r,i)=>{const y=3.17-i*.48;frontSign(696.9,y,-8.80,r.time,.30,'#f4c96c');frontSign(700,y,-8.80,r.destination.toUpperCase(),.30,'#f4c96c');frontSign(703.1,y,-8.80,r.platform,.30,'#f4c96c')});
+frontSign(700,2.28,-8.80,'CHECK LIVE PLATFORM DISPLAY',.16,'#f2f1e6');
 // Original compressed intercity teaching carriages; no operator livery or exact unit identification.
 // The softly curved roof, contrast door surrounds, window seals and bogies give the platform a readable human scale.
 {
@@ -5699,6 +5707,13 @@ if(currentScene==='camnewton'&&camFocus&&['camnewton','apple-tree'].includes(p.i
   const trunk=project(view([1207,2.8,2]));
   x=clamp(trunk[0]+(task?170:-155),90,W-90);y=clamp(trunk[1]+(task?38:-50),100,H-165);
  }
+}
+// On wide opening views, keep the three teaching markers beside/above
+// the original station departure screen rather than hiding its sample rows.
+if(currentScene==='rail'&&stationFocus&&!compactLayout&&W>=1000&&H>=600&&openingTurn<.30&&openingDistance<4&&!activeGuideFrame){
+ if(p.english==='King’s Cross'){x=W*.46;y=H*.33;}
+ if(p.id==='timetable'){x=W*.60;y=H*.37;}
+ if(p.id==='rail'&&p.npc){x=W*.27;y=H*.51;}
 }
 // Separate the existing training markers from the departure board, marquee and photo prop.
 if(stationFocus&&compactLayout){

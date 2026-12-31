@@ -620,6 +620,23 @@ window.openWord=(p)=>{
   reset.onclick=()=>{step=0;advancedAt=-Infinity;feedback.textContent='';reset.hidden=true;draw(true)};
   draw();
  }
+ if(p.id==='timetable'&&p.english==='departure board'&&Array.isArray(window.earthRailStudyBoard)){
+  const rows=window.earthRailStudyBoard;const card=document.createElement('section');card.className='memory-card eo-departure-practice';
+  card.innerHTML='<div class="memory-label">KING’S CROSS · STUDY DEPARTURES</div><p>看刚才的车站显示屏，核对目的地、发车时间与站台。以下都是教学样例，不是实时班次或实际预订。</p><div id="departureTask"></div><p id="departureFeedback" role="status" aria-live="polite"></p><div class="speakrow"><button class="secondary" type="button" id="departurePhrase">🔊 听问站台</button><button class="secondary" type="button" id="departureSlow">慢速跟读</button></div><button type="button" id="departureReset" class="secondary full" hidden>再练一次</button><a class="video-resource-link" href="https://www.nationalrail.co.uk/help-and-assistance/how-to-use-live-departures-and-arrivals/" target="_blank" rel="noopener noreferrer">National Rail · 如何查看实时发车信息 ↗</a>';
+  body.querySelector('#wordClose').before(card);
+  const task=card.querySelector('#departureTask'),feedback=card.querySelector('#departureFeedback'),reset=card.querySelector('#departureReset');let step=0,advancedAt=-Infinity;
+  const targets=['Cambridge','York'];
+  function draw(focus=false){
+   if(step===targets.length){task.innerHTML='<div class="eo-departure-done"><b>✓ Ready for the train!</b><p>Which platform does the train leave from?<br>火车从哪个站台出发？</p><small>实际出行请再次核对实时显示屏与工作人员。本练习不增加研学章。</small></div>';reset.hidden=false;if(focus)reset.focus({preventScroll:true});return;}
+   const destination=targets[step];
+   task.innerHTML='<div class="eo-departure-title" id="departureTitle" tabindex="-1"><small>STEP '+(step+1)+'/2</small><b>Find the train to '+destination+'.</b><span>选择开往'+(destination==='York'?'约克':'剑桥')+'的教学车次。</span></div><div class="eo-departure-board" role="group" aria-label="教学发车信息屏"><div class="eo-departure-head"><span>TIME</span><span>DESTINATION</span><span>PLAT.</span></div>'+rows.map((r,i)=>'<button type="button" data-departure-row="'+i+'" aria-label="'+r.time+' to '+r.destination+', platform '+r.platform+'"><span>'+r.time+'</span><strong>'+r.destination+'</strong><b>'+r.platform+'</b></button>').join('')+'<small>STUDY BOARD · NOT LIVE</small></div>';
+   task.querySelectorAll('[data-departure-row]').forEach(btn=>btn.onclick=e=>{if(!btn.isConnected||e.detail>1||performance.now()-advancedAt<300)return;const r=rows[Number(btn.dataset.departureRow)];if(!r||r.destination!==destination){feedback.textContent='Try again. 先核对 DESTINATION（目的地）。';return}feedback.textContent='✓ '+r.destination+' · '+r.time+' · Platform '+r.platform+'（教学站台）';advancedAt=performance.now();step++;draw(true)});
+   if(focus)focusLearningPart(lesson,'#departureTitle');
+  }
+  card.querySelector('#departurePhrase').onclick=()=>listen('Which platform does the train leave from?',.92);
+  card.querySelector('#departureSlow').onclick=()=>listen('Which platform does the train leave from?',.67);
+  reset.onclick=()=>{step=0;advancedAt=-Infinity;feedback.textContent='';reset.hidden=true;draw(true)};draw();
+ }
  if(p.id==='fountain')mountFountainDiscovery();
  body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
  if(hasRecorded&&!window.earthAudioData?.[file])prepare();
