@@ -4237,6 +4237,10 @@ spot('camnewton',1207,5.05,2,'🍎','Newton study','苹果与重力');
  B(5.00,.14,-7.22,.035,2.95,.035,'#495854');
  B(5.00,3.33,-7.35,1.40,.43,.10,dark);S(5,3.6,-7.22,'LIFT',.20);
  B(6.14,1.40,-7.12,.16,.29,.065,gold);
+ // Original metal lift call buttons and floor indicator, with a direct study entry.
+ B(6.14,1.57,-7.07,.065,.07,.025,'#f0e6cb');B(6.14,1.46,-7.07,.065,.07,.025,'#8aab91');
+ B(5,3.11,-7.11,.55,.25,.075,'#425c53');S(5,3.25,-7.04,'G',.14,'#e7eac8');
+ spot('hotel-lift',X+5,3.84,-7.10,'','Lift','找楼层',true);
 // Original fluted walnut reception, +Y up, +Z faces guests. Lengths in world units.
 // Slabs are closed continuous rounded lofts, bell is turned on a vertical axis.
 // emit(points, sRGB hex, material, part, per-corner RGBA 0..1)
@@ -4456,7 +4460,7 @@ function reception(emit, detail='mobile') {
  }
 }
 
-const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.id==='folklore-horseshoe'?'<span>🔎 Look closer</span>':p.id==='help-notice'?'<span>Help notice</span> ↗':p.id==='rail-directory'?'<span>Route board</span> ↗':p.id.startsWith('gift-')?'<span>'+({ 'gift-bowl':'Bowl','gift-candle':'Candle','gift-card':'Card'}[p.id]||p.english)+'</span> ↗':p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);if(p.id==='help-notice'||p.id==='rail-directory'||p.id.startsWith('gift-'))el.style.minHeight='44px';el.onclick=()=>{if(!started)begin();if(p.id==='help-notice'){if(currentScene==='emergency'&&window.lookAtHelpBoard?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id==='rail-directory'){if(currentScene==='airporttrain'&&window.lookAtAirportDirectory?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id.startsWith('gift-')){if(currentScene==='yorkmarket'&&isMarketGiftView())window.openMarketGift?.(p.id);return;}if(p.isWord)window.openWord(p);else {// Opening the gravity activity from its own garden should preserve the observation camera.
+const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.id==='folklore-horseshoe'?'<span>🔎 Look closer</span>':p.id==='hotel-lift'?'<span>Lift</span> ↗':p.id==='help-notice'?'<span>Help notice</span> ↗':p.id==='rail-directory'?'<span>Route board</span> ↗':p.id.startsWith('gift-')?'<span>'+({ 'gift-bowl':'Bowl','gift-candle':'Candle','gift-card':'Card'}[p.id]||p.english)+'</span> ↗':p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);if(p.id==='hotel-lift'||p.id==='help-notice'||p.id==='rail-directory'||p.id.startsWith('gift-'))el.style.minHeight='44px';el.onclick=()=>{if(!started)begin();if(p.id==='hotel-lift'){if(currentScene==='hotellobby')window.openHotelLift?.();return;}if(p.id==='help-notice'){if(currentScene==='emergency'&&window.lookAtHelpBoard?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id==='rail-directory'){if(currentScene==='airporttrain'&&window.lookAtAirportDirectory?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id.startsWith('gift-')){if(currentScene==='yorkmarket'&&isMarketGiftView())window.openMarketGift?.(p.id);return;}if(p.isWord)window.openWord(p);else {// Opening the gravity activity from its own garden should preserve the observation camera.
 if(!p.npc&&!(currentScene==='camnewton'&&p.id==='camnewton'))window.goTo(p.id);window.openLesson(p.id);if(p.npc)window.enterNPC?.(p)}};lab.append(el);return el});
 
 // ROWAN: original field-guide fox, reusable independent 3D mesh.
@@ -5605,6 +5609,11 @@ if(p.id==='hotel-luggage'){
    else if(isPortrait()&&Math.abs(cam.x-2795.75)<2.1&&cam.z>-4.0&&cam.z<4.8){x=W*.74;y=H*.30;}
  }
 }
+// Keep the direct lift label beside the door without covering the left luggage or receptionist.
+if(p.id==='hotel-lift'){
+ if(currentScene!=='hotellobby'){el.style.display='none';return;}
+ if(compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.30&&openingDistance<2){x=W*(isPortrait()?.76:.68);y=H*(isPortrait()?.27:H<360?.66:.38);}
+}
 // In the short hotel lobby opening, keep the receptionist clear of the tool row.
 if(currentScene==='hotellobby'&&compactLayout&&!isPortrait()&&H<360&&!activeGuideFrame&&openingTurn<.30&&openingDistance<2&&p.npc&&p.id==='hotel'){
  x=W*.39;y=H*.43;
@@ -5897,7 +5906,7 @@ if(pictureFocus&&compactLayout){
    if(p.id==='tower-bridge'){x=W*(isPortrait()?.5:.32);y=H*(isPortrait()?.34:.40);}
  }
 }
-let airportSize=null;
+let airportSize=p.id==='hotel-lift'?[48,24]:null;
 // Keep the existing painting vocabulary accessible on the opening and near
 // manual viewpoints in a short landscape gallery. Only place the real anchor
 // while it projects into view, and never overlap controls or mandatory lessons.
@@ -6093,6 +6102,11 @@ if(marketPick&&isMarketGiftView()){
 if(currentScene==='airporttrain'&&p.id==='rail-directory'&&compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.3&&openingDistance<5){
  const hw=68,hh=24,ax=W*(isPortrait()?.5:.50),ay=H*(isPortrait()?.56:.56),fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<145&&Math.abs(q[1]-yy)<55);
  const xs=[ax,W*.25,W*.38,W*.63,W*.75],ys=[ay,H*.3,H*.4,H*.48,H*.63,H*.71];for(const r of blocked){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}let best=null,cost=Infinity;for(const xx of xs)for(const yy of ys){if(!fits(xx,yy))continue;let d=(xx-ax)**2+(yy-ay)**2;if(d<cost){cost=d;best=[xx,yy]}}if(best){[x,y]=best;airportSize=[hw,hh];}
+}
+if(p.id==='hotel-lift'&&currentScene==='hotellobby'&&compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.3&&openingDistance<2){
+ const hw=48,hh=24,ax=x,ay=y;
+ const fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<105&&Math.abs(q[1]-yy)<48);
+ if(!fits(x,y)){let best=null,cost=Infinity;for(const xx of [ax,W*.64,W*.72,W*.80])for(const yy of [ay,H*.48,H*.56,H*.62,H*.67,H*.72]){if(!fits(xx,yy))continue;const dd=(xx-ax)**2+(yy-ay)**2;if(dd<cost){cost=dd;best=[xx,yy]}}if(best)[x,y]=best;}
 }
 if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(windsorShort||railShort||collegeShort?136:focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(windsorShort||railShort||collegeShort?48:focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
 function isPortrait(){return W<650&&H>W*1.25}

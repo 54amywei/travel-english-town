@@ -888,6 +888,16 @@ function mountPuntBookingLab(after){
  lab.addEventListener('toggle',()=>{if(!lab.open)stopOwn()});draw();
 }
 
+// Directly operate the existing lift lab from the original lobby door.
+window.openHotelLift=()=>{
+ openLesson('hotel');const lab=body.querySelector('#hotelLiftLab');if(!lab)return;
+ lab.open=true;
+ // The native details toggle is asynchronous. Align immediately so a quick
+ // subsequent floor tap cannot be displaced by a late toggle callback.
+ focusLearningPart(lesson,'#hotelLiftTitle',true);
+ const title=lab.querySelector('#hotelLiftTitle'),head=lesson.querySelector('.sheethead');
+ if(title&&head)lesson.scrollTop+=title.getBoundingClientRect().top-Math.max(lesson.getBoundingClientRect().top,head.getBoundingClientRect().bottom)-8;
+};
 function mountHotelLiftLab(after){
  const lab=document.createElement('details');lab.id='hotelLiftLab';lab.className='eo-lift-lab';after.after(lab);
  lab.innerHTML='<summary><span class="eo-lift-mark" aria-hidden="true">↕</span><span><b>酒店电梯 · 找房间和早餐厅</b><small>读房卡 · 选择 G / 1 / 2 · 练习英式表达</small></span></summary><div class="eo-lift-body"><div class="memory-label">HOTEL · TAKE THE LIFT</div><div class="eo-lift-content"></div><p class="eo-lift-note">在英国，ground floor 是与街面齐平的一层，first floor 通常是其上一层；美国英文楼层叫法不同。真实酒店请核对现场标牌。<a href="https://dictionary.cambridge.org/dictionary/english/ground-floor" target="_blank" rel="noopener noreferrer">Cambridge Dictionary</a> · <a href="https://dictionary.cambridge.org/dictionary/english/lift" target="_blank" rel="noopener noreferrer">lift / elevator</a></p></div>';
@@ -908,9 +918,13 @@ function mountHotelLiftLab(after){
   const shaft='<div class="eo-lift-shaft" aria-label="英式楼层剖面示意"><span class="eo-lift-roof" aria-hidden="true">HOTEL</span>'+floors.slice().reverse().map((f,i)=>'<div class="eo-lift-storey '+(choice===2-i?'eo-lift-active':'')+'"><b>'+f[0]+'</b><span>'+f[1]+'</span><i aria-hidden="true"></i></div>').join('')+'<div class="eo-lift-street">STREET LEVEL · 街面</div></div>';
   const controls='<div class="eo-lift-cabin" aria-label="模拟电梯操作面板"><div class="eo-lift-display" aria-live="polite">'+level+'</div><div class="eo-lift-doors '+(ok?'eo-lift-doors-open':'')+'" aria-hidden="true"><i></i><i></i></div><div class="eo-lift-keys" role="group" aria-label="选择电梯楼层">'+[2,1,0].map(i=>'<button class="'+(choice===i?(ok?'eo-lift-correct':'eo-lift-wrong'):'')+'" type="button" data-hotel-floor="'+i+'" aria-pressed="'+(choice===i)+'" aria-label="'+floors[i][1]+' '+floors[i][0]+'" '+(ok?'disabled':'')+'>'+floors[i][0]+'</button>').join('')+'</div></div>';
   let result=ok?'✓ '+t.reply:choice>=0?'你选择了 '+floors[choice][1]+'。再核对示例 '+(t.kind==='card'?'房卡':'早餐牌')+' 上的楼层。':'核对英文楼层，再按对应的电梯按钮。';
-  m.innerHTML='<div class="eo-lift-step"><small>STEP '+(step+1)+'/2</small><h3 id="hotelLiftTitle" tabindex="-1" lang="en">'+t.title+'</h3><p>'+t.zh+'</p></div>'+evidence+'<div class="eo-lift-interaction">'+shaft+controls+'</div><p id="hotelLiftFeedback" role="status" aria-live="polite">'+result+'</p>'+(ok?'<div class="eo-lift-phrase"><strong lang="en">'+t.phrase+'</strong><small>'+t.phraseZh+'</small><div class="speakrow"><button type="button" class="secondary" data-hotel-lift-rate="0.92">🔊 英式范读</button><button type="button" class="secondary" data-hotel-lift-rate="0.67">慢速跟读</button></div></div>':'')+'<button class="primary full" type="button" id="hotelLiftNext" '+(ok?'':'disabled')+'>'+(step===1?'完成找楼层':'次日 · 去早餐厅 →')+'</button>';
+  m.innerHTML='<div class="eo-lift-step"><small>STEP '+(step+1)+'/2</small><h3 id="hotelLiftTitle" tabindex="-1" lang="en">'+t.title+'</h3><p>'+t.zh+'</p></div>'+evidence+'<div class="eo-lift-interaction">'+shaft+controls+'</div><p id="hotelLiftFeedback" role="status" aria-live="polite">'+result+'</p>'+(ok?'<div class="eo-lift-phrase"><strong lang="en">'+t.phrase+'</strong><small>'+t.phraseZh+'</small><div class="speakrow"><button type="button" class="secondary" data-hotel-lift-rate="0.92">🔊 英式范读</button><button type="button" class="secondary" data-hotel-lift-rate="0.67">慢速跟读</button></div><small class="eo-lift-audio-status" role="status">正在准备英式范读…</small></div>':'')+'<button class="primary full" type="button" id="hotelLiftNext" '+(ok?'':'disabled')+'>'+(step===1?'完成找楼层':'次日 · 去早餐厅 →')+'</button>';
   m.querySelectorAll('[data-hotel-floor]').forEach(b=>b.onclick=()=>{if(ok)return;stopOwn();choice=Number(b.dataset.hotelFloor);draw();focusLearningPart(lesson,'#hotelLiftFeedback',false,m.querySelector('#hotelLiftFeedback').textContent)});
-  m.querySelectorAll('[data-hotel-lift-rate]').forEach(b=>b.onclick=()=>{owns=true;listen(t.phrase,Number(b.dataset.hotelLiftRate))});
+  const phraseButtons=[...m.querySelectorAll('[data-hotel-lift-rate]')],phraseStatus=m.querySelector('.eo-lift-audio-status');
+  if(phraseButtons.length){const file=clipPath(t.phrase),pack=audioCatalog().packed?.[file],ready=()=>{if(phraseStatus?.isConnected){phraseButtons.forEach(b=>b.disabled=false);phraseStatus.textContent=window.earthAudioData?.[file]?'内置英式范读已就绪':'音频未就绪，请点击重试';}};
+   phraseButtons.forEach(b=>b.onclick=()=>{owns=true;listen(t.phrase,Number(b.dataset.hotelLiftRate))});
+   if(file&&!window.earthAudioData?.[file]&&pack){phraseButtons.forEach(b=>b.disabled=true);loadAudioPack(pack).then(ready).catch(ready);}else ready();
+  }
   m.querySelector('#hotelLiftNext').onclick=()=>{if(!ok)return;stopOwn();if(step===1)done=true;else{step++;choice=-1}draw();focusLearningPart(lesson,done?'#hotelLiftRole':'#hotelLiftTitle')};
  }
  lab.addEventListener('toggle',()=>{if(!lab.open)stopOwn()});draw();

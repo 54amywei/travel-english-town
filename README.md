@@ -1037,3 +1037,6 @@ Tower Bridge: when an in-model touch advances to the next moving arrow, ensure t
 
 - Directly inspect the existing original three-line teaching directory from the public walking area, then open the existing route-selection scenarios. The sample routes, original dialogue, recording and 26 stamps are retained; not live navigation, schedules or ticket sales.
 - Official travel context: [Heathrow rail options](https://www.heathrow.com/transport-and-directions/by-rail-or-train).
+
+### V10.265 · Operate the hotel lift from the lobby
+The original hotel lobby lift now has an original floor indicator and call buttons. Its dedicated 3D Lift label opens the existing floor-card and breakfast exercise directly rather than sending learners through unrelated lesson content. UK first floor is one level above street level; ground floor is street level. [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/first-floor). The existing two recordings are fetched lazily after a correct choice, with readiness/retry feedback. Original hotel lesson, luggage-storage exercise, camera and 26-stamp rules remain unchanged; no real hotel access, booking or additional stamp.
