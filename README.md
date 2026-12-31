@@ -1021,3 +1021,8 @@ Original fuel-policy stand in the rental kiosk opens a clearly illustrative rent
 The existing countdown now includes a compact optional English wish postcard: choose speaking, exploring, or nature, then locally generate and save an original 1200×800 NZ alpine-lake illustration. No input fields, identity, uploads, storage or stamps; all original UK progress and NZ exercises retained. [Lake Tekapo / Takapō](https://www.newzealand.com/nz/lake-tekapo/).
 
 Tower Bridge: when an in-model touch advances to the next moving arrow, ensure the new focus target remains visible below the sticky lesson header. Verified independently reported 649×715 case without changing ordinary controls or progress.
+
+### V10.262 · Read the pharmacy help notice
+
+- The existing original teaching notice is now a direct 3D discovery target, with a clear next action to its existing two English practice situations. No actual calls, medical assessment, new formal chapters or personal data.
+- Official reference: [NHS emergency 999](https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/) and [NHS 111](https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/).
