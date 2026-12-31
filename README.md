@@ -1067,3 +1067,6 @@ The three existing original angled book covers (London walking guide, poems and 
 
 ### V10.273 · Windsor broadcast discovery
 The existing Christmas Broadcast display now leads directly to the existing historical timeline instead of resetting the courtyard camera and opening the introductory hero. The timeline heading receives focus and stays visible beneath the lesson header. Existing castle and chapel entries, original Happy Christmas audio, two history questions, and continuation to the formal Christmas lesson remain unchanged. See https://www.royal.uk/christmas-broadcast-1957 and https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ . No new media or stamp.
+
+### V10.274 · Closer looking at Turner
+The existing National Gallery model now has a near view of its original ship-and-sunset study, retaining the gold frame while positioning the study marker outside the art as far as the viewport permits. The marker leads to the same £20 art detective question. The existing gallery lesson, painting vocabulary, audio, formal stamp and Art Walk remain available. No new image, banknote facsimile, media or lesson. Teaching and official clue references: https://www.nationalgallery.org.uk/learning/teachers-and-schools/teaching-english-and-drama/how-to-read-a-painting and https://www.bankofengland.co.uk/banknotes/polymer-20-pound-note .
