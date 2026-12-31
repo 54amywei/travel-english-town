@@ -1061,3 +1061,6 @@ The existing original tavern menu case is now a direct entry to the existing sim
 
 ### V10.271 · Cambridge instruction trace
 The existing King’s College 3×3 English directions puzzle now visually matches the original sloped study desk. Successful directions leave numbered visited cells and a bounded trace of executed English commands; blocked moves do not enter the trace. Reset, repeated attempts, optional science route and 26 formal stamps remain unchanged. The existing near-desk return opens the original puzzle at its heading. No added chapter, recording, data collection or assets. Reference: https://teachcomputing.org/curriculum/key-stage-1/programming-a-robot-algorithms .
+
+### V10.272 · Notting Hill book display discovery
+The three existing original angled book covers (London walking guide, poems and map) now have a close-view interaction in the pre-existing Notting Hill bookshop. Selecting a cover invokes the same existing book-choice exercise: incorrect editions prompt another look, the walking guide is £8 in the fictional £10 exercise. Existing price and practice-payment steps, audio, re-entry and original formal task remain unchanged. No real shop stock or sale, external assets or new stamps. Context: https://www.visitlondon.com/things-to-do/place/31113492-the-notting-hill-bookshop .
