@@ -1670,7 +1670,14 @@ function openArtWalk(id){
  document.querySelector('#lessonTitle').textContent='🎨 '+t.title+' · '+t.zh;
  body.innerHTML=`<section class="artwalk-card"><div class="memory-label">ART & COLOUR · OPTIONAL STUDY</div><div class="artwalk-stops">${Object.keys(artStops).map((key,i)=>`<button class="secondary ${key===id?'active':''}" data-art-stop="${key}"${key===id?' aria-current="step"':''} aria-label="${artStops[key].zh}${artSeen.has(key)?'，已完成':''}">${artSeen.has(key)?'✓ ':''}${i+1} · ${artStops[key].zh}</button>`).join('')}</div><div class="artwork-year">${t.year} · ${t.artist}</div><h3>${t.title}</h3><p>${t.hint}</p><button class="primary full" id="artLook">👁️ 走近 3D 作品 · 从侧面观察</button><p><small>从真实馆藏作品汲取灵感的原创立体艺术观察室。原画可在官方馆藏欣赏。</small></p><a href="${t.url}" target="_blank" rel="noopener noreferrer">原画：National Gallery 官方馆藏</a></section>
  <section class="artwalk-card"><div class="memory-label">LOOK · THINK · SPEAK</div><h3>${t.question}</h3><p>先观察、开口描述，再选择正确答案。</p><button class="secondary full" id="artListen">🔊 What can you see in the painting?</button><button class="secondary full" id="artSlow">🐢 慢速范读 · 观察问题</button>${t.answers.map((a,i)=>`<button class="option" aria-pressed="false" data-art-choice="${i}">${a}</button>`).join('')}<p id="artResult" role="status">${artSeen.has(id)?'✓ 已完成 · '+t.answers[t.correct]:''}</p><div id="artSpeakBox" ${artSeen.has(id)?'':'hidden'}><div class="memory-label">SPEAK IN YOUR OWN WORDS</div><h3>${t.model}</h3><p>用上面的句型描述画面，再表达你喜欢什么。</p><button class="secondary full" id="artLike">🔊 I like the colours and the light.</button><button class="secondary full" id="artWho">🔊 Who painted this?</button><button class="primary full" id="artNext">${t.next?t.nextLabel:'✓ 完成艺术观察 · 返回正式美术馆任务'}</button></div><p id="audioStatus" class="audio-status" role="status">正在准备内置英式配音…</p><p class="muted">艺术观察支线 · 已完成 ${artSeen.size}/3；不会增加研学纪念章。</p><button class="secondary full" id="artFormal">← 返回国家美术馆正式英语任务 · 盖章</button></section>`;
- if(id==='artmonet')mountArtLightStudio(body.querySelector('.artwalk-card'));
+ if(id==='artmonet'){
+  // The observation and creation are one continuous path, without removing either original activity.
+  mountArtLightStudio(body.querySelector('.artwalk-card:last-of-type'));
+  const create=body.querySelector('#artNext');
+  create.textContent='🎨 观察完成 · 创作我的光影习作';
+  const form=body.querySelector('#artFormal');
+  form.textContent='← 返回国家美术馆正式英语任务 · 盖章';
+ }
  const audio=['What can you see in the painting?','I like the colours and the light.','Who painted this?'];
  primeOptionalAudio(audio.map(p=>audioCatalog().packed?.[clipPath(p)]));
  document.querySelector('#artLook').onclick=()=>{closeLesson();if(window.inspectArt)window.inspectArt(id);else goTo(id);};
@@ -1681,7 +1688,14 @@ function openArtWalk(id){
  document.querySelector('#artLike').onclick=()=>listen(audio[1]);document.querySelector('#artWho').onclick=()=>listen(audio[2]);
  if(artSeen.has(id))markCultureAnswer('data-art-choice',t.correct);
  body.querySelectorAll('[data-art-choice]').forEach(b=>b.onclick=()=>{if(artSeen.has(id))return;if(Number(b.dataset.artChoice)!==t.correct){document.querySelector('#artResult').textContent='Look again! 再观察画面。';return;}artSeen.add(id);markCultureAnswer('data-art-choice',t.correct);document.querySelector('#artSpeakBox').hidden=false;document.querySelector('#artResult').textContent='✓ Well done! '+t.answers[t.correct];const active=body.querySelector('.artwalk-stops button.active');active.textContent='✓ '+(Object.keys(artStops).indexOf(id)+1)+' · '+t.zh;active.setAttribute('aria-label',t.zh+'，已完成');body.querySelector('.artwalk-card .muted')?.replaceChildren('艺术观察支线 · 已完成 '+artSeen.size+'/3；不会增加研学纪念章。')});
- document.querySelector('#artNext').onclick=()=>{if(!artSeen.has(id))return;if(t.next){route(t.next)}else{goTo('gallery');openLesson('gallery')}};
+ document.querySelector('#artNext').onclick=()=>{
+  if(!artSeen.has(id))return;
+  if(t.next){route(t.next);return}
+  if(id==='artmonet'){
+   stopAudio();const studio=body.querySelector('#artLightStudio');if(studio){studio.open=true;focusLearningPart(lesson,'#artLightStudio summary');return}
+  }
+  goTo('gallery');openLesson('gallery')
+ };
  document.querySelector('#artFormal').onclick=()=>{goTo('gallery');openLesson('gallery')};lesson.scrollTop=0;state();
 }
 // Optional on-location photo role-play. No added required stamp or persistent learner image.

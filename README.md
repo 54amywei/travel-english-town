@@ -1049,3 +1049,6 @@ The original Way out hotspot now lets learners read the right-pointing sign, sel
 
 ### V10.268 · Hotel breakfast notice to the original hotel day
 The existing lobby breakfast notice opens the original three-part practice in place. Learners ask about inclusion, breakfast time, and tea; each uses the existing British recording at two rates, and the original hotel dialogue remains the only stamp pathway. All information refers to the fictional study example; actual hotel breakfast times vary (see https://www.premierinn.com/gb/en/hotels/england/north-yorkshire/pickering/pickering.html).
+
+### V10.269 · From looking to creating at the gallery
+The existing optional Monet-inspired relief observation now leads directly from the correct English observation to the existing light studio. The original studio is placed after the observation, with its controls, colours, original recorded English and local illustration export unchanged. The original formal gallery lesson remains directly available; no new learning stamp, photo or assets. Educational reference: https://www.nationalgallery.org.uk/learning/teachers-and-schools/teaching-english-and-drama/how-to-read-a-painting?viewPage=2 .
