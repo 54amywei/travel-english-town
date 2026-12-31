@@ -1026,3 +1026,9 @@ Tower Bridge: when an in-model touch advances to the next moving arrow, ensure t
 
 - The existing original teaching notice is now a direct 3D discovery target, with a clear next action to its existing two English practice situations. No actual calls, medical assessment, new formal chapters or personal data.
 - Official reference: [NHS emergency 999](https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/) and [NHS 111](https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/).
+
+### V10.263 · Choose a gift at the York market
+
+- The original wooden bowl, candles and greeting cards at the Shambles Market teaching stall are directly selectable; choose and ask the existing recorded question, with no real quote, transaction or extra stamp. The original wayfinding course remains unchanged.
+- [Visit York: Shambles Market](https://visityork.org/business-directory/shambles-market) provides cultural context, not confirmation of specific stock.
+- Also fixed a Reading Room wide-screen issue: the direct reading-corner entry now aligns within the actual visible lesson sheet rather than an offscreen desktop header, and the existing dome vocabulary remains visible at the wide opening pose.

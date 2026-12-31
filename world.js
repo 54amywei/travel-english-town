@@ -3169,6 +3169,8 @@ spot('nottinghill',2100,3.0,.1,'🎶','Notting Hill','诺丁山 Citywalk');
 spot('nottingbook',2100,1.65,.80,'📚','Travel books','走进特色书店');
 spot('photo',2105.5,2.0,.8,'','photo','照片',true);
 spot('yorkmarket',2000,5.9,-11,'','York Minster','约克大教堂');spot('yorkmarket',1996,3.70,11.25,'','Shambles Market','集市导向牌');spot('yorkalley',1992,3.02,6.2,'','The Shambles','返回魔法古巷');spot('restaurant',2007,2.65,5.8,'','Tea and food','约克点餐');
+// Original gift models already exist on the front stall; only expose their choices in the close inspection.
+spot('gift-bowl',2003.95,1.78,7.49,'','Wooden bowl','木碗',true);spot('gift-candle',2005.45,1.78,7.44,'','Candle','蜡烛',true);spot('gift-card',2006.95,1.88,7.5,'','Greeting card','贺卡',true);
 
 // Festive learning interpretation across the whole UK itinerary, not a real-time event report.
 function wreath(x,y,z,r=.40){
@@ -4454,7 +4456,7 @@ function reception(emit, detail='mobile') {
  }
 }
 
-const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.id==='folklore-horseshoe'?'<span>🔎 Look closer</span>':p.id==='help-notice'?'<span>Help notice</span> ↗':p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);if(p.id==='help-notice')el.style.minHeight='44px';el.onclick=()=>{if(!started)begin();if(p.id==='help-notice'){if(currentScene==='emergency'&&window.lookAtHelpBoard?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.isWord)window.openWord(p);else {// Opening the gravity activity from its own garden should preserve the observation camera.
+const hotspotEls=points.map(p=>{let el=document.createElement('button');el.className='hotspot '+(p.isWord?'object':p.npc?'npc':'');el.innerHTML=p.id==='folklore-horseshoe'?'<span>🔎 Look closer</span>':p.id==='help-notice'?'<span>Help notice</span> ↗':p.id.startsWith('gift-')?'<span>'+({ 'gift-bowl':'Bowl','gift-candle':'Candle','gift-card':'Card'}[p.id]||p.english)+'</span> ↗':p.isWord?'<span>'+p.english+'</span> 🔊':'<span style="font-size:18px">'+p.emoji+'</span><span>'+p.english+'<span class="mini">'+p.zh+'</span></span>';el.setAttribute('aria-label',p.english+' '+p.zh);if(p.id==='help-notice'||p.id.startsWith('gift-'))el.style.minHeight='44px';el.onclick=()=>{if(!started)begin();if(p.id==='help-notice'){if(currentScene==='emergency'&&window.lookAtHelpBoard?.())document.querySelector('#camReturn').focus({preventScroll:true});return;}if(p.id.startsWith('gift-')){if(currentScene==='yorkmarket'&&isMarketGiftView())window.openMarketGift?.(p.id);return;}if(p.isWord)window.openWord(p);else {// Opening the gravity activity from its own garden should preserve the observation camera.
 if(!p.npc&&!(currentScene==='camnewton'&&p.id==='camnewton'))window.goTo(p.id);window.openLesson(p.id);if(p.npc)window.enterNPC?.(p)}};lab.append(el);return el});
 
 // ROWAN: original field-guide fox, reusable independent 3D mesh.
@@ -5558,7 +5560,7 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
  const museumCard=museumDesktop&&Math.abs(p.x-300)<20&&(p.id==='museum'||p.id==='stone'||p.id==='porcelain');
  el.classList.toggle('museum-desktop-card',museumCard);
 
- if(isMarketGiftView()||isHelpBoardView()||(p.id==='help-notice'&&currentScene!=='emergency')){el.style.display='none';return;}
+ const marketPick=p.id.startsWith('gift-');if((isMarketGiftView()&&!marketPick)||(marketPick&&!isMarketGiftView())||isHelpBoardView()||(p.id==='help-notice'&&currentScene!=='emergency')){el.style.display='none';return;}
  if(currentScene==='camnewton'&&camFocus&&!['camnewton','apple-tree'].includes(p.id)){el.style.display='none';return;}
  if(p.id!=='bus'&&occludedBySquareBus([p.x,p.y,p.z])){el.style.display='none';return;}
  if(p.id==='folklore-horseshoe'&&(currentScene!=='yorkalley'||Math.hypot(p.x-cam.x,p.z-cam.z)>6.8)){el.style.display='none';return;}
@@ -5632,6 +5634,9 @@ if(cultureFocus&&compactLayout&&p.id===currentScene&&Math.abs(cam.yaw)<.33){
    y=p.npc?H*.38:H*.47;
  }
 }
+// On wide desktop the raw dome anchor projects above the viewport at the
+// default close reading-room camera. Preserve the word in the visible dome.
+if(currentScene==='readingroom'&&p.id==='dome'&&!compactLayout&&cultureFocus&&openingTurn<.30&&openingDistance<2&&!activeGuideFrame){x=W*.28;y=H*.25;}
 if(cultureFocus&&compactLayout&&p.isWord&&Math.abs(cam.yaw)<.33&&isPortrait()){
  if(currentScene==='museum'&&['stone','porcelain'].includes(p.id)){x=p.id==='stone'?W*.205:W*.795;y=H*.52;}
  if(currentScene==='readingroom'&&p.id==='dome'){x=W*.27;y=H*.35;}
@@ -6071,6 +6076,17 @@ if(currentScene==='airporttrain'&&p.id==='airporttrain'&&compactLayout&&isPortra
 if(currentScene==='emergency'&&p.id==='help-notice'&&compactLayout&&serviceFocus&&!activeGuideFrame){
  const hw=68,hh=24,p0=[x,y],fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<145&&Math.abs(q[1]-yy)<55);
  if(!fits(x,y)){const xs=[x,W*.25,W*.37,W*.50,W*.63,W*.75],ys=[y,H*.25,H*.33,H*.40,H*.48,H*.55,H*.63,H*.71];for(const r of blocked){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}let best=null,cost=Infinity;for(const xx of xs)for(const yy of ys){if(!fits(xx,yy))continue;let dd=(xx-p0[0])**2+(yy-p0[1])**2;if(dd<cost){cost=dd;best=[xx,yy]}}if(best){[x,y]=best;airportSize=[hw,hh];}}
+}
+if(marketPick&&isMarketGiftView()){
+ const order=['gift-bowl','gift-candle','gift-card'].indexOf(p.id);
+ // Preserve original sign lettering below each item. On compact screens use a
+ // nearby aligned row; keep all three targets distinct and outside controls.
+ if(compactLayout){
+  if(isPortrait()){x=W*(.18+.32*order);y=Math.min(y,H*.49);}
+  else if(W>=760&&H<510){x=W*(.365+.135*order);y=H*.46;}
+  else{x=W*(.27+.23*order);y=Math.max(y,H*.38);}
+  airportSize=[46,24];
+ }
 }
 if(x<30||x>W-30||y<50||y>H-60||(!started)){el.style.display='none';return}if(compactLayout){const hw=airportSize?.[0]??(focused?(p.isWord?68:80):(p.isWord?58:76)),hh=airportSize?.[1]??(focused?(p.isWord?24:31):(p.isWord?18:25));if(x-hw<3||x+hw>W-3||blocked.some(r=>x+hw>r[0]-4&&x-hw<r[2]+4&&y+hh>r[1]-4&&y-hh<r[3]+4)){el.style.display='none';return}}else if(y<85||y>H-155){el.style.display='none';return}if(guidePose){const gv=view([guidePose.x,1.55,guidePose.z]);if(gv[2]>.3){const [gx,gy]=project(gv);if(Math.abs(x-gx)<64+F*.30/gv[2]&&Math.abs(y-gy)<25+F*.32/gv[2]){el.style.display='none';return}}}if(compactLayout){if(placed.some(q=>Math.abs(q[0]-x)<(windsorShort||railShort||collegeShort?136:focused?(cultureFocus&&p.isWord?108:145):(p.isWord?95:110))&&Math.abs(q[1]-y)<(windsorShort||railShort||collegeShort?48:focused?55:45))){el.style.display='none';return}placed.push([x,y]);}el.hidden=false;el.style.display='flex';el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.isWord?1:p.npc?3:2;});document.querySelector('#compass').style.transform='rotate('+(-cam.yaw*180/Math.PI)+'deg)';}
 function isPortrait(){return W<650&&H>W*1.25}
