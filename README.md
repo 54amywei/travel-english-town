@@ -993,3 +993,8 @@ The existing carousel vocabulary card opens the original three-step baggage exer
 
 ### V10.254 · Touch the Tower Bridge model
 Touch the bridge deck, the passing ship, and the raised bridge to enact the original bascule experiment. The existing controls, motion-reduction setting, spoken prompt, quiz and 26-stamp gate remain unchanged. Original educational model, not real operation.
+
+### V10.255 · Touch the Tube reader
+The yellow simulated card reader is now an accessible direct touch target in the existing vocabulary practice. It shares the original same-card Touch in / Touch out state, wrong-device feedback, and restart; no actual payment or additional stamp.
+
+In compact nonportrait tall viewports the previously hidden pole word now sits in a separate accessible band; normal phone portrait and short landscape projections are unchanged.

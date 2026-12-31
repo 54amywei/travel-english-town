@@ -1011,3 +1011,6 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 .eo-bascule-visual .eo-bascule-touch:focus-visible{outline:3px solid #e2af59;outline-offset:3px}
 .eo-bascule-stage [data-bridge-touch-hint]{font-weight:750;color:#24594f}
 @media (max-height:450px) and (min-width:600px){.eo-bascule-visual{width:min(100%,308px)}}
+
+/* V10.255: native accessible Tube validator; keep original card and feedback. */
+.tube-tap-practice .tube-reader{position:relative;padding:0;flex:0 0 69px;gap:0;grid-template-rows:1fr auto;align-content:center;border-radius:14px;cursor:pointer;touch-action:manipulation}.tube-tap-practice .tube-reader i{align-self:end}.tube-tap-practice .tube-reader span{font-size:9px;line-height:11px;font-weight:800;color:#fff;padding:1px 0 2px}.tube-tap-practice .tube-reader:focus-visible{outline:3px solid #a45c2e;outline-offset:3px}.tube-tap-practice .tube-reader[data-step="2"]{opacity:1;cursor:default;background:#3d7361}.tube-tap-practice .tube-reader[data-step="2"] span{font-size:14px;line-height:11px}.tube-tap-practice .tube-reader[data-step="2"] i{background:#d9d788;box-shadow:inset 0 0 0 6px #e8e3ae}

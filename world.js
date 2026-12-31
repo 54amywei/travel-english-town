@@ -5671,7 +5671,7 @@ if(camFocus&&compactLayout){
   // In a short landscape canvas, both words previously sat under the
   // D-pad or bottom route rail. Place them in the two central clear bands.
   if(p.id==='punt'){x=W*(portrait?.24:H<360?.43:.44);y=H*(portrait?.59:H<360?.65:.70);}
-  if(p.id==='pole'){x=W*(portrait?.25:H<360?.58:.25);y=H*(portrait?.30:H<360?.285:.66);}
+  if(p.id==='pole'){x=W*(portrait?.25:H<360?.58:.25);y=H*(portrait?.30:H<360?.285:H>=510?.53:.66);}
  }
  if(currentScene==='camturing'&&p.id==='camturing'){x=W*(portrait?.72:.59);y=H*(portrait?.24:H<360?.49:.36);}
  if(currentScene==='cambridgecollege'){
