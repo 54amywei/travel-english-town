@@ -975,3 +975,6 @@ The opening Great Court view on desktop now separates the four existing court, g
 
 ### V10.248 · Paper journal page gesture
 The existing paper-art book supports deliberate horizontal single-finger swipes on the artwork; vertical scroll, pinch zoom, landmark taps, page buttons, reduced motion and progress rules remain unchanged. No new lesson or asset.
+
+### V10.249 · Rosetta Stone direct observation
+Tap the three inscription regions or their numbered markers to observe the scripts. Viewed markers remain highlighted and the original accessible buttons and existing question/staff dialogue are retained. No new lesson or asset.

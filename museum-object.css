@@ -82,3 +82,10 @@
 .eo-stone-result[data-correct="false"]{color:#805b36}
 .eo-stone-continue{width:100%;background:#286459;color:#fff;border-color:#286459}
 @media (max-height:450px) and (min-width:600px){.eo-stone-stage svg{max-height:216px}}
+
+/* Direct stone touch zones plus equivalent original 44px controls for keyboard users. */
+.eo-stone-hit-zones rect{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+.eo-stone-zones rect.is-seen{fill-opacity:.045;stroke-opacity:.55;stroke-dasharray:4 3}
+.eo-stone-zones rect.is-active{fill-opacity:.15;stroke-opacity:.95;stroke-dasharray:none}
+.eo-stone-stage [data-stone-marker].is-seen{fill:#326d57;stroke:#e0cc9a;stroke-width:1.5}
+.eo-stone-stage [data-stone-marker].is-active{fill:#a66c32;stroke:#f2dba3;stroke-width:2}
