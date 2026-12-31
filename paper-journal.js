@@ -4,7 +4,7 @@
 let rememberedPage=0,rememberedChoice=0,activeRefresh=null;
 function mount(host,onEnter,getStatus,onCreate,onListen,onStop){
 if(!host||typeof onEnter!=='function'||host.dataset.loaded==='yes')return;
-host.innerHTML='<div class="eo-paper-heading"><span>OPEN THE WORLD · PAPER EDITION</span><b data-paper-id="pageNum">01 / 05</b></div><section class="eo-paper-book" aria-label="纸艺立体旅行书"><div class="eo-paper-stage" data-paper-id="stage"></div><div class="eo-paper-footer"><div><h3 data-paper-id="city"></h3><p data-paper-id="story"></p></div><div class="eo-paper-stamp" data-paper-id="stamp"></div></div></section><div class="eo-paper-controls"><button type="button" class="eo-paper-nav" data-paper-id="prev" aria-label="纸艺书上一页">‹ 上一页</button><div class="eo-paper-dots" data-paper-id="dots" aria-label="纸艺书页码"></div><button type="button" class="eo-paper-nav eo-paper-next" data-paper-id="next" aria-label="纸艺书下一页">下一页 ›</button></div><section class="eo-paper-discover" aria-live="polite"><span>LOOK · SAY · EXPLORE</span><h3 data-paper-id="phrase"></h3><p data-paper-id="translation"></p><small data-paper-id="route"></small><small class="eo-paper-learn-status" data-paper-id="learnStatus" role="status"></small><button type="button" class="eo-paper-enter" data-paper-id="enter">进入对应 3D 研学</button><button type="button" class="eo-paper-create" data-paper-id="create" hidden>制作原创纸艺明信片</button></section><p class="eo-paper-note">纸艺书是旅行手册的一部分，翻页和看地标不计正式印章；进入原课通关后照常盖章。本次页面会记住你正在看的地标。</p>';
+host.innerHTML='<div class="eo-paper-heading"><span>OPEN THE WORLD · PAPER EDITION</span><b data-paper-id="pageNum" aria-live="polite" aria-atomic="true">01 / 05</b></div><section class="eo-paper-book" aria-label="纸艺立体旅行书"><div class="eo-paper-stage" data-paper-id="stage"></div><div class="eo-paper-footer"><div><h3 data-paper-id="city"></h3><p data-paper-id="story"></p></div><div class="eo-paper-stamp" data-paper-id="stamp"></div></div></section><div class="eo-paper-controls"><button type="button" class="eo-paper-nav" data-paper-id="prev" aria-label="纸艺书上一页">‹ 上一页</button><div class="eo-paper-dots" data-paper-id="dots" aria-label="纸艺书页码"></div><button type="button" class="eo-paper-nav eo-paper-next" data-paper-id="next" aria-label="纸艺书下一页">下一页 ›</button></div><section class="eo-paper-discover" aria-live="polite"><span>LOOK · SAY · EXPLORE</span><h3 data-paper-id="phrase"></h3><p data-paper-id="translation"></p><small data-paper-id="route"></small><small class="eo-paper-learn-status" data-paper-id="learnStatus" role="status"></small><button type="button" class="eo-paper-enter" data-paper-id="enter">进入对应 3D 研学</button><button type="button" class="eo-paper-create" data-paper-id="create" hidden>制作原创纸艺明信片</button></section><p class="eo-paper-note">纸艺书是旅行手册的一部分，翻页和看地标不计正式印章；进入原课通关后照常盖章。本次页面会记住你正在看的地标。</p>';
 
 const defs=`<defs>
 <linearGradient id="eoPaper-paperA" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff3d5"/><stop offset=".55" stop-color="#e8d7b2"/><stop offset="1" stop-color="#cbb88e"/></linearGradient>
@@ -138,11 +138,12 @@ function refresh(){if(!host.isConnected){if(activeRefresh===refresh)activeRefres
 function select(i){stopPaper();chosen=i;rememberedPage=page;rememberedChoice=i;const data=scenes[page].landmarks[i];$('phrase').textContent=data.phrase;$('translation').textContent=data.translation;$('route').textContent=data.route;sound.hidden=!data.audio||typeof onListen!=='function';const status=sound.querySelector('.audio-status');status.textContent='点击听音 · 不自动播放';if(sound.hidden)status.removeAttribute('id');else status.id='audioStatus';for(const [id,rate] of [['listen',.92],['slow',.67]])$(id).onclick=()=>{if(!busy&&!sound.hidden){playingPaper=true;onListen(data.phrase,rate)}};$('enter').textContent='进入 '+data.label+' 研学';$('enter').onclick=()=>{if(!busy){stopPaper();onEnter(data.id)}};const create=$('create');create.hidden=data.create===false||typeof onCreate!=='function'||!['landmarks','towerbridge','hiking'].includes(data.id);create.textContent='制作 '+(data.id==='hiking'?'Seven Sisters':data.label)+' 纸艺明信片';create.onclick=create.hidden?null:()=>{if(!busy){stopPaper();onCreate(data.id)}};stage.querySelectorAll('.eo-paper-hot').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));updateLondonBridge();refresh();}
 function draw(index=0){const p=scenes[page];stage.innerHTML=`<svg viewBox="0 0 720 460" role="img" aria-label="${p.title} 纸艺地标立体场景" preserveAspectRatio="xMidYMid meet">${defs}${p.render()}<rect x="0" y="0" width="720" height="460" filter="url(#eoPaper-grain)" class="eo-paper-paper-texture" opacity=".07"/></svg>`;$('city').textContent=p.title;$('story').textContent=p.story;$('stamp').innerHTML=p.stamp;$('pageNum').textContent=String(page+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');$('prev').disabled=page===0;$('next').disabled=page===scenes.length-1;
  p.landmarks.forEach((l,i)=>{const b=document.createElement('button');b.className='eo-paper-hot';b.textContent=l.shortLabel||l.label;b.setAttribute('aria-label',l.label);b.style.left=l.x+'%';b.style.top=l.y+'%';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(!busy)select(i)});stage.appendChild(b)});
- const hint=document.createElement('div');hint.className='eo-paper-hint';hint.textContent='点地标 · 观察 · 说英语';stage.appendChild(hint);
+ const hint=document.createElement('div');hint.className='eo-paper-hint';hint.textContent='左右滑动翻页 · 点地标说英语';stage.appendChild(hint);
  $('dots').replaceChildren(...scenes.map((s,i)=>{const b=document.createElement('button');b.className='eo-paper-dot';b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label','翻到 '+s.title);if(i===page)b.setAttribute('aria-current','page');b.onclick=()=>turn(i,true);return b}));select(index)}
+let swipe=null;
 function turn(i,fromDot=false){
  if(i<0||i>=scenes.length||i===page||busy)return;
- stopPaper();bridgeOpen=false;busy=true;const origin=document.activeElement,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ swipe=null;stopPaper();bridgeOpen=false;busy=true;const origin=document.activeElement,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  stage.classList.add('eo-paper-turning');stage.setAttribute('aria-busy','true');
  for(const id of ['enter','create'])$(id).setAttribute('aria-disabled','true');
  setTimeout(()=>{
@@ -161,6 +162,28 @@ function turn(i,fromDot=false){
   }
  },reduced?0:300);
 }
+// Only a deliberate one-finger horizontal gesture on the illustration turns a page.
+// Keep vertical scrolling, pinch zoom, landmark taps and the arrow buttons available.
+stage.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch')return;
+ if(!e.isPrimary){swipe=null;return;}
+ swipe=null;
+ if(busy||e.target.closest('button,a')||host.closest('[hidden],[inert],details:not([open])'))return;
+ swipe={id:e.pointerId,x:e.clientX,y:e.clientY,page,vertical:false};
+},{passive:true});
+stage.addEventListener('pointermove',e=>{
+ if(!swipe||e.pointerId!==swipe.id)return;
+ const dx=Math.abs(e.clientX-swipe.x),dy=Math.abs(e.clientY-swipe.y);
+ if(dy>16&&dy>dx*1.2)swipe.vertical=true;
+},{passive:true});
+stage.addEventListener('pointerup',e=>{
+ if(!swipe||swipe.id!==e.pointerId)return;
+ const start=swipe;swipe=null;
+ if(busy||start.vertical||start.page!==page||host.closest('[hidden],[inert],details:not([open])'))return;
+ const dx=e.clientX-start.x,dy=e.clientY-start.y,threshold=Math.max(44,Math.min(72,stage.clientWidth*.16));
+ if(Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.65)turn(page+(dx<0?1:-1));
+},{passive:true});
+for(const event of ['pointercancel','lostpointercapture'])stage.addEventListener(event,e=>{if(swipe?.id===e.pointerId)swipe=null;},{passive:true});
 $('prev').onclick=()=>turn(page-1);$('next').onclick=()=>turn(page+1);host.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();turn(page+(e.key==='ArrowLeft'?-1:1),true);}});activeRefresh=refresh;draw(chosen);host.dataset.loaded='yes';
 
 }

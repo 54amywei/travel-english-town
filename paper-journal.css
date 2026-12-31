@@ -77,3 +77,7 @@
 .eo-paper-london-action button{width:100%;min-height:44px;font-size:13px!important;font-weight:700;text-align:center;white-space:normal}
 .eo-paper-london-action button[aria-pressed=true]{background:#d9e7df;border-color:#598174;color:#254d40}
 .eo-paper-london-action p{font-size:12px;line-height:1.5;margin:5px 0 3px}.eo-paper-london-action small{font-size:10px;line-height:1.45}.eo-paper-london-action a{color:#346151}
+
+/* Keep vertical journal scroll and pinch zoom native; horizontal swipe only on artwork. */
+.eo-paper-stage{touch-action:pan-y pinch-zoom}
+.eo-paper-stage .eo-paper-hint{pointer-events:none}
