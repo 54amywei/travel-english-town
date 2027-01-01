@@ -1136,3 +1136,7 @@ Reference: https://www.english-heritage.org.uk/visit/inspire-me/historical-ways-
 ## V10.294 · River Cam booking visualisation
 The existing simulated bookings now show each departure/return on aligned 10:00–12:00 timelines with the mission's deadline marker, and an original punt party diagram reflecting selected travellers and guided/private/self-hire mode. The diagram is illustrative, not real seat capacity, availability or booking. Existing sample prices/times, audio, two missions and formal stamps remain. Old or hidden controls cannot skip a mission or replace the current choice/audio.
 Tour types reference: https://www.visitcambridge.org/place/ghl-punts-trinity-college-cambridge/
+
+## V10.295 · Look up in the Round Reading Room
+The existing 3D Reading Room now has original moulded dome bands, a warm circular rim and a twenty-sector decorative glazed laylight, inspired by the historic glazed central lantern documented in the British Museum roof conservation procurement. Use the existing scene viewpoint control to look up at the dome; the original vocabulary target remains accessible and can return to the original view. This is a stylised architectural study, not a measured reconstruction. Original bookcases, desks, walking boundaries, formal lesson/audio and stamps remain.
+Reference: https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=SEP661595&catID=
