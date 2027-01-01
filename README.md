@@ -1124,3 +1124,7 @@ An explicit tap on a paper landmark now reveals its existing English phrase when
 
 ## V10.291 · Speaking Lab rhythm
 - Six existing phrases: clear stress-word rehearsal cue, then full phrase; explicit action reveals and focuses rhythm and practice. Stale/hidden controls cannot switch phrase or play previous audio. No new formal mission, scoring, audio or personal-data collection.
+
+
+## V10.292 · Auckland biosecurity tray
+- Original visual object cues for the existing three simulated questions, secure progression, feedback and prompt focus. Source: MPI declaration guidance verified 2027-01-01. No new formal mission or real declaration. Speaking Lab map label now matches six existing phrases.

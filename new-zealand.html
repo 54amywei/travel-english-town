@@ -110,7 +110,16 @@
 .market-tip{font-size:12px;color:#416350;margin:8px 0 4px;font-weight:750;text-align:center}
 @media(max-width:360px){.market-shelf .marketgrid{inset:12% 3% 0;gap:5%}.market-tag strong{font-size:15px}.market-tag small{font-size:10px}.market-shelf{padding-bottom:59px}}
 
-</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10291" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
+/* Original study-case tray: spatial object cues for the same three questions. */
+.bag-tray{margin:10px 0 12px;border:1px solid #a9b7a1;border-radius:17px;background:#e6e8d8;box-shadow:inset 0 0 0 4px #c5c8b4;padding:10px;min-width:0}
+.bag-tray-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:1px 1px 8px;color:#315b50}
+.bag-tray-head b{font-size:12px;letter-spacing:.08em}.bag-tray-head small{font-size:10px;color:#50645a}
+.bag-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bag-item{appearance:none;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #aeb8a5;border-radius:10px;background:#f6f5eb;color:#3a574b;min-height:100px;padding:6px 2px;font:inherit;line-height:1.2;text-align:center;overflow-wrap:anywhere;box-shadow:inset 0 -3px 0 #d9dcce}
+.bag-item svg{display:block;width:100%;max-width:75px;height:48px;overflow:visible}.bag-item b{font-size:11px}.bag-item small{font-size:10px}.bag-item span{display:block;font-size:10px;font-weight:700;color:#486658;margin-top:2px}
+.bag-item[aria-current=step]{background:#fff8e7;border:2px solid #327264;box-shadow:inset 0 -3px 0 #c4d7bb;cursor:pointer}.bag-item[aria-current=step] span{color:#215245;text-decoration:underline;text-underline-offset:2px}.bag-item[data-checked=true]{background:#ecf2e6}.bag-item:disabled{cursor:default;opacity:1}.bag-item:focus-visible{outline:3px solid #327264;outline-offset:2px}.bag-tray-note{font-size:11px;line-height:1.4;margin:6px 2px 1px;color:#435d50}
+@media(max-width:350px){.bag-tray{padding:8px}.bag-items{gap:4px}.bag-item{min-height:96px;padding:5px 1px}.bag-item svg{height:43px}.bag-item b{font-size:10px}.bag-item span{font-size:9px}}
+</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10292" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
 <header class="hero"><span class="tag">全新研学 · 筹备中</span><div class="eyebrow">AOTEAROA · NEW ZEALAND</div><h1>探索新西兰，<br>发现世界的另一面</h1><p>从行前英语与独立规划，到发现地热、冰川和星空。跟着 Rowan 一点点探索新西兰。</p><div class="hero-links"><a class="jump" href="#route-atlas">双岛研学图鉴 ↓</a><a class="jump secondary" href="#arrival">入境练习 ↓</a><a class="jump" href="#market">逛本地小店 ↓</a></div><svg viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#9cbec1" d="M0 150 160 44 224 95 322 28 400 113 480 37 590 104 650 25 800 149V200H0Z"/><path fill="#e7e6d2" d="m160 44 64 51-50-9-21 18-20-19-37 3zm162-16 78 85-52-34-28 17-26-35-32 13zm158 9 110 67-83-34-18 20-29-32-31 17zm170-12 150 124-89-60-20 17-35-36-30 11Z"/><path fill="#486c69" d="M0 136 125 118 226 153 343 136 458 152 562 113 689 132 800 123V200H0Z"/><path fill="#6ea8ac" d="M0 174Q160 156 305 178T580 164T800 175V200H0Z"/><path stroke="#d2ded0" stroke-width="2" fill="none" opacity=".65" d="M80 182h173m65 7h164m106-9h162"/></svg></header>
 <section class="newyear" aria-labelledby="nyTitle">
  <div class="ny-top"><strong>TIME ZONES · 世界同一刻</strong><a href="https://www.govt.nz/browse/recreation-and-the-environment/daylight-saving/" target="_blank" rel="noopener noreferrer">时区依据 ↗</a></div>
@@ -203,6 +212,13 @@
 <div class="stage"><svg viewBox="0 0 64 64" role="img" aria-label="原创行李箱插画"><rect x="16" y="15" width="35" height="41" rx="7" fill="#b1814b"/><path d="M25 15V9q0-4 4-4h9q4 0 4 4v6" fill="none" stroke="#183b3a" stroke-width="3"/><path d="M24 17v37m19-37v37" stroke="#e5c18c" stroke-width="4"/><rect x="30" y="27" width="15" height="11" rx="2" fill="#fff5df" transform="rotate(-11 30 27)"/><circle cx="23" cy="57" r="4" fill="#183b3a"/><circle cx="44" cy="57" r="4" fill="#183b3a"/><path d="M5 12h8M9 8v8" stroke="#437d6d" stroke-width="2" stroke-linecap="round"/></svg><div><strong>Biosecurity · 生物安全</strong><p>清理装备、如实申报，让旅途从尊重自然开始。</p></div></div>
 <div id="quiz">
 <div class="quiz-top"><span id="q-progress">第 1 / 3 题</span><progress id="q-bar" max="3" value="0" aria-label="练习进度"></progress></div>
+<div class="bag-tray" aria-label="三个模拟入境物品">
+<div class="bag-tray-head"><b>OPEN THE CASE</b><small>行李检查 · 学习示意</small></div>
+<div class="bag-items">
+<button type="button" class="bag-item" data-bag-item="0" aria-current="step"><svg viewBox="0 0 80 54" aria-hidden="true"><ellipse cx="40" cy="48" rx="29" ry="4" fill="#c0b49b"/><path d="M16 6h45l5 41H13Z" fill="#d19b52" stroke="#805f40" stroke-width="1.5"/><path d="M16 6h45v7H16Zm-3 34h53v7H13Z" fill="#9c6946"/><path d="M25 11h27l5 25H21Z" fill="#f7e2ae"/><circle cx="39" cy="24" r="10" fill="#b67a40" stroke="#805737" stroke-width="1.3"/><g fill="#694c37"><circle cx="35" cy="20" r="1.9"/><circle cx="43" cy="24" r="1.9"/><circle cx="36" cy="29" r="1.7"/><circle cx="44" cy="17" r="1.2"/></g><path d="M18 17v20m41-20 3 20" stroke="#f4cd85" stroke-width="1.4"/></svg><b>Biscuits</b><small>袋装饼干</small><span>当前 · 点看</span></button>
+<button type="button" class="bag-item" data-bag-item="1" disabled><svg viewBox="0 0 80 54" aria-hidden="true"><ellipse cx="41" cy="48" rx="30" ry="4" fill="#b1b6a4"/><g transform="translate(2 -2) scale(.9)" stroke="#624735" stroke-width="1.6" stroke-linejoin="round"><path d="M13 7h19l4 19 19 8q8 5 6 12H10V25Z" fill="#956d48"/><path d="M10 42h51v6H10z" fill="#3d4c43"/><path d="M15 8h17v8H14Z" fill="#5a483b"/><path d="m26 18 10 4m-10 2 12 5m-10 1 12 5" stroke="#e8cf9d" stroke-linecap="round"/></g><g transform="translate(18 4)" stroke="#624735" stroke-width="1.6" stroke-linejoin="round"><path d="M13 7h19l4 19 19 8q8 5 6 12H10V25Z" fill="#b08457"/><path d="M10 42h51v6H10z" fill="#3d4c43"/><path d="M15 8h17v8H14Z" fill="#5a483b"/><path d="m26 18 10 4m-10 2 12 5m-10 1 12 5" stroke="#fae5b6" stroke-linecap="round"/></g></svg><b>Hiking boots</b><small>登山鞋</small><span>待查看</span></button>
+<button type="button" class="bag-item" data-bag-item="2" disabled><svg viewBox="0 0 80 54" aria-hidden="true"><ellipse cx="40" cy="47" rx="25" ry="4" fill="#bfb4a1"/><path d="M26 6h26l9 10-2 23-10 8H27l-10-8V16Z" fill="#986746" stroke="#684c37" stroke-width="1.5"/><path d="M26 6h26l-6 5H29L17 16Z" fill="#c89b6b"/><path d="M53 12 61 16 59 39 49 47V24Z" fill="#754d37"/><path d="M28 16q-7 11 0 26m9-31q-5 8 0 14t0 17m8-29q-7 7-4 15t-3 13" fill="none" stroke="#d2a67b" stroke-width="1.2"/><path d="M28 22 39 15l10 7v15H28Z" fill="#e0b27d" stroke="#8c5d3e" stroke-width="1.5"/><path d="m31 34 6-9 4 5 5-6 2 10Z" fill="#8f6348"/></svg><b>Wooden gift</b><small>木制纪念品</small><span>待查看</span></button>
+</div><p class="bag-tray-note">按顺序点当前物件，观察并完成原来的三道申报英语题。</p></div>
 <h3 class="prompt" id="q-prompt">加载练习</h3><div class="answers" id="q-answers" role="group" aria-labelledby="q-prompt"></div>
 <div class="feedback" id="q-feedback" role="status" aria-live="polite">选一个最合适的回答。</div>
 <button class="next" id="q-next" type="button" disabled>下一题 →</button>
@@ -210,7 +226,7 @@
 <div id="q-summary" class="summary" hidden aria-live="polite"><b tabindex="-1" id="q-result"></b><p id="q-review"></p><button type="button" class="redo" id="q-reset">再练一遍</button></div>
 <noscript><p>请开启 JavaScript 体验练习。真实规则请查阅以下政府网站。</p></noscript>
 <p class="quiz-note">原创练习，不是真实入境申报表，不收集证件或个人资料，不计入英国正式印章。</p>
-<div class="quiz-sources"><a href="https://www.mpi.govt.nz/bring-send-to-nz/bringing-and-posting-items-to-nz/how-to-declare-items-when-arriving-in-nz" rel="noopener noreferrer">MPI 申报指南 ↗</a><a href="https://www.travellerdeclaration.govt.nz/completing-your-declaration/" rel="noopener noreferrer">官方 NZTD ↗</a><p>规则核对：2026-12-27；出发前请重新核实。</p></div>
+<div class="quiz-sources"><a href="https://www.mpi.govt.nz/bring-send-to-nz/bringing-and-posting-items-to-nz/how-to-declare-items-when-arriving-in-nz" rel="noopener noreferrer">MPI 申报指南 ↗</a><a href="https://www.travellerdeclaration.govt.nz/completing-your-declaration/" rel="noopener noreferrer">官方 NZTD ↗</a><p>规则核对：2027-01-01；出发前请重新核实。</p></div>
 </section>
 <section class="arrival market" id="market" aria-labelledby="market-title">
 <div class="kicker">EVERYDAY ENGLISH / 02</div><h2 id="market-title">到本地小店买点新鲜食材</h2><p class="intro">探索不只是参观景点。想象你住进带厨房的旅舍，准备一顿简单的晚餐。在一家虚构的新西兰农场小店，先识别商品，再练习询价。</p>
@@ -240,7 +256,7 @@
 <article class="lesson"><strong>02 · 问徒步路线</strong><p class="en">Could you tell me where this trail starts?</p><div>请问这条步道从哪里开始？</div></article>
 <article class="lesson"><strong>03 · 看天气与开放状态</strong><p class="en">Is the track open today?</p><div>这条步道今天开放吗？</div></article>
 <h2>行前资料</h2><div class="srcs"><a href="https://www.immigration.govt.nz/visas/visitor-visa/" rel="noopener">签证 · Immigration NZ ↗</a><a href="https://www.customs.govt.nz/travel-to-and-from-new-zealand/travel-by-air/on-your-arrival" rel="noopener">入境 · NZ Customs ↗</a><a href="https://www.newzealand.com/int/trips-and-driving-itineraries/" rel="noopener">旅游局 · 官方路线 ↗</a><a href="https://www.doc.govt.nz/hooker-valley-track/" rel="noopener">自然保护部 · 步道 ↗</a></div>
-<a class="uk" href="index.html?v=10291">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
+<a class="uk" href="index.html?v=10292">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
 (() => {
 'use strict';
 const questions=[
@@ -250,22 +266,27 @@ const questions=[
 ];
 const $=id=>document.getElementById(id);
 let i=0,score=0,answered=false;
+const items=[...document.querySelectorAll('[data-bag-item]')];
+const visibleControl=b=>!!b?.isConnected&&!b.disabled&&!b.closest('[hidden],[inert]');
+function focusVisible(el){if(!el||el.closest('[hidden],[inert]'))return;el.tabIndex=-1;el.focus({preventScroll:true});const rect=el.getBoundingClientRect();if(rect.top<12||rect.bottom>innerHeight-12)el.scrollIntoView({block:'center',behavior:'auto'});}
+function updateTray(){items.forEach((b,k)=>{const active=k===i,checked=k<i||(active&&answered);b.disabled=!active;b.dataset.checked=String(checked);if(active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.querySelector('span').textContent=checked?'✓ 已作答':active?'当前 · 点看':'待查看';});}
+items.forEach((b,k)=>b.addEventListener('click',()=>{if(visibleControl(b)&&k===i)focusVisible($('q-prompt'));}));
 function render(focus=false){
 const q=questions[i];answered=false;
 $('q-progress').textContent='第 '+(i+1)+' / '+questions.length+' 题';$('q-bar').value=i;
 $('q-prompt').textContent=q.prompt;$('q-prompt').tabIndex=-1;
 $('q-feedback').textContent='选一个最合适的回答。';$('q-next').disabled=true;$('q-next').textContent=i===questions.length-1?'查看练习结果 →':'下一题 →';
-$('q-answers').replaceChildren(...q.options.map((option,n)=>{const b=document.createElement('button');b.type='button';b.textContent=option;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>answer(n));return b;}));
-if(focus)$('q-prompt').focus({preventScroll:true});
+$('q-answers').replaceChildren(...q.options.map((option,n)=>{const b=document.createElement('button');b.type='button';b.textContent=option;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(visibleControl(b)&&$('q-answers').contains(b))answer(n);});return b;}));
+updateTray();if(focus)focusVisible($('q-prompt'));
 }
 function answer(n){
 if(answered)return;answered=true;const q=questions[i],correct=n===q.correct;if(correct)score++;
 [...$('q-answers').children].forEach((b,k)=>{b.disabled=true;b.setAttribute('aria-pressed',String(k===n));if(k===q.correct)b.classList.add('right');else if(k===n)b.classList.add('wrong');});
 const phrase=document.createElement('span');phrase.className='en';phrase.textContent=q.phrase;
-$('q-feedback').replaceChildren(document.createTextNode((correct?'回答正确！':'再记一下：')+q.why),phrase,document.createTextNode(q.cn));$('q-bar').value=i+1;$('q-next').disabled=false;
+$('q-feedback').replaceChildren(document.createTextNode((correct?'回答正确！':'再记一下：')+q.why),phrase,document.createTextNode(q.cn));$('q-bar').value=i+1;$('q-next').disabled=false;updateTray();focusVisible($('q-feedback'));
 }
-$('q-next').addEventListener('click',()=>{if(!answered)return;if(i<questions.length-1){i++;render(true);return;}$('quiz').hidden=true;$('q-summary').hidden=false;$('q-result').textContent='完成模拟 · '+score+' / '+questions.length;$('q-review').textContent=score===questions.length?'很好！主动申报、干净装备、遇疑询问。':'不确定时主动申报，提前清洁装备。可以再练一遍。';$('q-result').focus({preventScroll:true});});
-$('q-reset').addEventListener('click',()=>{i=0;score=0;$('q-summary').hidden=true;$('quiz').hidden=false;render(true);});render();
+$('q-next').addEventListener('click',()=>{if(!answered||!visibleControl($('q-next')))return;if(i<questions.length-1){i++;render(true);return;}$('quiz').hidden=true;$('q-summary').hidden=false;$('q-result').textContent='完成模拟 · '+score+' / '+questions.length;$('q-review').textContent=score===questions.length?'很好！主动申报、干净装备、遇疑询问。':'不确定时主动申报，提前清洁装备。可以再练一遍。';focusVisible($('q-result'));});
+$('q-reset').addEventListener('click',()=>{if(!visibleControl($('q-reset')))return;i=0;score=0;$('q-summary').hidden=true;$('quiz').hidden=false;render(true);});render();
 })();
 </script>
 <script>
