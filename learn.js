@@ -574,6 +574,7 @@ window.openWord=(p)=>{
   'tap|tap in':['tap in / tap out','刷卡进站／出站',''],
   'christmas|a magic wand':['wand','魔杖','核心词'],
   'tower-bridge|high-level walkway':['walkway','步道、走道','核心词'],
+  'camera|camera':['Could you take a photo for me?','可以帮我拍张照片吗？','实用问句'],
   'photo|photo':['Could you take a photo for me?','可以帮我拍张照片吗？','实用问句'],
   'statue|detective statue':['Where is the Sherlock Holmes statue?','请问福尔摩斯雕像在哪里？','实用问句'],
   'menu|sandwich menu':['Could I see the menu?','请问我可以看看菜单吗？','实用问句'],
@@ -589,7 +590,8 @@ window.openWord=(p)=>{
  body.innerHTML='<div class="bubble">'+displayZh+'</div>'+(variant&&variant[2]?'<p class="muted" id="wordContext"></p>':'')+'<div class="speakrow"><button class="primary" id="wordAudio">'+(hasRecorded?spokenLabel:'🔊 设备朗读')+'</button><button class="secondary" id="wordSlow">慢速听</button></div><p id="audioStatus" class="audio-status" role="status" aria-live="polite"></p><p class="muted">'+(hasRecorded?'内置英式音频。跟读上方所示词句，再回到场景中探索。':'此词暂无内置录音。可点击设备朗读（发音取决于本机语音），或直接阅读和跟读。')+'</p><button class="primary" id="wordClose">继续漫游</button>';
  if(variant&&variant[2])body.querySelector('#wordContext').textContent='场景词：'+p.english+' · '+p.zh+'。本页范读：'+variant[2]+'（标题所示）。';
  const normal=body.querySelector('#wordAudio'),slow=body.querySelector('#wordSlow'),status=body.querySelector('#audioStatus');
- const active=()=>normal.isConnected&&!lesson.hidden&&body.contains(status);
+ const active=()=>normal.isConnected&&slow.isConnected&&!lesson.hidden&&body.contains(status)&&!normal.closest('[hidden],[inert]');
+ const wordLive=b=>active()&&b.isConnected&&body.contains(b)&&!b.disabled&&!b.closest('[hidden],[inert]')&&b.getClientRects().length>0;
  function ready(){if(active()){normal.disabled=false;slow.disabled=false;normal.textContent=spokenLabel;audioState('内置英式音频已就绪 · 点击播放');}}
  function retry(){if(!active())return;normal.disabled=false;slow.disabled=true;normal.textContent='重试加载';audioState('音频暂未就绪 · 可重试或继续漫游');}
  function prepare(){
@@ -599,8 +601,8 @@ window.openWord=(p)=>{
   normal.disabled=true;slow.disabled=true;normal.textContent='正在加载…';audioState('正在准备内置英式音频…');
   loadAudioPack(pack).then(()=>{if(!active())return;if(window.earthAudioData?.[file])ready();else{delete packPromises[pack];retry();}}).catch(retry);
  }
- normal.onclick=()=>{if(hasRecorded&&!window.earthAudioData?.[file])prepare();else listen(audioText)};
- slow.onclick=()=>listen(audioText,.67);
+ normal.onclick=()=>{if(!wordLive(normal))return;if(hasRecorded&&!window.earthAudioData?.[file])prepare();else listen(audioText)};
+ slow.onclick=()=>{if(wordLive(slow))listen(audioText,.67)};
  if(p.id==='tap'){
   const panel=document.createElement('section');panel.className='memory-card tube-tap-practice';
   panel.innerHTML='<small>TUBE · TOUCH IN / TOUCH OUT</small><p>认准黄色读卡区。地铁按实际规则使用同一张卡或同一设备进、出站；不是实际扣费。</p><div class="tube-tap-demo"><button type="button" class="tube-reader" id="tapReader" aria-label="用示例卡触碰黄色读卡器 · Touch in"><i aria-hidden="true"></i><span aria-hidden="true">TAP</span></button><div><b id="tapStage">Oxford Circus · 入站</b><p id="tapHint" role="status">点黄色读卡区，或使用下方示例卡。</p></div></div><button class="secondary full" id="tapCard">示例卡 · Touch in</button><button class="secondary full" id="tapPhone" hidden>另一台示例设备</button><button class="secondary full" id="tapReset" hidden>再练一次</button><a class="video-resource-link" href="https://tfl.gov.uk/fares/touching-in-and-out" target="_blank" rel="noopener noreferrer">TfL 官方进出站规则 ↗</a>';
@@ -796,7 +798,7 @@ window.openWord=(p)=>{
   reset.onclick=()=>{step=0;advancedAt=-Infinity;feedback.textContent='';reset.hidden=true;draw(true)};draw();
  }
  if(p.id==='fountain')mountFountainDiscovery();
- body.querySelector('#wordClose').onclick=closeLesson;lesson.scrollTop=0;
+ const wordClose=body.querySelector('#wordClose');wordClose.onclick=()=>{if(wordLive(wordClose))closeLesson()};lesson.scrollTop=0;
  if(hasRecorded&&!window.earthAudioData?.[file])prepare();
  else if(hasRecorded){audioState('内置英式音频已就绪 · 点击播放');listen(audioText);}
  else{

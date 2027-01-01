@@ -1732,8 +1732,27 @@ for(let x=978;x<1023;x+=3)box(x,1.96,-3.45,2.8,.14,.13,bridgeDark);
 for(let xx of [980,986,1015,1021]){box(xx,0,-12,4,4.5+(xx%4)*.8,4,'#918b85');for(let y=1;y<4;y+=.9)box(xx,y,-9.97,3.7,.30,.03,'#6b858d')}
 box(1008,.09,2.4,4.9,.38,1.5,'#e2d6b6',.08);box(1008,.48,2.45,3.4,.65,1.2,'#dbd9c8',.08);
 person(997,10.8,'#3d6979','#c29670','traveller');npc('towerbridge',997,10.8,'River guide','泰晤士河向导');
+// Original generic camera on a compact travel tripod, not a branded asset
+// or a claim about permitted real-world tripod locations. Behind the safe virtual river barrier.
+{
+ const x=1000,z=11.6;shadow(x,z,.40,.33);
+ const top=[x,1.28,z];
+ for(let i=0;i<3;i++){let a=i*Math.PI*2/3+.15,foot=[x+.34*Math.cos(a),.045,z+.34*Math.sin(a)],joint=[x+.17*Math.cos(a),.63,z+.17*Math.sin(a)];jointTube(foot,joint,.033,.030,'#4a5355',8);jointTube(joint,top,.029,.044,'#596367',8);ellipsoid(foot[0],.043,foot[2],.040,.043,.040,'#343a3b',8,4);ellipsoid(joint[0],joint[1],joint[2],.043,.055,.043,'#353f42',8,4);}
+ cyl(x,1.24,z,.075,.12,'#353e42',12);box(x,1.36,z,.20,.04,.17,'#626869');
+ // The body/lens are enlarged just enough for a learning-scale observation.
+ box(x,1.40,z,.49,.30,.24,'#303e43');box(x,1.65,z,.49,.045,.24,'#a7b0af');
+ box(x+.18,1.40,z+.015,.12,.255,.29,'#465354');box(x-.02,1.69,z-.01,.19,.09,.17,'#a7b0af');
+ box(x+.17,1.69,z,.084,.035,.09,'#353e42');
+ // Horizontal faceted rings, bevel, dark glass and an offset blue reflection.
+ const lens=(cy,start,end,r1,r2,col,n=20)=>{const a=[],b=[];for(let i=0;i<n;i++){let t=i*2*Math.PI/n;a.push([x-.035+r1*Math.cos(t),cy+r1*Math.sin(t),z+start]);b.push([x-.035+r2*Math.cos(t),cy+r2*Math.sin(t),z+end]);}for(let i=0;i<n;i++){let j=(i+1)%n;face([a[i],a[j],b[j],b[i]],shade(col,.82+.18*Math.sin(i*Math.PI*2/n+.7)));}return b;};
+ lens(1.535,.11,.17,.13,.15,'#a0a9a8');lens(1.535,.17,.30,.15,.14,'#34454c');lens(1.535,.30,.34,.143,.143,'#707c7d');
+ const glass=lens(1.535,.34,.318,.123,.092,'#252f39');for(let i=0;i<glass.length;i++)face([glass[i],glass[(i+1)%glass.length],[x-.035,1.535,z+.316]],'#3f6475');
+ face([[x-.09,1.58,z+.32],[x-.045,1.61,z+.32],[x-.018,1.56,z+.32],[x-.061,1.545,z+.32]],'#93b9c4');
+ box(x-.18,1.61,z+.125,.055,.038,.012,'#e3dbc3');box(x,1.47,z-.125,.30,.17,.014,'#162e38');
+ obstacles.push([x-.36,x+.36,z-.36,z+.36]);
+}
 spot('towerbridge',1000,7.0,-3,'🌉','Tower Bridge','伦敦塔桥');spot('tower-bridge',1000,10.9,-3.2,'','high-level walkway','高空步道',true);
-spot('thames',1005,1.15,6,'','River Thames','泰晤士河',true);spot('camera',997,1.3,10.6,'','camera','拍照设备',true);
+spot('thames',1005,1.15,6,'','River Thames','泰晤士河',true);spot('camera',1000,1.72,11.94,'','camera','拍照设备',true);
 // Baker Street arrival: cream grid tiles, navy lettering, benches, yellow exit sign, detector silhouettes.
 district(1100,'#78746a');box(1100,0,-11,32,6.4,.9,'#e6d9be');
 // Original cut-and-cover-inspired vaulted study platform. The real 1863
@@ -5603,6 +5622,9 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
   const order=p=>p.english==='Windsor Castle'?0:p.english==='St George’s Chapel'?1:p.english==='Christmas Broadcast'?2:3;
   const delta=order(a[0])-order(b[0]);if(delta)return delta;
  }
+ if(pictureFocus&&currentScene==='towerbridge'&&!activeGuideFrame&&openingTurn<.30&&openingDistance<2.5){
+  const order=p=>p.id==='towerbridge'&&!p.npc?0:p.id==='tower-bridge'?1:p.id==='camera'?2:3;const delta=order(a[0])-order(b[0]);if(delta)return delta;
+ }
  if(collegeShort){const order=p=>p.english==='Great Gate'?0:p.npc&&p.id==='cambridgecollege'?1:p.id==='apple-tree'?2:p.id==='camnewton'?3:4;const delta=order(a[0])-order(b[0]);if(delta)return delta;}
  if(railShort){const order=p=>p.english==='King’s Cross'?0:p.npc&&p.id==='rail'?1:p.english==='Magic platform'?2:p.id==='timetable'?3:p.id==='luggage'?4:5;const delta=order(a[0])-order(b[0]);if(delta)return delta;}
  if(currentScene==='yorkalley'&&compactLayout&&openingTurn<.38&&openingDistance<6){const priority=p=>p.id==='yorkalley'&&!p.npc?0:p.id==='shopping'||p.id==='restaurant'?1:p.id==='yorkalley'&&p.npc?2:3;let delta=priority(a[0])-priority(b[0]);if(delta)return delta;}
@@ -6295,6 +6317,15 @@ if(p.id==='tavern-menu'&&currentScene==='restaurant'&&compactLayout&&!activeGuid
  const hw=51,hh=24,ax=x,ay=y;
  const fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<110&&Math.abs(q[1]-yy)<50);
  if(!fits(x,y)){let best=null,cost=Infinity;for(const xx of [ax,W*.21,W*.28,W*.37,W*.45])for(const yy of [ay,H*.40,H*.48,H*.55,H*.63,H*.68,H*.72]){if(!fits(xx,yy))continue;const dd=(xx-ax)**2+(yy-ay)**2;if(dd<cost){cost=dd;best=[xx,yy]}}if(best)[x,y]=best;}
+}
+if(p.id==='camera'&&currentScene==='towerbridge'&&compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.30&&openingDistance<2.5){
+ const hw=48,hh=24,ax=x,ay=y-45,portrait=isPortrait();
+ const lower=project(view([1000,1.27,11.94])),upper=project(view([1000,1.82,11.94]));
+ const protect=[Math.min(lower[0],upper[0])-F*.30/v[2]-8,Math.min(lower[1],upper[1])-8,Math.max(lower[0],upper[0])+F*.30/v[2]+8,Math.max(lower[1],upper[1])+8];
+ const fits=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&![...blocked,protect].some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<145&&Math.abs(q[1]-yy)<55);
+ const xs=[ax,W*.20,W*.78,W*.5,W*.27,W*.72,hw+5,W-hw-5],ys=[ay,H*.31,H*.39,H*.47,H*.55,H*.62,H*.69,H*.74];
+ for(const r of [...blocked,protect]){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}
+ let best=null,cost=Infinity;for(const xx of xs)for(const yy of ys){if(!fits(xx,yy))continue;let dd=(xx-ax)**2+(yy-ay)**2;if(dd<cost){cost=dd;best=[xx,yy]}}if(best){[x,y]=best;airportSize=[hw,hh]}
 }
 if(p.id==='hotel-lift'&&currentScene==='hotellobby'&&compactLayout&&!activeGuideFrame&&Math.abs(cam.yaw)<.3&&openingDistance<2){
  const hw=48,hh=24,ax=x,ay=y;

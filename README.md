@@ -1165,3 +1165,6 @@ The existing three-stage station photo mission now distinguishes completed steps
 
 ## V10.302 · York illustrated practice menu
 Four original illustrated dishes retain the existing exact fictional prices and ordering controls, with item quantities shown next to the receipt and accessible add-one labels. Hidden, detached, disabled and wrong-lesson controls cannot alter either restaurant or shop receipt, play obsolete speech or advance role-play. The existing English, menu prices, undo, payment simulation, £20 souvenir practice and formal stamps stay unchanged. Reference for status messages: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html .
+
+## V10.303 · Tower Bridge photo vocabulary in the original 3D riverbank
+The existing otherwise easily hidden camera marker now has an original compact travel camera and tripod in the teaching riverbank, with a reachable marker and the recorded polite photo request already present in the formal lesson. No phone camera, real capture, new scene, stamp or external model. The tripod sits inside the virtual walking boundary; the model footprint is collision protected, not a real location/permission claim. Reference https://www.towerbridge.org.uk/explore-inside and https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/can-could .
