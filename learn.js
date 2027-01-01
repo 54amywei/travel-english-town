@@ -2089,7 +2089,7 @@ async function makeCheckin(id){
   const ctl=document.createElement('div');ctl.className='postcard-tabs';const img=document.createElement('img');img.alt='地标明信片正面';
   for(let i=0;i<2;i++){const t=document.createElement('button');t.type='button';t.className='secondary';t.textContent=i?'背面 · 英文寄语':'正面 · 风景';t.setAttribute('aria-pressed',String(i===0));t.onclick=()=>{img.src=fronts[i];img.alt=i?'地标明信片背面':'地标明信片正面';buttons.forEach((v,j)=>v.setAttribute('aria-pressed',String(j===i)))};buttons.push(t);ctl.append(t)}
   img.src=fronts[0];out.append(ctl,img);
-  for(let i=0;i<2;i++){const a=document.createElement('a');a.href=fronts[i];a.download='Earth-Online-'+id+(i?'-back.png':'-front.png');a.className='certificate-download';a.textContent=i?'保存背面 PNG':'保存正面 PNG';out.append(a)}
+  for(let i=0;i<2;i++){const a=document.createElement('a');a.href=fronts[i];a.onclick=e=>{if(!a.isConnected)e.preventDefault()};a.download='Earth-Online-'+id+(i?'-back.png':'-front.png');a.className='certificate-download';a.textContent=i?'保存背面 PNG':'保存正面 PNG';out.append(a)}
   const note=document.createElement('p');note.textContent=(paper?'原创纸艺正反面已生成；未改变学习进度或本机打卡。':stored?'地标打卡已保存到本机研学手册。':'明信片已生成，但本机研学手册暂未能持久保存打卡。')+(portrait?'3D正面为竖版，书写背面为横版。':'正反两面均为横版。')+' 可分别保存；不实际寄送。';out.append(note);if(paper&&window.EarthCreatorAlbum)window.EarthCreatorAlbum.appendReturn(out,window.EarthCreatorAlbum.register('paper-'+id,fronts),openCreatedWorks);dest.replaceChildren(out);button.textContent='重新制作双面明信片';focusLearningPart(lesson,'#checkinPreview .postcard-tabs button:first-child');notify(paper?'纸艺双面纪念品制作完成':stored?'双面明信片制作完成':'双面明信片已生成，打卡暂未持久保存');
  }finally{if(button?.isConnected)button.disabled=false;}
 }
