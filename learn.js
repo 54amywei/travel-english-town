@@ -664,20 +664,21 @@ window.openWord=(p)=>{
  if(p.id==='exit'&&p.english==='Way out'){
   // Read the original station sign, then practise the existing station-staff dialogue.
   const card=document.createElement('section');card.className='memory-card eo-way-out';
-  card.innerHTML='<div class="memory-label">BAKER STREET · FOLLOW THE SIGN</div><div class="eo-way-sign" lang="en">WAY OUT <span aria-hidden="true">→</span><span class="sr-only">right arrow</span></div><p>Rowan 要去街上的雕像。看这块研学场景里的指示牌，应该朝哪边找出口？</p><div class="eo-way-choices"><button type="button" class="secondary" data-way-dir="left">← Left · 左</button><button type="button" class="secondary" data-way-dir="right">Right · 右 →</button></div><p id="wayFeedback" role="status" aria-live="polite"></p><div id="wayNext" hidden><strong lang="en">Follow the yellow signs for the way out.</strong><p>跟着黄色出口指示牌。</p><div class="speakrow"><button type="button" class="secondary" data-way-rate="0.92">🔊 听工作人员</button><button type="button" class="secondary" data-way-rate="0.67">慢速跟读</button></div><small id="wayAudio" role="status"></small><button type="button" class="primary full" id="wayRole">向工作人员问路 →</button><button type="button" class="secondary full" id="wayReset">再读一次指示牌</button></div><small>仅示意场景；实际出站跟随现场指示牌和工作人员指导。</small>';
+  card.innerHTML='<div class="memory-label">BAKER STREET · FOLLOW THE SIGN</div><div class="eo-way-sign" lang="en">WAY OUT <span aria-hidden="true">→</span><span class="sr-only">right arrow</span></div><p>Rowan 要去街上的雕像。看这块研学场景里的指示牌，应该朝哪边找出口？</p><div class="eo-way-choices"><button type="button" class="secondary" data-way-dir="left">← Left · 左</button><button type="button" class="secondary" data-way-dir="right">Right · 右 →</button></div><p id="wayFeedback" role="status" aria-live="polite"></p><div id="wayNext" hidden><div class="eo-way-confirm" role="img" aria-label="教学示意：从站台沿右向箭头去出口"><span>PLATFORM<br><small>站台</small></span><i aria-hidden="true">→</i><span>WAY OUT<br><small>出口</small></span></div><strong lang="en">Follow the yellow signs for the way out.</strong><p>跟着黄色出口指示牌。</p><div class="speakrow"><button type="button" class="secondary" data-way-rate="0.92">🔊 听工作人员</button><button type="button" class="secondary" data-way-rate="0.67">慢速跟读</button></div><small id="wayAudio" role="status"></small><button type="button" class="primary full" id="wayRole">向工作人员问路 →</button><button type="button" class="secondary full" id="wayReset">再读一次指示牌</button></div><small>仅示意场景；实际出站跟随现场指示牌和工作人员指导。</small>';
   body.querySelector('#wordClose').before(card);
   const feedback=card.querySelector('#wayFeedback'),next=card.querySelector('#wayNext'),choices=[...card.querySelectorAll('[data-way-dir]')],rates=[...card.querySelectorAll('[data-way-rate]')],state=card.querySelector('#wayAudio'),phrase='Follow the yellow signs for the way out.';
-  let done=false,token=0;
+  let done=false,token=0;const role=card.querySelector('#wayRole'),reset=card.querySelector('#wayReset');
+  const live=b=>wordLive(b)&&card.isConnected&&card.contains(b);
   function prepareWay(){
    const seq=++token,file=clipPath(phrase),pack=audioCatalog().packed?.[file];
    rates.forEach(b=>b.disabled=true);state.textContent='正在准备英式范读…';
-   const ready=()=>{if(seq!==token||!card.isConnected||lesson.hidden||!done)return;const ok=Boolean(window.earthAudioData?.[file]);rates.forEach(b=>b.disabled=!ok);state.textContent=ok?'可点击听范句':'录音暂未就绪；仍可阅读并继续问路。';};
+   const ready=()=>{if(seq!==token||!active()||!card.isConnected||!done)return;const ok=Boolean(window.earthAudioData?.[file]);rates.forEach(b=>b.disabled=!ok);state.textContent=ok?'可点击听范句':'录音暂未就绪；仍可阅读并继续问路。';};
    if(window.earthAudioData?.[file])ready();else if(pack)loadAudioPack(pack).then(ready,ready);else ready();
   }
-  choices.forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.wayDir!=='right'){feedback.textContent='Try again · 看箭头指向哪里。';return;}done=true;stopAudio();choices.forEach(x=>x.disabled=true);b.classList.add('correct');feedback.textContent='✓ Right! 向右找出口。';next.hidden=false;prepareWay();focusLearningPart(lesson,'#wayFeedback');});
-  rates.forEach(b=>b.onclick=()=>listen(phrase,+b.dataset.wayRate));
-  card.querySelector('#wayReset').onclick=()=>{++token;done=false;stopAudio();choices.forEach(b=>{b.disabled=false;b.classList.remove('correct')});next.hidden=true;feedback.textContent='';focusLearningPart(lesson,'[data-way-dir="left"]');};
-  card.querySelector('#wayRole').onclick=()=>{stopAudio();openLesson('bakerplatform');startRolePlay();};
+  choices.forEach(b=>b.onclick=()=>{if(!live(b)||done)return;if(b.dataset.wayDir!=='right'){feedback.textContent='Try again · 看箭头指向哪里。';return;}done=true;stopAudio();choices.forEach(x=>x.disabled=true);b.classList.add('correct');feedback.textContent='✓ Right! 向右找出口。';next.hidden=false;prepareWay();focusLearningPart(lesson,'#wayFeedback');});
+  rates.forEach(b=>b.onclick=()=>{if(live(b)&&done)listen(phrase,+b.dataset.wayRate)});
+  reset.onclick=()=>{if(!live(reset)||!done)return;++token;done=false;stopAudio();choices.forEach(b=>{b.disabled=false;b.classList.remove('correct')});next.hidden=true;feedback.textContent='';focusLearningPart(lesson,'[data-way-dir="left"]');};
+  role.onclick=()=>{if(!live(role)||!done)return;stopAudio();openLesson('bakerplatform');startRolePlay();};
  }
  if(p.id==='menu'&&p.english==='sandwich menu'){
   // Continue the existing café order from the scene menu rather than ending at a word card.

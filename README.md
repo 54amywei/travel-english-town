@@ -1183,3 +1183,6 @@ The existing yellow reader rehearsal now shows the three stations in the origina
 
 ### V10.308 · Baker Street detective case notes
 The existing two listening clues now retain the first solved clue and finish with an original illustrated comparison of adjacent and across-the-road locations, then continue the same formal role-play. Closed and replaced clue buttons, audio, reset and role link cannot act on another lesson. No new stamp, real map, recording or asset.
+
+### V10.309 · Read the Baker Street way-out sign
+The existing original 3D way-out sign is lowered from the crowded header, with high-contrast lettering and geometric arrow; confirmed right choice shows a compact platform-to-exit study illustration. Current-only reading/audio/reset and role actions prevent hidden or replaced lesson changes; original station dialogue and stamp remain.

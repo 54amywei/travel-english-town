@@ -1823,7 +1823,19 @@ for(const x of [1091,1100,1109])for(const z of [-4,5,14]){
 
 for(let x=1084;x<1117;x+=.64){box(x,0,-10.51,.022,6.3,.025,'#71695d');}
 for(let y=.32;y<6.3;y+=.64)box(1100,y,-10.50,32,.025,.025,'#71695d');
-box(1100,5.6,-10.35,32,.72,.12,'#e7dfd2');frontSign(1094,5.93,-10.18,'BAKER STREET',.52,'#233657');plaque(1110,5.7,-10.17,4.0,.48,'#332e2c','WAY OUT  →',.3,'#edc24d');
+box(1100,5.6,-10.35,32,.72,.12,'#e7dfd2');frontSign(1094,5.93,-10.18,'BAKER STREET',.52,'#233657');// Original illuminated-style teaching sign, inset beneath the upper band so
+// the opening phone framing can show the yellow letters and separate arrow.
+{
+ const x=1107.4,z=-10.12,y=4.37;
+ box(x,y,z,4.7,.77,.16,'#584a3e');
+ box(x,y+.045,z+.09,4.54,.68,.022,'#242724');
+ box(x,y+.05,z+.106,4.43,.021,.012,'#9b8050');
+ box(x,y+.69,z+.106,4.43,.021,.012,'#9b8050');
+ frontSign(x-.58,y+.40,z+.123,'WAY OUT',.37,'#f4cf61');
+ // A solid original geometric right arrow instead of font-dependent tiny glyph.
+ const X=x+1.49,Y=y+.38,Z=z+.126;
+ face([[X-.62,Y-.07,Z],[X+.08,Y-.07,Z],[X+.08,Y+.07,Z],[X-.62,Y+.07,Z]],'#f4cf61');face([[X+.075,Y-.23,Z],[X+.57,Y,Z],[X+.075,Y+.23,Z]],'#f4cf61');
+}
 // Educational original roundel geometry (plain station lettering).
 for(let i=0;i<40;i++){let a=i*Math.PI*2/40,b=(i+1)*Math.PI*2/40,R=1.45,r=.95;face([[1100+R*Math.cos(a),3.4+R*Math.sin(a),-10.32],[1100+R*Math.cos(b),3.4+R*Math.sin(b),-10.32],[1100+r*Math.cos(b),3.4+r*Math.sin(b),-10.32],[1100+r*Math.cos(a),3.4+r*Math.sin(a),-10.32]],'#ae3437')}
 plaque(1100,3.12,-10.22,4.5,.56,'#29385e','BAKER STREET',.31);
@@ -1831,7 +1843,7 @@ for(let x of [1094,1106]){for(let j=-1;j<=1;j++){box(x+j*.86,.43,-9.65,.80,.13,.
 for(let x of [1096,1104]){face([[x-1.55,1.45,-10.23],[x-1.07,3.45,-10.23],[x-.68,3.90,-10.23],[x+.55,3.94,-10.23],[x+.87,3.58,-10.23],[x+1.03,3.20,-10.23],[x+.75,3.0,-10.23],[x+.71,2.75,-10.23],[x+.25,2.65,-10.23],[x+1.17,1.45,-10.23]],'#8a8271');}
 box(1100,.01,-5,32,.024,1.3,'#a7a399');box(1100,.05,-4.38,32,.025,.23,'#e9bf39');
 person(1108,-6,'#344d68','#d5a575','station');npc('bakerplatform',1108,-6,'Station staff','出站问路');
-spot('bakerplatform',1100,4.8,-10.0,'🚇','Baker Street','瓷砖站台');spot('exit',1110,5.95,-10.0,'','Way out','出口',true);
+spot('bakerplatform',1100,4.8,-10.0,'🚇','Baker Street','瓷砖站台');spot('exit',1107.4,4.75,-9.99,'','Way out','出口',true);
 for(const x of [1094,1106])obstacles.push([x-1.45,x+1.45,-10.09,-9.24]);
 // Cambridge river bridge: Gothic covered stone arch spanning the river, brick college wing.
 for(let i=0;i<25;i++){let a=Math.PI*i/25,b=Math.PI*(i+1)/25;let ox=600,oy=.12;for(let z of [-11.6,-14.1])face([[ox+7*Math.cos(a),oy+3.7*Math.sin(a),z],[ox+7*Math.cos(b),oy+3.7*Math.sin(b),z],[ox+6.3*Math.cos(b),oy+3.0*Math.sin(b),z],[ox+6.3*Math.cos(a),oy+3.0*Math.sin(a),z]],'#beb29a')}
