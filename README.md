@@ -1111,3 +1111,6 @@ An explicit tap on a paper landmark now reveals its existing English phrase when
 ## V10.287 · Museum object touch controls
 - Existing porcelain viewer accepts two-finger scale gestures within its canvas, while single-finger rotation and button/keyboard controls remain. Cancelling, hiding or switching exhibits releases active contacts. Original observation tasks and progress unchanged.
 - Notting Hill bookshop: detached old price audio/confirmation and answer controls cannot interfere with the current payment step after street round trips; keep the chosen book and budget.
+
+## V10.288 · Art observation and light studio continuity
+- Keep the current session’s pond palette and water choice when returning to the existing 3D artwork; ensure only current visible controls can answer, play, create or navigate. Focus the speaking prompt after a correct observation. Original PNG creation, official study links and 26 formal stamps are unchanged. See [National Gallery](https://www.nationalgallery.org.uk/exhibitions/past/monet-the-water-garden-at-giverny) and [WAI Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html).

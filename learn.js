@@ -1636,6 +1636,9 @@ const artStops={
 };
 // Optional original light-and-colour studio within the existing National Gallery art walk.
 // A small generative illustration, not a reproduction of a Monet artwork. Local canvas only.
+// A session-only draft survives a 3D observation round trip; no new browser storage.
+const artLightDraft={palette:0,water:'still'};
+function artControlLive(button){return !!button?.isConnected&&!button.disabled&&!lesson.hidden&&body.contains(button)&&!button.closest('[hidden],[inert]');}
 function mountArtLightStudio(after){
  const lab=document.createElement('details');lab.id='artLightStudio';lab.className='eo-art-light';after.after(lab);
  lab.innerHTML='<summary><span class="eo-art-light-mark" aria-hidden="true">◒</span><span><b>光与色的小画室</b><small>同一片池塘 · 选择光线与倒影 · 创作英文纪念画</small></span></summary><div class="eo-art-light-body"><div class="memory-label">THE LIGHT STUDIO · YOUR OWN STUDY</div><p>莫奈曾反复观察同一座花园在不同时间与天气下的光线。试试用颜色改变你眼前的池塘，再说出你的感受。</p><canvas class="eo-art-light-canvas" id="artLightCanvas" width="1200" height="870" role="img" aria-label="原创水池光影习作"></canvas><div class="eo-art-light-controls"><div class="eo-art-light-label">01 · LIGHT / 光线</div><div class="eo-art-light-palette" role="group" aria-label="选择光线"></div><div class="eo-art-light-label">02 · WATER / 水面</div><div class="eo-art-light-water" role="group" aria-label="选择水面"><button type="button" data-art-water="still" aria-pressed="true"><b>Still water</b><small>静水</small></button><button type="button" data-art-water="ripples" aria-pressed="false"><b>Ripples</b><small>涟漪</small></button></div></div><div class="eo-art-light-words"><div class="memory-label">03 · SAY WHAT YOU SEE</div><h3 id="artLightPhrase" lang="en"></h3><p id="artLightTranslation"></p><small>上面两句按你的选择生成，请自己练读。先听这一句已有英式录音：</small><b lang="en">I like the colours and the light.</b><div class="speakrow"><button class="secondary" type="button" data-art-light-rate="0.92">🔊 英式范读</button><button class="secondary" type="button" data-art-light-rate="0.67">慢速跟读</button></div></div><button class="primary full" type="button" id="artLightSave">生成我的光影习作 PNG</button><div id="artLightOutput" aria-live="polite"></div><p class="eo-art-light-note">原创几何绘画习作，非莫奈原画或复刻。配色、水面和句子均在设备上处理；不上传、不另计章。<a href="https://www.nationalgallery.org.uk/paintings/claude-monet-the-water-lily-pond" target="_blank" rel="noopener noreferrer">国家美术馆 · 了解原作</a></p></div>';
@@ -1646,7 +1649,8 @@ function mountArtLightStudio(after){
  {key:'sunset',en:'Sunset',zh:'日落',phrase:'The colours are warm.',cn:'色彩偏暖。',sky:'#e5baa3',horizon:'#f0b87d',sun:'#ffe1a4',far:'#bc9a8c',mid:'#a17a79',dark:'#5e555d',shore:'#8d7b62',water:'#b1959a',deep:'#756985',glint:'#f0c3a1',lily:'#777b5f',bloom:'#f5cf9e',accent:'#d39b78',ink:'#654f52'}
  ];
  const waters={still:{en:'The water is still.',zh:'水面很平静。'},ripples:{en:'I can see ripples on the water.',zh:'我能看见水面上的涟漪。'}};
- let palette=0,water='still',ownAudio=false;
+ let palette=artLightDraft.palette,water=artLightDraft.water,ownAudio=false;
+ const live=b=>artControlLive(b)&&lab.open&&lab.contains(b);
  paletteHost.innerHTML=palettes.map((p,i)=>'<button type="button" data-art-light="'+i+'" aria-pressed="'+(i===0)+'"><span class="eo-art-light-swatches" aria-hidden="true"><i style="background:'+p.sky+'"></i><i style="background:'+p.water+'"></i><i style="background:'+p.dark+'"></i></span><b>'+p.en+'</b><small>'+p.zh+'</small></button>').join('');
  if(!ctx){lab.querySelector('#artLightSave').disabled=true;output.textContent='此设备暂不支持画布；仍可继续原艺术观察。';return;}
  const rect=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)};
@@ -1695,14 +1699,14 @@ function mountArtLightStudio(after){
   output.replaceChildren();
  }
  const stopOwn=()=>{if(ownAudio){ownAudio=false;stopAudio()}};
- paletteHost.querySelectorAll('button').forEach(b=>b.onclick=()=>{stopOwn();palette=Number(b.dataset.artLight);draw()});
- lab.querySelectorAll('[data-art-water]').forEach(b=>b.onclick=()=>{stopOwn();water=b.dataset.artWater;draw()});
- lab.querySelectorAll('[data-art-light-rate]').forEach(b=>b.onclick=()=>{ownAudio=true;listen('I like the colours and the light.',Number(b.dataset.artLightRate))});
- lab.addEventListener('toggle',()=>{if(!lab.open)stopOwn()});
- lab.querySelector('#artLightSave').onclick=()=>{
-  if(!lab.isConnected||!lab.open)return;try{
+ paletteHost.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!live(b))return;stopOwn();palette=artLightDraft.palette=Number(b.dataset.artLight);draw()});
+ lab.querySelectorAll('[data-art-water]').forEach(b=>b.onclick=()=>{if(!live(b))return;stopOwn();water=artLightDraft.water=b.dataset.artWater;draw()});
+ lab.querySelectorAll('[data-art-light-rate]').forEach(b=>b.onclick=()=>{if(!live(b))return;ownAudio=true;listen('I like the colours and the light.',Number(b.dataset.artLightRate))});
+ lab.addEventListener('toggle',()=>{if(lab.isConnected&&!lesson.hidden&&!lab.open)stopOwn()});
+ lab.querySelector('#artLightSave').onclick=e=>{
+  if(!live(e.currentTarget))return;try{
    const src=canvas.toDataURL('image/png');if(!src.startsWith('data:image/png;base64,iVBORw0KGgo'))throw Error('PNG');
-   const link=document.createElement('a');link.className='certificate-download';link.href=src;link.download='Earth-Online-Quiet-Pond.png';link.textContent='保存我的光影习作 PNG';const note=document.createElement('p');note.className='muted';note.textContent='已生成原创配色习作。改变选项后请重新生成，下载无需上传。';output.replaceChildren(link,note);
+   const link=document.createElement('a');link.className='certificate-download';link.href=src;link.download='Earth-Online-Quiet-Pond.png';link.textContent='保存我的光影习作 PNG';const note=document.createElement('p');note.className='muted';note.textContent='已生成原创配色习作。返回观察后会保留本次配色；改变选项后请重新生成，下载无需上传。';output.replaceChildren(link,note);
    if(window.EarthCreatorAlbum)window.EarthCreatorAlbum.appendReturn(output,window.EarthCreatorAlbum.register('art-light',[src]),openCreatedWorks);
   }catch(e){output.textContent='暂时无法生成图片；你可以继续观察或重新尝试。'}
  };
@@ -1725,20 +1729,20 @@ function openArtWalk(id){
   create.id='artCreate';create.type='button';create.className='primary full';
   create.textContent='🎨 观察完成 · 创作我的光影习作';
   next.className='secondary full';next.before(create);
-  create.onclick=()=>{if(!artSeen.has(id))return;stopAudio();const studio=body.querySelector('#artLightStudio');if(studio){studio.open=true;focusLearningPart(lesson,'#artLightStudio summary');}};
+  create.onclick=()=>{if(!artControlLive(create)||!artSeen.has(id))return;stopAudio();const studio=body.querySelector('#artLightStudio');if(studio){studio.open=true;focusLearningPart(lesson,'#artLightStudio summary');}};
  }
  const audio=['What can you see in the painting?','I like the colours and the light.','Who painted this?'];
  primeOptionalAudio(audio.map(p=>audioCatalog().packed?.[clipPath(p)]));
- document.querySelector('#artLook').onclick=()=>{closeLesson();if(window.inspectArt)window.inspectArt(id);else goTo(id);};
+ document.querySelector('#artLook').onclick=e=>{if(!artControlLive(e.currentTarget))return;closeLesson();if(window.inspectArt)window.inspectArt(id);else goTo(id);};
  const route=k=>{goTo(k);openArtWalk(k);focusLearningPart(lesson,'[data-art-stop="'+k+'"]')};
- body.querySelectorAll('[data-art-stop]').forEach(b=>b.onclick=()=>route(b.dataset.artStop));
- document.querySelector('#artListen').onclick=()=>listen(audio[0]);
- document.querySelector('#artSlow').onclick=()=>listen(audio[0],.67);
- document.querySelector('#artLike').onclick=()=>listen(audio[1]);document.querySelector('#artWho').onclick=()=>listen(audio[2]);
+ body.querySelectorAll('[data-art-stop]').forEach(b=>b.onclick=()=>{if(artControlLive(b))route(b.dataset.artStop)});
+ document.querySelector('#artListen').onclick=e=>{if(artControlLive(e.currentTarget))listen(audio[0])};
+ document.querySelector('#artSlow').onclick=e=>{if(artControlLive(e.currentTarget))listen(audio[0],.67)};
+ document.querySelector('#artLike').onclick=e=>{if(artControlLive(e.currentTarget))listen(audio[1])};document.querySelector('#artWho').onclick=e=>{if(artControlLive(e.currentTarget))listen(audio[2])};
  if(artSeen.has(id))markCultureAnswer('data-art-choice',t.correct);
- body.querySelectorAll('[data-art-choice]').forEach(b=>b.onclick=()=>{if(artSeen.has(id))return;if(Number(b.dataset.artChoice)!==t.correct){document.querySelector('#artResult').textContent='Look again! 再观察画面。';return;}artSeen.add(id);markCultureAnswer('data-art-choice',t.correct);document.querySelector('#artSpeakBox').hidden=false;document.querySelector('#artResult').textContent='✓ Well done! '+t.answers[t.correct];const active=body.querySelector('.artwalk-stops button.active');active.textContent='✓ '+(Object.keys(artStops).indexOf(id)+1)+' · '+t.zh;active.setAttribute('aria-label',t.zh+'，已完成');body.querySelector('.artwalk-card .muted')?.replaceChildren('艺术观察支线 · 已完成 '+artSeen.size+'/3；不会增加研学纪念章。')});
- document.querySelector('#artNext').onclick=()=>{if(!artSeen.has(id))return;if(t.next){route(t.next)}else{goTo('gallery');openLesson('gallery')}};
- document.querySelector('#artFormal').onclick=()=>{goTo('gallery');openLesson('gallery')};lesson.scrollTop=0;state();
+ body.querySelectorAll('[data-art-choice]').forEach(b=>b.onclick=()=>{if(!artControlLive(b)||artSeen.has(id))return;if(Number(b.dataset.artChoice)!==t.correct){document.querySelector('#artResult').textContent='Look again! 再观察画面。';return;}artSeen.add(id);markCultureAnswer('data-art-choice',t.correct);document.querySelector('#artSpeakBox').hidden=false;document.querySelector('#artResult').textContent='✓ Well done! '+t.answers[t.correct];const active=body.querySelector('.artwalk-stops button.active');active.textContent='✓ '+(Object.keys(artStops).indexOf(id)+1)+' · '+t.zh;active.setAttribute('aria-label',t.zh+'，已完成');body.querySelector('.artwalk-card .muted')?.replaceChildren('艺术观察支线 · 已完成 '+artSeen.size+'/3；不会增加研学纪念章。');focusLearningPart(lesson,'#artSpeakBox h3',false,'✓ '+t.answers[t.correct]+' '+t.model)});
+ document.querySelector('#artNext').onclick=e=>{if(!artControlLive(e.currentTarget)||!artSeen.has(id))return;if(t.next){route(t.next)}else{goTo('gallery');openLesson('gallery')}};
+ document.querySelector('#artFormal').onclick=e=>{if(!artControlLive(e.currentTarget))return;goTo('gallery');openLesson('gallery')};lesson.scrollTop=0;state();
 }
 // Optional on-location photo role-play. No added required stamp or persistent learner image.
 let magicStage=0;
