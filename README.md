@@ -1,3 +1,7 @@
+## V10.299 · Newton’s apple: observe gravity
+The existing Newton study now has an original garden illustration with a falling apple and a downward gravity arrow visible after release. The original prediction, recorded phrase, three choices, and Cambridge optional journey remain unchanged. Hidden or replaced Cambridge controls cannot complete a study, change directions, or start audio after leaving. The drawing illustrates direction, not measured acceleration or the location of Newton’s original observation.
+Sources: https://www.trin.cam.ac.uk/news/john-rays-garden-reimagined/ and https://spaceplace.nasa.gov/what-is-gravity/en/
+
 ## V10.298 · Read the café chalkboard
 
 Original 3D timber pavement menu with the words from the existing café dialogue, close camera framing and direct return to the original order exercise. [UK café flat white example](https://www.pret.co.uk/en-GB/products/UK006647/8oz-flat-white) and [milk options](https://www.pret.co.uk/en-GB/allergenguide-coffee-milks-syrups); no shop logos, prices or new assets.

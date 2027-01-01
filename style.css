@@ -328,12 +328,15 @@ header .version-check:focus-visible{outline:2px solid #ad873e;outline-offset:2px
 .cam-cell.here{background:#b96037;color:#fff3d9;font-size:25px}
 .cam-arrows{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .cam-arrows button{background:#315c50;color:#fff;border-radius:9px;min-width:0;font-weight:700}
-#camAppleScene{height:160px;position:relative;background:linear-gradient(#dfe9e4 0 77%,#96ad70 77%);overflow:hidden;border:1px solid #afbf9b;border-radius:10px}
-.cam-branch{position:absolute;background:#755b41;left:0;top:26px;width:58%;height:12px;border-radius:0 11px 11px 0;transform:rotate(-7deg);transform-origin:left}
-.cam-apple{position:absolute;top:25px;left:49%;font-size:29px;transition:transform .75s cubic-bezier(.54,.04,.90,.55)}
-#camAppleScene.fallen .cam-apple{transform:translateY(96px)}
-.cam-ground{position:absolute;bottom:7px;right:9px;font-size:10px;font-weight:700;letter-spacing:.08em;color:#274d39}
-@media(prefers-reduced-motion:reduce){.cam-apple{transition:none}}
+#camAppleScene{width:100%;max-width:430px;position:relative;overflow:hidden;border:1px solid #afbf9b;border-radius:12px;margin:10px auto;background:#e5eee3}
+#camAppleScene svg{display:block;width:100%;height:auto}
+@media(max-height:500px){#camAppleScene{max-width:220px;margin:5px auto}}
+#camAppleScene .newton-apple{transform:translateY(0);transition:transform .72s cubic-bezier(.55,.03,.93,.61)}
+#camAppleScene.fallen .newton-apple{transform:translateY(101px)}
+#camAppleScene .newton-drop-path,#camAppleScene .newton-gravity{opacity:0;transition:opacity .18s}
+#camAppleScene.fallen .newton-drop-path,#camAppleScene.fallen .newton-gravity{opacity:1}
+#camAppleScene.fallen .newton-shadow{opacity:.4}
+@media(prefers-reduced-motion:reduce){#camAppleScene .newton-apple,#camAppleScene .newton-drop-path,#camAppleScene .newton-gravity{transition:none}}
 
 @media(max-width:650px){#sceneTools:has(#camMove:not([hidden])){bottom:calc(var(--rail-height) + 112px);right:8px}}
 
