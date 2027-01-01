@@ -1171,3 +1171,6 @@ The existing otherwise easily hidden camera marker now has an original compact t
 
 ### V10.304 · Car hire: read the desk agreement
 Original three-row hire placard (transmission, fuel policy, insurance) matches the existing optional exercise; old controls cannot advance or play audio after close/replacement. No new formal stamp or assets.
+
+### V10.305 · Confirm sample train departures, then ask staff
+The existing original station display uses clearer high-contrast lettering and row separators. Both selected fictional services remain visible at completion with time and platform, and learners can continue the existing rail role-play. Closed, replaced, hidden controls cannot advance, restart or play audio. No new stamp, ticket, schedule or asset.

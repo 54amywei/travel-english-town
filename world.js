@@ -1181,10 +1181,12 @@ window.earthRailStudyBoard=Object.freeze([
  Object.freeze({time:'10:30',destination:'York',platform:'4'}),
  Object.freeze({time:'10:45',destination:'Cambridge',platform:'7'})
 ]);
-frontSign(700,3.98,-8.80,'STUDY DEPARTURES · NOT LIVE',.19,'#b7c7c5');
-frontSign(696.9,3.58,-8.80,'TIME',.17,'#c5d0ce');frontSign(700,3.58,-8.80,'DESTINATION',.17,'#c5d0ce');frontSign(703.1,3.58,-8.80,'PLAT.',.17,'#c5d0ce');
-window.earthRailStudyBoard.forEach((r,i)=>{const y=3.17-i*.48;frontSign(696.9,y,-8.80,r.time,.30,'#f4c96c');frontSign(700,y,-8.80,r.destination.toUpperCase(),.30,'#f4c96c');frontSign(703.1,y,-8.80,r.platform,.30,'#f4c96c')});
-frontSign(700,2.28,-8.80,'CHECK LIVE PLATFORM DISPLAY',.16,'#f2f1e6');
+// Increase legibility of the existing display without changing walking, camera or schedules.
+frontSign(700,4.04,-8.80,'STUDY DEPARTURES · NOT LIVE',.23,'#d0dcda');
+for(let yy of [3.50,3.00,2.48])box(700,yy,-8.798,8.48,.022,.014,'#76908d');
+frontSign(696.9,3.68,-8.77,'TIME',.22,'#e5ece5');frontSign(700,3.68,-8.77,'DESTINATION',.22,'#e5ece5');frontSign(703.1,3.68,-8.77,'PLAT.',.22,'#e5ece5');
+window.earthRailStudyBoard.forEach((r,i)=>{const y=3.30-i*.51;frontSign(696.9,y,-8.77,r.time,.39,'#ffdc87');frontSign(700,y,-8.77,r.destination.toUpperCase(),.39,'#ffdc87');frontSign(703.1,y,-8.77,r.platform,.39,'#ffdc87')});
+frontSign(700,2.27,-8.77,'CHECK LIVE PLATFORM DISPLAY',.19,'#f2f1e6');
 // Original compressed intercity teaching carriages; no operator livery or exact unit identification.
 // The softly curved roof, contrast door surrounds, window seals and bogies give the platform a readable human scale.
 {
@@ -5623,7 +5625,8 @@ if(compactLayout&&currentScene==='windsor'&&!isPortrait()&&W<620&&H<300&&!active
   }
  }
 }
-const railShort=compactLayout&&currentScene==='rail'&&!isPortrait()&&H<360&&!activeGuideFrame&&isAtOpeningPose();
+const railNarrow=compactLayout&&currentScene==='rail'&&isPortrait()&&W<=350&&!activeGuideFrame&&isAtOpeningPose();
+const railShort=compactLayout&&currentScene==='rail'&&(!isPortrait()&&H<360||railNarrow)&&!activeGuideFrame&&isAtOpeningPose();
 const collegeShort=compactLayout&&currentScene==='cambridgecollege'&&!isPortrait()&&H<360&&!activeGuideFrame&&isAtOpeningPose();
 const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<7,cultureFocus=['cafe','speedys','museum','readingroom'].includes(currentScene)&&Math.hypot(cam.x-targets[currentScene][0],cam.z-targets[currentScene][1])<4,yorkFocus=['yorkalley','shopping','yorkmarket','restaurant'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-targets[currentScene][0],cam.z-(isPortrait()&&mobileViews[currentScene]?mobileViews[currentScene][1]:targets[currentScene][1]))<5,camFocus=['punting','cambridgecollege','camturing','camnewton'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,coastalFocus=['hiking','nottinghill','nottingbook','windsor'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,serviceFocus=['rental','emergency','christmas'].includes(currentScene)&&Math.abs(cam.yaw)<.3&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,stationFocus=['rail','theatre','magicplatform','bakerplatform'].includes(currentScene)&&Math.abs(cam.yaw)<.30&&Math.hypot(cam.x-framing(currentScene)[0],cam.z-framing(currentScene)[1])<5,airportFocus=['immigration','baggage','airporttrain'].includes(currentScene),townFocus=['hotel','transport','directions'].includes(currentScene)&&openingTurn<.33&&openingDistance<5,focused=airportFocus||townFocus||cultureFocus||pictureFocus||yorkFocus||camFocus||coastalFocus||stationFocus||serviceFocus; (focused?[...rankedHotspots].sort((a,b)=>{
  if(coastalFocus&&compactLayout&&!isPortrait()&&currentScene==='windsor'&&!activeGuideFrame&&isAtOpeningPose()){
@@ -6044,7 +6047,7 @@ if(currentScene==='gallery'&&p.id==='painting'&&compactLayout&&!isPortrait()&&H<
 }
 if((railShort&&['rail','magicplatform','timetable','luggage'].includes(p.id))||(collegeShort&&['cambridgecollege','apple-tree','camnewton'].includes(p.id))){
  const hw=66,hh=25,sepX=136,sepY=48;
- const a=collegeShort?(p.english==='Great Gate'?[W*.46,H*.41]:p.npc?[W*.73,H*.46]:p.id==='camnewton'?[W*.69,H*.65]:[W*.48,H*.65]):p.english==='King’s Cross'?[W*.49,H*.40]:p.npc?[W*.29,H*.42]:p.english==='Magic platform'?[W*.76,H*.47]:p.id==='timetable'?[W*.48,H*.67]:[W*.72,H*.68];
+ const a=collegeShort?(p.english==='Great Gate'?[W*.46,H*.41]:p.npc?[W*.73,H*.46]:p.id==='camnewton'?[W*.69,H*.65]:[W*.48,H*.65]):railNarrow?(p.english==='King’s Cross'?[W*.25,H*.32]:p.npc?[W*.25,H*.49]:p.english==='Magic platform'?[W*.75,H*.49]:p.id==='timetable'?[W*.75,H*.32]:[W*.50,H*.66]):p.english==='King’s Cross'?[W*.49,H*.40]:p.npc?[W*.29,H*.42]:p.english==='Magic platform'?[W*.76,H*.47]:p.id==='timetable'?[W*.48,H*.67]:[W*.72,H*.68];
  const xs=[a[0],W*.21,W*.32,W*.44,W*.56,W*.68,W*.77],ys=[a[1],H*.32,H*.42,H*.52,H*.64,H*.70];
  for(const r of blocked){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}
  for(const q of placed){xs.push(q[0]-sepX,q[0]+sepX);ys.push(q[1]-sepY,q[1]+sepY)}
