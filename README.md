@@ -1159,3 +1159,6 @@ Reference: https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=SEP6
 
 ## V10.296 · New Zealand market budget basket
 In the existing fictional NZ$10 market challenge, an original wicker-basket illustration shows the exact selected quantities of pak choy and apples, with a capped visual spending bar and the existing total/balance/over-budget feedback. Checkout, feedback and reset focus the active content; closed or hidden challenge controls cannot change the basket or complete payment. Original prices, goals, English choices, separate shelf and arrival exercise, and UK formal stamp rules remain. Not a real purchase. Source for vegetable terminology: https://www.vegetables.co.nz/vegetable-a-z/vegetables-a-z/asian-greens
+
+## V10.301 · King’s Cross photo mission
+The existing three-stage station photo mission now distinguishes completed steps and the current step, guards actions against closed or replaced lessons, and places focus on the generated original postcard’s download link. No new scene, stamp, personal image or external media. King’s Cross concourse reference: https://www.kingscross.co.uk/harry-potters-platform-9-34 ; dialog focus guidance: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ .
