@@ -1177,3 +1177,6 @@ The existing original station display uses clearer high-contrast lettering and r
 
 ### V10.306 · Fountain discovery postcard
 The existing original 3D scene souvenir has a cream journal-mount treatment, dimension-reserved preview and a visible preview focus before saving. Closing/replacing the word panel cannot create a stale postcard, reopen its album or close a different lesson. Same local-only writing, existing capture and optional progress rules.
+
+### V10.307 · Bakerloo touch-in / touch-out journey
+The existing yellow reader rehearsal now shows the three stations in the original northbound teaching route, highlights entry/exit progress and links back to the original transport role-play. Closed, hidden, and replaced controls cannot advance or reset it; no payment, extra progress or real service status.

@@ -748,6 +748,11 @@ box(100,0,-4.5,.12,3.20,.12,'#6b6b64');
 box(100,3,-4.5,6.3,1.28,.16,'#20374e');
 frontSign(100,3.91,-4.39,'NORTHBOUND',.34);
 frontSign(100,3.43,-4.39,'BAKER STREET',.37);
+// A second shallow teaching placard on the existing sign, not an official map.
+box(100,2.46,-4.47,6.30,.48,.17,'#d8cbbb');
+box(100,2.52,-4.37,6.13,.38,.026,'#f3e8ce');
+frontSign(100,2.73,-4.35,'OXFORD CIRCUS  >  REGENT’S PARK  >  BAKER STREET',.118,'#664733');
+
 
 person(102,1,'#2f4d70','#e0b174','station');spot('transport',98.6,2.0,-2.8,'🚇','Bakerloo line','地铁任务');spot('tap',96,2,5,'','tap in','刷卡进站',true);spot('platform',109,3,-7,'','platform','站台',true);
 // Baker Street: 221B facade, street, magnifying glass and traditional townhouse.

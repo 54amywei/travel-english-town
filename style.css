@@ -1151,3 +1151,14 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 
 /* V10.305 existing departure board result: two explicit sample confirmations. */
 .eo-departure-results{display:grid;gap:5px;margin:8px 0 12px}.eo-departure-results>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;border:1px solid #c4d8ce;border-radius:10px;padding:9px 10px;background:#f5f8f1;color:#234d46;font-size:12px}.eo-departure-results strong{overflow-wrap:anywhere;font-size:13px}.eo-departure-results b{border-radius:6px;padding:5px 6px;background:#254943;color:#fff6da;white-space:nowrap}.eo-departure-results span{font-variant-numeric:tabular-nums}
+
+/* V10.307 original three-station teaching strip: no TfL visual asset. */
+.eo-tube-route{border:1px solid #d3c4ab;border-radius:12px;background:#faf6e9;padding:10px;margin:9px 0 12px;color:#29473d}
+.eo-tube-route-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px;font-size:10px;letter-spacing:.7px}.eo-tube-route-head b{color:#724d36}.eo-tube-route-head small{font-size:10px;color:#65756a}
+.eo-tube-route ol{list-style:none;margin:11px 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;gap:3px;text-align:center}
+.eo-tube-route ol::before{content:"";position:absolute;left:16.6%;right:16.6%;top:9px;height:4px;border-radius:3px;background:#93613e}
+.eo-tube-route li{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 1px 4px;font-size:10px;line-height:1.2}
+.eo-tube-route li i{box-sizing:border-box;width:22px;height:22px;margin:0 auto 3px;background:#fffaf0;border:3px solid #93613e;border-radius:50%;z-index:1}
+.eo-tube-route li.here i{border-color:#214e45;background:#f3cf6c;box-shadow:0 0 0 3px #d4e1d0}
+.eo-tube-route li.done i{background:#255344;border-color:#255344}.eo-tube-route li.done i::after{content:"✓";color:#fff;font-style:normal;font-size:13px;font-weight:bold;line-height:16px;display:block}
+.eo-tube-route li strong{font-size:11px;overflow-wrap:anywhere}.eo-tube-route li span{color:#536b5f}.eo-tube-route li.here span{font-weight:800;color:#1b493c}.eo-tube-route>small{font-size:10px;color:#64766b}
