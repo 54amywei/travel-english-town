@@ -511,27 +511,43 @@ window.openMarketGift=id=>{
  lesson.scrollTop+=card.getBoundingClientRect().top-top;
 };
 window.openHelpBoardPractice=()=>{openLesson('emergency');focusLearningPart(lesson,'#helpBoardQuestion');const target=body.querySelector('#helpBoardQuestion'),header=lesson.querySelector('.sheethead');if(target&&header){const top=Math.max(lesson.getBoundingClientRect().top,header.getBoundingClientRect().bottom)+16;lesson.scrollTop+=target.getBoundingClientRect().top-top;}};
-function folkloreSketch(){return '<svg class="folklore-sketch" viewBox="0 0 240 190" role="img" aria-label="U形深灰金属器，有六颗小钉孔"><defs><linearGradient id="ironPatina" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8d989a"/><stop offset=".45" stop-color="#3b474d"/><stop offset="1" stop-color="#687478"/></linearGradient></defs><rect x="18" y="12" width="204" height="166" rx="12" fill="#cfb58b"/><path d="M60 37 C27 104 67 157 120 157 C173 157 213 104 180 37 L158 49 C180 105 153 133 120 133 C87 133 60 105 82 49 Z" fill="url(#ironPatina)" stroke="#303b3e" stroke-width="3"/>'+[[56,76],[64,104],[87,132],[153,132],[176,104],[184,76]].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="7" height="10" rx="1" fill="#d7c59c"/>').join('')+'</svg>'}
+// Original paper relief: one iron object, then the same silhouette at an
+// imagined timber doorway. The historic reference concerns a practice, not
+// a claim about a specific York building or power attributed to the object.
+function folkloreSketch(door=false){
+ const shoe='<path d="M60 37 C27 104 67 157 120 157 C173 157 213 104 180 37 L158 49 C180 105 153 133 120 133 C87 133 60 105 82 49 Z" fill="url(#folkIron)" stroke="#303b3e" stroke-width="3"/><path d="M69 48C48 104 75 147 120 147S192 104 171 48" fill="none" stroke="#acb1a1" stroke-width="2" opacity=".58"/>'+[[56,76],[64,104],[87,132],[146,132],[169,104],[177,76]].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="7" height="10" rx="1" fill="#bcaa8d" stroke="#303b3e" stroke-width=".8"/>').join('');
+ const defs='<defs><linearGradient id="folkIron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#899695"/><stop offset=".43" stop-color="#40494b"/><stop offset="1" stop-color="#766859"/></linearGradient><linearGradient id="folkOak" x2="0" y2="1"><stop stop-color="#956d4c"/><stop offset="1" stop-color="#593f32"/></linearGradient><pattern id="folkWoodgrain" width="24" height="44" patternUnits="userSpaceOnUse"><path d="M4 0q3 15 0 33t0 20M16 0q-3 20 0 37" fill="none" stroke="#e3b68a" opacity=".25"/></pattern></defs>';
+ if(!door)return '<svg class="folklore-sketch" viewBox="0 0 240 190" role="img" aria-label="U形深灰金属器，有六颗小钉孔">'+defs+'<rect x="18" y="12" width="204" height="166" rx="12" fill="#cfb58b"/><rect x="18" y="12" width="204" height="166" rx="12" fill="url(#folkWoodgrain)"/><g transform="translate(2 3)" opacity=".2"><ellipse cx="120" cy="155" rx="72" ry="8" fill="#533c2b"/></g>'+shoe+'</svg>';
+ return '<svg class="folklore-sketch folklore-door" viewBox="0 0 300 174" role="img" aria-label="原创木梁门洞示意，同一形状的马蹄铁挂在木门上方">'+defs+'<rect x="2" y="2" width="296" height="170" rx="10" fill="#e7d7b7"/><path d="M10 20H290V30H10ZM28 24H45V165H28ZM255 24H272V165H255ZM33 35L105 2H137L44 54ZM260 50L166 3H197L270 34Z" fill="#62483a"/><rect x="91" y="16" width="118" height="149" rx="5" fill="#442f2a"/><path d="M102 166V73Q105 40 150 38Q195 40 198 73V166Z" fill="url(#folkOak)"/><path d="M102 166V73Q105 40 150 38Q195 40 198 73V166Z" fill="url(#folkWoodgrain)"/><path d="M127 61V165M151 45V165M174 61V165M103 102H197M103 137H197" stroke="#49372d" stroke-width="2" opacity=".9"/><rect x="86" y="12" width="128" height="32" rx="2" fill="#775539"/><rect x="86" y="12" width="128" height="32" fill="url(#folkWoodgrain)"/><g transform="translate(119 4) scale(.25)">'+shoe+'</g><circle cx="185" cy="123" r="5" fill="#c0a268" stroke="#4c392c"/><path d="M151 28H223" stroke="#47665b" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="151" cy="28" r="20" fill="none" stroke="#42665b" stroke-width="1.6"/><rect x="221" y="15" width="66" height="28" rx="6" fill="#f8f3e4" stroke="#9aa89a"/><text x="254" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="#233e38">ABOVE</text><text x="254" y="37" text-anchor="middle" font-size="9" fill="#233e38">THE DOOR</text></svg>';
+}
 function openYorkFolklore(accessible=false){
  stopAudio();clearRecord();current=null;showLessonSheet();
  document.querySelector('#lessonTag').textContent='YORK · FOLKLORE FIELD NOTE';
  document.querySelector('#lessonTitle').textContent='A lucky find · 古街文化彩蛋';
- let stage=0;
+ let stage=0,revision=0;
  const src='https://www.english-heritage.org.uk/visit/inspire-me/historical-ways-to-protect-against-evil-spirits';
- const question=(heading,prompt,opts)=>'<h3 tabindex="-1" id="folkloreQuestion">'+heading+'</h3><p>'+prompt+'</p><div class="folklore-options">'+opts.map(([a,b],i)=>'<button class="secondary full" data-folk-answer="'+i+'"><b>'+a+'</b><small>'+b+'</small></button>').join('')+'</div><p id="folkloreFeedback" class="resource-note" role="status" aria-live="polite">先观察，再选择。</p>';
- function render(){
+ const question=(heading,prompt,art,opts)=>'<h3 tabindex="-1" id="folkloreQuestion">'+heading+'</h3><p>'+prompt+'</p>'+art+'<div class="folklore-options">'+opts.map(([a,b],i)=>'<button type="button" class="secondary full" data-folk-answer="'+i+'"><b>'+a+'</b><small>'+b+'</small></button>').join('')+'</div><p id="folkloreFeedback" class="resource-note" tabindex="-1" role="status" aria-live="polite">先观察，再选择。</p>';
+ function render(focus=false){
+  const now=++revision;
   const base='<section class="folklore-note"><div class="memory-label">OPTIONAL DISCOVERY · '+(stage===2?'COMPLETE':stage===1?'02 / 02':'01 / 02')+'</div>';
   const note='<p class="resource-note">原创研学道具，非真实约克某门店文物。文化观察题不会改变正式印章，也不会预测运气。</p>';
-  const read='<button class="secondary full" data-folk-audio="It’s a horseshoe. Some people once hung horseshoes above doors for good luck.">🔊 设备朗读 · 英语例句</button><p class="audio-status" id="audioStatus" role="status">可点击设备朗读；也可直接朗读文字。</p>';
-  if(stage===0){body.innerHTML=base+'<p>'+(accessible?'观察这个 U 形教学道具。':'你发现了贴在木架上的历史小物件！')+'</p>'+folkloreSketch()+question('What is it?','看形状，说出它是什么。',[['A key','一把钥匙'],['A horseshoe','一枚马蹄铁'],['A bell','一口钟']])+note+'</section>';}
-  else if(stage===1){body.innerHTML=base+'<p class="folklore-win">✓ It’s a horseshoe. 马蹄铁原本用于保护马蹄。</p>'+question('Which is a tradition?','在英国历史上，有些人把马蹄铁挂在门上，寄托对好运的愿望。请选择表达传统民俗、而不是预测结果的英文。',[['It always makes people rich.','它总能让人发财。'],['Some people hung it above doors for good luck.','有些人曾把它挂在门上祈求好运。'],['It can tell the future.','它可以预知未来。']])+note+'</section>';}
-  else{body.innerHTML=base+'<h3 tabindex="-1" id="folkloreQuestion">发现完成！ Folk belief, not a prediction.</h3><p>英国历史中的马蹄铁常被视作好运象征。它是历史民俗，不是改变命运的证据。</p><div class="bubble"><b>It’s a horseshoe.</b><p>Some people once hung horseshoes above doors for good luck.</p><small>这是马蹄铁。有些人曾把它挂在门上，寄托好运愿望。</small></div>'+read+'<a class="secondary full folklore-source" href="'+src+'" target="_blank" rel="noopener noreferrer">English Heritage · 英国遗产委员会资料 ↗</a>'+note+'<button class="primary full" id="folkloreDone">返回约克古街</button><button class="secondary full" id="folkloreRestart">再玩一次</button></section>';}
-  body.querySelectorAll('[data-folk-answer]').forEach(btn=>btn.onclick=()=>{if(Number(btn.dataset.folkAnswer)!==1){body.querySelector('#folkloreFeedback').textContent=stage===0?'再看形状：它有 U 形弧线和钉孔。Try again.':'再想想：民俗是人们过去的做法，而不是必然发生的结果。';return;}stage++;render();focusLearningPart(lesson,'#folkloreQuestion',true);});
-  body.querySelector('[data-folk-audio]')?.addEventListener('click',e=>listen(e.currentTarget.dataset.folkAudio,.83));
-  body.querySelector('#folkloreDone')?.addEventListener('click',closeLesson);
-  body.querySelector('#folkloreRestart')?.addEventListener('click',()=>{stage=0;stopAudio();render();focusLearningPart(lesson,'#folkloreQuestion',true)});
+  const read='<button type="button" class="secondary full" data-folk-audio="It’s a horseshoe. Some people once hung horseshoes above doors for good luck.">🔊 设备朗读 · 英语例句</button><p class="audio-status" id="audioStatus" role="status">可点击设备朗读；也可直接朗读文字。</p>';
+  if(stage===0){body.innerHTML=base+'<p>'+(accessible?'观察这个 U 形教学道具。':'你发现了贴在木架上的历史小物件！')+'</p>'+question('What is it?','看形状与钉孔，说出它是什么。','<figure class="folk-observation">'+folkloreSketch()+'<figcaption>Look at the shape and nail holes. · 观察轮廓与钉孔</figcaption></figure>',[['A key','一把钥匙'],['A horseshoe','一枚马蹄铁'],['A bell','一口钟']])+note+'</section>';}
+  else if(stage===1){body.innerHTML=base+'<p class="folklore-win">✓ It’s a horseshoe. 马蹄铁原本用于保护马蹄。</p>'+question('Which is a tradition?','在历史上的英格兰，有些人把马蹄铁挂在门上，寄托好运愿望。观察画中的位置，再选出表达民俗的英文。','<figure class="folk-observation">'+folkloreSketch(true)+'<figcaption>Above the door · 门的上方</figcaption></figure>',[['It always makes people rich.','它总能让人发财。'],['Some people hung it above doors for good luck.','有些人曾把它挂在门上祈求好运。'],['It can tell the future.','它可以预知未来。']])+note+'</section>';}
+  else{body.innerHTML=base+'<h3 tabindex="-1" id="folkloreQuestion">发现完成！ Folk belief, not a prediction.</h3><p>英国历史中的马蹄铁常被视作保护与好运的象征。它是历史民俗，不是改变命运的证据。</p><div class="bubble"><b>It’s a horseshoe.</b><p>Some people once hung horseshoes above doors for good luck.</p><small>这是马蹄铁。有些人曾把它挂在门上，寄托好运愿望。</small></div>'+read+'<a class="secondary full folklore-source" href="'+src+'" target="_blank" rel="noopener noreferrer">English Heritage · 英国遗产委员会资料 ↗</a>'+note+'<button type="button" class="primary full" id="folkloreDone">返回约克古街</button><button type="button" class="secondary full" id="folkloreRestart">再玩一次</button></section>';}
+  const panel=body.querySelector('.folklore-note');
+  const live=b=>now===revision&&!lesson.hidden&&panel.isConnected&&body.contains(panel)&&panel.contains(b)&&b.isConnected&&!b.disabled&&!b.closest('[hidden],[inert]')&&b.getClientRects().length>0;
+  body.querySelectorAll('[data-folk-answer]').forEach(btn=>btn.onclick=()=>{
+   if(!live(btn))return;
+   if(Number(btn.dataset.folkAnswer)!==1){body.querySelector('#folkloreFeedback').textContent=stage===0?'再看形状：它有 U 形弧线和钉孔。Try again.':'再想想：民俗是人们过去的做法，而不是必然发生的结果。';focusLearningPart(lesson,'#folkloreFeedback');return;}
+   stage++;render(true);
+  });
+  body.querySelector('[data-folk-audio]')?.addEventListener('click',e=>{if(live(e.currentTarget))listen(e.currentTarget.dataset.folkAudio,.83)});
+  body.querySelector('#folkloreDone')?.addEventListener('click',e=>{if(live(e.currentTarget))closeLesson()});
+  body.querySelector('#folkloreRestart')?.addEventListener('click',e=>{if(!live(e.currentTarget))return;stage=0;stopAudio();render(true)});
+  if(focus)focusLearningPart(lesson,'#folkloreQuestion',true);
  }
- render();lesson.scrollTop=0;
+ render(true);
 }
 window.openWord=(p)=>{
  if(p.id==='folklore-horseshoe'){openYorkFolklore(false);return;}

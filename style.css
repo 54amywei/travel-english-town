@@ -1099,3 +1099,11 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 .pron-beat-cue>div{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:7px 0}
 .pron-beat-cue>div>span{font-weight:800;font-size:16px;line-height:1.3;border-bottom:3px solid #b38b49;border-radius:5px;background:#fffdf4;padding:6px 9px;color:#315c50}
 .pron-beat-cue p{font-size:12px;margin:3px 0;line-height:1.5}
+
+/* York clue: paper-like object and grounded doorway context without extra steps. */
+.folklore-note .folk-observation{margin:9px 0 12px;padding:7px 8px 9px;background:#f3e5ca;border:1px solid #d9bf8f;border-radius:12px;text-align:center}
+.folk-observation .folklore-sketch{margin:0 auto;width:min(92%,260px);max-height:min(25vh,190px)}
+.folk-observation .folklore-door{width:min(100%,330px);max-height:min(27vh,186px)}
+.folk-observation figcaption{font-size:13px;color:#3d544a;margin:3px 0 0;line-height:1.35}
+.folklore-note button:focus-visible,.folklore-note h3:focus-visible,.folklore-note [role=status]:focus-visible{outline:2px solid #2c7361;outline-offset:3px}
+@media(max-height:510px){.folk-observation .folklore-sketch{max-height:112px}.folk-observation .folklore-door{max-height:118px}}

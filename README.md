@@ -1128,3 +1128,7 @@ An explicit tap on a paper landmark now reveals its existing English phrase when
 
 ## V10.292 · Auckland biosecurity tray
 - Original visual object cues for the existing three simulated questions, secure progression, feedback and prompt focus. Source: MPI declaration guidance verified 2027-01-01. No new formal mission or real declaration. Speaking Lab map label now matches six existing phrases.
+
+## V10.293 · York folklore object in context
+The existing two-step York folklore clue now shows an original iron-shoe relief and a stylised timber doorway to connect the shape with “above the door.” English Heritage describes this historical practice; the illustration is original and not a real York artefact. Detached or hidden controls cannot advance the next question, replay audio or reset the current lesson. No new formal question or stamp, image or audio asset.
+Reference: https://www.english-heritage.org.uk/visit/inspire-me/historical-ways-to-protect-against-evil-spirits
