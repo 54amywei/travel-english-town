@@ -41,6 +41,7 @@ function register(key,images){
 function el(tag,cls,text){const e=root.document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function button(text,cls='secondary'){const b=el('button',cls,text);b.type='button';return b}
 function active(){return mounted&&mounted.isConnected}
+function live(node){return !!node?.isConnected&&active()&&mounted.open&&mounted.contains(node)&&!node.closest('[hidden],[inert]');}
 function dismissConfirmation(restoreFocus=false){
  if(!confirmation)return;
  const {panel,trigger}=confirmation;confirmation=null;
@@ -48,7 +49,7 @@ function dismissConfirmation(restoreFocus=false){
  if(restoreFocus&&trigger.isConnected)trigger.focus({preventScroll:true});
 }
 function requestConfirmation(trigger,key){
- if(!active()||!trigger?.isConnected)return;
+ if(!live(trigger))return;
  if(confirmation?.trigger===trigger)return;
  dismissConfirmation(false);
  const n=memory.size,all=key==null;if(!n||(!all&&!memory.has(key)))return;
@@ -61,9 +62,9 @@ function requestConfirmation(trigger,key){
  const confirm=button(all?'确认清空':'确认移除','secondary eo-creation-confirm-yes');
  actions.append(cancel,confirm);panel.append(question,detail,actions);
  trigger.after(panel);trigger.setAttribute('aria-expanded','true');trigger.setAttribute('aria-controls',panel.id);confirmation={panel,trigger};
- cancel.onclick=()=>dismissConfirmation(true);
- panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismissConfirmation(true)}};
- confirm.onclick=()=>{const summary=mounted?.querySelector('summary');dismissConfirmation(false);if(all)clear();else remove(key);summary?.focus({preventScroll:true});};
+ cancel.onclick=()=>{if(live(cancel)&&confirmation?.panel===panel)dismissConfirmation(true)};
+ panel.onkeydown=e=>{if(e.key==='Escape'&&live(panel)&&confirmation?.panel===panel){e.preventDefault();e.stopPropagation();dismissConfirmation(true)}};
+ confirm.onclick=()=>{if(!live(confirm)||confirmation?.panel!==panel)return;const summary=mounted?.querySelector('summary');dismissConfirmation(false);if(all)clear();else remove(key);summary?.focus({preventScroll:true});};
  cancel.focus({preventScroll:true});
  const sheet=panel.closest('#lesson');if(sheet){const p=panel.getBoundingClientRect(),s=sheet.getBoundingClientRect(),top=s.top+Math.max(85,(s.height-p.height)/2);sheet.scrollTo({top:sheet.scrollTop+p.top-top,behavior:'instant'})}else panel.scrollIntoView({block:'center',behavior:'instant'});
 }
@@ -100,7 +101,7 @@ function render(){
  list.replaceChildren();if(!n){
   list.append(el('p','eo-creation-empty','还没有作品。在大本钟、伦敦塔桥或七姐妹白崖选择「原创纸艺」，也可以去广场喷泉观察、国王十字站台拍照。完成的作品会在这里出现。'));
   if(createCallback){
-   const next=button('去大本钟 · 创作第一张明信片','primary full');next.onclick=()=>createCallback('landmarks');list.append(next);
+   const next=button('去大本钟 · 创作第一张明信片','primary full');next.onclick=()=>{if(live(next)&&createCallback)createCallback('landmarks')};list.append(next);
   }
   return;
  }
@@ -112,13 +113,13 @@ function render(){
    const tabs=el('div','eo-creation-tabs');
    const front=button('正面'),back=button('背面');front.setAttribute('aria-pressed','true');back.setAttribute('aria-pressed','false');
    const select=index=>{previewImage(preview,item.images[index],type.title+' · '+(index?'背面':'正面'));front.setAttribute('aria-pressed',String(!index));back.setAttribute('aria-pressed',String(!!index))};
-   front.onclick=()=>select(0);back.onclick=()=>select(1);
+   front.onclick=()=>{if(live(front)&&memory.get(key)===item)select(0)};back.onclick=()=>{if(live(back)&&memory.get(key)===item)select(1)};
    tabs.append(front,back);card.append(tabs);
   }
   card.append(preview);
   const actions=el('div','eo-creation-actions');
   item.images.forEach((src,index)=>{
-   const link=el('a','certificate-download',item.images.length===2?(index?'保存背面 PNG':'保存正面 PNG'):'保存 PNG');link.href=src;link.download=type.names[index];actions.append(link);
+   const link=el('a','certificate-download',item.images.length===2?(index?'保存背面 PNG':'保存正面 PNG'):'保存 PNG');link.href=src;link.download=type.names[index];const guard=e=>{if(!live(link)||memory.get(key)!==item)e.preventDefault()};link.addEventListener('click',guard);link.addEventListener('auxclick',guard);actions.append(link);
   });
   const del=button('移除这件作品','secondary eo-creation-remove');
   del.setAttribute('aria-label','从本次作品册移除 '+type.title+'（不删除已下载的图片）');
@@ -129,7 +130,7 @@ function render(){
 function appendReturn(output,registered,onOpen){
  if(!output||!root.document)return;
  if(!registered){output.append(el('p','eo-creation-note','这张图片未能放入本次作品册；请直接保存上方 PNG。'));return;}
- const btn=button('✓ 已收录 · 在本次作品册查看','secondary full eo-creation-return');btn.onclick=()=>{if(typeof onOpen==='function')onOpen()};output.append(btn);
+ const btn=button('✓ 已收录 · 在本次作品册查看','secondary full eo-creation-return');btn.onclick=()=>{if(btn.isConnected&&output.contains(btn)&&!btn.closest('[hidden],[inert]')&&typeof onOpen==='function')onOpen()};output.append(btn);
 }
 // A BFCache return is still the same tab/document. Actual page disposal releases
 // references; a new page or refresh starts with empty in-memory state.

@@ -1117,3 +1117,6 @@ An explicit tap on a paper landmark now reveals its existing English phrase when
 
 ## V10.289 · West End auditorium levels
 - The original two study tickets now use an illustrative side section showing Stalls, Dress Circle and Grand Circle from low to high, with the chosen floor highlighted. Focus moves to the seat map or spoken phrase, and only current visible ticket controls can act. No real theatre plan, price or new stamp. [Sondheim Theatre official information](https://www.delfontmackintosh.co.uk/theatres/sondheim-theatre).
+
+## V10.290 · Correct postcard saves
+- Only the current visible postcard generator, preview and download controls can act; stale or closed controls cannot generate or download a previous destination. The session album likewise restricts downloads and confirmations to the currently rendered item. Original PNGs, local check-ins, privacy options and formal 26 stamps are unchanged. [MDN Event.preventDefault](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault).

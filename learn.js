@@ -161,7 +161,7 @@ function bindExtras(id){if(id==='yorkalley'){body.querySelector('#folkloreSeek')
   memoryToggle.onchange=()=>{sceneChoice.checked=memoryToggle.checked;sceneChoice.dispatchEvent(new Event('change'))};
  }
  body.querySelector('[data-holiday-listen]')?.addEventListener('click',()=>listen(seasonalPhrases[id][0],.83));body.querySelector('[data-holiday-try]')?.addEventListener('click',()=>{body.querySelector('.holiday-result').textContent='这次节日口语练习完成了。';});
- body.querySelector('[data-checkin]')?.addEventListener('click',()=>makeCheckin(id).catch(()=>notify('打卡图片制作失败，请重试')));if(['landmarks','towerbridge'].includes(id))bindPostcard(id);
+ body.querySelector('[data-checkin]')?.addEventListener('click',e=>makeCheckin(id,e.currentTarget).catch(()=>notify('打卡图片制作失败，请重试')));if(['landmarks','towerbridge'].includes(id))bindPostcard(id);
  body.querySelector('[data-welcome]')?.addEventListener('click',()=>listen('Welcome to London!',.82));
  if(id==='gallery'){body.querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>{const ok=b.dataset.art==='ship';body.querySelector('.art-result').textContent=ok?'Correct! A ship and a sunset.':'Look again. 找一艘船和日落。';if(ok)listen('A ship and a sunset.',.82)});body.querySelector('[data-art-speak]')?.addEventListener('click',()=>listen('The same painting is on the banknote!',.82));}
 
@@ -1985,7 +1985,7 @@ function openPaperWorkshop(id){
  document.querySelector('#lessonTag').textContent='PAPER EDITION · CREATE';
  document.querySelector('#lessonTitle').textContent=cardPlaces[id].title+' · 纸艺';
  body.innerHTML=checkinPanel(id,true);appendPaperReturn();bindPostcard(id);
- body.querySelector('[data-checkin]')?.addEventListener('click',()=>makeCheckin(id).catch(()=>notify('纸艺明信片制作失败，请重试')));
+ body.querySelector('[data-checkin]')?.addEventListener('click',e=>makeCheckin(id,e.currentTarget).catch(()=>notify('纸艺明信片制作失败，请重试')));
  lesson.scrollTop=0;focusLearningPart(lesson,'[data-paper-only=yes] h3',true);
 }
 function checkinPanel(id,paperOnly=false){
@@ -1997,13 +1997,14 @@ function checkinPanel(id,paperOnly=false){
  ${paperOnly?'':'<label class="postcard-identity"><input type="checkbox" id="postcardIdentity"> 可选：把本机昵称／头像放在正面（默认不加入）</label>'}
  <button type="button" class="primary full" data-checkin="${id}">${paperOnly?'生成双面纸艺明信片':localProfile.checkins.includes(id)?'重新制作双面明信片':'生成双面研学明信片'}</button><div id="checkinPreview" aria-live="polite"></div></section>`;
 }
+function postcardControlLive(node){return !!node?.isConnected&&!lesson.hidden&&body.contains(node)&&!node.closest('[hidden],[inert]');}
 function bindPostcard(id){
  const ta=body.querySelector('#postcardMessage'),count=body.querySelector('#postcardCount'),example=body.querySelector('#postcardExample');
  if(!ta||!count||!example)return;
  const show=()=>count.textContent=ta.value.length+'/240 characters · 英文寄语';
  const dest=body.querySelector('#checkinPreview');
- const invalidate=()=>{if(!dest)return;dest.dataset.revision=String(Number(dest.dataset.revision||0)+1);if(dest.querySelector('.postcard-output')){dest.replaceChildren();dest.textContent='内容已修改，请重新生成后保存。';}};
- ta.addEventListener('input',()=>{show();invalidate()});example.onclick=()=>{if(ta.value!==cardPlaces[id].sample){ta.value=cardPlaces[id].sample;invalidate()}show();ta.focus()};
+ const invalidate=()=>{if(!postcardControlLive(dest))return;dest.dataset.revision=String(Number(dest.dataset.revision||0)+1);if(dest.querySelector('.postcard-output')){dest.replaceChildren();dest.textContent='内容已修改，请重新生成后保存。';}};
+ ta.addEventListener('input',()=>{if(!postcardControlLive(ta))return;show();invalidate()});example.onclick=()=>{if(!postcardControlLive(example))return;if(ta.value!==cardPlaces[id].sample){ta.value=cardPlaces[id].sample;invalidate()}show();ta.focus()};
  body.querySelectorAll('[name=pcStyle],#postcardIdentity').forEach(control=>control.addEventListener('change',invalidate));window.EarthPaperSouvenir?.mount(body,id,invalidate);show();
 }
 function artLine(g,x1,y1,x2,y2,colour,width=2){g.strokeStyle=colour;g.lineWidth=width;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
@@ -2057,9 +2058,10 @@ function wrapPostcard(g,text,width){
  const lines=[];for(const para of text.split(/\r?\n/)){let line='';const words=para.split(/\s+/);for(const word of words){if(!word)continue;let next=line?(line+' '+word):word;if(g.measureText(next).width>width&&line){lines.push(line);line=word}else line=next;if(g.measureText(line).width>width){let cut='';for(const ch of line){if(g.measureText(cut+ch).width>width){lines.push(cut);cut=ch}else cut+=ch}line=cut;}}lines.push(line);}
  return lines;
 }
-async function makeCheckin(id){
- const dest=document.querySelector('#checkinPreview'),place=cardPlaces[id],field=document.querySelector('#postcardMessage');if(!dest||!place||!field)return;
- const button=body.querySelector('[data-checkin]'),paperOnly=Boolean(body.querySelector('[data-paper-only=yes]')),style=paperOnly?'paper':body.querySelector('[name=pcStyle]:checked')?.value||'bluehour',paper=style==='paper'&&window.EarthPaperSouvenir,paperOptions=paper?paper.read(body):null,withIdentity=!paperOnly&&!paper&&body.querySelector('#postcardIdentity')?.checked;if(paperOnly&&!paper){notify('纸艺工坊暂未加载，请返回手册后重试。');return;}
+async function makeCheckin(id,button){
+ if(!postcardControlLive(button)||button.disabled||button.dataset.checkin!==id||body.querySelector('[data-checkin]')!==button)return;
+ const dest=body.querySelector('#checkinPreview'),place=cardPlaces[id],field=body.querySelector('#postcardMessage');if(!dest||!place||!field)return;
+ const paperOnly=Boolean(body.querySelector('[data-paper-only=yes]')),style=paperOnly?'paper':body.querySelector('[name=pcStyle]:checked')?.value||'bluehour',paper=style==='paper'&&window.EarthPaperSouvenir,paperOptions=paper?paper.read(body):null,withIdentity=!paperOnly&&!paper&&body.querySelector('#postcardIdentity')?.checked;if(paperOnly&&!paper){notify('纸艺工坊暂未加载，请返回手册后重试。');return;}
  const text=field.value.trim().slice(0,240);if(!text){notify('请写一句英文寄语，或使用范例。');field.focus();return;}if(paper&&text===place.sample.trim()){notify('纸艺工坊：把范例改成自己的英文寄语再生成。');field.focus();return;}
  if(!button||button.disabled)return;button.disabled=true;const revision=dest.dataset.revision||"0";
  try{
@@ -2081,15 +2083,16 @@ async function makeCheckin(id){
   if(paper){paper.drawBackStamp(b,paperOptions)}else{b.fillStyle='#e2dcc5';b.fillRect(1207,68,218,218);b.strokeStyle='#7f9a8e';b.lineWidth=3;b.setLineDash([4,5]);b.strokeRect(1218,79,196,196);b.setLineDash([]);b.fillStyle='#2b5a50';b.font='bold 19px Georgia';b.fillText('EARTH ONLINE',1233,109);b.fillStyle='#b97a50';artPoly(b,[[1235,184],[1264,145],[1277,168],[1320,168],[1333,145],[1361,184],[1340,219],[1298,245],[1256,219]],'#b97a50');artPoly(b,[[1259,200],[1298,225],[1337,200],[1319,234],[1298,247],[1277,234]],'#f7e2c3');b.fillStyle='#263e3a';b.beginPath();b.arc(1280,188,4,0,Math.PI*2);b.arc(1316,188,4,0,Math.PI*2);b.fill();b.font='bold 15px sans-serif';b.fillText('STUDY STAMP',1247,266);}
   b.strokeStyle='#487c8b';b.lineWidth=4;b.beginPath();b.arc(1105,197,77,0,Math.PI*2);b.stroke();b.beginPath();b.arc(1105,197,65,0,Math.PI*2);b.stroke();b.fillStyle='#487c8b';b.textAlign='center';b.font='bold 17px Georgia';b.fillText(place.region||'LONDON',1105,181);b.font='16px sans-serif';b.fillText('STUDY TOUR',1105,208);b.textAlign='left';for(let i=0;i<3;i++){b.beginPath();b.moveTo(1178,178+i*20);b.quadraticCurveTo(1215,194+i*20,1250,178+i*20);b.stroke()}
   b.font='bold 25px Georgia';b.fillStyle='#30524a';b.fillText('TO:',822,368);b.font='24px Georgia';b.fillText('A friend',880,368);for(let yy of [430,527,624,721])artLine(b,821,yy,1414,yy,'#adad99',2);b.font='19px system-ui';b.fillStyle='#6b776d';b.fillText('Address lines intentionally blank',821,785);b.fillText('Digital study souvenir · not valid for postage',821,918,600);
-  if(!dest.isConnected||(dest.dataset.revision||"0")!==revision)return;
+  if(!postcardControlLive(dest)||!postcardControlLive(button)||body.querySelector('[data-checkin]')!==button||(dest.dataset.revision||"0")!==revision)return;
   const fronts=[c.toDataURL('image/png'),back.toDataURL('image/png')],buttons=[];
   if(fronts.some(src=>!src.startsWith('data:image/png;base64,')))throw new Error('postcard export failed');
   let stored=true;if(!paper){refreshProfileStorage();if(!localProfile.checkins.includes(id)||unsavedCheckins.includes(id)){stored=persistProfile({checkins:[id]})}}
   const out=document.createElement('div');out.className='postcard-output';
+  const currentOutput=node=>postcardControlLive(node)&&dest.contains(out)&&out.contains(node)&&!button.disabled&&(dest.dataset.revision||"0")===revision;
   const ctl=document.createElement('div');ctl.className='postcard-tabs';const img=document.createElement('img');img.alt='地标明信片正面';
-  for(let i=0;i<2;i++){const t=document.createElement('button');t.type='button';t.className='secondary';t.textContent=i?'背面 · 英文寄语':'正面 · 风景';t.setAttribute('aria-pressed',String(i===0));t.onclick=()=>{img.src=fronts[i];img.alt=i?'地标明信片背面':'地标明信片正面';buttons.forEach((v,j)=>v.setAttribute('aria-pressed',String(j===i)))};buttons.push(t);ctl.append(t)}
+  for(let i=0;i<2;i++){const t=document.createElement('button');t.type='button';t.className='secondary';t.textContent=i?'背面 · 英文寄语':'正面 · 风景';t.setAttribute('aria-pressed',String(i===0));t.onclick=()=>{if(!currentOutput(t))return;img.src=fronts[i];img.alt=i?'地标明信片背面':'地标明信片正面';buttons.forEach((v,j)=>v.setAttribute('aria-pressed',String(j===i)))};buttons.push(t);ctl.append(t)}
   img.src=fronts[0];out.append(ctl,img);
-  for(let i=0;i<2;i++){const a=document.createElement('a');a.href=fronts[i];a.onclick=e=>{if(!a.isConnected)e.preventDefault()};a.download='Earth-Online-'+id+(i?'-back.png':'-front.png');a.className='certificate-download';a.textContent=i?'保存背面 PNG':'保存正面 PNG';out.append(a)}
+  for(let i=0;i<2;i++){const a=document.createElement('a');a.href=fronts[i];a.download='Earth-Online-'+id+(i?'-back.png':'-front.png');a.className='certificate-download';a.textContent=i?'保存背面 PNG':'保存正面 PNG';const guard=e=>{if(!currentOutput(a))e.preventDefault()};a.addEventListener('click',guard);a.addEventListener('auxclick',guard);out.append(a)}
   const note=document.createElement('p');note.textContent=(paper?'原创纸艺正反面已生成；未改变学习进度或本机打卡。':stored?'地标打卡已保存到本机研学手册。':'明信片已生成，但本机研学手册暂未能持久保存打卡。')+(portrait?'3D正面为竖版，书写背面为横版。':'正反两面均为横版。')+' 可分别保存；不实际寄送。';out.append(note);if(paper&&window.EarthCreatorAlbum)window.EarthCreatorAlbum.appendReturn(out,window.EarthCreatorAlbum.register('paper-'+id,fronts),openCreatedWorks);dest.replaceChildren(out);button.textContent='重新制作双面明信片';focusLearningPart(lesson,'#checkinPreview .postcard-tabs button:first-child');notify(paper?'纸艺双面纪念品制作完成':stored?'双面明信片制作完成':'双面明信片已生成，打卡暂未持久保存');
  }finally{if(button?.isConnected)button.disabled=false;}
 }
