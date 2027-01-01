@@ -119,7 +119,21 @@
 .bag-item svg{display:block;width:100%;max-width:75px;height:48px;overflow:visible}.bag-item b{font-size:11px}.bag-item small{font-size:10px}.bag-item span{display:block;font-size:10px;font-weight:700;color:#486658;margin-top:2px}
 .bag-item[aria-current=step]{background:#fff8e7;border:2px solid #327264;box-shadow:inset 0 -3px 0 #c4d7bb;cursor:pointer}.bag-item[aria-current=step] span{color:#215245;text-decoration:underline;text-underline-offset:2px}.bag-item[data-checked=true]{background:#ecf2e6}.bag-item:disabled{cursor:default;opacity:1}.bag-item:focus-visible{outline:3px solid #327264;outline-offset:2px}.bag-tray-note{font-size:11px;line-height:1.4;margin:6px 2px 1px;color:#435d50}
 @media(max-width:350px){.bag-tray{padding:8px}.bag-items{gap:4px}.bag-item{min-height:96px;padding:5px 1px}.bag-item svg{height:43px}.bag-item b{font-size:10px}.bag-item span{font-size:9px}}
-</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10295" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
+/* Original basket with exact produce counts, not an added quiz or product offer. */
+.mm-basket-view{margin:12px 0 8px;border:1px solid #c7c6ab;border-radius:12px;background:#f3f1e4;padding:9px 10px}
+.mm-basket-view svg{width:100%;height:auto;max-height:164px;display:block}
+.mm-basket-view .mm-produce[hidden]{display:none!important}
+.mm-basket-view figcaption{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:5px 0 0;text-align:center;color:#355342}
+.mm-basket-view figcaption b{display:block;font-size:14px}
+.mm-basket-view figcaption small{display:block;font-size:13px;color:#52665a}
+.mm-budget-visual{margin:9px 0 4px;padding:0 2px}
+.mm-budget-label{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#425b4d;font-size:12px}
+.mm-budget-track{height:9px;border-radius:8px;overflow:hidden;background:#d9e0d2;margin-top:5px}
+#mmBudgetFill{display:block;height:9px;background:#668f6e;border-radius:8px}
+#mmBudgetFill.over{background:#9c5941}
+#marketMission :focus-visible{outline:2px solid #2b6956;outline-offset:3px}
+@media(max-height:510px){.mm-basket-view svg{max-height:120px}}
+</style></head><body><main class="wrap"><nav class="bar"><a href="index.html?v=10296" class="back">← 英国研学</a><span>EARTH ONLINE • 2027</span></nav>
 <header class="hero"><span class="tag">全新研学 · 筹备中</span><div class="eyebrow">AOTEAROA · NEW ZEALAND</div><h1>探索新西兰，<br>发现世界的另一面</h1><p>从行前英语与独立规划，到发现地热、冰川和星空。跟着 Rowan 一点点探索新西兰。</p><div class="hero-links"><a class="jump" href="#route-atlas">双岛研学图鉴 ↓</a><a class="jump secondary" href="#arrival">入境练习 ↓</a><a class="jump" href="#market">逛本地小店 ↓</a></div><svg viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#9cbec1" d="M0 150 160 44 224 95 322 28 400 113 480 37 590 104 650 25 800 149V200H0Z"/><path fill="#e7e6d2" d="m160 44 64 51-50-9-21 18-20-19-37 3zm162-16 78 85-52-34-28 17-26-35-32 13zm158 9 110 67-83-34-18 20-29-32-31 17zm170-12 150 124-89-60-20 17-35-36-30 11Z"/><path fill="#486c69" d="M0 136 125 118 226 153 343 136 458 152 562 113 689 132 800 123V200H0Z"/><path fill="#6ea8ac" d="M0 174Q160 156 305 178T580 164T800 175V200H0Z"/><path stroke="#d2ded0" stroke-width="2" fill="none" opacity=".65" d="M80 182h173m65 7h164m106-9h162"/></svg></header>
 <section class="newyear" aria-labelledby="nyTitle">
  <div class="ny-top"><strong>TIME ZONES · 世界同一刻</strong><a href="https://www.govt.nz/browse/recreation-and-the-environment/daylight-saving/" target="_blank" rel="noopener noreferrer">时区依据 ↗</a></div>
@@ -239,14 +253,16 @@
 <div class="quote" id="marketQuote" hidden aria-live="polite"><small>SHOPKEEPER · 店主</small><p id="marketReply" class="en"></p><strong id="marketTotal"></strong><p class="intro">最后试着回答：No bag, thanks.（谢谢，不用袋子。）</p></div>
 <button id="marketReset" class="subtle" type="button">重新选择 · 再练一次</button>
 <details class="market-mission" id="marketMission"><summary>🧺 10 纽币的小店挑战 · 进阶</summary><div class="mm-body">
-<p class="mm-goal">假设你只有 NZ$10，要买至少 <b>1 把小白菜和 2 个苹果</b>。先搭配食材、计算金额，再用英语结账。价格均沿用本课的学习设定。</p>
+<p id="mmGoal" class="mm-goal" tabindex="-1">假设你只有 NZ$10，要买至少 <b>1 把小白菜和 2 个苹果</b>。先搭配食材、计算金额，再用英语结账。价格均沿用本课的学习设定。</p>
 <div class="mm-row"><div><b>🥬 Pak choy</b><small>NZ$3.50 / bunch</small></div><div class="mm-step"><button id="mmPakMinus" type="button" aria-label="减少小白菜">−</button><output id="mmPakQty" aria-label="小白菜数量">1</output><button id="mmPakPlus" type="button" aria-label="增加小白菜">+</button></div></div>
 <div class="mm-row"><div><b>🍎 Apple</b><small>NZ$1.20 / each</small></div><div class="mm-step"><button id="mmAppleMinus" type="button" aria-label="减少苹果">−</button><output id="mmAppleQty" aria-label="苹果数量">1</output><button id="mmApplePlus" type="button" aria-label="增加苹果">+</button></div></div>
+<figure class="mm-basket-view"><svg id="mmBasketArt" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><defs><linearGradient id="mmBasketWood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d3b17c"/><stop offset=".5" stop-color="#a98052"/><stop offset="1" stop-color="#8b6846"/></linearGradient><pattern id="mmWicker" width="14" height="11" patternUnits="userSpaceOnUse"><path d="M0 3H14M0 8H14" stroke="#72533b" opacity=".35"/><path d="M4 0V5M10 5V11" stroke="#e6cda1" stroke-width="2" opacity=".75"/></pattern><g id="mmLeaf"><path d="M0 20Q-10 11-15-4Q-17-20-6-16Q-3-22 3-14Q7-22 15-15Q23-12 13 1L5 20Z" fill="#4f8157"/><path d="M-1 19Q-19-3-8-8Q-5-3 1 12Q0-17 6-16Q12-15 7 12Q13-4 17-5Q20 4 4 20Z" fill="#82ad70"/><path d="M0 20Q-8 8-9 1L-2 5 1 15 5-4 10-3Q9 10 4 20Z" fill="#e9e6c9"/><path d="M-4 19h10" stroke="#a58b69" stroke-width="2" stroke-linecap="round"/></g><g id="mmFruit"><circle cx="0" cy="0" r="14" fill="#ae4934" stroke="#873b2b" stroke-width="1"/><path d="M-10-6Q-5-13 0-8" fill="none" stroke="#e9a35f" stroke-width="3" stroke-linecap="round"/><path d="M0-12 2-19" stroke="#61402e" stroke-width="2"/><path d="M3-15q9-8 13 0-8 4-13 0" fill="#4c7a4b"/></g></defs><rect x="8" y="9" width="304" height="142" rx="38" fill="url(#mmBasketWood)" stroke="#77563d" stroke-width="2"/><rect x="10" y="11" width="300" height="138" rx="36" fill="url(#mmWicker)"/><rect x="28" y="25" width="264" height="110" rx="23" fill="#f1e4c9" stroke="#8f7655" stroke-width="2"/><path d="M160 28V132" stroke="#c2a275" stroke-width="3" stroke-dasharray="4 3"/><g fill="none" stroke="#d8c9a9" stroke-width="1.2" stroke-dasharray="3 3"><circle cx="68" cy="55" r="18"/><circle cx="68" cy="104" r="18"/><circle cx="116" cy="55" r="18"/><circle cx="116" cy="104" r="18"/><circle cx="205" cy="55" r="18"/><circle cx="205" cy="104" r="18"/><circle cx="253" cy="55" r="18"/><circle cx="253" cy="104" r="18"/></g><g class="mm-produce" data-mm-kind="0" data-mm-index="0" transform="translate(68 55)"><use href="#mmLeaf"/></g><g class="mm-produce" data-mm-kind="0" data-mm-index="1" transform="translate(116 55)" hidden><use href="#mmLeaf"/></g><g class="mm-produce" data-mm-kind="0" data-mm-index="2" transform="translate(68 104)" hidden><use href="#mmLeaf"/></g><g class="mm-produce" data-mm-kind="0" data-mm-index="3" transform="translate(116 104)" hidden><use href="#mmLeaf"/></g><g class="mm-produce" data-mm-kind="1" data-mm-index="0" transform="translate(205 55)"><use href="#mmFruit"/></g><g class="mm-produce" data-mm-kind="1" data-mm-index="1" transform="translate(253 55)" hidden><use href="#mmFruit"/></g><g class="mm-produce" data-mm-kind="1" data-mm-index="2" transform="translate(205 104)" hidden><use href="#mmFruit"/></g><g class="mm-produce" data-mm-kind="1" data-mm-index="3" transform="translate(253 104)" hidden><use href="#mmFruit"/></g><path d="M20 46Q12 80 20 114M300 46Q308 80 300 114" fill="none" stroke="#e2c696" stroke-width="5" stroke-linecap="round"/></svg><figcaption><span><b>Pak choy</b><small id="mmPakVisual">1 bunch</small></span><span><b>Apples</b><small id="mmAppleVisual">1 apple</small></span></figcaption></figure>
+<div class="mm-budget-visual" aria-hidden="true"><div class="mm-budget-label"><span>NZ$0</span><b>Budget · NZ$10</b></div><div class="mm-budget-track"><span id="mmBudgetFill"></span></div></div>
 <div class="mm-total" id="mmTotalBox"><span>模拟购物篮 · Total</span><strong id="mmTotal">NZ$4.70</strong><span id="mmRemaining">余额 NZ$5.30</span></div>
 <p id="mmStatus" class="mm-message" role="status" aria-live="polite">还需要至少 1 个苹果。</p>
 <button id="mmCheckout" class="mm-action" type="button" disabled>准备好后 · 练习结账</button>
-<section id="mmPay" class="mm-hidden" hidden aria-label="结账英语选择"><p class="mm-goal"><b>SHOPKEEPER:</b> <span id="mmShopkeeper"></span></p><p class="mm-goal">怎么礼貌询问是否能刷卡？先自己说，再选参考句。</p><div class="mm-options" role="group" aria-label="选择结账英语"><button type="button" data-mm-answer="0" aria-pressed="false">Can I pay by card, please?</button><button type="button" data-mm-answer="1" aria-pressed="false">Where is the gate?</button><button type="button" data-mm-answer="2" aria-pressed="false">I'd like to check in, please.</button></div><p id="mmFeedback" class="mm-message" role="status" aria-live="polite">选择一句最适合的英语。</p></section>
-<div id="mmReceipt" class="mm-receipt mm-hidden" hidden><strong>Well done! · 完成学习任务</strong><p id="mmReceiptText"></p><small>学习练习回顾，不是订单、实际支付或正式印章。</small></div>
+<section id="mmPay" class="mm-hidden" hidden aria-label="结账英语选择"><p id="mmPayPrompt" class="mm-goal" tabindex="-1"><b>SHOPKEEPER:</b> <span id="mmShopkeeper"></span></p><p class="mm-goal">怎么礼貌询问是否能刷卡？先自己说，再选参考句。</p><div class="mm-options" role="group" aria-label="选择结账英语"><button type="button" data-mm-answer="0" aria-pressed="false">Can I pay by card, please?</button><button type="button" data-mm-answer="1" aria-pressed="false">Where is the gate?</button><button type="button" data-mm-answer="2" aria-pressed="false">I'd like to check in, please.</button></div><p id="mmFeedback" tabindex="-1" class="mm-message" role="status" aria-live="polite">选择一句最适合的英语。</p></section>
+<div id="mmReceipt" class="mm-receipt mm-hidden" hidden><strong id="mmReceiptTitle" tabindex="-1">Well done! · 完成学习任务</strong><p id="mmReceiptText"></p><small>学习练习回顾，不是订单、实际支付或正式印章。</small></div>
 <button class="mm-reset" id="mmReset" type="button">重新搭配购物篮</button></div></details>
 
 <p class="quiz-note">原创生活英语角色扮演（非真实店铺）。自主开口，不评分、不录音、不上传、不计入英国正式印章。</p></section>
@@ -256,7 +272,7 @@
 <article class="lesson"><strong>02 · 问徒步路线</strong><p class="en">Could you tell me where this trail starts?</p><div>请问这条步道从哪里开始？</div></article>
 <article class="lesson"><strong>03 · 看天气与开放状态</strong><p class="en">Is the track open today?</p><div>这条步道今天开放吗？</div></article>
 <h2>行前资料</h2><div class="srcs"><a href="https://www.immigration.govt.nz/visas/visitor-visa/" rel="noopener">签证 · Immigration NZ ↗</a><a href="https://www.customs.govt.nz/travel-to-and-from-new-zealand/travel-by-air/on-your-arrival" rel="noopener">入境 · NZ Customs ↗</a><a href="https://www.newzealand.com/int/trips-and-driving-itineraries/" rel="noopener">旅游局 · 官方路线 ↗</a><a href="https://www.doc.govt.nz/hooker-valley-track/" rel="noopener">自然保护部 · 步道 ↗</a></div>
-<a class="uk" href="index.html?v=10295">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
+<a class="uk" href="index.html?v=10296">英国 26 站 · 继续当前研学 →</a><p class="legal">新西兰线路筹备中。行前资料只供学习，实际签证、入境、交通和步道状态以最新官方信息为准；英国学习进度独立保留。</p></main><script>
 (() => {
 'use strict';
 const questions=[
@@ -348,17 +364,30 @@ const buttons=[['mmPakMinus','mmPakPlus','mmPakQty'],['mmAppleMinus','mmApplePlu
 const currency=c=>'NZ$'+(c/100).toFixed(2);
 const sum=()=>qty[0]*prices[0]+qty[1]*prices[1];
 const valid=()=>qty[0]>=1&&qty[1]>=2&&sum()<=budget;
+const live=b=>el('marketMission').open&&!document.hidden&&b.isConnected&&!b.disabled&&!b.closest('[hidden],[inert]')&&b.getClientRects().length>0;
+function focusStep(e){if(!e?.isConnected||e.closest('[hidden],[inert]')||!el('marketMission').open)return;e.focus({preventScroll:true});const r=e.getBoundingClientRect();if(r.top<12||r.bottom>innerHeight-12)e.scrollIntoView({block:'center',behavior:'auto'})}
+function drawBasket(total){
+ document.querySelectorAll('[data-mm-kind]').forEach(g=>{g.toggleAttribute('hidden',Number(g.dataset.mmIndex)>=qty[Number(g.dataset.mmKind)])});
+ el('mmPakVisual').textContent=qty[0]+' '+(qty[0]===1?'bunch':'bunches');
+ el('mmAppleVisual').textContent=qty[1]+' '+(qty[1]===1?'apple':'apples');
+ el('mmBudgetFill').style.width=Math.min(100,total/budget*100)+'%';
+ el('mmBudgetFill').classList.toggle('over',total>budget);
+}
 function clearResult(){el('mmPay').hidden=true;el('mmReceipt').hidden=true;el('mmReceiptText').textContent='';el('mmFeedback').textContent='选择一句最适合的英语。';document.querySelectorAll('[data-mm-answer]').forEach(b=>b.setAttribute('aria-pressed','false'))}
 function render(){const total=sum(),left=budget-total,missing=qty[0]<1||qty[1]<2;
 buttons.forEach(([minus,plus,out],i)=>{el(minus).disabled=qty[i]===0;el(plus).disabled=qty[i]===4;el(out).textContent=qty[i]});
 el('mmTotal').textContent=currency(total);el('mmRemaining').textContent=left<0?'超预算 '+currency(-left):'余额 '+currency(left);
-el('mmTotalBox').classList.toggle('over',left<0);
+el('mmTotalBox').classList.toggle('over',left<0);drawBasket(total);
 el('mmStatus').textContent=missing?'至少需要 1 把小白菜和 2 个苹果。':left<0?'购物篮超预算，减少数量再试。':'购物篮符合条件！尝试用英语结账。';
 el('mmCheckout').disabled=!valid();clearResult()}
-buttons.forEach(([minus,plus],i)=>{el(minus).addEventListener('click',()=>{if(qty[i]>0){qty[i]--;render()}});el(plus).addEventListener('click',()=>{if(qty[i]<4){qty[i]++;render()}})});
-el('mmCheckout').addEventListener('click',()=>{if(!valid())return;el('mmShopkeeper').textContent='That’ll be '+(sum()/100).toFixed(2)+' dollars, please.';el('mmPay').hidden=false;el('mmReceipt').hidden=true;document.querySelectorAll('[data-mm-answer]').forEach(b=>b.setAttribute('aria-pressed','false'));el('mmFeedback').textContent='选择一句最适合的英语。';el('mmPay').scrollIntoView({block:'nearest',behavior:'auto'})});
-document.querySelectorAll('[data-mm-answer]').forEach(b=>b.addEventListener('click',()=>{if(el('mmPay').hidden||!valid())return;document.querySelectorAll('[data-mm-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const ok=b.dataset.mmAnswer==='0';el('mmFeedback').textContent=ok?'Exactly! Can I pay by card, please? 是礼貌的刷卡询问。':'Try again. 你正在结账，不是在机场或酒店。';el('mmReceipt').hidden=!ok;el('mmReceiptText').textContent=ok?'You bought '+qty[0]+' '+(qty[0]===1?'bunch':'bunches')+' of pak choy and '+qty[1]+' apples. Total: '+currency(sum())+'. Balance: '+currency(budget-sum())+'.':''}));
-el('mmReset').addEventListener('click',()=>{qty[0]=1;qty[1]=1;render()});render();
+buttons.forEach(([minus,plus],i)=>{
+ function change(b,d,alternate){if(!live(b)||qty[i]+d<0||qty[i]+d>4)return;const focused=document.activeElement===b;qty[i]+=d;render();if(focused&&b.disabled)focusStep(alternate)}
+ el(minus).addEventListener('click',e=>change(e.currentTarget,-1,el(plus)));
+ el(plus).addEventListener('click',e=>change(e.currentTarget,1,el(minus)));
+});
+el('mmCheckout').addEventListener('click',e=>{if(!live(e.currentTarget)||!valid())return;el('mmShopkeeper').textContent='That’ll be '+(sum()/100).toFixed(2)+' dollars, please.';el('mmPay').hidden=false;el('mmReceipt').hidden=true;document.querySelectorAll('[data-mm-answer]').forEach(b=>b.setAttribute('aria-pressed','false'));el('mmFeedback').textContent='选择一句最适合的英语。';focusStep(el('mmPayPrompt'))});
+document.querySelectorAll('[data-mm-answer]').forEach(b=>b.addEventListener('click',()=>{if(!live(b)||el('mmPay').hidden||!valid())return;document.querySelectorAll('[data-mm-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const ok=b.dataset.mmAnswer==='0';el('mmFeedback').textContent=ok?'Exactly! Can I pay by card, please? 是礼貌的刷卡询问。':'Try again. 你正在结账，不是在机场或酒店。';el('mmReceipt').hidden=!ok;el('mmReceiptText').textContent=ok?'You bought '+qty[0]+' '+(qty[0]===1?'bunch':'bunches')+' of pak choy and '+qty[1]+' apples. Total: '+currency(sum())+'. Balance: '+currency(budget-sum())+'.':'';focusStep(ok?el('mmReceiptTitle'):el('mmFeedback'))}));
+el('mmReset').addEventListener('click',e=>{if(!live(e.currentTarget))return;qty[0]=1;qty[1]=1;render();focusStep(el('mmGoal'))});render();
 })();
 </script>
 
