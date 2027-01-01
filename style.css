@@ -1092,3 +1092,10 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 .theatre-section .theatre-levels button small{font-size:10px;line-height:1.25}
 #theatreSeatHeading:focus,#theatreSeatPhrase:focus{outline:2px solid #7e9a7f;outline-offset:3px;border-radius:4px}
 @media(max-width:355px){.theatre-section{padding:6px}.theatre-section-grid{grid-template-columns:74px minmax(0,1fr);gap:5px}.theatre-section .theatre-levels button{padding:5px 6px}}
+
+/* Speaking Lab: a static practice cue, not a waveform or audio timing. */
+.pron-beat-cue{padding:10px 12px;border:1px solid #c8c9a9;border-radius:12px;background:#e6ebdd;margin:8px 0 10px}
+.pron-beat-cue>small{display:block;color:#3e614f;font-size:12px;font-weight:750;letter-spacing:.04em}
+.pron-beat-cue>div{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:7px 0}
+.pron-beat-cue>div>span{font-weight:800;font-size:16px;line-height:1.3;border-bottom:3px solid #b38b49;border-radius:5px;background:#fffdf4;padding:6px 9px;color:#315c50}
+.pron-beat-cue p{font-size:12px;margin:3px 0;line-height:1.5}

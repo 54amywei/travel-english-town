@@ -1120,3 +1120,7 @@ An explicit tap on a paper landmark now reveals its existing English phrase when
 
 ## V10.290 · Correct postcard saves
 - Only the current visible postcard generator, preview and download controls can act; stale or closed controls cannot generate or download a previous destination. The session album likewise restricts downloads and confirmations to the currently rendered item. Original PNGs, local check-ins, privacy options and formal 26 stamps are unchanged. [MDN Event.preventDefault](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault).
+
+
+## V10.291 · Speaking Lab rhythm
+- Six existing phrases: clear stress-word rehearsal cue, then full phrase; explicit action reveals and focuses rhythm and practice. Stale/hidden controls cannot switch phrase or play previous audio. No new formal mission, scoring, audio or personal-data collection.
