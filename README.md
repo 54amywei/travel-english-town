@@ -1168,3 +1168,6 @@ Four original illustrated dishes retain the existing exact fictional prices and 
 
 ## V10.303 · Tower Bridge photo vocabulary in the original 3D riverbank
 The existing otherwise easily hidden camera marker now has an original compact travel camera and tripod in the teaching riverbank, with a reachable marker and the recorded polite photo request already present in the formal lesson. No phone camera, real capture, new scene, stamp or external model. The tripod sits inside the virtual walking boundary; the model footprint is collision protected, not a real location/permission claim. Reference https://www.towerbridge.org.uk/explore-inside and https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/can-could .
+
+### V10.304 · Car hire: read the desk agreement
+Original three-row hire placard (transmission, fuel policy, insurance) matches the existing optional exercise; old controls cannot advance or play audio after close/replacement. No new formal stamp or assets.

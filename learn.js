@@ -782,20 +782,22 @@ window.openWord=(p)=>{
   card.innerHTML='<div class="memory-label">CAR HIRE · CHECK THE AGREEMENT</div><p>在前台取车前，先核对教学示例的车辆与燃油条款，再向工作人员询问保险。</p><div class="eo-hire-summary"><small>STUDY SAMPLE · NOT A CONTRACT</small><div><span>TRANSMISSION</span><b>AUTOMATIC</b></div><div><span>FUEL POLICY</span><b>FULL TO FULL</b></div><div><span>INSURANCE</span><b>ASK STAFF</b></div></div><div id="hireTask"></div><p id="hireFeedback" role="status" aria-live="polite"></p><div class="speakrow"><button type="button" class="secondary" id="hireAuto">🔊 听确认挡位</button><button type="button" class="secondary" id="hireInsurance">🔊 听询问保险</button></div><button type="button" class="secondary full" id="hireReset" hidden>再练一次</button><a class="video-resource-link" href="https://www.bvrla.co.uk/home/consumer-advice/rental-top-tips" target="_blank" rel="noopener noreferrer">BVRLA · 租车前官方行业协会建议 ↗</a>';
   body.querySelector('#wordClose').before(card);
   const task=card.querySelector('#hireTask'),feedback=card.querySelector('#hireFeedback'),reset=card.querySelector('#hireReset');let step=0,advancedAt=-Infinity;
+  const live=b=>wordLive(b)&&card.isConnected&&card.contains(b);
   const questions=[
    {title:'Which transmission?',zh:'这辆教学样例车是什么挡位？',choices:['Manual · 手动挡','Automatic · 自动挡'],answer:1,good:'✓ Automatic. 可问：Is it an automatic?'},
    {title:'What does full to full mean?',zh:'样例协议里 FULL TO FULL 是什么意思？',choices:['Collect full and return full. · 满油取车，满油还车','Return empty. · 空油还车'],answer:0,good:'✓ 满油取车、满油归还；实际按合同。'},
    {title:'Ask about insurance',zh:'保险只写 ASK STAFF。取钥匙之前怎么问？',choices:['Where is the breakfast room?','What does the insurance cover?'],answer:1,good:'✓ 先询问保障范围和可能的额外责任，再核对实际条款。'}
   ];
   function draw(focus=false){
-   if(step===questions.length){task.innerHTML='<div class="eo-hire-done"><b>✓ Ready to ask at the desk</b><p>What does the insurance cover?<br>保险涵盖哪些内容？</p><small>这里仅为英语研学示例，不是真实租车、保险或签约。驾照、费用、还车地点和其他条件均应以实际合同及工作人员说明为准。不额外盖章。</small></div>';reset.hidden=false;if(focus)reset.focus({preventScroll:true});return}
+   if(step===questions.length){task.innerHTML='<div class="eo-hire-done"><b>✓ Ready to ask at the desk</b><p>What does the insurance cover?<br>保险涵盖哪些内容？</p><small>这里仅为英语研学示例，不是真实租车、保险或签约。驾照、费用、还车地点和其他条件均应以实际合同及工作人员说明为准。不额外盖章。</small></div>';reset.hidden=false;if(focus)focusLearningPart(lesson,'#hireReset');return}
    const q=questions[step];task.innerHTML='<div class="eo-hire-kicker">STEP '+(step+1)+'/3</div><h3 id="hireTitle" tabindex="-1">'+q.title+'</h3><p>'+q.zh+'</p><div class="eo-hire-options">'+q.choices.map((c,i)=>'<button type="button" class="secondary full" data-hire-choice="'+i+'">'+c+'</button>').join('')+'</div>';
-   task.querySelectorAll('[data-hire-choice]').forEach(btn=>btn.onclick=e=>{if(!btn.isConnected||e.detail>1||performance.now()-advancedAt<300)return;if(+btn.dataset.hireChoice!==q.answer){feedback.textContent='Try again. '+(step===0?'读 TRANSMISSION。':step===1?'读 FUEL POLICY。':'询问保险涵盖哪些内容。');return}feedback.textContent=q.good;advancedAt=performance.now();step++;draw(true)});
+   task.querySelectorAll('[data-hire-choice]').forEach(btn=>btn.onclick=e=>{if(!live(btn)||e.detail>1||performance.now()-advancedAt<300)return;if(+btn.dataset.hireChoice!==q.answer){feedback.textContent='Try again. '+(step===0?'读 TRANSMISSION。':step===1?'读 FUEL POLICY。':'询问保险涵盖哪些内容。');return}feedback.textContent=q.good;advancedAt=performance.now();step++;draw(true)});
    if(focus)focusLearningPart(lesson,'#hireTitle');
   }
-  card.querySelector('#hireAuto').onclick=()=>listen('Is it an automatic?',.92);
-  card.querySelector('#hireInsurance').onclick=()=>listen('What does the insurance cover?',.67);
-  reset.onclick=()=>{step=0;advancedAt=-Infinity;feedback.textContent='';reset.hidden=true;draw(true)};draw();
+  const auto=card.querySelector('#hireAuto'),insurance=card.querySelector('#hireInsurance');
+  auto.onclick=()=>{if(live(auto))listen('Is it an automatic?',.92)};
+  insurance.onclick=()=>{if(live(insurance))listen('What does the insurance cover?',.67)};
+  reset.onclick=()=>{if(!live(reset))return;stopAudio();step=0;advancedAt=-Infinity;feedback.textContent='';reset.hidden=true;draw(true)};draw();
  }
  if(p.id==='fountain')mountFountainDiscovery();
  const wordClose=body.querySelector('#wordClose');wordClose.onclick=()=>{if(wordLive(wordClose))closeLesson()};lesson.scrollTop=0;

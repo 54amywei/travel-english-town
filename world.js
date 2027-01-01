@@ -1525,12 +1525,20 @@ obstacles.push([23.36,24.04,-7.22,-6.75]);shadow(23.7,-7,.38,.27);
  box(X,1.01,7.36,.40,.035,.23,'#94846b');
  box(X,1.055,7.34,.17,.045,.10,'#394648',.12);
  box(X+.10,1.066,7.35,.10,.02,.035,'#b5b9b0',.12);
- // A new compact original study summary stands beside the key tray. No changes to collision.
- box(X+1.62,.99,7.39,.62,.045,.34,'#40594d');
- box(X+1.62,1.02,7.32,.53,.58,.08,'#d4c4a0');
- box(X+1.62,1.06,7.365,.46,.49,.014,'#f4edda');
- frontSign(X+1.62,1.43,7.379,'FUEL POLICY',.072,'#304945');
- frontSign(X+1.62,1.27,7.379,'FULL TO FULL',.061,'#304945');
+ // A full three-row original desk placard matches the existing read-and-ask exercise.
+ // It remains within the kiosk, with no change to its walkable footprint.
+ box(X+1.62,.99,7.39,.89,.045,.34,'#40594d');
+ box(X+1.62,1.02,7.32,.84,.83,.08,'#b8aa8c');
+ box(X+1.62,1.055,7.365,.78,.76,.014,'#f4edda');
+ box(X+1.62,1.72,7.388,.78,.09,.01,'#304945');
+ frontSign(X+1.62,1.766,7.402,'STUDY SAMPLE',.080,'#f4edda');
+ for(let yy of [1.48,1.25])box(X+1.62,yy,7.389,.72,.008,.006,'#c2b799');
+ frontSign(X+1.62,1.655,7.402,'TRANSMISSION',.068,'#304945');
+ frontSign(X+1.62,1.545,7.402,'AUTOMATIC',.091,'#263c33');
+ frontSign(X+1.62,1.425,7.402,'FUEL POLICY',.069,'#304945');
+ frontSign(X+1.62,1.31,7.402,'FULL TO FULL',.091,'#263c33');
+ frontSign(X+1.62,1.20,7.402,'INSURANCE',.068,'#304945');
+ frontSign(X+1.62,1.09,7.402,'ASK STAFF',.085,'#263c33');
  // Back wall has a small generic wayfinding header, with a softly shaded display.
  box(X,1.65,6.44,3.85,.48,.08,'#c8d1bd');
  frontSign(X,1.94,6.50,'COLLECT YOUR KEYS',.19,'#304945');
