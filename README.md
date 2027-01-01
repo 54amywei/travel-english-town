@@ -1180,3 +1180,6 @@ The existing original 3D scene souvenir has a cream journal-mount treatment, dim
 
 ### V10.307 · Bakerloo touch-in / touch-out journey
 The existing yellow reader rehearsal now shows the three stations in the original northbound teaching route, highlights entry/exit progress and links back to the original transport role-play. Closed, hidden, and replaced controls cannot advance or reset it; no payment, extra progress or real service status.
+
+### V10.308 · Baker Street detective case notes
+The existing two listening clues now retain the first solved clue and finish with an original illustrated comparison of adjacent and across-the-road locations, then continue the same formal role-play. Closed and replaced clue buttons, audio, reset and role link cannot act on another lesson. No new stamp, real map, recording or asset.
