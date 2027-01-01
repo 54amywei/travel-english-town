@@ -1107,3 +1107,20 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 .folk-observation figcaption{font-size:13px;color:#3d544a;margin:3px 0 0;line-height:1.35}
 .folklore-note button:focus-visible,.folklore-note h3:focus-visible,.folklore-note [role=status]:focus-visible{outline:2px solid #2c7361;outline-offset:3px}
 @media(max-height:510px){.folk-observation .folklore-sketch{max-height:112px}.folk-observation .folklore-door{max-height:118px}}
+
+/* The existing practice board now makes trip time and party size visible. */
+.eo-punt-clock-legend{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:10px 0 5px;font-size:12px;color:#4c6458}
+.eo-punt-clock-legend b{font-size:12px;color:#705438;text-align:center}
+.eo-punt-time{display:block;position:relative;height:8px;background:#d9dfce;border-radius:5px;margin-top:7px}
+.eo-punt-timebar{position:absolute;top:1px;height:6px;background:#648c76;border-radius:4px}
+.eo-punt-cutoff{position:absolute;height:12px;width:2px;background:#906b42;top:-2px;transform:translateX(-1px)}
+.eo-punt-boat{margin:10px 0 6px;padding:7px 9px 9px;border:1px solid #b4c8b6;border-radius:11px;background:#edf1e4;color:#304d43}
+.eo-punt-boat svg{width:100%;height:auto;max-height:105px;display:block}
+.eo-punt-boat figcaption{display:grid;gap:3px;padding-top:5px;line-height:1.35}
+.eo-punt-boat figcaption b{font-size:14px}
+.eo-punt-boat figcaption span{font-size:13px}
+.eo-punt-boat figcaption small{font-size:12px;color:#56695c}
+.eo-punt-clock-legend{margin-inline:10px 95px;flex-wrap:wrap}
+.eo-punt-clock-legend b{white-space:nowrap}
+.eo-punt-board button .eo-punt-time{margin-top:7px}
+@media(max-width:380px){.eo-punt-clock-legend{margin-inline:7px 82px;gap:3px;font-size:11px}.eo-punt-clock-legend b{font-size:11px}}

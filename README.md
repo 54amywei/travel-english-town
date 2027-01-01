@@ -1132,3 +1132,7 @@ An explicit tap on a paper landmark now reveals its existing English phrase when
 ## V10.293 · York folklore object in context
 The existing two-step York folklore clue now shows an original iron-shoe relief and a stylised timber doorway to connect the shape with “above the door.” English Heritage describes this historical practice; the illustration is original and not a real York artefact. Detached or hidden controls cannot advance the next question, replay audio or reset the current lesson. No new formal question or stamp, image or audio asset.
 Reference: https://www.english-heritage.org.uk/visit/inspire-me/historical-ways-to-protect-against-evil-spirits
+
+## V10.294 · River Cam booking visualisation
+The existing simulated bookings now show each departure/return on aligned 10:00–12:00 timelines with the mission's deadline marker, and an original punt party diagram reflecting selected travellers and guided/private/self-hire mode. The diagram is illustrative, not real seat capacity, availability or booking. Existing sample prices/times, audio, two missions and formal stamps remain. Old or hidden controls cannot skip a mission or replace the current choice/audio.
+Tour types reference: https://www.visitcambridge.org/place/ghl-punts-trinity-college-cambridge/
