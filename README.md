@@ -1,3 +1,7 @@
+## V10.297 · Hotel day, three visual clues
+
+Original illustrated booking card, breakfast hours and tea table accompany the three existing questions; a correct tea request fills the cup. Guard current, visible controls against stale/closed events. No new lesson, media or stamp. [UK hotel example: breakfast is sometimes separate from the reservation](https://www.premierinn.com/gb/en/terms/booking-terms-and-conditions.html); the in-world 07:00–10:00 schedule is fictional.
+
 ## V10.158 · London square garden
 
 The existing educational hub's eight trees gain individually branching trunks, roots, uneven rounded leaf clusters and subtle vertex colour. The stone planting rings and all learning anchors remain; only the existing trunk has a small obstacle footprint. Inspired by the tree-filled public gardens of [Historic England: Bloomsbury Square](https://historicengland.org.uk/listing/the-list/list-entry/1000210) and [Camden Council's park descriptions](https://www.camden.gov.uk/our-historical-parks), not a survey of the actual square. No new assets, audio, lessons, or stamps.

@@ -1124,3 +1124,12 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 .eo-punt-clock-legend b{white-space:nowrap}
 .eo-punt-board button .eo-punt-time{margin-top:7px}
 @media(max-width:380px){.eo-punt-clock-legend{margin-inline:7px 82px;gap:3px;font-size:11px}.eo-punt-clock-legend b{font-size:11px}}
+
+/* Original hotel-day visual clues; existing three language questions only. */
+.breakfast-art{position:relative;max-width:310px;margin:8px auto 12px;border:1px solid #c9b897;border-radius:9px;background:#f1e7d2;overflow:hidden;text-align:center;color:#365951}
+.breakfast-art svg{display:block;width:100%;height:auto;max-height:145px}
+.breakfast-art figcaption{font-size:11px;line-height:1.45;padding:5px 7px;background:#f7f0df;font-weight:650}
+.breakfast-art-check{position:absolute;right:8px;top:8px;width:27px;height:27px;border-radius:50%;background:#285e4c;color:#fff;text-align:center;line-height:27px;box-shadow:0 1px 5px #20382e55}
+.breakfast-art:not(.is-confirmed) .breakfast-tea{opacity:0}
+.breakfast-art.is-confirmed{border-color:#739780}
+@media(max-height:480px){.breakfast-art svg{max-height:95px}}
