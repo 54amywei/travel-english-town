@@ -1174,3 +1174,6 @@ Original three-row hire placard (transmission, fuel policy, insurance) matches t
 
 ### V10.305 · Confirm sample train departures, then ask staff
 The existing original station display uses clearer high-contrast lettering and row separators. Both selected fictional services remain visible at completion with time and platform, and learners can continue the existing rail role-play. Closed, replaced, hidden controls cannot advance, restart or play audio. No new stamp, ticket, schedule or asset.
+
+### V10.306 · Fountain discovery postcard
+The existing original 3D scene souvenir has a cream journal-mount treatment, dimension-reserved preview and a visible preview focus before saving. Closing/replacing the word panel cannot create a stale postcard, reopen its album or close a different lesson. Same local-only writing, existing capture and optional progress rules.

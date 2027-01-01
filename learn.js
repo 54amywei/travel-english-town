@@ -817,15 +817,18 @@ window.openWord=(p)=>{
 // formal stamps, the two textbook check-ins, progress storage, backups, or uploads.
 function mountFountainDiscovery(){
  const card=document.createElement('section');card.className='checkin-card postcard-studio';card.id='fountainDiscovery';
- card.innerHTML='<small class="memory-label">FREE EXPLORE · DISCOVERY 01</small><h3>发现广场喷泉 · 我的探索明信片</h3><p>先观察水池、喷水和周围的环境，用自己的一句话描述。</p><div class="bubble"><b>I can see a fountain in the square.</b><p>我能看到广场上有一座喷泉。</p></div><button type="button" class="secondary full" id="fountainPhrase">🔊 '+(clipPath('I can see a fountain in the square.')?'听完整句':'设备朗读完整句')+'</button><button type="button" class="primary full" id="fountainSpoken" aria-controls="fountainStudio" aria-expanded="false">我已开口 · 开始创作 →</button><section id="fountainStudio" hidden><div class="postcard-writing"><label for="fountainMessage">用自己的英语写明信片</label><p id="fountainHint" class="muted">观察提示：water（水）、basin（水池）、trees（树木）。任选一个细节写进你的句子。</p><textarea id="fountainMessage" maxlength="100" rows="3" spellcheck="true" aria-describedby="fountainHint" placeholder="I can see …"></textarea><details id="fountainExamples" style="margin:8px 0"><summary>需要一点英语灵感？</summary><p>句子开头：I can see … / The water … / There are …</p><p>参考：The water falls into the basin.（水流入池中。）试着换成自己观察到的细节。</p></details><small>不写真实姓名、地址或联系方式。只在本页生成；成品暂存在本次作品册，刷新清空，不上传。</small></div><button type="button" class="primary full" id="fountainGenerate">预览我的发现明信片</button><div id="fountainOutput" aria-live="polite"></div><button type="button" class="secondary full" id="fountainReturn">返回广场 · 继续发现</button></section><p class="muted">自由探索彩蛋；自评开口，不是自动发音评分，不计英国正式印章或原地标打卡。</p>';
+ card.innerHTML='<small class="memory-label">FREE EXPLORE · DISCOVERY 01</small><h3>发现广场喷泉 · 我的探索明信片</h3><p>先观察水池、喷水和周围的环境，用自己的一句话描述。</p><div class="bubble"><b>I can see a fountain in the square.</b><p>我能看到广场上有一座喷泉。</p></div><button type="button" class="secondary full" id="fountainPhrase">🔊 '+(clipPath('I can see a fountain in the square.')?'听完整句':'设备朗读完整句')+'</button><button type="button" class="primary full" id="fountainSpoken" aria-controls="fountainStudio" aria-expanded="false">我已开口 · 开始创作 →</button><section id="fountainStudio" hidden><div class="postcard-writing"><label for="fountainMessage" id="fountainWriteTitle" tabindex="-1">用自己的英语写明信片</label><p id="fountainHint" class="muted">观察提示：water（水）、basin（水池）、trees（树木）。任选一个细节写进你的句子。</p><textarea id="fountainMessage" maxlength="100" rows="3" spellcheck="true" aria-describedby="fountainHint" placeholder="I can see …"></textarea><details id="fountainExamples" style="margin:8px 0"><summary>需要一点英语灵感？</summary><p>句子开头：I can see … / The water … / There are …</p><p>参考：The water falls into the basin.（水流入池中。）试着换成自己观察到的细节。</p></details><small>不写真实姓名、地址或联系方式。只在本页生成；成品暂存在本次作品册，刷新清空，不上传。</small></div><button type="button" class="primary full" id="fountainGenerate">预览我的发现明信片</button><div id="fountainOutput" aria-live="polite"></div><button type="button" class="secondary full" id="fountainReturn">返回广场 · 继续发现</button></section><p class="muted">自由探索彩蛋；自评开口，不是自动发音评分，不计英国正式印章或原地标打卡。</p>';
  // Leave the original continue control visible before this extra section.
  body.append(card);
  const studio=card.querySelector('#fountainStudio'),spoken=card.querySelector('#fountainSpoken'),field=card.querySelector('#fountainMessage'),generate=card.querySelector('#fountainGenerate'),out=card.querySelector('#fountainOutput');
- card.querySelector('#fountainPhrase').onclick=()=>listen('I can see a fountain in the square.',.83);
- card.querySelector('#fountainReturn').onclick=closeLesson;
- spoken.onclick=()=>{studio.hidden=false;spoken.setAttribute('aria-expanded','true');spoken.textContent='✓ 已尝试开口 · 可以继续创作';studio.scrollIntoView({block:"nearest"});};
- field.addEventListener('input',()=>{if(out.querySelector('img')){out.replaceChildren();out.textContent='寄语已修改，请重新生成。';}});
+ const phrase=card.querySelector('#fountainPhrase'),back=card.querySelector('#fountainReturn');
+ const live=node=>postcardControlLive(node)&&card.isConnected&&body.contains(card)&&card.contains(node)&&!node.disabled&&node.getClientRects().length>0;
+ phrase.onclick=()=>{if(live(phrase))listen('I can see a fountain in the square.',.83)};
+ back.onclick=()=>{if(live(back))closeLesson()};
+ spoken.onclick=()=>{if(!live(spoken))return;studio.hidden=false;spoken.setAttribute('aria-expanded','true');spoken.textContent='✓ 已尝试开口 · 可以继续创作';focusLearningPart(lesson,'#fountainWriteTitle');};
+ field.addEventListener('input',()=>{if(!live(field))return;if(out.querySelector('img')){out.replaceChildren();out.textContent='寄语已修改，请重新生成。';}});
  generate.onclick=()=>{
+  if(!live(generate)||studio.hidden)return;
   const message=field.value.trim().slice(0,100);if(!message){out.textContent='先写一句自己的英文寄语。';field.focus();return;}
   generate.disabled=true;
   try{
@@ -839,9 +842,14 @@ function mountFountainDiscovery(){
    // Preserve the entire captured view at its native aspect ratio. The portrait
    // souvenir has its own editorial layout rather than shrinking it into a dark strip.
    const scale=Math.min(iw/cap.width,ih/cap.height),pw=cap.width*scale,ph=cap.height*scale,px=x+(iw-pw)/2,py=top+(ih-ph)/2;
-   g.fillStyle='#e9e0cc';g.fillRect(x,top,iw,ih);
-   g.drawImage(cap,px,py,pw,ph);g.strokeStyle='#bbac90';g.lineWidth=2;g.strokeRect(px,py,pw,ph);
-   if(portrait){g.fillStyle='#234942';g.font='bold 40px Georgia';g.fillText('My London discovery',57,83,cw-114);g.fillStyle='#9a6d38';g.font='bold 18px system-ui';g.fillText('EARTH ONLINE  /  DISCOVERY 01',60,112,cw-120);}
+   // Cream journal mount follows the image aspect, not a crowded crop or flat beige slab.
+   g.fillStyle='#f5edda';g.fillRect(x,top,iw,ih);
+   g.strokeStyle='#d2b98d';g.lineWidth=1.5;g.strokeRect(x+8,top+8,iw-16,ih-16);
+   g.fillStyle='#e4d7bf';g.fillRect(px-5,py-5,pw+10,ph+10);
+   g.drawImage(cap,px,py,pw,ph);g.strokeStyle='#938264';g.lineWidth=2;g.strokeRect(px,py,pw,ph);
+   if(portrait){g.fillStyle='#234942';g.font='bold 40px Georgia';g.fillText('My London discovery',57,83,cw-114);g.fillStyle='#9a6d38';g.font='bold 18px system-ui';g.fillText('EARTH ONLINE  /  DISCOVERY 01',60,112,cw-120);
+    // Original, non-postal study-journal seal; no real dates or postage.
+    g.save();g.translate(cw-103,79);g.strokeStyle='#9b7846';g.lineWidth=2.5;g.beginPath();g.arc(0,0,38,0,Math.PI*2);g.stroke();g.beginPath();g.arc(0,0,32,0,Math.PI*2);g.stroke();g.fillStyle='#234942';g.textAlign='center';g.font='bold 24px Georgia';g.fillText('EO',0,-2);g.font='bold 11px system-ui';g.fillText('STUDY 01',0,15);g.restore();}
    g.fillStyle='#234942';g.font=portrait?'bold 36px Georgia':'bold 49px Georgia';g.fillText(portrait?'A fountain in the square':'A little discovery in London',57,portrait?911:540,cw-114);
    g.fillStyle='#9a6d38';g.font='bold 19px system-ui';g.fillText('BLOOMSBURY SQUARE  /  DISCOVERY 01',60,portrait?947:575,cw-120);
    g.fillStyle='#304d55';g.font=portrait?'26px Georgia':'27px Georgia';let y=portrait?995:626;const lines=wrapPostcard(g,message,cw-120),footer=ch-70;
@@ -849,8 +857,14 @@ function mountFountainDiscovery(){
    for(const line of lines){g.fillText(line,60,y,cw-120);y+=35;}
    g.strokeStyle='#c9b8a2';g.lineWidth=2;g.beginPath();g.moveTo(60,footer);g.lineTo(cw-60,footer);g.stroke();g.fillStyle='#65776e';g.font='18px system-ui';g.fillText('EARTH ONLINE · Original 3D study scene · Personal souvenir',60,ch-41,cw-120);
    const src=c.toDataURL('image/png');if(!src.startsWith('data:image/png;base64,'))throw Error('export');
-   const img=document.createElement('img');img.src=src;img.alt='广场喷泉发现明信片，含你写的英文寄语';img.style.width='100%';img.style.height='auto';img.style.borderRadius='12px';const a=document.createElement('a');a.href=src;a.download='Earth-Online-Bloomsbury-Discovery.png';a.className='certificate-download';a.textContent='保存发现明信片 PNG';const note=document.createElement('p');note.className='muted';note.textContent='已生成当前视角的3D纪念卡。先看喷泉和文字是否完整；满意再保存。若想换角度，请先复制寄语，再返回广场重新取景。手机也可尝试长按图片保存。未写入正式学习进度。';out.replaceChildren(img,a,note);
-   if(window.EarthCreatorAlbum)window.EarthCreatorAlbum.appendReturn(out,window.EarthCreatorAlbum.register('fountain',[src]),openCreatedWorks);
+   const img=document.createElement('img');img.src=src;img.alt='广场喷泉发现明信片，含你写的英文寄语';img.width=cw;img.height=ch;img.style.width='100%';img.style.height='auto';img.style.borderRadius='12px';const a=document.createElement('a');a.href=src;a.download='Earth-Online-Bloomsbury-Discovery.png';a.className='certificate-download';a.textContent='保存发现明信片 PNG';const note=document.createElement('p');note.className='muted';note.textContent='已生成当前视角的3D纪念卡。先看喷泉和文字是否完整；满意再保存。若想换角度，请先复制寄语，再返回广场重新取景。手机也可尝试长按图片保存。未写入正式学习进度。';const heading=document.createElement('h4');heading.id='fountainPreviewTitle';heading.tabIndex=-1;heading.textContent='我的发现明信片 · 预览';heading.style.margin='12px 0 8px';const checkDownload=e=>{if(!live(a)||!out.contains(a))e.preventDefault()};a.addEventListener('click',checkDownload);a.addEventListener('auxclick',checkDownload);out.replaceChildren(heading,img,a,note);
+   if(window.EarthCreatorAlbum)window.EarthCreatorAlbum.appendReturn(out,window.EarthCreatorAlbum.register('fountain',[src]),()=>{if(live(out)&&out.contains(a))openCreatedWorks()});
+   if(live(heading)){
+    focusLearningPart(lesson,'#fountainPreviewTitle');
+    // Show the result, not only its heading at the foot of a short screen.
+    const rect=heading.getBoundingClientRect(),head=lesson.querySelector('.sheethead')?.getBoundingClientRect(),top=Math.max(lesson.getBoundingClientRect().top,head?.bottom||0)+8;
+    if(rect.top>top+16)lesson.scrollTop+=rect.top-top;
+   }
   }catch(e){out.textContent='此设备暂未能生成明信片，请重试或继续漫游。';}finally{generate.disabled=false;}
  };
 }
