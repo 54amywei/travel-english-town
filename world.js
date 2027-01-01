@@ -2722,12 +2722,16 @@ function beltBag(x,z,h,col,rot=0){
 }
 beltBag(1806.80,.64,.60,'#3e7380',-.06);beltBag(1809.15,.62,.72,'#9d5147',.06);beltBag(1811.45,.62,.57,'#526857',-.06);
 beltBag(1807.85,-2.68,.65,'#77704c',.08);beltBag(1810.50,-2.66,.73,'#464e70',-.04);
-box(1809,3.16,-3.62,5.65,.065,.14,'#8296a0');
-// Retain the readable practice belt display; belt number is not a real-time allocation.
-box(1809,3.18,-3.62,5.65,.92,.14,'#344957');
-for(let x of [1806.52,1811.48])box(x,4.10,-3.62,.065,3.48,.065,'#758992');
-frontSign(1809,3.75,-3.53,'BAGGAGE RECLAIM',.34,'#f4de98');
-frontSign(1809,3.42,-3.53,'BELT 5',.30,'#e9ece2');
+box(1809,3.03,-3.62,6.14,.065,.14,'#8296a0');
+// Original teaching display: flight and belt align with the existing reading exercise.
+// This is not a real airport allocation; keep the sign between task markers and bags.
+box(1809,3.08,-3.62,6.14,1.18,.14,'#344957');
+for(let x of [1806.52,1811.48])box(x,4.26,-3.62,.065,3.32,.065,'#758992');
+box(1809,3.68,-3.535,5.86,.045,.025,'#81949a');
+box(1809.65,3.19,-3.535,.045,.38,.025,'#81949a');
+frontSign(1809,3.93,-3.505,'BAGGAGE RECLAIM',.36,'#f4de98');
+frontSign(1808.02,3.39,-3.505,'STUDY A',.37,'#e9ece2');
+frontSign(1810.95,3.39,-3.505,'BELT 5',.44,'#f4de98');
 // One parked airport trolley: an original tubular metal frame, tray and wheels.
 const trolleyX=1813.0,trolleyZ=3.2;
 box(trolleyX,.19,trolleyZ,.64,.065,1.12,'#9babaf');
@@ -6296,6 +6300,20 @@ if(marketPick&&isMarketGiftView()){
   else{x=W*(.27+.23*order);y=Math.max(y,H*.38);}
   airportSize=[46,24];
  }
+}
+// Heathrow baggage: keep the three existing interactions usable even at 320px,
+ // with the newly legible flight/belt board reserved as a physical object.
+if(currentScene==='baggage'&&compactLayout&&!activeGuideFrame&&openingTurn<.30&&openingDistance<2&&['baggage','carousel'].includes(p.id)){
+ const portrait=isPortrait(),hw=p.isWord?68:78,hh=p.isWord?24:31;
+ const va=view([1805.93,3.03,-3.505]),vb=view([1812.07,4.26,-3.505]);
+ const board=va[2]>.22&&vb[2]>.22?[Math.min(project(va)[0],project(vb)[0])-3,Math.min(project(va)[1],project(vb)[1])-3,Math.max(project(va)[0],project(vb)[0])+3,Math.max(project(va)[1],project(vb)[1])+3]:null;
+ const aim=portrait?(p.isWord?[W*.73,H*.55]:p.npc?[W*.25,H*.32]:[W*.74,H*.32]):(p.isWord?[W*.52,H*.66]:p.npc?[W*.33,H*.33]:[W*.73,H*.40]);
+ const reserved=board?[...blocked,board]:blocked;
+ const safe=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!reserved.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<(p.isWord?145:147)&&Math.abs(q[1]-yy)<58);
+ const xs=[aim[0],W*.25,W*.75,W*.30,W*.70,W*.5,hw+5,W-hw-5],ys=[aim[1],H*.23,H*.28,H*.33,H*.39,H*.45,H*.51,H*.57,H*.63,H*.70];
+ for(const r of reserved){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}
+ for(const q of placed){xs.push(q[0]-160,q[0]+160);ys.push(q[1]-59,q[1]+59)}
+ let best=null,cost=Infinity;for(const xx of xs)for(const yy of ys){if(!safe(xx,yy))continue;let dd=(xx-aim[0])**2+(yy-aim[1])**2;if(dd<cost){cost=dd;best=[xx,yy]}}if(best){[x,y]=best;airportSize=[hw,hh]}else{el.style.display='none';return;}
 }
 // The airport directory marker must not cover the original rail lesson or controls.
 // The existing viewpoint row must not crowd out the four opening room markers.

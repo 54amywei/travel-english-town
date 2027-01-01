@@ -1189,3 +1189,6 @@ The existing original 3D way-out sign is lowered from the crowded header, with h
 
 ### V10.310 – Speedy’s café menu
 精修原三明治菜单词卡：原创菜单图解与现有芝士/火腿、堂食/外带两单一致，未选堂食方式时餐盘不预选；320px窄屏修复原菜单入口不可见；关闭或换课后旧菜单入口及餐盘选择、范读、核对、继续按钮不再触发。原正式课和盖章不变。
+
+### V10.311 – Heathrow baggage reclaim display
+精修希思罗行李提取3D教学牌：STUDY A 对应 BELT 5，词卡航班→转盘→行李牌图解，样票存根；原读屏/验签/求助三题仍然不另计章，当前可见护栏修复关闭或替换后旧操作污染。

@@ -698,11 +698,11 @@ window.openWord=(p)=>{
  if(p.id==='carousel'&&p.english==='baggage carousel'){
   // Discover the belt, then enter the original baggage-reclaim rehearsal in place.
   const card=document.createElement('section');card.className='memory-card';
-  card.innerHTML='<div class="memory-label">HEATHROW · BAGGAGE RECLAIM</div><p>看屏幕找到转盘、核对行李牌。如果行李没有到达，离开大厅前向航空公司工作人员求助。</p><button type="button" class="secondary full" id="carouselPractice">🧳 去取行李 · 实战练习</button><small>教学示例，不是真实航班。</small>';
+  card.innerHTML='<div class="memory-label">HEATHROW · BAGGAGE RECLAIM</div><div class="eo-bag-flow" aria-label="先核对航班，再核对转盘，最后核对行李牌"><span><b lang="en">FLIGHT</b><small>航班</small></span><i aria-hidden="true">→</i><span><b lang="en">BELT</b><small>转盘</small></span><i aria-hidden="true">→</i><span><b lang="en">TAG</b><small>行李牌</small></span></div><p>依次核对航班、转盘与行李牌。如行李未到，离开大厅前向航空公司求助。</p><button type="button" class="secondary full" id="carouselPractice">🧳 去取行李 · 实战练习</button><small>教学示例，不是真实航班。</small>';
   body.querySelector('#wordClose').before(card);
-  card.querySelector('#carouselPractice').onclick=()=>{
-   openLesson('baggage');const lab=body.querySelector('#baggageLab');if(!lab)return;
-   lab.addEventListener('toggle',()=>{if(lab.open&&!lesson.hidden&&lab.isConnected)focusLearningPart(lesson,'#bagTitle',true);},{once:true});
+  const link=card.querySelector('#carouselPractice');link.onclick=()=>{
+   if(!wordLive(link))return;openLesson('baggage');const lab=body.querySelector('#baggageLab');if(!lab)return;
+   lab.addEventListener('toggle',()=>{if(lab.open&&!lesson.hidden&&lab.isConnected&&body.contains(lab))focusLearningPart(lesson,'#bagTitle',true);},{once:true});
    lab.open=true;
   };
  }
@@ -1126,21 +1126,23 @@ function mountBaggageLab(after){
  const lab=document.createElement('details');lab.className='baggage-lab';lab.id='baggageLab';
  lab.innerHTML='<summary><b>🧳 行李提取实战</b><small>读屏幕 · 核对行李牌 · 开口求助</small></summary><div class="baggage-lab-body"></div>';
  after.after(lab);const mount=lab.querySelector('.baggage-lab-body');
+ const currentLab=()=>lab.isConnected&&!lesson.hidden&&body.contains(lab),live=b=>currentLab()&&lab.open&&b.isConnected&&mount.contains(b)&&!b.disabled&&!b.closest('[hidden],[inert]')&&b.getClientRects().length>0;
  const tasks=[
  {title:'Find your belt · 找转盘',prompt:'你的教学航班是 STUDY A。先读到达屏，再选对应的转盘。',visual:'<div class="bag-arrivals"><b>ARRIVALS · BAGGAGE</b><small>FLIGHT / BELT · 示例</small><div><span>STUDY B</span><strong>2</strong></div><div><span>STUDY A</span><strong>5</strong></div><div><span>STUDY C</span><strong>8</strong></div></div>',choices:['Belt 2','Belt 5','Belt 8'],a:1,reply:'你找到了五号转盘。真实机场以当时到达屏为准。',phrase:'Follow the signs to carousel five.'},
- {title:'Check the tag · 核对行李牌',prompt:'你的示例行李牌是 EO-52。不要只凭颜色拿行李，核对牌号。',visual:'<div class="bag-claim"><span>BAGGAGE TAG · 示例</span><b>EO-52</b><span>STUDY A</span></div>',choices:['Blue suitcase · EO-25','Red suitcase · EO-82','Blue suitcase · EO-52'],a:2,reply:'牌号一致。实际提取行李还要确认属于你。'},
+ {title:'Check the tag · 核对行李牌',prompt:'你的示例行李牌是 EO-52。不要只凭颜色拿行李，核对牌号。',visual:'<div class="bag-claim"><span>BAGGAGE CLAIM TAG · 示例</span><div class="eo-claim-main"><b>EO-52</b><span>STUDY A<br><small>FLIGHT</small></span></div><div class="eo-claim-stub" aria-hidden="true"><i></i><span>KEEP THIS TAG</span></div></div>',choices:['Blue suitcase · EO-25','Red suitcase · EO-82','Blue suitcase · EO-52'],a:2,reply:'牌号一致。实际提取行李还要确认属于你。'},
  {title:'Ask for help · 行李没到',prompt:'另一件托运行李没有出现。离开提取大厅前，找航空公司服务人员。你该怎么说？',visual:'<div class="bag-desk"><span aria-hidden="true">i</span><div><b>BAGGAGE ENQUIRIES</b><small>航空公司行李服务台 · 示例</small></div></div>',choices:['My coffee is cold.','My suitcase hasn’t arrived.','Where is the museum?'],a:1,reply:'做得好！工作人员可能要求查看行李牌；保留凭证，向航空公司报告。',phrase:'My suitcase hasn’t arrived.'}
- ];let step=0,selected=null,done=false,activated=false;
+ ];let step=0,selected=null,done=false,activated=false,own=false;
+ const stopOwn=()=>{if(own){own=false;stopAudio()}};
  const bagIcon=(color)=>'<svg viewBox="0 0 52 58" aria-hidden="true" width="39" height="44"><path d="M19 10V5Q26 1 33 5V10" fill="none" stroke="#263d45" stroke-width="4"/><rect x="5" y="10" width="42" height="43" rx="6" fill="'+color+'" stroke="#34464c" stroke-width="2"/><path d="M17 16v30M26 16v30M35 16v30" stroke="#e9e5cb" stroke-opacity=".6" stroke-width="2"/><rect x="32" y="17" width="12" height="9" rx="1" fill="#f2dfac"/><circle cx="13" cy="54" r="3" fill="#293a3e"/><circle cx="39" cy="54" r="3" fill="#293a3e"/></svg>';
  function render(){
   const t=tasks[step],solved=selected===t.a;
-  if(done){mount.innerHTML='<div class="bag-lab-complete"><b>✓ Ready to reclaim your bags!</b><p>你完成了读屏、验签、问工作人员三项实战。此练习不另计正式印章。真实航班信息、行李与申报由本人或家长按现场指示确认。</p><a class="video-resource-link" href="https://www.heathrow.com/arrivals/baggage-reclaim" target="_blank" rel="noopener noreferrer">Heathrow 官方行李提取指南 ↗</a><button type="button" class="primary full" id="bagRole">进入本课情景对话</button><button type="button" class="secondary full" id="bagRestart">重新练习</button></div>';mount.querySelector('#bagRole').onclick=()=>startRolePlay();mount.querySelector('#bagRestart').onclick=()=>{stopAudio();step=0;selected=null;done=false;render();focusLearningPart(lesson,'#bagTitle')};return}
+  if(done){mount.innerHTML='<div class="bag-lab-complete"><b>✓ Ready to reclaim your bags!</b><p>你完成了读屏、验签、问工作人员三项实战。此练习不另计正式印章。真实航班信息、行李与申报由本人或家长按现场指示确认。</p><a class="video-resource-link" href="https://www.heathrow.com/arrivals/baggage-reclaim" target="_blank" rel="noopener noreferrer">Heathrow 官方行李提取指南 ↗</a><button type="button" class="primary full" id="bagRole">进入本课情景对话</button><button type="button" class="secondary full" id="bagRestart">重新练习</button></div>';const role=mount.querySelector('#bagRole'),restart=mount.querySelector('#bagRestart');role.onclick=()=>{if(!live(role))return;stopOwn();startRolePlay()};restart.onclick=()=>{if(!live(restart))return;stopOwn();step=0;selected=null;done=false;render();focusLearningPart(lesson,'#bagTitle')};return}
   mount.innerHTML='<div class="bag-step">实战 '+(step+1)+'/3 · 不计正式印章</div><h3 id="bagTitle" tabindex="-1">'+t.title+'</h3><p>'+t.prompt+'</p>'+t.visual+'<div class="bag-options">'+t.choices.map((c,i)=>'<button class="option bag-choice '+(selected===i?(solved?'bag-correct':'bag-wrong'):'')+'" type="button" data-bag-answer="'+i+'" '+(solved?'disabled':'')+'>'+(step===1?bagIcon(i===1?'#9d5147':'#3e7380'):'')+'<span>'+c+'</span></button>').join('')+'</div><p id="bagFeedback" role="status">'+(solved?'✓ '+t.reply:selected!==null?'再核对一下提示和英文。':'请选择。')+'</p>'+(solved&&t.phrase?'<div class="bag-listen"><button class="secondary" id="bagNormal">🔊 正常范读</button><button class="secondary" id="bagSlow">慢速跟读</button></div><p class="bag-phrase">'+t.phrase+'</p>':'')+'<button type="button" class="primary full" id="bagNext" '+(solved?'':'disabled')+'>'+(step===2?'完成实战':'下一步')+'</button>';
-  mount.querySelectorAll('[data-bag-answer]').forEach(b=>b.onclick=()=>{selected=+b.dataset.bagAnswer;render();focusLearningPart(lesson,'#bagFeedback');});
-  mount.querySelector('#bagNormal')?.addEventListener('click',()=>listen(t.phrase,.92));mount.querySelector('#bagSlow')?.addEventListener('click',()=>listen(t.phrase,.67));
-  mount.querySelector('#bagNext').onclick=()=>{if(!solved)return;stopAudio();if(step===2)done=true;else{step++;selected=null}render();focusLearningPart(lesson,done?'#bagRole':'#bagTitle')};
+  mount.querySelectorAll('[data-bag-answer]').forEach(b=>b.onclick=()=>{if(!live(b)||solved)return;stopOwn();selected=+b.dataset.bagAnswer;render();focusLearningPart(lesson,'#bagFeedback');});
+  for(const [sel,rate] of [['#bagNormal',.92],['#bagSlow',.67]]){const b=mount.querySelector(sel);if(b)b.onclick=()=>{if(!live(b)||!solved)return;own=true;listen(t.phrase,rate)}}
+  const next=mount.querySelector('#bagNext');next.onclick=()=>{if(!live(next)||!solved)return;stopOwn();if(step===2)done=true;else{step++;selected=null}render();focusLearningPart(lesson,done?'#bagRole':'#bagTitle')};
  }
- lab.addEventListener('toggle',()=>{if(!lab.open){if(activated)stopAudio();return}if(!activated){activated=true;render()}});
+ lab.addEventListener('toggle',()=>{if(!currentLab())return;if(!lab.open){stopOwn();return}if(!activated){activated=true;render()}});
 }
 // A local, illustrative bascule model: no controls for the actual bridge.
 function mountBasculeLab(after){
