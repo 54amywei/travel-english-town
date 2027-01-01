@@ -1,3 +1,7 @@
+## V10.298 · Read the café chalkboard
+
+Original 3D timber pavement menu with the words from the existing café dialogue, close camera framing and direct return to the original order exercise. [UK café flat white example](https://www.pret.co.uk/en-GB/products/UK006647/8oz-flat-white) and [milk options](https://www.pret.co.uk/en-GB/allergenguide-coffee-milks-syrups); no shop logos, prices or new assets.
+
 ## V10.297 · Hotel day, three visual clues
 
 Original illustrated booking card, breakfast hours and tea table accompany the three existing questions; a correct tea request fills the cup. Guard current, visible controls against stale/closed events. No new lesson, media or stamp. [UK hotel example: breakfast is sometimes separate from the reservation](https://www.premierinn.com/gb/en/terms/booking-terms-and-conditions.html); the in-world 07:00–10:00 schedule is fictional.
