@@ -1104,3 +1104,6 @@ Closing the retained railway lesson now cancels the optional coach renderer and 
 ## V10.285 · Paper journal landmark-to-English focus
 
 An explicit tap on a paper landmark now reveals its existing English phrase when it would otherwise fall below the lesson viewport. Its original exercise identifies the selected landmark and offers a compact return to the selected illustration marker. Page turning, original audio, optional paper bridge operation, creation and the formal 26-stamp certificate are unchanged. Accessibility reference: [W3C WAI Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html). No new lessons, images, storage or third-party assets.
+
+## V10.286 · Family journey question focus and event integrity
+- Flight card and museum help rehearsal take the learner to the new question rather than old feedback; ignore detached or disabled controls, require all eight tasks before the summary. No formal stamp or personal data changes.
