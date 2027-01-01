@@ -1171,3 +1171,14 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 /* V10.309 original study-only platform-to-exit confirmation, matches sign. */
 .eo-way-confirm{display:flex;align-items:center;justify-content:space-between;gap:7px;background:#e5e0d3;border:1px solid #cabb9d;border-radius:9px;padding:10px;margin:3px 0;color:#274a43}
 .eo-way-confirm span{font-size:11px;text-align:center;font-weight:800;line-height:1.2;flex:1}.eo-way-confirm span:last-child{color:#f4cf61;background:#272823;padding:9px 4px;border-radius:5px}.eo-way-confirm small{font-size:10px;font-weight:400}.eo-way-confirm i{font-style:normal;color:#5d6f54;font-weight:bold;font-size:23px}
+
+/* V10.310 · original café menu board, linked to the existing two orders. */
+.eo-speedys-menu-board{margin:6px 0 8px;padding:9px 11px 7px;background:#203d38;color:#fff1d3;border:2px solid #a87848;border-radius:9px;box-shadow:inset 0 0 0 1px #e6bd8055}
+.eo-speedys-menu-head{font:700 11px/1.3 Georgia,serif;letter-spacing:1.2px;border-bottom:1px solid #d5b7856b;padding-bottom:5px}
+.eo-speedys-menu-head span{color:#d6b781}.eo-speedys-menu-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0}
+.eo-speedys-menu-options>span{min-width:0;display:grid;grid-template-columns:26px 1fr;gap:0 7px;align-items:center}
+.eo-speedys-menu-options b{font:700 14px/1.1 Georgia,serif;color:#fff3d8}.eo-speedys-menu-options small{font-size:10px;line-height:1.2;color:#e2cda1}
+.eo-speedys-mini{grid-row:1/3;display:block;width:26px;height:22px;clip-path:polygon(50% 0,100% 79%,93% 100%,7% 100%,0 79%);background:linear-gradient(to bottom,#d3a578 0 50%,#f1d28d 50% 64%,#dda849 64% 77%,#ecbe83 77% 88%,#9c6e48 88%);border-radius:3px}
+.eo-speedys-mini.ham{background:linear-gradient(to bottom,#d3a578 0 50%,#f1d28d 50% 64%,#d68f83 64% 77%,#ecbe83 77% 88%,#9c6e48 88%)}
+.eo-speedys-menu-foot{border-top:1px solid #d5b7856b;padding-top:5px;text-align:center;font-size:11px;color:#f5e3bd}
+@media(max-width:360px){.eo-speedys-menu-board{padding:7px 8px 6px}.eo-speedys-menu-options{gap:5px}.eo-speedys-menu-options>span{grid-template-columns:22px 1fr;gap:0 4px}.eo-speedys-mini{width:22px}}

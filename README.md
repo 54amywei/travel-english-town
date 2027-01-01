@@ -1186,3 +1186,6 @@ The existing two listening clues now retain the first solved clue and finish wit
 
 ### V10.309 · Read the Baker Street way-out sign
 The existing original 3D way-out sign is lowered from the crowded header, with high-contrast lettering and geometric arrow; confirmed right choice shows a compact platform-to-exit study illustration. Current-only reading/audio/reset and role actions prevent hidden or replaced lesson changes; original station dialogue and stamp remain.
+
+### V10.310 – Speedy’s café menu
+精修原三明治菜单词卡：原创菜单图解与现有芝士/火腿、堂食/外带两单一致，未选堂食方式时餐盘不预选；320px窄屏修复原菜单入口不可见；关闭或换课后旧菜单入口及餐盘选择、范读、核对、继续按钮不再触发。原正式课和盖章不变。

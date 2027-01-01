@@ -5660,6 +5660,11 @@ const placed=[],pictureFocus=['gallery','landmarks','towerbridge'].includes(curr
   const order=p=>p.english==='Heathrow LHR'?0:p.id==='fc1'?1:p.english==='Welcome to London'?2:3;
   const delta=order(a[0])-order(b[0]);if(delta)return delta;
  }
+ // Keep the two existing Speedy's word markers reachable on narrow openings.
+ if(currentScene==='speedys'&&compactLayout&&openingTurn<.30&&openingDistance<2){
+  const order=p=>p.id==='speedys'&&!p.npc?0:p.id==='speedys'&&p.npc?1:p.id==='menu'?2:p.id==='fc5'?3:4;
+  const delta=order(a[0])-order(b[0]);if(delta)return delta;
+ }
  // In a compact Christmas opening view, give the existing recorded stall words first use of the limited hit regions.
  if(serviceFocus&&compactLayout&&currentScene==='christmas'){
   const priority=p=>p.isWord?(['gift','chocolate'].includes(p.id)?2:3):p.id==='christmas'?0:1;
@@ -6305,6 +6310,18 @@ if(currentScene==='readingroom'&&compactLayout&&!isDomeView()&&!activeGuideFrame
  if(best){[x,y]=best;airportSize=[hw,hh];}else{el.style.display='none';return;}
 }
 // Keep all three original café entry points visible beside the new viewpoint control.
+// Fit the existing two café task markers and the two existing words around
+// UI controls. At 320px the projected sandwich marker previously disappeared.
+if(currentScene==='speedys'&&compactLayout&&!activeGuideFrame&&openingTurn<.30&&openingDistance<2&&['speedys','menu','fc5'].includes(p.id)){
+ const portrait=isPortrait(),hw=p.isWord?64:76,hh=p.isWord?24:31;
+ const aim=portrait?(p.id==='menu'?[W*.24,H*.60]:p.id==='fc5'?[W*.75,H*.46]:p.npc?[W*.75,H*.36]:[W*.26,H*.40]):(p.id==='menu'?[W*.34,H*.63]:p.id==='fc5'?[W*.67,H*.63]:p.npc?[W*.32,H*.39]:[W*.78,H*.40]);
+ const safe=(xx,yy)=>xx-hw>=3&&xx+hw<=W-3&&yy>=50&&yy<=H-60&&!blocked.some(r=>xx+hw>r[0]-4&&xx-hw<r[2]+4&&yy+hh>r[1]-4&&yy-hh<r[3]+4)&&!placed.some(q=>Math.abs(q[0]-xx)<(p.isWord?132:153)&&Math.abs(q[1]-yy)<58);
+ const xs=[aim[0],W*.23,W*.77,W*.28,W*.72,W*.5,hw+5,W-hw-5],ys=[aim[1],H*.27,H*.32,H*.36,H*.41,H*.46,H*.52,H*.57,H*.62,H*.68,H*.73];
+ for(const r of blocked){xs.push(r[0]-hw-5,r[2]+hw+5);ys.push(r[1]-hh-5,r[3]+hh+5)}
+ for(const q of placed){xs.push(q[0]-154,q[0]+154);ys.push(q[1]-59,q[1]+59)}
+ let best=null,cost=Infinity;for(const xx of xs)for(const yy of ys){if(!safe(xx,yy))continue;const d=(xx-aim[0])**2+(yy-aim[1])**2;if(d<cost){best=[xx,yy];cost=d}}
+ if(best){[x,y]=best;airportSize=[hw,hh];}else{el.style.display='none';return;}
+}
 if(currentScene==='cafe'&&compactLayout&&!isCafeMenuView()&&!activeGuideFrame&&openingTurn<.30&&openingDistance<2&&['cafe','menu'].includes(p.id)){
  const portrait=isPortrait(),hw=p.isWord?45:63,hh=p.isWord?24:30;
  const aim=portrait?(p.isWord?[W*.22,H*.56]:p.npc?[W*.76,H*.38]:[W*.28,H*.38]):(p.isWord?[W*.58,H*.63]:p.npc?[W*.40,H*.42]:[W*.76,H*.43]);
