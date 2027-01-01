@@ -1162,3 +1162,6 @@ In the existing fictional NZ$10 market challenge, an original wicker-basket illu
 
 ## V10.301 · King’s Cross photo mission
 The existing three-stage station photo mission now distinguishes completed steps and the current step, guards actions against closed or replaced lessons, and places focus on the generated original postcard’s download link. No new scene, stamp, personal image or external media. King’s Cross concourse reference: https://www.kingscross.co.uk/harry-potters-platform-9-34 ; dialog focus guidance: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ .
+
+## V10.302 · York illustrated practice menu
+Four original illustrated dishes retain the existing exact fictional prices and ordering controls, with item quantities shown next to the receipt and accessible add-one labels. Hidden, detached, disabled and wrong-lesson controls cannot alter either restaurant or shop receipt, play obsolete speech or advance role-play. The existing English, menu prices, undo, payment simulation, £20 souvenir practice and formal stamps stay unchanged. Reference for status messages: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html .

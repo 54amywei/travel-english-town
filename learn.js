@@ -75,10 +75,21 @@ function priceEnglish(pence){
  const pounds=Math.floor(pence/100),p=pence%100;
  return (pounds?englishNumber(pounds)+(pounds===1?' pound':' pounds'):'')+(pounds&&p?' and ':'')+(p?englishNumber(p)+(p===1?' penny':' pence'):'')||'zero pounds';
 }
+// Four original menu illustrations, deliberately illustrative rather than real menu photography.
+function tavernDishArt(i){
+ const plate='<ellipse cx="77" cy="54" rx="57" ry="36" fill="#c2ad8f" opacity=".35"/><ellipse cx="75" cy="48" rx="57" ry="38" fill="#f7f1de" stroke="#c8b89a" stroke-width="2"/><ellipse cx="75" cy="48" rx="44" ry="28" fill="#eae0c9" stroke="#d6c7aa" stroke-width="1.3"/>';
+ const dishes=[
+ '<path d="M36 36Q42 27 60 29L83 36Q94 42 87 55L69 63Q50 61 37 51Q29 45 36 36Z" fill="#be7a33" stroke="#98602b" stroke-width="1.4"/><path d="M36 38Q46 25 64 31L82 38Q88 44 82 51L69 58Q48 56 36 47Z" fill="#dfaa58"/><path d="M40 38l7-4m6 4 11-4m-23 11 10-3m7 8 11-5m-6-7 12 2m-24 12 7 1" stroke="#f3c78a" stroke-width="2" stroke-linecap="round"/><g fill="#e9bd66" stroke="#c28f3d" stroke-width="1"><rect x="86" y="28" width="9" height="28" rx="2" transform="rotate(-25 90 40)"/><rect x="94" y="29" width="9" height="31" rx="2" transform="rotate(15 98 44)"/><rect x="106" y="41" width="8" height="25" rx="2" transform="rotate(50 110 53)"/><rect x="94" y="48" width="9" height="24" rx="2" transform="rotate(-33 98 59)"/></g><path d="M34 59Q40 78 59 64L47 53Z" fill="#f0d15d" stroke="#c9ab48"/><path d="m37 61 10-6 9 9" stroke="#fff1a4" fill="none" stroke-width="2"/>',
+ '<path d="M44 41L48 62Q73 78 100 61L104 41Z" fill="#9c6336" stroke="#794f32"/><ellipse cx="74" cy="40" rx="32" ry="18" fill="#d5a063" stroke="#9e6a38" stroke-width="2"/><ellipse cx="74" cy="39" rx="28" ry="14" fill="#e5b976"/><path d="M49 40Q74 25 98 41M56 51Q75 42 93 51" stroke="#c48e50" fill="none" stroke-width="2"/><path d="M68 36l7 3 7-3" stroke="#a86f38" fill="none" stroke-width="2"/><path d="M39 60q8-6 14 1l-3 5-11-1zM97 61q5-5 12 0l-2 7-8-1z" fill="#6c8c49"/>',
+ '<g stroke="#7b9958" stroke-width="1.6"><path d="M32 46Q33 26 54 32Q56 20 69 31Q87 17 95 38Q117 30 119 49Q111 68 91 64Q85 77 73 64Q52 77 38 59Z" fill="#98a85f"/><path d="M40 42q11-16 23-6l-1 15q-10 11-22-9M81 32q16-8 20 12l-12 8-9-9M50 55q8-16 23-3l-6 11zM88 58q10-15 22-4l-3 11z" fill="#638747"/></g><g fill="#c76643" stroke="#ac5038" stroke-width="1"><ellipse cx="49" cy="43" rx="9" ry="6" transform="rotate(-20 49 43)"/><ellipse cx="90" cy="39" rx="8" ry="7"/><ellipse cx="95" cy="60" rx="9" ry="6"/></g><g fill="#e5e0b1" stroke="#89a271" stroke-width="1"><ellipse cx="72" cy="37" rx="10" ry="6"/><ellipse cx="59" cy="61" rx="9" ry="6"/><ellipse cx="103" cy="48" rx="10" ry="6"/></g>',
+ '<ellipse cx="75" cy="61" rx="36" ry="13" fill="#b77b43"/><path d="M43 36L47 61Q65 74 94 58L100 33Z" fill="#8e5633" stroke="#75442b"/><path d="M43 36Q48 26 66 24L98 30Q108 37 95 45L65 49Q47 46 43 36Z" fill="#b57641" stroke="#9d6032"/><path d="M46 38L66 44L94 35M53 56l6 2m11 4 9-2m3-11 10-4" stroke="#c98d57" fill="none" stroke-width="1.8"/><circle cx="102" cy="30" r="13" fill="#fbf0d6" stroke="#d1bd99"/><path d="M98 23Q104 21 109 27M96 32l7 4" stroke="#e4d4ae" fill="none" stroke-width="1.7"/>'
+ ];
+ return '<svg class="eo-dish-art" aria-hidden="true" viewBox="0 0 150 90"><rect width="150" height="90" rx="8" fill="#e7d9bc"/><path d="M0 78L150 15M0 84L150 21" stroke="#d8c8a9" opacity=".5"/>'+plate+dishes[i]+'</svg>';
+}
 function interactiveReceipt(id){
  const shop=id==='shopping';if(!shop&&id!=='restaurant')return '';
  const products=shop?[['Wooden wand','木魔杖',12],['Wizard scarf','魔法围巾',8],['Spell notebook','魔法笔记本',5]]:[['Fish & chips','炸鱼薯条',18.95],['Steak & ale pie','牛肉啤酒派',17.45],['Garden salad','蔬菜沙拉',2.50],['Sticky toffee pudding','太妃布丁',6.45]];
- return '<section class="receipt-task"><div class="memory-label">'+(shop?'WAND SHOP · PRACTICE':'YORK TAVERN · PRACTICE MENU')+'</div><h3'+(shop?' id="wandReceiptTitle" tabindex="-1"':' id="tavernMenuTitle" tabindex="-1"')+'>'+(shop?'挑选纪念品，练习询价':'阅读菜单并生成模拟小票')+'</h3><p>纯虚构小票及练习价格，无银行卡、真实交易或支付信息。</p>'+ (shop?'<div class="shop-mission"><button id="shopBudgetToggle" class="secondary full" aria-pressed="false">£20 纪念品挑战 · 选学</button><div id="shopBudgetPanel" hidden><p><b>Two different souvenirs, within £20.</b><br>选至少两种不同的纪念品，不超过20英镑。</p><div id="shopBudgetStatus" role="status" aria-live="polite"></div></div></div>':'') +'<div class="menu-items">'+products.map(([en,zh,p])=>'<button data-product="'+en+'" data-cost="'+p+'"><b>'+en+'</b><small>'+zh+'</small><strong>£'+p.toFixed(2)+'</strong></button>').join('')+'</div><div id="mockReceipt" class="mockreceipt" role="status" aria-atomic="true"><b>TRAINING RECEIPT · DEMO</b><p>请先选择一项。</p></div><div class="receipt-language"><small id="receiptRole">YOUR TURN · 你是顾客</small><p id="receiptTarget">选择商品后，这里显示准确英文句子。</p><p id="receiptModel">固定英式范句可听；实际商品和小票金额请按显示的英文自行练习。</p><p id="receiptAudio" aria-hidden="true" class="audio-status">正在准备内置英式范读…</p><button id="receiptReplay" class="secondary full" disabled>🔊 重播内置范句</button></div><div class="speakrow"><button id="readReceipt" class="secondary">'+(shop?'🔊 询价范读':'🔊 账单范读')+'</button><button id="mockPay" class="primary">Can I pay by card?</button></div><div class="speakrow"><button id="receiptUndo" class="secondary" disabled>撤回一项</button><button id="receiptClear" class="secondary" disabled>清空小票</button></div><small>不进行任何真实付款。动态金额请自己朗读；音频为固定英式范句。</small>'+ (shop?'<div class="shop-recap" id="shopRecap" hidden><small>YOUR SOUVENIRS · 口语回顾</small><p id="shopRecapText"></p><button class="primary full" id="shopPractice">带着购物经验 · 开始原角色扮演 →</button></div>':'<div class="shop-recap" id="tavernRecap" hidden><small>ORDER COMPLETE · 模拟点餐完成</small><p>接下来与服务员进行原版对话，练习点餐和结账。</p><button class="primary full" id="tavernPractice">带着点餐经验 · 开始原角色扮演 →</button></div>')+'</section>'
+ return '<section class="receipt-task"><div class="memory-label">'+(shop?'WAND SHOP · PRACTICE':'YORK TAVERN · PRACTICE MENU')+'</div><h3'+(shop?' id="wandReceiptTitle" tabindex="-1"':' id="tavernMenuTitle" tabindex="-1"')+'>'+(shop?'挑选纪念品，练习询价':'阅读菜单并生成模拟小票')+'</h3><p>纯虚构小票及练习价格，无银行卡、真实交易或支付信息。'+(shop?'':'点一下菜品加一份，原小票同步更新。图为原创菜单示意，不代表实物或成分。')+'</p>'+ (shop?'<div class="shop-mission"><button id="shopBudgetToggle" class="secondary full" aria-pressed="false">£20 纪念品挑战 · 选学</button><div id="shopBudgetPanel" hidden><p><b>Two different souvenirs, within £20.</b><br>选至少两种不同的纪念品，不超过20英镑。</p><div id="shopBudgetStatus" role="status" aria-live="polite"></div></div></div>':'') +'<div class="menu-items'+(shop?'':' eo-tavern-menu')+'">'+products.map(([en,zh,p],i)=>'<button type="button" data-product="'+en+'" data-cost="'+p+'">'+(shop?'':tavernDishArt(i))+'<b>'+en+'</b><small>'+zh+'</small><strong>£'+p.toFixed(2)+'</strong>'+(shop?'':'<span class="eo-menu-count" aria-hidden="true">＋ Add</span>')+'</button>').join('')+'</div><div id="mockReceipt" class="mockreceipt" role="status" aria-atomic="true"><b>TRAINING RECEIPT · DEMO</b><p>请先选择一项。</p></div><div class="receipt-language"><small id="receiptRole">YOUR TURN · 你是顾客</small><p id="receiptTarget">选择商品后，这里显示准确英文句子。</p><p id="receiptModel">固定英式范句可听；实际商品和小票金额请按显示的英文自行练习。</p><p id="receiptAudio" aria-hidden="true" class="audio-status">正在准备内置英式范读…</p><button id="receiptReplay" class="secondary full" disabled>🔊 重播内置范句</button></div><div class="speakrow"><button id="readReceipt" class="secondary">'+(shop?'🔊 询价范读':'🔊 账单范读')+'</button><button id="mockPay" class="primary">Can I pay by card?</button></div><div class="speakrow"><button id="receiptUndo" class="secondary" disabled>撤回一项</button><button id="receiptClear" class="secondary" disabled>清空小票</button></div><small>不进行任何真实付款。动态金额请自己朗读；音频为固定英式范句。</small>'+ (shop?'<div class="shop-recap" id="shopRecap" hidden><small>YOUR SOUVENIRS · 口语回顾</small><p id="shopRecapText"></p><button class="primary full" id="shopPractice">带着购物经验 · 开始原角色扮演 →</button></div>':'<div class="shop-recap" id="tavernRecap" hidden><small>ORDER COMPLETE · 模拟点餐完成</small><p>接下来与服务员进行原版对话，练习点餐和结账。</p><button class="primary full" id="tavernPractice">带着点餐经验 · 开始原角色扮演 →</button></div>')+'</section>'
 }
 const photoInfo={
  shopping:['assets/shop.jpg','约克魔法主题商店实拍','实拍店面供地点对照；购物课程为独立模拟。'],
@@ -183,12 +194,14 @@ function bindExtras(id){if(id==='yorkalley'){body.querySelector('#folkloreSeek')
  }
 
  let receipt=document.querySelector('#mockReceipt');if(!receipt)return;
+ const card=receipt.closest(".receipt-task"),productButtons=[...card.querySelectorAll("[data-product]")];
+ const live=b=>!!b?.isConnected&&card.isConnected&&card.contains(b)&&body.contains(card)&&!lesson.hidden&&current===id&&!b.disabled&&!b.closest("[hidden],[inert]")&&b.getClientRects().length>0;
  let selected=[],total=0,paid=false,lastPhrase=null,lastNote="",budgetMode=false;
  const target=document.querySelector('#receiptTarget'),model=document.querySelector('#receiptModel'),replay=document.querySelector('#receiptReplay'),undo=document.querySelector('#receiptUndo'),clear=document.querySelector('#receiptClear');
  // Only prerecorded material, never unverified system voices for dynamic purchase text.
  const phrases=['I’ll take this one.','Could I have the fish and chips, please?','Could I have the bill, please?','How much is this one?','Can I pay by card, please?'];
  const packs=[...new Set(phrases.map(t=>audioCatalog().packed?.[clipPath(t)]).filter(Boolean))];
- Promise.all(packs.map(k=>loadAudioPack(k))).then(()=>{if(receipt.isConnected&&lessonAudio.paused)document.querySelector('#receiptAudio').textContent='内置英式范读已就绪'}).catch(()=>{if(receipt.isConnected)document.querySelector('#receiptAudio').textContent='音频准备失败，点击重播可重试'});
+ Promise.all(packs.map(k=>loadAudioPack(k))).then(()=>{if(receipt.isConnected&&!lesson.hidden&&current===id&&lessonAudio.paused)document.querySelector('#receiptAudio').textContent='内置英式范读已就绪'}).catch(()=>{if(receipt.isConnected&&!lesson.hidden&&current===id)document.querySelector('#receiptAudio').textContent='音频准备失败，点击重播可重试'});
  const speakReceipt=(phrase,rate=.86,note='')=>{
   lastPhrase=phrase;lastNote=note;replay.disabled=false;model.textContent='🔊 内置英式范句'+(note?'（'+note+'）':'')+'：'+phrase;
   listen(phrase,rate);
@@ -220,16 +233,17 @@ function bindExtras(id){if(id==='yorkalley'){body.querySelector('#folkloreSeek')
    recap.querySelector('#shopRecapText').textContent='I bought '+ownChoices()+'. I spent '+priceEnglish(total)+'. I had '+priceEnglish(budgetLimit-total)+' left. · 试着用自己的英语介绍这次选购。';
   }else recap.querySelector('#shopRecapText').textContent='';
  };
- budgetToggle?.addEventListener('click',()=>{
+ budgetToggle?.addEventListener('click',e=>{if(!live(e.currentTarget))return;
   budgetMode=!budgetMode;paid=false;draw();stopAudio();lastPhrase=null;replay.disabled=true;
   model.textContent='选择商品或结账后，听内置英式范句。';
   showRemaining();
  });
- body.querySelector('#shopPractice')?.addEventListener('click',()=>{if(budgetMode&&paid&&budgetReady())startRolePlay()});
- body.querySelector('#tavernPractice')?.addEventListener('click',()=>{if(paid&&selected.length&&current==='restaurant')startRolePlay()});
+ body.querySelector('#shopPractice')?.addEventListener('click',e=>{if(live(e.currentTarget)&&budgetMode&&paid&&budgetReady())startRolePlay()});
+ body.querySelector('#tavernPractice')?.addEventListener('click',e=>{if(live(e.currentTarget)&&paid&&selected.length&&current==='restaurant')startRolePlay()});
  const draw=()=>{
   const grouped=new Map();for(const [name,cents] of selected){const r=grouped.get(name)||{qty:0,cents};r.qty++;grouped.set(name,r)}
   total=selected.reduce((acc,row)=>acc+row[1],0);
+  if(id==='restaurant')for(const b of productButtons){const n=grouped.get(b.dataset.product)?.qty||0;const badge=b.querySelector('.eo-menu-count');badge.textContent=n?'× '+n+' · Add one':'＋ Add';b.classList.toggle('eo-ordered',n>0);b.setAttribute('aria-label',b.dataset.product+', £'+Number(b.dataset.cost).toFixed(2)+', '+n+' ordered. Add one.');}
   receipt.innerHTML='<b>TRAINING RECEIPT · DEMO</b>'+(selected.length?'<div>'+[...grouped].map(([name,r])=>'<span>'+name+' × '+r.qty+'</span><strong>£'+(r.qty*r.cents/100).toFixed(2)+'</strong>').join('')+'</div><hr><b>TOTAL £'+(total/100).toFixed(2)+'</b><p class="receipt-total-english"><small>'+(id==='shopping'?'SHOPKEEPER · 店员报价':'WAITER · 服务员报价')+'（英文金额自读）</small>'+englishTotal()+'</p>':'<p>请先选择一项。</p>')+(paid?'<p class="paid">✓ Practice complete · 模拟付款练习完成</p>':'');
   undo.disabled=clear.disabled=!selected.length;updateBudget();if(tavernRecap)tavernRecap.hidden=!(paid&&selected.length);
  };
@@ -237,17 +251,18 @@ function bindExtras(id){if(id==='yorkalley'){body.querySelector('#folkloreSeek')
   const en=name.toLowerCase().replace(/ & /g,' and ');
   return id==='shopping'?'I’ll take the '+en+', please.':'Could I have the '+en+', please?';
  };
- body.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{
+ productButtons.forEach(b=>b.onclick=()=>{if(!live(b))return;
   if(selected.filter(x=>x[0]===b.dataset.product).length>=99){notify('单项练习最多99件');return;}
   selected.push([b.dataset.product,Math.round(Number(b.dataset.cost)*100)]);paid=false;draw();customer(orderTarget(b.dataset.product));
   // Generic pointing-to-menu phrase avoids pretending the recorded voice spoke a different product.
   speakReceipt(b.dataset.product==='Fish & chips'?'Could I have the fish and chips, please?':'I’ll take this one.',.86,b.dataset.product==='Fish & chips'?'':'指向商品时可用');
  });
- replay.onclick=()=>{if(lastPhrase)speakReceipt(lastPhrase,.86,lastNote)};
- document.querySelector('#readReceipt').onclick=()=>{if(!selected.length){notify('请先选择商品');return;}customer(askTotal());speakReceipt(id==='shopping'?'How much is this one?':'Could I have the bill, please?',.86,id==='shopping'&&selected.length>1?'单件询价参考，合计问题自行读':'');};
- document.querySelector('#mockPay').onclick=()=>{if(!selected.length){notify('请先选择商品');return;}if(budgetMode&&!budgetReady()){paid=false;draw();role.textContent='SHOPPING GOAL · 选购提示';target.textContent=budgetMessage();stopAudio();lastPhrase=null;replay.disabled=true;model.textContent='先完成选购目标，再练习结账。';focusLearningPart(lesson,'#receiptTarget');return;}customer('Can I pay by card, please?');paid=true;draw();speakReceipt('Can I pay by card, please?');if(budgetMode)focusLearningPart(lesson,'#shopRecapText');else if(tavernRecap)focusLearningPart(lesson,'#tavernPractice');};
- undo.onclick=()=>{if(!selected.length)return;const removed=selected.pop();paid=false;draw();showRemaining();stopAudio();lastPhrase=null;replay.disabled=true;model.textContent='选择商品或结账后，听内置英式范句。';if(!selected.length)focusLearningPart(lesson,'[data-product='+JSON.stringify(removed[0])+']');};
- clear.onclick=()=>{selected=[];paid=false;draw();stopAudio();lastPhrase=null;replay.disabled=true;customer('小票已清空；请重新选择商品。');model.textContent='选择商品或结账后，听内置英式范句。';focusLearningPart(lesson,'[data-product]');};
+ replay.onclick=()=>{if(!live(replay))return;if(lastPhrase)speakReceipt(lastPhrase,.86,lastNote)};
+ document.querySelector('#readReceipt').onclick=e=>{if(!live(e.currentTarget))return;if(!selected.length){notify('请先选择商品');return;}customer(askTotal());speakReceipt(id==='shopping'?'How much is this one?':'Could I have the bill, please?',.86,id==='shopping'&&selected.length>1?'单件询价参考，合计问题自行读':'');};
+ document.querySelector('#mockPay').onclick=e=>{if(!live(e.currentTarget))return;if(!selected.length){notify('请先选择商品');return;}if(budgetMode&&!budgetReady()){paid=false;draw();role.textContent='SHOPPING GOAL · 选购提示';target.textContent=budgetMessage();stopAudio();lastPhrase=null;replay.disabled=true;model.textContent='先完成选购目标，再练习结账。';focusLearningPart(lesson,'#receiptTarget');return;}customer('Can I pay by card, please?');paid=true;draw();speakReceipt('Can I pay by card, please?');if(budgetMode)focusLearningPart(lesson,'#shopRecapText');else if(tavernRecap)focusLearningPart(lesson,'#tavernPractice');};
+ undo.onclick=()=>{if(!live(undo)||!selected.length)return;const removed=selected.pop();paid=false;draw();showRemaining();stopAudio();lastPhrase=null;replay.disabled=true;model.textContent='选择商品或结账后，听内置英式范句。';if(!selected.length)focusLearningPart(lesson,'[data-product='+JSON.stringify(removed[0])+']');};
+ clear.onclick=()=>{if(!live(clear))return;selected=[];paid=false;draw();stopAudio();lastPhrase=null;replay.disabled=true;customer('小票已清空；请重新选择商品。');model.textContent='选择商品或结账后，听内置英式范句。';focusLearningPart(lesson,'[data-product]');};
+ draw();
 }
 
 window.lessons=lessons;
