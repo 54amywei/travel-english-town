@@ -169,31 +169,52 @@ function stonePanel(doc,onContinue){
 function mount(host,onContinue){
  if(!host||host.querySelector('[data-eo-museum-lab]'))return null;
  const doc=host.ownerDocument,win=doc.defaultView||root,details=element(doc,'details','eo-museum-lab');details.setAttribute('data-eo-museum-lab','');
- details.innerHTML='<summary><span class="eo-museum-icon" aria-hidden="true"><svg viewBox="0 0 32 42" fill="none"><path d="M12 4h8l-2 7q9 9 9 17 0 10-11 10T5 28q0-8 9-17z" fill="#eee6cd" stroke="#bdd2c6" stroke-width="1.2"/><path d="M8 27q8-8 16 0m-10-9q-5-3 0-5m1 17q-3-4 0-5t4 5m-7 4h8" stroke="#356287" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="eo-museum-title"><b>博物馆 · 指尖展品观察台</b><small>旋转青花瓷 · 探索罗塞塔石碑 · 用英语表达</small></span><span class="eo-museum-chevron" aria-hidden="true">›</span></summary><div class="eo-museum-content"><figure class="eo-museum-stage"><canvas tabindex="0" role="img" aria-label="原创蓝白瓷瓶学习模型。可拖动旋转，或使用下方按钮。"></canvas><div class="eo-museum-stage-title">EARTH ONLINE · OBJECT 01</div><div class="eo-museum-stage-label"><span>Blue &amp; White</span><br>Porcelain study model</div><div class="eo-museum-scale">100%</div><p class="eo-museum-fallback" hidden>此设备无法开启画布。仍可练习：装饰是蓝色的，瓶颈比瓶身窄。</p></figure><p class="eo-museum-hint">拖动展品可左右旋转、上下倾斜；用按钮缩放，或直接查看瓶口与器底。</p><div class="eo-museum-buttons" role="group" aria-label="展品控制"></div><div class="eo-museum-views" role="group" aria-label="观察角度"></div><p class="eo-museum-caption">学习用原创示意模型，非馆藏实物扫描，不代表具体年代、来源或鉴定结果。本观察不新增研学章。</p><section class="eo-museum-observe" aria-label="两道英语观察题"><div class="eo-museum-observe-heading"><small class="eo-museum-step"></small><h4 class="eo-museum-question"></h4><p class="eo-museum-zh"></p></div><div class="eo-museum-choice" role="group" aria-label="选择英语回答"></div><div class="eo-museum-answer" role="status" aria-live="polite"></div><div class="eo-museum-recap" hidden><small>YOUR MUSEUM NOTES</small><p lang="en">The decoration is blue.<br>The neck is narrower than the body.</p><p>试着用这两句向同伴描述展品。</p><button type="button" class="eo-museum-conversation">继续：和博物馆工作人员对话 →</button><span class="eo-museum-conversation-note">回到原有 4 轮情景对话，不新增研学章。</span></div><button type="button" class="eo-museum-next" disabled>下一项观察</button></section></div>';
+ details.innerHTML='<summary><span class="eo-museum-icon" aria-hidden="true"><svg viewBox="0 0 32 42" fill="none"><path d="M12 4h8l-2 7q9 9 9 17 0 10-11 10T5 28q0-8 9-17z" fill="#eee6cd" stroke="#bdd2c6" stroke-width="1.2"/><path d="M8 27q8-8 16 0m-10-9q-5-3 0-5m1 17q-3-4 0-5t4 5m-7 4h8" stroke="#356287" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="eo-museum-title"><b>博物馆 · 指尖展品观察台</b><small>旋转青花瓷 · 探索罗塞塔石碑 · 用英语表达</small></span><span class="eo-museum-chevron" aria-hidden="true">›</span></summary><div class="eo-museum-content"><figure class="eo-museum-stage"><canvas tabindex="0" role="img" aria-label="原创蓝白瓷瓶学习模型。单指拖动旋转，双指缩放，也可使用下方按钮。"></canvas><div class="eo-museum-stage-title">EARTH ONLINE · OBJECT 01</div><div class="eo-museum-stage-label"><span>Blue &amp; White</span><br>Porcelain study model</div><div class="eo-museum-scale">100%</div><p class="eo-museum-fallback" hidden>此设备无法开启画布。仍可练习：装饰是蓝色的，瓶颈比瓶身窄。</p></figure><p class="eo-museum-hint">单指拖动旋转，双指捏合缩放；也可用按钮查看瓶口与器底。在展品外滑动页面。</p><div class="eo-museum-buttons" role="group" aria-label="展品控制"></div><div class="eo-museum-views" role="group" aria-label="观察角度"></div><p class="eo-museum-caption">学习用原创示意模型，非馆藏实物扫描，不代表具体年代、来源或鉴定结果。本观察不新增研学章。</p><section class="eo-museum-observe" aria-label="两道英语观察题"><div class="eo-museum-observe-heading"><small class="eo-museum-step"></small><h4 class="eo-museum-question"></h4><p class="eo-museum-zh"></p></div><div class="eo-museum-choice" role="group" aria-label="选择英语回答"></div><div class="eo-museum-answer" role="status" aria-live="polite"></div><div class="eo-museum-recap" hidden><small>YOUR MUSEUM NOTES</small><p lang="en">The decoration is blue.<br>The neck is narrower than the body.</p><p>试着用这两句向同伴描述展品。</p><button type="button" class="eo-museum-conversation">继续：和博物馆工作人员对话 →</button><span class="eo-museum-conversation-note">回到原有 4 轮情景对话，不新增研学章。</span></div><button type="button" class="eo-museum-next" disabled>下一项观察</button></section></div>';
  const canvas=details.querySelector('canvas'),controls=details.querySelector('.eo-museum-buttons'),views=details.querySelector('.eo-museum-views'),scale=details.querySelector('.eo-museum-scale'),fallback=details.querySelector('.eo-museum-fallback');
- let state=defaultState(),ctx=null,queued=false,pointer=null,frameW=0,frameH=0;
- function apply(action){mutate(state,action);drawSoon();updateButtons()}
+ let state=defaultState(),ctx=null,queued=false,frameW=0,frameH=0;
+ const pointers=new Map();let pinch=null;
+ const active=()=>details.isConnected&&details.open&&!canvas.closest('[hidden],[inert]');
+ function clearGesture(){const ids=[...pointers.keys()];pointers.clear();pinch=null;for(const id of ids){try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id)}catch{}}}
+ function distance(){const [a,b]=pointers.values();return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0;}
+ function beginPinch(){pinch={distance:Math.max(8,distance()),zoom:state.zoom};}
+ function apply(action){clearGesture();mutate(state,action);drawSoon();updateButtons()}
  function updateButtons(){scale.textContent=Math.round(state.zoom/.98*100)+'%';for(const b of views.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.view===state.view));controls.querySelector('[data-act="minus"]').disabled=state.zoom<=.76001;controls.querySelector('[data-act="plus"]').disabled=state.zoom>=1.54999;}
- function redraw(){queued=false;if(!details.isConnected||!details.open||!ctx)return;const box=canvas.getBoundingClientRect(),w=Math.round(box.width),h=Math.round(box.height);if(!w||!h)return;const dpr=Math.min(2,win.devicePixelRatio||1);if(frameW!==w||frameH!==h||canvas.width!==Math.round(w*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);frameW=w;frameH=h;}ctx.setTransform(dpr,0,0,dpr,0,0);render(ctx,w,h,state)}
+ function redraw(){queued=false;if(!active()||!ctx)return;const box=canvas.getBoundingClientRect(),w=Math.round(box.width),h=Math.round(box.height);if(!w||!h)return;const dpr=Math.min(2,win.devicePixelRatio||1);if(frameW!==w||frameH!==h||canvas.width!==Math.round(w*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);frameW=w;frameH=h;}ctx.setTransform(dpr,0,0,dpr,0,0);render(ctx,w,h,state)}
  function drawSoon(){if(queued||!details.open)return;queued=true;(win.requestAnimationFrame||function(fn){return win.setTimeout(fn,16)}).call(win,redraw)}
  function btn(host,label,aria,act,isView){const b=element(doc,'button',null,label);b.type='button';b.setAttribute('aria-label',aria);b.dataset[isView?'view':'act']=act;b.addEventListener('click',()=>apply(act));host.append(b);return b;}
  btn(controls,'↶','向左旋转','left');btn(controls,'↷','向右旋转','right');btn(controls,'−','缩小展品','minus');btn(controls,'＋','放大展品','plus');btn(controls,'⟲','重置展品视角','front');
  btn(views,'正面','观察展品正面','front',true);btn(views,'看瓶口','查看瓶口内部','mouth',true);btn(views,'看器底','查看器底','base',true);updateButtons();
- canvas.addEventListener('pointerdown',e=>{if(pointer!==null||e.button>0)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};try{canvas.setPointerCapture(e.pointerId)}catch{};canvas.focus({preventScroll:true});e.preventDefault();e.stopPropagation();});
- canvas.addEventListener('pointermove',e=>{if(pointer?.id!==e.pointerId)return;state.yaw=mod(state.yaw+(e.clientX-pointer.x)*.010,TAU);state.pitch=clamp(state.pitch+(pointer.y-e.clientY)*.008,-1.32,1.32);state.view='free';pointer.x=e.clientX;pointer.y=e.clientY;drawSoon();updateButtons();e.preventDefault();e.stopPropagation()});
- function release(e){if(pointer?.id===e.pointerId){pointer=null;e.stopPropagation();}}
+ // Only two touch contacts may pinch; mouse/pen retain the original single-contact rotation.
+ canvas.addEventListener('pointerdown',e=>{
+  if(!active()||e.button>0||pointers.has(e.pointerId)||pointers.size>=2)return;
+  if(pointers.size&&(e.pointerType!=='touch'||[...pointers.values()].some(p=>p.type!=='touch')))return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
+  if(pointers.size===2)beginPinch();
+  try{canvas.setPointerCapture(e.pointerId)}catch{}
+  canvas.focus({preventScroll:true});e.preventDefault();e.stopPropagation();
+ });
+ canvas.addEventListener('pointermove',e=>{
+  const point=pointers.get(e.pointerId);if(!point)return;
+  if(!active()){clearGesture();return;}
+  const dx=e.clientX-point.x,dy=e.clientY-point.y;point.x=e.clientX;point.y=e.clientY;
+  if(pointers.size===2&&pinch){state.zoom=clamp(pinch.zoom*Math.max(8,distance())/pinch.distance,.76,1.55);}
+  else if(dx||dy){state.yaw=mod(state.yaw+dx*.010,TAU);state.pitch=clamp(state.pitch-dy*.008,-1.32,1.32);state.view='free';}
+  drawSoon();updateButtons();e.preventDefault();e.stopPropagation();
+ });
+ function release(e){if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);pinch=null;e.stopPropagation();}
  canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
  canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')apply('left');else if(e.key==='ArrowRight')apply('right');else if(e.key==='ArrowUp'||e.key==='ArrowDown'){state.pitch=clamp(state.pitch+(e.key==='ArrowUp'?.14:-.14),-1.32,1.32);state.view='free';drawSoon();updateButtons()}else if(e.key==='+'||e.key==='=')apply('plus');else if(e.key==='-')apply('minus');else if(e.key==='Home')apply('front');else return;e.preventDefault();e.stopPropagation()});
  let observed=false,ro=null,observer=null;
- if(win.MutationObserver){observer=new win.MutationObserver(()=>{if(!details.isConnected){ro?.disconnect();observer.disconnect();pointer=null;}});observer.observe(host,{childList:true});}
+ if(win.MutationObserver){observer=new win.MutationObserver(()=>{if(!details.isConnected){ro?.disconnect();observer.disconnect();win.removeEventListener('resize',clearGesture);clearGesture();}else if(!active())clearGesture();});observer.observe(host,{childList:true});const sheet=host.closest('#lesson');if(sheet)observer.observe(sheet,{attributes:true,attributeFilter:['hidden']});}
  details.addEventListener('toggle',()=>{
   if(details.open){
+   win.addEventListener('resize',clearGesture);
    if(!ctx){try{ctx=canvas.getContext('2d',{alpha:false})}catch{}if(!ctx){canvas.hidden=true;fallback.hidden=false;controls.hidden=true;views.hidden=true;return}}
    drawSoon();
-   if(!observed&&win.ResizeObserver){ro=new win.ResizeObserver(()=>{if(!details.isConnected){ro.disconnect();return}drawSoon()});ro.observe(canvas);observed=true}
-  }else{pointer=null;if(ro){ro.disconnect();ro=null;observed=false;}}
+   if(!observed&&win.ResizeObserver){ro=new win.ResizeObserver(()=>{if(!details.isConnected){ro.disconnect();return}const box=canvas.getBoundingClientRect();if(Math.round(box.width)!==frameW||Math.round(box.height)!==frameH)clearGesture();drawSoon()});ro.observe(canvas);observed=true}
+  }else{win.removeEventListener('resize',clearGesture);clearGesture();if(ro){ro.disconnect();ro=null;observed=false;}}
  });
- // No global listener. Observers detach when the lesson body is replaced.
+ // The scoped resize listener and observers detach when the lesson body is replaced.
  let step=0,correct=false;
  const qHead=details.querySelector('.eo-museum-question'),zh=details.querySelector('.eo-museum-zh'),stepEl=details.querySelector('.eo-museum-step'),choice=details.querySelector('.eo-museum-choice'),answer=details.querySelector('.eo-museum-answer'),next=details.querySelector('.eo-museum-next');
  const recap=details.querySelector('.eo-museum-recap'),conversation=details.querySelector('.eo-museum-conversation');
@@ -215,7 +236,7 @@ function mount(host,onContinue){
  const stone=stonePanel(doc,onContinue),tabs=element(doc,'div','eo-museum-switch');
  tabs.setAttribute('role','group');tabs.setAttribute('aria-label','选择观察展品');
  for(const [i,label,panel] of [[0,'01 青花瓷',vase],[1,'02 罗塞塔石碑',stone]]){
-  const b=element(doc,'button',null,label);b.type='button';b.dataset.object=String(i);b.setAttribute('aria-pressed',String(i===0));b.setAttribute('aria-controls',panel.id);b.onclick=()=>{vase.hidden=i!==0;stone.hidden=i!==1;tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));if(i===0)drawSoon();};tabs.append(b);
+  const b=element(doc,'button',null,label);b.type='button';b.dataset.object=String(i);b.setAttribute('aria-pressed',String(i===0));b.setAttribute('aria-controls',panel.id);b.onclick=()=>{clearGesture();vase.hidden=i!==0;stone.hidden=i!==1;tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));if(i===0)drawSoon();};tabs.append(b);
  }
  content.append(tabs,vase,stone);host.append(details);return {element:details};
 }

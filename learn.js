@@ -1826,30 +1826,32 @@ function openNottingBook(restarted=false,displayChoice=''){
  ${nhBookStep===0?`<div class="nh-books">${nhBooks.map(b=>`<button type="button" class="nh-bookchoice" data-nh-book="${b.id}"><span class="nh-cover ${b.colour}"><small>TRAVEL TOWN</small><b>${b.cover}</b><i>✦</i></span><span><b>${b.name}</b><small>${b.sub}</small><strong>£${b.price}.00</strong></span></button>`).join('')}</div>`:`<div class="practicecard"><p>先说出你的答案，再听英式范句。</p><button id="nhAudio" class="secondary full" disabled>🔊 听英式范句</button><button id="nhSlow" class="secondary full" disabled>🐢 慢速跟读</button><p id="audioStatus" role="status" class="audio-status">正在准备内置英式音频…</p></div>${step.choices.map((a,i)=>`<button class="option" data-nh-step="${i}">${a}</button>`).join('')}`}
  <p id="nhFeedback" role="status"></p><button id="nhNext" class="primary full" disabled>${nhBookStep===2?'完成书店任务':'下一步'}</button>`}</section>
  <section class="notting-card"><button id="nhStreet" class="secondary full">← 返回诺丁山街区任务</button><button id="nhFormal" class="secondary full">继续正式约克购物任务 · 盖章</button><p class="muted">真实街区参考：<a href="https://www.visitlondon.com/things-to-do/london-areas/notting-hill" target="_blank" rel="noopener noreferrer">伦敦官方旅游指南</a> · 波多贝罗路古董市集与彩色排屋闻名；同名电影中的店面与今天的独立书店并非同一个店面。</p></section>`;
- const street=()=>{goTo('nottinghill');openNottingHill()};
- body.querySelector('#nhStreet').onclick=street;body.querySelector('#nhLook').onclick=()=>{closeLesson();goTo('nottingbook')};body.querySelector('#nhFormal').onclick=()=>{goTo('shopping');openLesson('shopping')};
- if(done){body.querySelector('#nhAgain').onclick=()=>{nhBookDone=false;nhBookStep=0;nhBookChosen='';nhBookPassed.clear();openNottingBook(true)};lesson.scrollTop=0;state();focusLearningPart(lesson,'.nh-book[aria-label] h3',true);return}
+ const taskPanel=body.querySelector('.nh-book[aria-label]'),renderStep=nhBookStep;
+ const live=button=>!!taskPanel.isConnected&&body.contains(taskPanel)&&!lesson.hidden&&nhBookStep===renderStep&&nhBookDone===done&&(!button||(button.isConnected&&body.contains(button)&&!button.disabled&&!button.closest('[hidden],[inert]')));
+ const street=e=>{if(live(e.currentTarget)){goTo('nottinghill');openNottingHill()}};
+ body.querySelector('#nhStreet').onclick=street;body.querySelector('#nhLook').onclick=e=>{if(live(e.currentTarget)){closeLesson();goTo('nottingbook')}};body.querySelector('#nhFormal').onclick=e=>{if(live(e.currentTarget)){goTo('shopping');openLesson('shopping')}};
+ if(done){body.querySelector('#nhAgain').onclick=e=>{if(!live(e.currentTarget))return;nhBookDone=false;nhBookStep=0;nhBookChosen='';nhBookPassed.clear();openNottingBook(true)};lesson.scrollTop=0;state();focusLearningPart(lesson,'.nh-book[aria-label] h3',true);return}
  let passed=nhBookPassed.has(nhBookStep);const next=body.querySelector('#nhNext'),feedback=body.querySelector('#nhFeedback');
  if(passed){next.disabled=false;feedback.textContent='✓ 已答对 · 继续下一步。';const selected=nhBookStep===0?body.querySelector('[data-nh-book=london]'):body.querySelector('[data-nh-step="'+step.right+'"]');selected?.classList.add('chosen');}
- function pass(text){if(passed)return;passed=true;nhBookPassed.add(nhBookStep);feedback.textContent=text;next.disabled=false;}
+ function pass(text){if(!live()||passed)return;passed=true;nhBookPassed.add(nhBookStep);feedback.textContent=text;next.disabled=false;}
  function chooseBook(id){
-   if(passed||nhBookStep!==0)return;
+   if(!live()||passed||nhBookStep!==0)return;
    if(id!=='london'){feedback.textContent='Try again. Rowan needs walking routes and landmarks. 看看每本书的用途。';return}
    nhBookChosen='london';body.querySelector('[data-nh-book=london]')?.classList.add('chosen');pass('✓ Great choice! London walking guide · £8.00. £2 remains.');
  }
- body.querySelectorAll('[data-nh-book]').forEach(b=>b.onclick=()=>chooseBook(b.dataset.nhBook));
+ body.querySelectorAll('[data-nh-book]').forEach(b=>b.onclick=()=>{if(live(b))chooseBook(b.dataset.nhBook)});
  body.querySelectorAll('[data-nh-step]').forEach(b=>b.onclick=()=>{
-   if(passed)return;
+   if(!live(b)||passed)return;
    if(Number(b.dataset.nhStep)!==step.right){feedback.textContent='Try again. 先看场景，再选一句合适的英语。';return}
    b.classList.add('chosen');pass(nhBookStep===1?'✓ It’s eight pounds. 这本书 £8。':'✓ Card payment · £8.00. Budget remaining £2.00. 教学模拟付款。');
  });
  if(nhBookStep>0){
   const a=body.querySelector('#nhAudio'),slow=body.querySelector('#nhSlow'),msg=body.querySelector('#audioStatus'),f=clipPath(step.phrase),pack=audioCatalog().packed?.[f];
-  const ready=()=>{if(a.isConnected&&window.earthAudioData?.[f]){a.disabled=false;slow.disabled=false;msg.textContent='内置英式音频已就绪 · 点击播放'}};
-  if(window.earthAudioData?.[f])ready();else if(pack)loadAudioPack(pack).then(ready).catch(()=>{if(a.isConnected)msg.textContent='音频暂未就绪，可先阅读表达并继续练习。'});
-  a.onclick=()=>listen(step.phrase);slow.onclick=()=>listen(step.phrase,.67);
+  const ready=()=>{if(live()&&a.isConnected&&window.earthAudioData?.[f]){a.disabled=false;slow.disabled=false;msg.textContent='内置英式音频已就绪 · 点击播放'}};
+  if(window.earthAudioData?.[f])ready();else if(pack)loadAudioPack(pack).then(ready).catch(()=>{if(live()&&a.isConnected)msg.textContent='音频暂未就绪，可先阅读表达并继续练习。'});
+  a.onclick=()=>{if(live(a))listen(step.phrase)};slow.onclick=()=>{if(live(slow))listen(step.phrase,.67)};
  }
- next.onclick=()=>{if(!passed||next.disabled)return;next.disabled=true;stopAudio();if(nhBookStep===2){nhBookDone=true;nhBookStep=0}else nhBookStep++;openNottingBook()};
+ next.onclick=()=>{if(!live(next)||!passed)return;next.disabled=true;stopAudio();if(nhBookStep===2){nhBookDone=true;nhBookStep=0}else nhBookStep++;openNottingBook()};
  lesson.scrollTop=0;state();
  if(displayChoice&&nhBookStep===0&&!passed){chooseBook(displayChoice);focusLearningPart(lesson,'#nhFeedback');}
  else if(nhBookStep>0||passed||restarted)focusLearningPart(lesson,'.nh-book[aria-label] h3',true,step.label+' · '+step.prompt);

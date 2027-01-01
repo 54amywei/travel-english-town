@@ -1107,3 +1107,7 @@ An explicit tap on a paper landmark now reveals its existing English phrase when
 
 ## V10.286 · Family journey question focus and event integrity
 - Flight card and museum help rehearsal take the learner to the new question rather than old feedback; ignore detached or disabled controls, require all eight tasks before the summary. No formal stamp or personal data changes.
+
+## V10.287 · Museum object touch controls
+- Existing porcelain viewer accepts two-finger scale gestures within its canvas, while single-finger rotation and button/keyboard controls remain. Cancelling, hiding or switching exhibits releases active contacts. Original observation tasks and progress unchanged.
+- Notting Hill bookshop: detached old price audio/confirmation and answer controls cannot interfere with the current payment step after street round trips; keep the chosen book and budget.
