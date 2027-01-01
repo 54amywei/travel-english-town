@@ -1136,3 +1136,7 @@ button.rowan-companion-prompt:focus-visible{outline:3px solid #be6e1d;outline-of
 .breakfast-art:not(.is-confirmed) .breakfast-tea{opacity:0}
 .breakfast-art.is-confirmed{border-color:#739780}
 @media(max-height:480px){.breakfast-art svg{max-height:95px}}
+
+/* Original coastal field-guide cutaway, not a scaled safety map. */
+.eo-coast-practice .eo-coast-map svg,.eo-coast-cutaway svg{display:block;width:100%;height:auto;max-width:420px;max-height:none;margin:0 auto;border-radius:10px}.eo-coast-cutaway{margin:9px 0}.eo-coast-cutaway small{display:block;font-size:.75rem;color:#586357;line-height:1.45;margin:5px 0}.eo-coast-selected{font-size:.81rem;font-weight:700;color:#315747;background:#e5eddc;padding:7px 10px;border-radius:8px;margin:6px 0}.eo-coast-practice .eo-coast-sign{gap:3px;padding:7px 8px}.eo-coast-practice .eo-coast-sign strong{font-size:.92rem}
+@media(max-height:500px){.eo-coast-practice .eo-coast-map svg,.eo-coast-cutaway svg{max-width:260px}}

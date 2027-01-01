@@ -1,3 +1,7 @@
+## V10.300 · Seven Sisters field-guide safety
+The existing footpath word-card questions now use an original aerial map with an inland path and a second cliff cross-section that distinguishes both the edge and the base, following Seven Sisters Country Park's guidance to stay at least five metres away from both and check the tides. The original two questions, audio, and formal course remain. The illustration is not to scale, not a recommendation for a specific route, and does not imply the distance alone guarantees safety. Closed, replaced and hidden controls cannot advance or replay the exercise.
+Reference: https://www.sevensisters.org.uk/visit/plan-your-visit/cliff-safety/
+
 ## V10.299 · Newton’s apple: observe gravity
 The existing Newton study now has an original garden illustration with a falling apple and a downward gravity arrow visible after release. The original prediction, recorded phrase, three choices, and Cambridge optional journey remain unchanged. Hidden or replaced Cambridge controls cannot complete a study, change directions, or start audio after leaving. The drawing illustrates direction, not measured acceleration or the location of Newton’s original observation.
 Sources: https://www.trin.cam.ac.uk/news/john-rays-garden-reimagined/ and https://spaceplace.nasa.gov/what-is-gravity/en/
