@@ -1114,3 +1114,6 @@ An explicit tap on a paper landmark now reveals its existing English phrase when
 
 ## V10.288 · Art observation and light studio continuity
 - Keep the current session’s pond palette and water choice when returning to the existing 3D artwork; ensure only current visible controls can answer, play, create or navigate. Focus the speaking prompt after a correct observation. Original PNG creation, official study links and 26 formal stamps are unchanged. See [National Gallery](https://www.nationalgallery.org.uk/exhibitions/past/monet-the-water-garden-at-giverny) and [WAI Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html).
+
+## V10.289 · West End auditorium levels
+- The original two study tickets now use an illustrative side section showing Stalls, Dress Circle and Grand Circle from low to high, with the chosen floor highlighted. Focus moves to the seat map or spoken phrase, and only current visible ticket controls can act. No real theatre plan, price or new stamp. [Sondheim Theatre official information](https://www.delfontmackintosh.co.uk/theatres/sondheim-theatre).
